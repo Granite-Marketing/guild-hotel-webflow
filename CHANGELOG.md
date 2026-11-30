@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.47
+
+### Patch Changes
+
+- Nav colour splits exactly at a photo edge that runs through an item (N44, Stephen: "Split at the edge").
+
 ## 1.3.46
 
 ### Patch Changes

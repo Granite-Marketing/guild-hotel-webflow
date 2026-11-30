@@ -206,6 +206,8 @@ Stephen (30 Nov): "Let's actually add these tasks too", for the cards Arts/Galle
 - **Decision (Stephen, 30 Nov):** "Yes, dark where light". Each nav group (menu and day/night, logo, Book now) is judged by the photo strip right behind it and turns dark where that strip is light (median luminance above 0.3). This overrides his 26 Nov "all photos white" rule and replaces the near-white-photo rule from earlier the same day.
 - **Follow-up (Stephen, 30 Nov):** "The menu items colours are all mixed up within the same element" on /dining. Each group was judged on its own (on phones the icons were not measured at all) and the hero's 40% dark overlay was ignored. Now the whole bar takes one colour per photo, read through any see-through overlay on it (v1.3.41, v1.3.42).
 
+- **Decision (Stephen, 30 Nov):** where a photo edge runs through a nav item (the /rooms logo, half over the dark red quiz panel and half over a pale photo), the colour splits exactly at the edge so every letter stays readable. Stephen: "Split at the edge" (v1.3.47; replaces the rule that gave a straddling item wholly to one side).
+
 ## Venue card descriptions (all widths)
 
 ### N45. Descriptions wrap narrow on some venue cards
