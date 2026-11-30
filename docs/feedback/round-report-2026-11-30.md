@@ -18,3 +18,14 @@ N1, N3, N6, N7, N8, N9 (font size), N10, N12, N13, N14, N15, N17, N19, N21, N22,
 - N9 gap, N11, N18, N20: spacing reduced; check by eye (23/70px, 48/89px, 40px, 115px at 390/1440).
 
 No page or console errors.
+
+## Final check, 30 Nov evening (bundle v1.3.39)
+
+Independent headless check of the fixes made after the report above.
+
+- **N42 pale photo: proven.** Over the YMCA letterhead the whole bar is dark at 1440 and 390; over the dark 2019 and vintage-car photos the nav stays cream. Stephen, 30 Nov: "Yes, dark over pale" (v1.3.35).
+- **N5: proven.** "Reserve a table" arrow ink sits 0 to 0.25px from the text's centre at 1440, 991 and 390, and it is the same arrow as "back to rooms".
+- **N43 (new, Stephen): proven.** Room details line up with the title by eye on the /rooms cards and the All Rooms pop-up, at 1440 and 390 (v1.3.36 to v1.3.38).
+- **/arts venue card: fixed.** The checker found "BOOK NOW" losing "OW" and the logo cut while the card grows from its inset frame; the nav now honours the frame's sides (v1.3.39), checked at 1440.
+- **Open, needs Stephen:** over the lighter parts of ordinary photos (not near-white overall), "BOOK NOW" stays cream and is hard to read: /history at about 4000, 9400, 16800 and 21200px down, /arts at about 3900, 7200 and 7500px, at 1440.
+
