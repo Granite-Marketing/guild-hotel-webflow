@@ -28,14 +28,14 @@ test('detail rows line up with the title ink for every first digit', async ({ pa
   await expect.poll(async () => Math.max(...(await inkLefts()))).toBeLessThan(0.2)
 })
 
-test('a row led by an icon puts the icon edge on the title ink (phones)', async ({ page }) => {
+test('a row led by an icon puts the icon drawing on the title ink (phones)', async ({ page }) => {
   const { outputFiles } = await esbuild.build({
     stdin: { contents: "import { opticalAlign } from '$utils/opticalAlign'; opticalAlign()", resolveDir: '.' },
     bundle: true,
     write: false,
     tsconfig: 'tsconfig.json',
   })
-  await page.setContent(`<style>p::before{content:"";width:24px;height:24px;background:#000}</style><body style="margin:0 0 0 40px"><article>
+  await page.setContent(`<style>p::before{content:"";width:24px;height:24px;background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/></svg>') center/contain no-repeat}</style><body style="margin:0 0 0 40px"><article>
     <h3 class="rooms-collection-room-grid_heading" style="font:900 60px serif;margin:0">Guild</h3>
     <div class="rooms-collection-room-grid_details"><p style="display:flex;font:900 18px serif;margin:0">2 guests</p></div></article></body>`)
   await page.addScriptTag({ content: outputFiles[0].text })
@@ -45,7 +45,8 @@ test('a row led by an icon puts the icon edge on the title ink (phones)', async 
       const title = document.querySelector('h3')!
       context.font = getComputedStyle(title).font
       const titleInk = title.getBoundingClientRect().left - context.measureText('G').actualBoundingBoxLeft
-      return Math.abs(document.querySelector('p')!.getBoundingClientRect().left - titleInk)
+      // The icon's drawing starts 6px into its 24px box.
+      return Math.abs(document.querySelector('p')!.getBoundingClientRect().left + 6 - titleInk)
     })
   await expect.poll(gap).toBeLessThan(0.2)
 })
