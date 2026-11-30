@@ -192,3 +192,9 @@ Stephen (30 Nov): "Let's actually add these tasks too", for the cards Arts/Galle
 - **Cause:** any photo wider than 60% of the screen turned the whole bar cream, so the part of the bar over the cream background beside a two-thirds photo went cream on cream. Now only a photo that reaches both page gutters covers the whole bar; others keep the nav cream across their own width.
 - **Images:** `images/2026-11-28/n42-stephen-history-book-now-missing.webp`, `n42-stephen-history-logo-cut.webp`.
 - **Decision (Stephen, 30 Nov):** over a near-white photo (the YMCA letterhead on the 1920s timeline), the nav goes dark instead of cream. Stephen: "Yes, dark over pale". This overrides his 26 Nov "all photos white" rule for near-white pictures only (average brightness above 0.6; the brightest real photo on the site is about 0.51).
+
+## Room details alignment (all widths)
+
+### N43. Room details line up with the title
+- **Stephen:** "spacing here looks like there's an indent. Let's make sure it's aligned with the title" (All Rooms pop-up), then on the /rooms cards "it's too far left and not aligned to the title?", and "if something looks off eye always wins".
+- **Fix:** the pop-up's details carried the site's default 8px list indent (removed). Each title and detail row then starts at the same edge, but the letters carry different built-in space (a "4" sits about 2px left of the "G"), so a small script lines each row up with the title's ink.

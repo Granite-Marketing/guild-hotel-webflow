@@ -48,6 +48,7 @@ import { modalTextMask } from '$utils/modalTextMask'
 import { navTheme } from '$utils/navTheme'
 import { navToggle } from '$utils/navToggle'
 import { offersSliderSplit } from '$utils/offersSliderSplit'
+import { opticalAlign } from '$utils/opticalAlign'
 import { placeholderLinks } from '$utils/placeholderLinks'
 import { pressCategories } from '$utils/pressCategories'
 import { categoryListing } from '$utils/categoryListing'
@@ -111,6 +112,7 @@ window.Webflow.push(() => {
   // clones copy already-wrapped markup.
   buttonHover()
   underlineHover()
+  opticalAlign()
   // #181: one Press list grouped by category; drops repeat headings and
   // rebuilds the subnav tabs, so before tabDropdown and the scroll engine.
   pressCategories()

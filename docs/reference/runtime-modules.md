@@ -31,6 +31,7 @@ Every module is called once from `src/index.ts` inside `Webflow.push`.
 | navToggle | `navToggle.ts` | wired (R00) | D |
 | imageHoverScale | `imageHoverScale.ts` | wired (R00) | D |
 | imageTrailHover | `imageTrailHover.ts` | wired (R00) | D |
+| opticalAlign | `opticalAlign.ts` | wired (30 Nov) | D, after underlineHover; room card detail rows aligned to the title ink, selectors in `PAIRS` |
 | viewSwitcher | `viewSwitcher.ts` | opt-in | E |
 | cmsFilterLinks | `cmsFilterLinks.ts` | opt-in | E |
 | cmsItemLinks | `cmsItemLinks.ts` | wired (F30, next release) | E, before galleryFilter |

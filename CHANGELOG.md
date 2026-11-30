@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.36
+
+### Patch Changes
+
+- Room card details line up with the title by eye, whatever number they start with (Stephen, 30 Nov).
+
 ## 1.3.35
 
 ### Patch Changes
