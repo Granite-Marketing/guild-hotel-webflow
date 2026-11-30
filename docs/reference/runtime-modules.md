@@ -931,6 +931,18 @@ options (pointer or focus) restores the default photo.
 - On /rooms the option images come from the Quiz Options Collection List in
   each figure, after the static `default` photo.
 
+#### Book a table pop-up (N35)
+
+The `#book-table` dialog needs no Designer markup. `hoverImageSwap` builds
+the contract at runtime (`prepareVenueSwap`): the static left photo becomes
+the `default` media, each venue row's photo (`.overlay-detail-panel-modal_item`
+`img`) is cloned into the left figure as absolute stacked media
+(`venue-0`, `venue-1` ...), and each row gets `data-hover-swap-trigger`.
+The dialog gets `data-hover-swap-keep`, which makes leaving the list keep
+the last photo instead of restoring the default. Fine pointers only; phones
+hide the left figure, so nothing shows there. Row order follows the CMS
+list; the row photo is the venue photo.
+
 #### Site Nav menu (#186, #188)
 
 The open menu uses the same contract, so hovering a page link dissolves the

@@ -12,6 +12,14 @@
  *              absolutely positioned in one figure. The one keyed `default`
  *              is the resting image; without one, the first media is used.
  *
+ * Optional `data-hover-swap-keep` on the root: leaving the list (or focus)
+ * keeps the last photo instead of restoring the default (Book a table).
+ *
+ * Book a table pop-up (N35): the dialog `#book-table` has one static photo
+ * on the left and a venue list whose rows each carry that venue's photo.
+ * `prepareVenueSwap` builds the contract from that markup at runtime (clones
+ * each row photo into the left figure), so no Designer work is needed.
+ *
  * Non-default media carry a Designer combo (`is-swap`: opacity 0, visibility
  * hidden), so without JS only the default shows. This module never touches
  * the option links' classes, aria-pressed or clicks: quiz selection (F26)
@@ -24,6 +32,58 @@ const DEFAULT_KEY = 'default'
 const FADE_DURATION = 0.6
 const HOVER_QUERY = '(hover: hover) and (pointer: fine)'
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
+
+const VENUE_DIALOG_SELECTOR = '#book-table'
+const VENUE_ITEM_SELECTOR = '.overlay-detail-panel-modal_item'
+const VENUE_FIGURE_SELECTOR = '.overlay-detail-panel-modal_figure'
+const VENUE_LIST_SELECTOR = '.overlay-detail-panel-modal_list'
+
+/** Whether leaving the options restores the default photo. */
+export const restoresDefaultOnLeave = (root: { dataset: { hoverSwapKeep?: string } }) =>
+  root.dataset.hoverSwapKeep === undefined
+
+/**
+ * Turns the Book a table pop-up into a hover swap root: the static left photo
+ * becomes the `default` media, each venue row's photo is cloned into the
+ * left figure as stacked media, and each row becomes a trigger.
+ */
+export const prepareVenueSwap = () => {
+  const dialog = document.querySelector<HTMLElement>(VENUE_DIALOG_SELECTOR)
+  const figure = dialog?.querySelector<HTMLElement>(VENUE_FIGURE_SELECTOR)
+  const defaultImage = figure?.querySelector<HTMLImageElement>('img')
+  if (!dialog || !figure || !defaultImage || dialog.hasAttribute('data-hover-swap')) return
+  const rows = Array.from(dialog.querySelectorAll<HTMLElement>(VENUE_ITEM_SELECTOR))
+  const rowImages = rows.map((row) => row.querySelector<HTMLImageElement>('img'))
+  if (!rowImages.some(Boolean)) return
+
+  defaultImage.dataset.hoverSwapMedia = DEFAULT_KEY
+  rows.forEach((row, index) => {
+    const rowImage = rowImages[index]
+    if (!rowImage) return
+    const key = `venue-${index}`
+    const clone = document.createElement('img')
+    clone.src = rowImage.currentSrc || rowImage.src
+    clone.alt = rowImage.alt
+    clone.loading = 'eager'
+    clone.className = defaultImage.className
+    clone.dataset.hoverSwapMedia = key
+    Object.assign(clone.style, {
+      position: 'absolute',
+      inset: '0',
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover',
+      opacity: '0',
+      visibility: 'hidden',
+    })
+    figure.appendChild(clone)
+    row.dataset.hoverSwapTrigger = key
+  })
+
+  dialog.querySelector<HTMLElement>(VENUE_LIST_SELECTOR)?.setAttribute('data-hover-swap-list', '')
+  dialog.setAttribute('data-hover-swap-keep', '')
+  dialog.setAttribute('data-hover-swap', '')
+}
 
 const setupSwap = (root: HTMLElement) => {
   const triggers = Array.from(root.querySelectorAll<HTMLElement>('[data-hover-swap-trigger]'))
@@ -79,7 +139,10 @@ const setupSwap = (root: HTMLElement) => {
   })
 
   const list = root.querySelector<HTMLElement>('[data-hover-swap-list]') ?? root
-  list.addEventListener('mouseleave', () => show(DEFAULT_KEY))
+  const restoreOnLeave = restoresDefaultOnLeave(root)
+  list.addEventListener('mouseleave', () => {
+    if (restoreOnLeave) show(DEFAULT_KEY)
+  })
 
   // roomsQuiz fires this when it hides a quiz panel, so a hovered photo is
   // not left showing when the visitor comes back to that step.
@@ -91,11 +154,12 @@ const setupSwap = (root: HTMLElement) => {
       nextFocus instanceof Element &&
       root.contains(nextFocus) &&
       nextFocus.closest('[data-hover-swap-trigger]') !== null
-    if (!staysOnTrigger) show(DEFAULT_KEY)
+    if (!staysOnTrigger && restoreOnLeave) show(DEFAULT_KEY)
   })
 }
 
 export const hoverImageSwap = () => {
+  prepareVenueSwap()
   const roots = document.querySelectorAll<HTMLElement>(ROOT_SELECTOR)
   if (!roots.length) return
   roots.forEach(setupSwap)
