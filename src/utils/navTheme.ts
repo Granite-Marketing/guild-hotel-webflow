@@ -484,10 +484,10 @@ const isLightBehindNav = (element: HTMLElement, columns: Interval, rows: Interva
   return light
 }
 
-/** A see-through colour layer laid over the photo by a sibling of it or of its wrapper (a hero overlay), if any. */
+/** A see-through colour layer laid over the photo by a child of it, a sibling, or a sibling of its wrapper (a hero overlay), if any. */
 const findTint = (element: HTMLElement) => {
   const photo = element.getBoundingClientRect()
-  for (const host of [element.parentElement, element.parentElement?.parentElement]) {
+  for (const host of [element, element.parentElement, element.parentElement?.parentElement]) {
     for (const layer of Array.from(host?.children ?? [])) {
       if (layer === element || layer.contains(element) || !(layer instanceof HTMLElement)) continue
       const color = parseColor(getComputedStyle(layer).backgroundColor)

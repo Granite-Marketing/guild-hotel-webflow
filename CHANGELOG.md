@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.42
+
+### Patch Changes
+
+- A dark overlay inside a photo counts when judging the nav colour (/dining hero).
+
 ## 1.3.41
 
 ### Patch Changes

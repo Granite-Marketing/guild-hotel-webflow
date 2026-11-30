@@ -184,3 +184,19 @@ test('the nav goes dark over a light strip of a dark photo and back to cream ove
   await page.evaluate(() => window.scrollTo(0, 150))
   await expect.poll(shown).toBe(false)
 })
+
+test('a dark overlay inside the photo keeps the nav cream over a light picture (/dining hero)', async ({ page }) => {
+  // MUTATION: ignore the overlay; the pale picture then turns the whole nav dark over a darkened hero.
+  await page.setViewportSize({ width: 1000, height: 600 })
+  await page.setContent(
+    page_(`<figure style="left:0;width:1000px"><img src="${picture('#b0b0b0')}">
+      <div style="position:absolute;inset:0;background:rgba(0,0,0,0.6)"></div></figure>`),
+  )
+  await page.addScriptTag({ content: await bundle() })
+  await page.waitForTimeout(500)
+  const shown = () =>
+    page.evaluate(() => getComputedStyle(document.querySelector<HTMLElement>('body > [inert]')!).maskImage.includes('rgb(0, 0, 0)'))
+  await expect.poll(shown).toBe(false)
+  await page.waitForTimeout(300)
+  expect(await shown()).toBe(false)
+})
