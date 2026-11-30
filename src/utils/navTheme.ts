@@ -425,7 +425,9 @@ const tints = new WeakMap<HTMLElement, { tone: number; alpha: number } | null>()
 
 /** The picture's tone grid once loaded; null while loading, unreadable, or a video (the nav then stays cream). */
 const photoTones = (element: HTMLElement, onRead: () => void): { grid: ToneGrid; image: HTMLImageElement } | null => {
-  const image = element instanceof HTMLImageElement ? element : element.querySelector('img')
+  // A frame can stack several pictures (the /rooms quiz); read the one on show.
+  const images = element instanceof HTMLImageElement ? [element] : Array.from(element.querySelectorAll('img'))
+  const image = images.find((candidate) => isShown(candidate)) ?? images[0]
   if (!image) return null
   // The smallest srcset file is enough to read tones.
   const source = image.srcset.split(/\s+[\d.]+[wx]/)[0].trim() || image.currentSrc || image.src

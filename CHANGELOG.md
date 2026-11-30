@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.45
+
+### Patch Changes
+
+- A frame of stacked pictures is judged by the picture on show (N44, /rooms quiz).
+
 ## 1.3.44
 
 ### Patch Changes
