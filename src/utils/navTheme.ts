@@ -27,7 +27,7 @@
  *     keeps the cream nav across its own width only, stretched to the bar
  *     edge when it starts in the gutter so the menu icon is never split (N42) (Stephen, 26 Nov: all photos white;
  *     replaces the P-E3 tone sampling);
- *   - except that over a light strip of a photo (median luminance above 0.3
+ *   - except that over a light strip of a photo (median luminance above 0.25
  *     behind each nav item, read from a small tone grid of the picture and
  *     darkened by any see-through overlay on it) each nav item keeps the dark
  *     nav, judged by the strip right behind it; every item is one colour and
@@ -59,10 +59,10 @@ const LOOSE_IMAGE_MIN_SIZE = 120
 const NOT_PHOTO_SELECTOR = '[class*="map"], [class*="map"] *'
 /**
  * A photo strip brighter than this behind a nav group turns that group dark (Stephen, 30 Nov: "dark where light").
- * Cream text drops to about 2.6:1 contrast at 0.3; the lower leave limit stops the colour flickering at the edge.
+ * Cream text drops below 3:1 contrast above 0.25 (dark text there is about 4.6:1); the lower leave limit stops the colour flickering at the edge.
  */
-const LIGHT_STRIP_ENTER = 0.3
-const LIGHT_STRIP_LEAVE = 0.24
+const LIGHT_STRIP_ENTER = 0.25
+const LIGHT_STRIP_LEAVE = 0.2
 const GRID_COLUMNS = 48
 const GRID_MAX_ROWS = 160
 const SAMPLE_STEP = 6
@@ -204,10 +204,16 @@ export const navTheme = () => {
   // the photo strip right behind it, so no item is ever split or mixed (Stephen, 30 Nov). Wrappers with no box are entered.
   let targets: DOMRect[] = []
   const measureTargets = () => {
+    // Down to the controls and text themselves: a group box (the right-hand group is 430px wide around a 100px
+    // "Book now") would judge the wrong part of the photo.
+    const isItem = (element: Element) =>
+      element.matches('a, button, [role="button"], svg, img') ||
+      !Array.from(element.children).some((child) => child.getBoundingClientRect().width > 0)
     const collect = (element: Element): DOMRect[] =>
       Array.from(element.children).flatMap((child) => {
         const rect = child.getBoundingClientRect()
-        return rect.width > 0 && rect.height > 0 ? [rect] : collect(child)
+        if (!rect.width || !rect.height) return collect(child)
+        return isItem(child) ? [rect] : collect(child)
       })
     targets = collect(bar)
   }
