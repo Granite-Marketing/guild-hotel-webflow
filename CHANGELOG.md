@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.41
+
+### Patch Changes
+
+- The whole nav takes one colour over each photo, and see-through overlays on photos count (N44 follow-up, /dining).
+
 ## 1.3.40
 
 ### Patch Changes
