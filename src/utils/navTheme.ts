@@ -245,6 +245,8 @@ export const navTheme = () => {
     })
     const barWidth = overlay.clientWidth
     const darkBlocks: DarkBlock[] = []
+    // Light patches of photos: the dark nav shows there even over a dark section behind the photo (the /rooms quiz).
+    const lightBlocks: DarkBlock[] = []
     photos.forEach(({ element, clipHost, overflowHosts }) => {
       if (!mayBeUnderBar(element)) return
       const rect = element.getBoundingClientRect()
@@ -305,15 +307,19 @@ export const navTheme = () => {
         return
       }
       subtractIntervals([{ start: left, end: right }], lightCuts).forEach(({ start, end }) => darkBlocks.push({ left: start, right: end, interval }))
+      lightCuts.forEach(({ start, end }) => lightBlocks.push({ left: start, right: end, interval }))
     })
 
     // One column per stretch between photo edges; a single full-width column when no narrow photo is under the bar.
-    const edges = [...new Set([0, barWidth, ...darkBlocks.flatMap(({ left, right }) => [left, right])])].sort((first, second) => first - second)
+    const edges = [...new Set([0, barWidth, ...[...darkBlocks, ...lightBlocks].flatMap(({ left, right }) => [left, right])])].sort(
+      (first, second) => first - second,
+    )
     const fullBar = [{ start: 0, end: navHeight }]
     const columns = edges.slice(1).map((right, index) => {
       const left = edges[index]
       const blocks = darkBlocks.filter((block) => block.left <= left && block.right >= right)
-      const lightVisible = subtractIntervals(light, [...dark, ...blocks.map(({ interval }) => interval)])
+      const patches = lightBlocks.filter((block) => block.left <= left && block.right >= right).map(({ interval }) => interval)
+      const lightVisible = [...subtractIntervals(light, [...dark, ...blocks.map(({ interval }) => interval)]), ...patches]
       const shown = darkBase ? subtractIntervals(fullBar, lightVisible) : lightVisible
       return { left, right, shown }
     })

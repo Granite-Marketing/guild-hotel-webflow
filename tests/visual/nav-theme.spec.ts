@@ -233,3 +233,14 @@ test('a frame with stacked pictures is judged by the one on show (/rooms quiz)',
     page.evaluate(() => getComputedStyle(document.querySelector<HTMLElement>('body > [inert]')!).maskImage.includes('rgb(0, 0, 0)'))
   await expect.poll(shown).toBe(true)
 })
+
+test('a light patch of a photo shows the dark nav even over a dark section (/rooms quiz)', async ({ page }) => {
+  // MUTATION: let the light patch only cancel the photo; the dark section behind then keeps "book now" cream on the pale photo.
+  await page.setViewportSize({ width: 1000, height: 600 })
+  await page.setContent(page_(`<figure style="left:0;width:1000px"><img src="${picture('#f8f8f8')}"></figure>`))
+  await page.evaluate(() => document.querySelector('section')!.setAttribute('style', 'background:#4a1217'))
+  await page.addScriptTag({ content: await bundle() })
+  const shown = () =>
+    page.evaluate(() => getComputedStyle(document.querySelector<HTMLElement>('body > [inert]')!).maskImage.includes('rgb(0, 0, 0)'))
+  await expect.poll(shown).toBe(true)
+})

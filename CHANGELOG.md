@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.46
+
+### Patch Changes
+
+- A light patch of a photo shows the dark nav even over a dark section behind it (N44, /rooms quiz).
+
 ## 1.3.45
 
 ### Patch Changes
