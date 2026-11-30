@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.43
+
+### Patch Changes
+
+- Each nav item takes one colour judged by the photo strip behind it, and goes wholly with whichever side of a photo edge covers most of it (N44).
+
 ## 1.3.42
 
 ### Patch Changes

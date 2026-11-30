@@ -20,9 +20,10 @@ const bundle = async () => {
   return outputFiles[0].text
 }
 
+// The logo link sits at 420 to 580, like a real centred logo; items are judged one by one.
 const page_ = (figures: string) => `
     <style>body{margin:0}header{position:fixed;inset:0 0 auto;color:#f4efdf}.site-nav_bar{height:80px}
-      .site-nav_bar a{position:absolute;left:0;right:0;top:20px;height:40px}
+      .site-nav_bar a{position:absolute;left:420px;width:160px;top:20px;height:40px}
       section{position:relative;height:1200px;background:#f4efdf}figure{position:absolute;top:0;height:400px;width:300px;margin:0}
       img{display:block;width:100%;height:100%;object-fit:cover}</style>
     <header data-nav="header"><div class="site-nav_bar"><span id="mode">mode</span><a href="#">logo</a></div></header>
@@ -32,7 +33,7 @@ test('a narrow photo turns the nav cream across its own width; a near-white one 
   await page.setViewportSize({ width: 1000, height: 600 })
   await page.setContent(
     page_(`<figure style="left:100px"><img src="${picture('#181008')}"></figure>
-      <figure style="left:600px"><img src="${picture('#f8f8f8')}"></figure>`),
+      <figure style="left:400px"><img src="${picture('#f8f8f8')}"></figure>`),
   )
   await page.addScriptTag({ content: await bundle() })
 
@@ -53,10 +54,14 @@ test('a narrow photo turns the nav cream across its own width; a near-white one 
       }
     })
 
+  // The logo (420 to 580) sits over the near-white photo (400 to 700): it alone stays dark; the rest of that photo is cream.
   const expected = [
     { left: 0, width: 100, hidden: false },
     { left: 100, width: 300, hidden: true },
-    { left: 400, width: 600, hidden: false },
+    { left: 400, width: 20, hidden: true },
+    { left: 420, width: 160, hidden: false },
+    { left: 580, width: 120, hidden: true },
+    { left: 700, width: 300, hidden: false },
   ]
   await expect.poll(async () => (await masks()).clone).toEqual(expected)
   expect((await masks()).bar).toEqual(expected.map((column) => ({ ...column, hidden: !column.hidden })))
@@ -120,8 +125,9 @@ test('a photo cut off by an overflow-hidden container counts only where it shows
     )
     .toEqual([
       { left: 0, hidden: false },
+      // The logo (420 to 580) is half over the visible photo, so it goes wholly with the photo.
       { left: 400, hidden: true },
-      { left: 500, hidden: false },
+      { left: 580, hidden: false },
     ])
 })
 
@@ -199,4 +205,18 @@ test('a dark overlay inside the photo keeps the nav cream over a light picture (
   await expect.poll(shown).toBe(false)
   await page.waitForTimeout(300)
   expect(await shown()).toBe(false)
+})
+
+test('an item straddling a photo edge takes one colour, never split (Stephen, 30 Nov)', async ({ page }) => {
+  // MUTATION: drop the majority rule at photo edges; the logo then shows half dark, half cream.
+  await page.setViewportSize({ width: 1000, height: 600 })
+  // A dark photo from 470 to 900: it covers 110 of the logo's 160px, so the whole logo goes cream.
+  await page.setContent(page_(`<figure style="left:470px;width:430px"><img src="${picture('#181008')}"></figure>`))
+  await page.addScriptTag({ content: await bundle() })
+  const columns = () =>
+    page.evaluate(() => {
+      const style = getComputedStyle(document.querySelector<HTMLElement>('body > [inert]')!)
+      return style.maskPosition.split(', ').map((position) => parseFloat(position))
+    })
+  await expect.poll(columns).toEqual([0, 420, 900])
 })
