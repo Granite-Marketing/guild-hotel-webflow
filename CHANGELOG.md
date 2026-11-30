@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.39
+
+### Patch Changes
+
+- Nav stays dark beside a photo whose clip-path is inset from the sides (/arts venue card growing in).
+
 ## 1.3.38
 
 ### Patch Changes
