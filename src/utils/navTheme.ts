@@ -27,10 +27,11 @@
  *     keeps the cream nav across its own width only, stretched to the bar
  *     edge when it starts in the gutter so the menu icon is never split (N42) (Stephen, 26 Nov: all photos white;
  *     replaces the P-E3 tone sampling);
- *   - except that each nav group (menu and day/night, logo, Book now) over a
- *     light strip of a photo (median luminance above 0.3, read from a small
- *     tone grid of the picture) keeps the dark nav (Stephen, 30 Nov: "dark
- *     where light"; overrides his 26 Nov "all photos white");
+ *   - except that over a light strip of a photo (median luminance above 0.3
+ *     behind the bar's text, read from a small tone grid of the picture and
+ *     darkened by any see-through overlay on it) the whole bar keeps the dark
+ *     nav as one colour (Stephen, 30 Nov: "dark where light"; overrides his
+ *     26 Nov "all photos white");
  *   - `[data-header-theme="dark"]` forces the dark nav over an element and
  *     `[data-header-theme="white"]` forces the cream nav (NGA contract).
  * Darker areas are subtracted from lighter ones.
@@ -159,6 +160,7 @@ export const navTheme = () => {
           !(element instanceof HTMLImageElement && /\.svg(\?|$)/i.test(element.currentSrc || element.src)),
       )
       .map((element) => ({ element, clipHost: findClipHost(element), overflowHosts: findOverflowHosts(element) }))
+    photos.forEach(({ element }) => tints.set(element, findTint(element)))
     measureBands()
   }
   // Each area's document band at the last measure; null means it moves with the viewport (pinned, sticky, fixed).
@@ -196,10 +198,15 @@ export const navTheme = () => {
   classifyAreas()
 
   let navHeight = bar.offsetHeight
-  // The bar's groups (menu and day/night, logo, Book now); each turns colour as one, judged by the photo strip behind it.
-  let targets: DOMRect[] = []
+  // The rows the bar's text and icons occupy; the photo strip behind them decides the colour (all widths, any group visible).
+  let textBand: Interval = { start: 0, end: 0 }
   const measureTargets = () => {
-    targets = Array.from(bar.children, (element) => element.getBoundingClientRect()).filter((rect) => rect.width > 0)
+    const rects = Array.from(bar.querySelectorAll<HTMLElement>('*'), (element) => element.getBoundingClientRect()).filter(
+      (rect) => rect.width > 0 && rect.height > 0,
+    )
+    textBand = rects.length
+      ? { start: Math.min(...rects.map((rect) => rect.top)), end: Math.max(...rects.map((rect) => rect.bottom)) }
+      : { start: 0, end: navHeight }
   }
   measureTargets()
   let lastGradient = ''
@@ -252,7 +259,7 @@ export const navTheme = () => {
         photoLeft = Math.max(photoLeft, clipped.left)
         photoRight = Math.min(photoRight, clipped.right)
       }
-      if (photoRight <= photoLeft) return
+      if (photoRight <= photoLeft || !isShown(element)) return
       // N42: only a photo reaching both gutters covers the whole bar; a 2/3-width photo left "book now" cream on cream.
       if (photoLeft <= GUTTER_SNAP) photoLeft = 0
       if (photoRight >= barWidth - GUTTER_SNAP) photoRight = barWidth
@@ -262,20 +269,14 @@ export const navTheme = () => {
       // Whole pixels, so neighbouring columns never leave a seam.
       const left = Math.max(0, Math.round(photoLeft))
       const right = Math.min(barWidth, Math.round(photoRight))
-      // Each nav group over a light strip of the photo keeps the dark nav (Stephen, 30 Nov: "dark where light").
-      const lightCuts = targets.flatMap((target, index) => {
-        const start = Math.max(left, Math.round(target.left))
-        const end = Math.min(right, Math.round(target.right))
-        if (end <= start) return []
-        const covered = interval.start <= target.top + 1 && interval.end >= target.bottom - 1
-        const rows = { start: Math.max(interval.start, target.top - STRIP_PADDING), end: Math.min(interval.end, target.bottom + STRIP_PADDING) }
-        return isLightBehindNav(element, index, { start, end }, rows, covered, () => wake()) ? [{ start, end }] : []
-      })
+      // The whole bar over a light strip of the photo keeps the dark nav, as one colour (Stephen, 30 Nov: "dark where light").
+      const covered = interval.start <= textBand.start + 1 && interval.end >= textBand.end - 1
+      const rows = { start: Math.max(interval.start, textBand.start - STRIP_PADDING), end: Math.min(interval.end, textBand.end + STRIP_PADDING) }
+      const lightCuts = isLightBehindNav(element, { start: left, end: right }, rows, covered, () => wake()) ? [{ start: left, end: right }] : []
       if (wide && !lightCuts.length) {
         dark.push(interval)
         return
       }
-      if (!wide && !isShown(element)) return
       subtractIntervals([{ start: left, end: right }], lightCuts).forEach(({ start, end }) => darkBlocks.push({ left: start, right: end, interval }))
     })
 
@@ -391,7 +392,9 @@ interface ToneGrid {
 }
 
 const toneGrids = new Map<string, ToneGrid | null>()
-const lightStrips = new WeakMap<HTMLElement, boolean[]>()
+const lightStrips = new WeakMap<HTMLElement, boolean>()
+/** A see-through colour layer over a photo (a hero's dark overlay), as its luminance and opacity. */
+const tints = new WeakMap<HTMLElement, { tone: number; alpha: number } | null>()
 
 /** The picture's tone grid once loaded; null while loading, unreadable, or a video (the nav then stays cream). */
 const photoTones = (element: HTMLElement, onRead: () => void): { grid: ToneGrid; image: HTMLImageElement } | null => {
@@ -435,14 +438,13 @@ const photoTones = (element: HTMLElement, onRead: () => void): { grid: ToneGrid;
  * group's full height). Reads the tone grid through the image's object-fit,
  * so it follows the strip under the bar as the page scrolls.
  */
-const isLightBehindNav = (element: HTMLElement, key: number, columns: Interval, rows: Interval, covered: boolean, onRead: () => void) => {
+const isLightBehindNav = (element: HTMLElement, columns: Interval, rows: Interval, covered: boolean, onRead: () => void) => {
   const tones = photoTones(element, onRead)
   if (!tones) return false
   const { grid, image } = tones
-  const states = lightStrips.get(element) ?? []
-  lightStrips.set(element, states)
-  // A group changes colour only while the photo covers it fully; at a photo edge it keeps the last one, so passing edges never flash.
-  if (!covered) return states[key] ?? false
+  const last = lightStrips.get(element) ?? false
+  // The bar changes colour only while the photo covers its text fully; at a photo edge it keeps the last one, so passing edges never flash.
+  if (!covered) return last
 
   const rect = image.getBoundingClientRect()
   const style = getComputedStyle(image)
@@ -471,11 +473,31 @@ const isLightBehindNav = (element: HTMLElement, key: number, columns: Interval, 
     }
   }
   // The strip is outside the drawn picture: keep the last colour.
-  if (!samples.length) return states[key] ?? false
+  if (!samples.length) return last
   samples.sort((first, second) => first - second)
-  const median = samples[Math.floor(samples.length / 2)]
-  states[key] = median > (states[key] ? LIGHT_STRIP_LEAVE : LIGHT_STRIP_ENTER)
-  return states[key]
+  let median = samples[Math.floor(samples.length / 2)]
+  // What the eye sees is the photo under its tint.
+  const tint = tints.get(element)
+  if (tint) median = median * (1 - tint.alpha) + tint.tone * tint.alpha
+  const light = median > (last ? LIGHT_STRIP_LEAVE : LIGHT_STRIP_ENTER)
+  lightStrips.set(element, light)
+  return light
+}
+
+/** A see-through colour layer laid over the photo by a sibling of it or of its wrapper (a hero overlay), if any. */
+const findTint = (element: HTMLElement) => {
+  const photo = element.getBoundingClientRect()
+  for (const host of [element.parentElement, element.parentElement?.parentElement]) {
+    for (const layer of Array.from(host?.children ?? [])) {
+      if (layer === element || layer.contains(element) || !(layer instanceof HTMLElement)) continue
+      const color = parseColor(getComputedStyle(layer).backgroundColor)
+      if (!color || color.alpha <= 0.05 || color.alpha >= 0.95) continue
+      const rect = layer.getBoundingClientRect()
+      const covers = rect.left <= photo.left + 1 && rect.right >= photo.right - 1 && rect.top <= photo.top + 1 && rect.bottom >= photo.bottom - 1
+      if (covers) return { tone: luminance(color), alpha: color.alpha }
+    }
+  }
+  return null
 }
 
 /** The first opaque background colour on the element or its ancestors. */
