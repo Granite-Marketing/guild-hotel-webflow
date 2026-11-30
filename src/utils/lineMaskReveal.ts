@@ -63,6 +63,14 @@ const extraDrop = (word: HTMLElement, line: HTMLElement) => {
   return Math.max(0, line.getBoundingClientRect().bottom - restingTop + fontSize - height * 1.1)
 }
 
+/**
+ * The mosaic caption number is an empty span whose digit is a CSS counter
+ * (`::before`), so SplitText never makes a word of it: it stayed put while the
+ * caption's words rose, showing the number before its caption (N16, Omar
+ * 2026-11-28). Empty index spans on a line rise and drop with that line's words.
+ */
+const CAPTION_INDEX_SELECTOR = '[class*="caption-index"]:empty'
+
 const TARGET_SELECTOR = 'h1, h2, h3, h4, h5, h6, p, figure, .button, [data-line-mask]'
 
 interface TextPart {
@@ -122,6 +130,8 @@ const splitNow = (element: Element) => {
  */
 const IDLE_MIN_MS = 10
 const SCROLL_QUIET_MS = 250
+// N37: a wheel, touch or key press comes a frame before the first scroll event; a split there hitched the scroll start.
+const SCROLL_INTENT_EVENTS = ['scroll', 'wheel', 'touchstart', 'touchmove', 'keydown'] as const
 const idleQueue: Element[] = []
 let idleStarted = false
 let lastScroll = 0
@@ -145,7 +155,8 @@ const queueIdleSplit = (element: Element) => {
   idleQueue.push(element)
   if (idleStarted) return
   idleStarted = true
-  window.addEventListener('scroll', () => (lastScroll = performance.now()), { passive: true })
+  const noteScroll = () => (lastScroll = performance.now())
+  SCROLL_INTENT_EVENTS.forEach((type) => window.addEventListener(type, noteScroll, { passive: true, capture: true }))
   const start = () => whenIdle(splitNextWhenIdle)
   if (document.readyState === 'complete') start()
   else window.addEventListener('load', start, { once: true })
@@ -294,7 +305,12 @@ export const createLineMaskTimeline = (
               // An empty paragraph splits into no lines, and GSAP warns about an empty target.
               if (lines.length) gsap.set(lines, { overflow: 'hidden' })
               const words = self.words ?? []
-              part.lineWords = lines.map((line) => words.filter((word) => line.contains(word)))
+              part.lineWords = lines.map((line) => {
+                // Inline spans ignore transforms; inline-block lets the number move with the words.
+                const indexes = Array.from(line.querySelectorAll<HTMLElement>(CAPTION_INDEX_SELECTOR))
+                if (indexes.length) gsap.set(indexes, { display: 'inline-block' })
+                return [...indexes, ...words.filter((word) => line.contains(word))]
+              })
               part.lines = lines as HTMLElement[]
               part.split = true
               queueRebuild()

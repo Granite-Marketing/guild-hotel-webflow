@@ -2,3 +2,17 @@
 .overlay-detail-panel-modal_bar svg{display:block}
 /* The wordmark is itself a .w-embed: exclude it, or this rule overrides its desktop display:none (Book menu logo, 19 Nov). */
 .overlay-detail-panel-modal_bar .w-embed:not(.overlay-detail-panel-modal_wordmark){display:flex;align-items:center;justify-content:center}
+/* Mobile feedback N25 (2026-11-28): in the Arts pop-ups (artwork and artist) the back arrow and label stay pinned at the top while the content scrolls. The bar sits inside the panel (24px 20px padding), so it pulls out by that padding, takes the panel colour and keeps the content start where it was (116px). Phones only; desktop keeps the bar in the column. */
+@media (max-width:767px){
+ .overlay-detail-panel-modal_component.is-art-piece .overlay-detail-panel-modal_bar{position:sticky;top:0;z-index:5;margin:-24px -20px 44px;padding:24px 20px 12px;background-color:inherit}
+}
+/* N29 (2026-11-28, src/utils/modals.ts): art piece to artist (and back) swaps inside the open pop-up. modals.ts puts is-in-place on both dialogs for the switch so neither panel slides; the image and text fade in by script. */
+.overlay-detail-panel-modal_component.is-in-place,
+.overlay-detail-panel-modal_component.is-in-place>*{transition:none !important}
+/* N28 (2026-11-28): the Arts back arrow rode above the "back" text centre (measured by ink: 1.8px at 1440, 1.4px at 390); drop it so both centres meet within 1px. Relative offset, so the flex row is untouched. */
+.overlay-detail-panel-modal_component.is-art-piece .overlay-detail-panel-modal_back-icon{position:relative;top:2px}
+@media (max-width:767px){
+ .overlay-detail-panel-modal_component.is-art-piece .overlay-detail-panel-modal_back-icon{top:1px}
+}
+/* N36 (2026-11-30): in the Book a table pop-up the "back" text centre sat 1.2px below the close x; lift it. */
+.overlay-detail-panel-modal_component.image-bg .overlay-detail-panel-modal_back-label{position:relative;top:-1.2px}

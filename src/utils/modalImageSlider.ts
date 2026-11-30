@@ -10,9 +10,18 @@
  * Only venue modals (the ones with layout options) get a slider.
  */
 
+// Feedback N22 (2026-11-28): the venue photos advance on their own every 3 seconds while the pop-up is open,
+// on the same interval as the phone carousels (autoAdvance.ts).
+import { AUTO_ADVANCE_MS } from '$utils/autoAdvance'
+
+interface AutoplaySwiper extends SwiperInstance {
+  autoplay: { start(): void; stop(): void }
+}
+
 const FIGURE_SELECTOR = '[role="dialog"]:has(.overlay-detail-panel-modal_extras) .overlay-detail-panel-modal_figure'
 
 export const modalImageSlider = () => {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const figures = Array.from(document.querySelectorAll<HTMLElement>(FIGURE_SELECTOR))
   if (!figures.length) return
 
@@ -72,9 +81,19 @@ export const modalImageSlider = () => {
       // The modal is hidden at init; re-measure when it opens.
       observer: true,
       observeParents: true,
+      // disableOnInteraction false: a swipe pauses the timer, and it carries on after the finger lifts.
+      autoplay: reducedMotion ? false : { delay: AUTO_ADVANCE_MS, disableOnInteraction: false },
       on: { slideChange: (instance: SwiperInstance) => markActive(instance.activeIndex) },
-    })
+    }) as AutoplaySwiper
     buttons.forEach((button, index) => button.addEventListener('click', () => swiper.slideTo(index)))
     markActive(0)
+
+    // Only a visible pop-up advances: run the timer while the dialog is open, stop it when it closes.
+    const dialog = figure.closest<HTMLElement>('[role="dialog"]')
+    if (swiper.autoplay && dialog) {
+      const syncAutoplay = () => (dialog.classList.contains('is-open') ? swiper.autoplay.start() : swiper.autoplay.stop())
+      syncAutoplay()
+      new MutationObserver(syncAutoplay).observe(dialog, { attributes: true, attributeFilter: ['class'] })
+    }
   })
 }

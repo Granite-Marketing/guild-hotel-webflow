@@ -29,10 +29,15 @@
  * Below 768px the collapse does not run; the row becomes a swipeable Swiper
  * slider instead: the row is the Swiper wrapper, its parent the container and
  * its direct children the slides (Swiper classes are added at runtime and
- * removed again at 768px and up). An optional
+ * removed again at 768px and up). The slider advances on its own every 3s,
+ * wrapping from the last slide to the first, pauses while it is touched and
+ * carries on a full interval after the finger lifts (autoAdvance.ts; Omar
+ * 28 Nov). An optional
  * `[data-image-stack-collapse-progress]` fill inside the parent scales from
  * 1/n to n/n as the slides change.
  */
+
+import { bindAutoAdvance } from '$utils/autoAdvance'
 
 const DEFAULT_START = 'top 55%'
 const DEFAULT_END = 'center 40%'
@@ -96,7 +101,12 @@ const mountSlider = (stack: HTMLElement) => {
   const notification = container.querySelector<HTMLElement>('.swiper-notification')
   if (notification) gsap.set(notification, { position: 'absolute' })
 
+  const stopAutoAdvance = bindAutoAdvance(container, () =>
+    swiper.slideTo((swiper.activeIndex + 1) % slides.length),
+  )
+
   return () => {
+    stopAutoAdvance()
     swiper.destroy(true, true)
     stack.classList.remove('swiper-wrapper')
     slides.forEach((slide) => slide.classList.remove('swiper-slide'))

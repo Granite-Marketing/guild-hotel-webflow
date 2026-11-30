@@ -193,7 +193,10 @@ interface LenisInstance {
   animatedScroll: number;
   velocity: number;
   isScrolling: boolean;
+  isStopped: boolean;
   limit: number;
+  /** Rewrites the root class from the scroll state; replaced by quietLenisRootClass. */
+  updateClassName: () => void;
   /** Set from `scrollTo({ userData })` until that scroll completes. */
   userData?: Record<string, unknown>;
 }

@@ -13,6 +13,10 @@
  *                     the 1px outline. Inline SVG is pixel-snapped like the box, so
  *                     diagonals match the straight edges; the CSS ring was soft and
  *                     lost corners at half-pixel positions (#190).
+ *   [data-btn-input-art]  on chamfer submit inputs (no children, so no svg): the script bakes Omar's
+ *                     shapes (docs/feedback/images/2026-11-28, N38) at the input's exact size into
+ *                     --btn-art-mask (outer octagon) and --btn-art-ring (1px outline), and the CSS
+ *                     paints them, so inputs get the same even 7px corners as the anchors.
  * No class toggling, so navTheme's class MutationObserver is unaffected.
  * Opt out per element with data-btn-hover="off".
  */
@@ -36,6 +40,25 @@ export const chamferPoints = (width: number, height: number, cornerX: number, co
   ]
 }
 
+const toPoints = (points: number[][]) => points.map((point) => point.map((value) => +value.toFixed(3)).join(',')).join(' ')
+
+const toDataUrl = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
+
+/**
+ * Omar's button shapes (N38) at an exact pixel size: `mask` is the filled octagon with fixed
+ * corners (cta-fill.svg), `ring` the same octagon outlined inside it (cta-outline.svg).
+ * Built per size because a stretched SVG would stretch the corners too.
+ */
+export const buttonArt = (width: number, height: number, cornerX: number, cornerY: number, strokeWidth: number, colour: string) => {
+  const open = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">`
+  const outer = toPoints(chamferPoints(width, height, cornerX, cornerY, 0))
+  const centre = toPoints(chamferPoints(width, height, cornerX, cornerY, strokeWidth / 2))
+  return {
+    mask: `${open}<polygon points="${outer}"/></svg>`,
+    ring: `${open}<polygon points="${centre}" fill="none" stroke="${colour}" stroke-width="${strokeWidth}"/></svg>`,
+  }
+}
+
 /** --cx / --cy are rem (fixed corners) or % of the box (outline buttons). */
 const toPixels = (value: string, full: number) => {
   const number = parseFloat(value)
@@ -44,23 +67,40 @@ const toPixels = (value: string, full: number) => {
   return number
 }
 
-const artObserver = new ResizeObserver((entries) =>
+const redrawArt = (entries: ResizeObserverEntry[]) =>
   entries.forEach((entry) => {
     const box = entry.borderBoxSize?.[0]
     const width = box ? box.inlineSize : entry.contentRect.width
     const height = box ? box.blockSize : entry.contentRect.height
     const button = entry.target as HTMLElement
-    const art = button.querySelector<SVGSVGElement>(':scope > .btn-art')
-    if (!art || !width || !height) return
+    if (!width || !height) return
     const style = getComputedStyle(button)
-    const half = (parseFloat(style.getPropertyValue('--btn-outline-width')) || 1) / 2
-    const points = chamferPoints(width, height, toPixels(style.getPropertyValue('--cx'), width), toPixels(style.getPropertyValue('--cy'), height), half)
-      .map((point) => point.map((n) => +n.toFixed(3)).join(','))
-      .join(' ')
+    const strokeWidth = parseFloat(style.getPropertyValue('--btn-outline-width')) || 1
+    const half = strokeWidth / 2
+    if (isSubmitInput(button)) {
+      const colour = style.getPropertyValue('--btn-line').trim()
+      if (!colour) return
+      const cornerX = toPixels(style.getPropertyValue('--cx'), width)
+      const cornerY = toPixels(style.getPropertyValue('--cy'), height)
+      const inputArt = buttonArt(width, height, cornerX, cornerY, strokeWidth, colour)
+      button.style.setProperty('--btn-art-mask', toDataUrl(inputArt.mask))
+      button.style.setProperty('--btn-art-ring', toDataUrl(inputArt.ring))
+      button.dataset.btnInputArt = ''
+      return
+    }
+    const art = button.querySelector<SVGSVGElement>(':scope > .btn-art')
+    if (!art) return
+    const points = toPoints(chamferPoints(width, height, toPixels(style.getPropertyValue('--cx'), width), toPixels(style.getPropertyValue('--cy'), height), half))
     art.setAttribute('viewBox', `0 0 ${width} ${height}`)
     art.querySelectorAll('polygon').forEach((polygon) => polygon.setAttribute('points', points))
-  }),
-)
+  })
+
+// Created on first use so the pure helpers above can be imported without a browser (tests).
+let artObserver: ResizeObserver | undefined
+const observeArt = (button: HTMLElement) => {
+  artObserver ??= new ResizeObserver(redrawArt)
+  artObserver.observe(button)
+}
 
 const drawArt = (button: HTMLElement) => {
   if (!button.matches(CHAMFER_SELECTOR)) return
@@ -78,7 +118,7 @@ const drawArt = (button: HTMLElement) => {
     button.prepend(art)
   }
   button.dataset.btnArt = ''
-  artObserver.observe(button)
+  observeArt(button)
 }
 
 const isSubmitInput = (element: HTMLElement): element is HTMLInputElement =>
@@ -101,9 +141,11 @@ const buildLabel = (text: string) => {
 
 const enhance = (button: HTMLElement) => {
   if (button.dataset.btnHover === 'off') return
-  // Submit inputs cannot hold children; they stay filled, so the CSS ring never shows.
+  // Submit inputs cannot hold children: no label roll and no inline svg. Chamfer inputs get their
+  // shapes baked into custom properties instead (see the artObserver).
   if (isSubmitInput(button)) {
     button.dataset.btnFill = ''
+    if (button.matches(CHAMFER_SELECTOR)) observeArt(button)
     return
   }
   if (!button.hasAttribute('data-btn')) labelRoll(button)

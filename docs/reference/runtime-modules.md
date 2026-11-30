@@ -470,15 +470,17 @@ On-load word reveal for the hero heading.
 
 ### heroImageScale
 
-On-load scale-in for the full-bleed hero photo (M23). Wired in `src/index.ts`
-right after `scrollReveal()`; the hero text mask (scrollReveal `text-mask` on
-`.hero-fullbleed-centered_component`) is untouched.
+On-load hero order (M23, N33): the photo dissolves in while it scales, then the
+nav fades in (`HERO_NAV_DELAY` 0.7s), then the hero copy starts
+(`HERO_TEXT_DELAY` 1.1s, read by scrollReveal). Photo and nav are pre-hidden in
+`reveal-prehide.css` (the nav only on pages with a hero photo) with the same 3s
+fail-safe. Wired in `src/index.ts` right after `scrollReveal()`.
 
 - `.hero-fullbleed-centered_image` inside `.hero-fullbleed-centered_figure`
   (every Hero Fullbleed Centered instance). The figure gets `overflow: hidden`
   from code.
-- Scale 1.12 to 1 over 1.8s, `power2.out`. No opacity change. The transform is
-  cleared at the end. Reduced motion: nothing runs.
+- Scale 1.12 to 1 over 1.8s, `power2.out`; opacity 0 to 1 over 0.9s. Both are
+  Web Animations with no fill, so nothing is left on the photo. Reduced motion: nothing runs.
 - Check: `npx playwright test tests/visual/hero-image-scale.spec.ts`.
 
 ### mediaVideo
@@ -929,6 +931,18 @@ options (pointer or focus) restores the default photo.
 - On /rooms the option images come from the Quiz Options Collection List in
   each figure, after the static `default` photo.
 
+#### Book a table pop-up (N35)
+
+The `#book-table` dialog needs no Designer markup. `hoverImageSwap` builds
+the contract at runtime (`prepareVenueSwap`): the static left photo becomes
+the `default` media, each venue row's photo (`.overlay-detail-panel-modal_item`
+`img`) is cloned into the left figure as absolute stacked media
+(`venue-0`, `venue-1` ...), and each row gets `data-hover-swap-trigger`.
+The dialog gets `data-hover-swap-keep`, which makes leaving the list keep
+the last photo instead of restoring the default. Fine pointers only; phones
+hide the left figure, so nothing shows there. Row order follows the CMS
+list; the row photo is the venue photo.
+
 #### Site Nav menu (#186, #188)
 
 The open menu uses the same contract, so hovering a page link dissolves the
@@ -1121,6 +1135,10 @@ back up fans them out again.
   it through the Image Trio Text component, whose progress bar is
   `image-trio-text_progress` > `image-trio-text_progress-fill`.
 
+- The mobile slider advances every 3s (N3, Omar 28 Nov), wrapping to the
+  first slide, via `autoAdvance.ts`: paused while touched, a fresh 3s after
+  the finger lifts, idle off screen and under reduced motion.
+
 - Offsets are measured centre to centre from subpixel rects (with each
   item's own translate removed) and recomputed on every refresh
   (`invalidateOnRefresh`), so the stack stays aligned across resizes and
@@ -1274,6 +1292,10 @@ November 2026).
   is no cross-fade and no overlap. Media still crossfades, starting at the
   switch. A rapid second switch completes the running switch first.
 - Reduced motion: nothing is split; panels and media swap instantly.
+- Below 768px the rows step through on their own every 3s (N1, Omar 28 Nov),
+  using `autoAdvance.ts`: a touch on the section pauses it, a fresh 3s starts
+  after the finger lifts, and it only runs while the section is on screen.
+  Desktop is unchanged.
 - Guild home Meetings & Events: panels use `venue-card-fullbleed_panel`
   (grid row 1 across all columns, so they overlap). Order: slot D.
 

@@ -1,10 +1,13 @@
 /**
- * Hero Image Scale (M23)
+ * Hero Image Scale (M23) and hero load order (N33)
  *
- * On load, the full-bleed hero photo settles from a slight zoom to its normal
- * size, alongside the hero text mask (scrollReveal text-mask on
- * `.hero-fullbleed-centered_component`, unchanged). Scale only: no opacity,
- * so the photo never flashes in.
+ * On load the hero plays in a fixed order: the full-bleed hero photo dissolves
+ * in (opacity) while it settles from a slight zoom to its normal size, then
+ * the nav fades in, then the hero heading and text reveal (scrollReveal
+ * text-mask on `.hero-fullbleed-centered_component`, started at
+ * HERO_TEXT_DELAY). The photo, the nav and the copy are all hidden before the
+ * bundle runs (docs/reference/site-head/reveal-prehide.css), so nothing shows
+ * early and then jumps. Pages without a hero photo leave the nav alone.
  *
  * DOM contract (Hero Fullbleed Centered component, every page that uses it):
  *   <figure class="hero-fullbleed-centered_figure">   the frame
@@ -17,6 +20,7 @@
  */
 
 const FRAME = '.hero-fullbleed-centered_figure'
+const NAV = '[data-nav="header"]'
 // The photo carries the shared u-image class, not a family class.
 const IMAGE = 'img, video'
 
@@ -25,6 +29,13 @@ export const HERO_IMAGE_START_SCALE = 1.12
 export const HERO_IMAGE_DURATION = 1.8
 /** GSAP's power2.out as a CSS easing. */
 const POWER2_OUT = 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+
+/** Load order, in seconds from the moment the bundle runs: photo dissolve, then nav, then hero copy. */
+export const HERO_IMAGE_FADE_DURATION = 0.9
+export const HERO_NAV_DELAY = 0.7
+export const HERO_NAV_DURATION = 0.5
+/** Used by scrollReveal as the hero text start delay; later than the nav fade has begun. */
+export const HERO_TEXT_DELAY = 1.1
 
 export const heroImageScale = () => {
   const frames = document.querySelectorAll<HTMLElement>(FRAME)
@@ -41,5 +52,14 @@ export const heroImageScale = () => {
       duration: HERO_IMAGE_DURATION * 1000,
       easing: POWER2_OUT,
     })
+    image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: HERO_IMAGE_FADE_DURATION * 1000, easing: 'ease-out' })
+  })
+
+  // The nav waits behind the photo; `backwards` fill holds it hidden through the delay, then nothing is left on it.
+  document.querySelector<HTMLElement>(NAV)?.animate([{ opacity: 0 }, { opacity: 1 }], {
+    delay: HERO_NAV_DELAY * 1000,
+    duration: HERO_NAV_DURATION * 1000,
+    easing: 'ease-out',
+    fill: 'backwards',
   })
 }

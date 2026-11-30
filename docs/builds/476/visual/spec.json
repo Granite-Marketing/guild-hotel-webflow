@@ -1,0 +1,32 @@
+{"routes":[
+{"path":"/","frames":[
+ {"at_ms":[0,300,800,1300,2000,3000],"measure":[".hero-fullbleed-centered_figure img","[data-nav=\"header\"]",".hero-fullbleed-centered_heading"]},
+ {"at_ms":[2500],"scroll_to":".hero-fullbleed-centered_button","measure":[".hero-fullbleed-centered_button"]},
+ {"at_ms":[500,3500,6800],"scroll_to":"[data-media-tabs]","measure":["[data-media-tabs-tab].is-active","[data-media-tabs-media]"]},
+ {"at_ms":[500,3500,6800],"scroll_to":"[data-image-stack-collapse]","measure":["[data-image-stack-collapse]","[data-image-stack-collapse] .swiper-slide-active"]},
+ {"at_ms":[0,400,1000,2000,4000],"scroll_to":".section_map-feature .text-style-script","measure":[".section_map-feature .text-style-script"]},
+ {"at_ms":[0,300,800,1500,3000],"scroll_to":".cta-booking-newsletter_form","measure":[".cta-booking-newsletter_form"]}
+]},
+{"path":"/dining","frames":[
+ {"at_ms":[1500],"scroll_to":".button.is-chamfer.is-wide","measure":[".button.is-chamfer.is-wide"]}
+]},
+{"path":"/dining/dining-zuma","frames":[
+ {"at_ms":[0,300,700,1500,3000],"scroll_to":".gallery-mosaic-captioned_caption","measure":[".gallery-mosaic-captioned_caption-index",".gallery-mosaic-captioned_caption"]},
+ {"at_ms":[500,3500,6800],"scroll_to":"[data-image-stack-collapse]","measure":["[data-image-stack-collapse]","[data-image-stack-collapse] .swiper-slide-active"]}
+]},
+{"path":"/history","frames":[
+ {"at_ms":[0,300,800,1300,2000,3000],"measure":[".hero-fullbleed-centered_figure img","[data-nav=\"header\"]",".hero-fullbleed-centered_heading"]}
+]},
+{"path":"/meetings","frames":[
+ {"at_ms":[1500],"scroll_to":"input[type=\"submit\"][value=\"submit your request\"]","measure":["input[type=\"submit\"][value=\"submit your request\"]"]},
+ {"at_ms":[0,300,700,1500,3000],"scroll_to":".gallery-mosaic-captioned_caption","measure":[".gallery-mosaic-captioned_caption-index",".gallery-mosaic-captioned_caption"]}
+]},
+{"path":"/neighborhood"},
+{"path":"/rooms"},
+{"path":"/arts","frames":[
+ {"at_ms":[1500],"measure":[".tab-pills-intro_tabs.is-canvas-controls"]}
+]},
+{"path":"/gallery","frames":[
+ {"at_ms":[1500],"measure":[".tab-pills-intro_tabs.is-canvas-controls"]}
+]}
+]}

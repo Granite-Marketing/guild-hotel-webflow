@@ -15,10 +15,12 @@ import { trackSplit } from '$utils/splitRegistry'
 
 const SCRIPT_FONT = 'morello'
 const SKIP = '[data-scroll-enlarge-snap-content], [data-history-collapse], [role="dialog"], .nav_component, .w-nav, .swiper'
-// Negative insets leave room for swashes that reach past the line box.
+// Negative insets leave room for swashes that reach past the line box. The bottom
+// inset is deeper (60%) than the top: the g of "the neighborhood" hangs about 0.55em
+// below a one-line-height box, and 30% clipped its tip at 390 (N13, Omar 2026-11-28).
 // Right inset 110% meets the -10% left inset, so nothing (not even a left swash) shows before the draw.
-const HIDDEN = 'inset(-30% 110% -30% -10%)'
-const SHOWN = 'inset(-30% -10% -30% -10%)'
+const HIDDEN = 'inset(-30% 110% -60% -10%)'
+const SHOWN = 'inset(-30% -10% -60% -10%)'
 
 export const isScript = (element: HTMLElement) =>
   getComputedStyle(element).fontFamily.toLowerCase().includes(SCRIPT_FONT)
