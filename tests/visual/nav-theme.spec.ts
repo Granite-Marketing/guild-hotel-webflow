@@ -171,3 +171,16 @@ test('a full-width photo inset by its clip-path keeps the nav dark beside the cl
     { left: 930, hidden: false },
   ])
 })
+
+test('the nav goes dark over a light strip of a dark photo and back to cream over its dark part (Stephen, 30 Nov)', async ({ page }) => {
+  // MUTATION: judge photos as a whole (or keep every photo cream); the pale sky strip then leaves "book now" cream on pale.
+  await page.setViewportSize({ width: 1000, height: 600 })
+  // A full-width dark photo whose top fifth (80px, the bar's height) is pale.
+  await page.setContent(page_(`<figure style="left:0;width:1000px"><img style="object-fit:fill" src="${picture("#181008", "#f8f8f8")}"></figure>`))
+  await page.addScriptTag({ content: await bundle() })
+  const shown = () =>
+    page.evaluate(() => getComputedStyle(document.querySelector<HTMLElement>('body > [inert]')!).maskImage.includes('rgb(0, 0, 0)'))
+  await expect.poll(shown).toBe(true)
+  await page.evaluate(() => window.scrollTo(0, 150))
+  await expect.poll(shown).toBe(false)
+})

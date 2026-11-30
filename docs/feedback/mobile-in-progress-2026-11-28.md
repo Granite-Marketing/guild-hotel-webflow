@@ -198,3 +198,10 @@ Stephen (30 Nov): "Let's actually add these tasks too", for the cards Arts/Galle
 ### N43. Room details line up with the title
 - **Stephen:** "spacing here looks like there's an indent. Let's make sure it's aligned with the title" (All Rooms pop-up), then on the /rooms cards "it's too far left and not aligned to the title?", and "if something looks off eye always wins".
 - **Fix:** the pop-up's details carried the site's default 8px list indent (removed). Each title and detail row then starts at the same edge, but the letters carry different built-in space (a "4" sits about 2px left of the "G"), so a small script lines each row up with the title's ink.
+
+## Nav over light parts of photos (all widths)
+
+### N44. Dark nav wherever the photo behind it is light
+- **Found by:** the independent check, 30 Nov: over the lighter parts of ordinary photos (a pale courtyard wall, a beige ceiling) "BOOK NOW" stayed cream at 1.1 to 3:1 contrast on /history and /arts.
+- **Decision (Stephen, 30 Nov):** "Yes, dark where light". Each nav group (menu and day/night, logo, Book now) is judged by the photo strip right behind it and turns dark where that strip is light (median luminance above 0.3). This overrides his 26 Nov "all photos white" rule and replaces the near-white-photo rule from earlier the same day.
+
