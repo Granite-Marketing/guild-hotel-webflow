@@ -10,8 +10,9 @@
  * Only venue modals (the ones with layout options) get a slider.
  */
 
-// Feedback N22 (2026-11-28): the venue photos advance on their own every 3 seconds while the pop-up is open.
-const AUTOPLAY_DELAY_MS = 3000
+// Feedback N22 (2026-11-28): the venue photos advance on their own every 3 seconds while the pop-up is open,
+// on the same interval as the phone carousels (autoAdvance.ts).
+import { AUTO_ADVANCE_MS } from '$utils/autoAdvance'
 
 interface AutoplaySwiper extends SwiperInstance {
   autoplay: { start(): void; stop(): void }
@@ -81,7 +82,7 @@ export const modalImageSlider = () => {
       observer: true,
       observeParents: true,
       // disableOnInteraction false: a swipe pauses the timer, and it carries on after the finger lifts.
-      autoplay: reducedMotion ? false : { delay: AUTOPLAY_DELAY_MS, disableOnInteraction: false },
+      autoplay: reducedMotion ? false : { delay: AUTO_ADVANCE_MS, disableOnInteraction: false },
       on: { slideChange: (instance: SwiperInstance) => markActive(instance.activeIndex) },
     }) as AutoplaySwiper
     buttons.forEach((button, index) => button.addEventListener('click', () => swiper.slideTo(index)))
