@@ -125,3 +125,27 @@ test('a photo cut off by an overflow-hidden container counts only where it shows
       { left: 500, hidden: false },
     ])
 })
+
+test('a two-thirds photo keeps the nav cream across its own width from the gutter; a full photo covers the bar (N42)', async ({ page }) => {
+  // MUTATION: count any photo over 60% wide as covering the whole bar; "book now" over the cream then turns cream on cream.
+  await page.setViewportSize({ width: 1000, height: 600 })
+  await page.setContent(page_(`<figure style="left:32px;width:665px"><img src="${picture('#181008')}"></figure>`))
+  await page.addScriptTag({ content: await bundle() })
+  const columns = () =>
+    page.evaluate(() => {
+      const style = getComputedStyle(document.querySelector<HTMLElement>('body > [inert]')!)
+      return style.maskPosition.split(', ').map((position, index) => ({
+        left: parseFloat(position),
+        hidden: style.maskImage.split(/,\s*(?=linear-gradient)/)[index].includes('rgb(0, 0, 0)') === false,
+      }))
+    })
+  await expect.poll(columns).toEqual([
+    { left: 0, hidden: true },
+    { left: 697, hidden: false },
+  ])
+  await page.evaluate(() => {
+    document.querySelector('figure')!.setAttribute('style', 'left:32px;width:936px')
+    window.dispatchEvent(new Event('scroll'))
+  })
+  await expect.poll(columns).toEqual([{ left: 0, hidden: true }])
+})
