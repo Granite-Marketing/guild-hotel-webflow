@@ -45,6 +45,7 @@
  */
 
 import { prepareLineMaskReveal } from '$utils/lineMaskReveal'
+import { HERO_TEXT_DELAY } from '$utils/heroImageScale'
 import { parseRevealStart } from '$utils/revealStart'
 
 const EASE = 'power3.out'
@@ -277,9 +278,9 @@ export const scrollReveal = () => {
 
     if (kind === 'text-mask') {
       const reveal = prepareLineMaskReveal(element, TEXT_MASK_SPEED)
-      // The hero copy plays on load with the hero image zoom (M23), never on scroll: on phones it sits below `top 90%` and waited for a scroll (M20, M21).
+      // The hero copy plays on load, after the photo dissolve and the nav fade (N33), never on scroll: on phones it sits below `top 90%` and waited for a scroll (M20, M21).
       if (element.matches(HERO_SELECTOR)) {
-        gsap.delayedCall(delay, reveal.play)
+        gsap.delayedCall(delay + HERO_TEXT_DELAY, reveal.play)
         return
       }
       ScrollTrigger.create({

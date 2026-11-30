@@ -8,7 +8,7 @@ import * as esbuild from 'esbuild'
  * - the hero photo is already zoomed and clipped before the bundle runs, so
  *   it never shows at full size first;
  * - the hero copy plays on load with no scroll, even low on a phone screen;
- * - the zoom is scale only (opacity stays 1) and settles to normal;
+ * - the photo dissolves in (opacity 0 to 1, N33) while the zoom settles to normal;
  * - reduced motion shows copy and photo still;
  * - if the bundle never loads, the CSS fail-safe clears the zoom and shows the copy.
  * Stephen's later words (17 Nov) override the feedback doc: on load, never on scroll.
@@ -53,11 +53,11 @@ const imageScale = (page: Page) =>
     return { ratio: image.getBoundingClientRect().width / frame.width, opacity: Number(getComputedStyle(image).opacity) }
   })
 
-test('the photo is zoomed and clipped before the bundle runs, then settles to 1 with opacity 1', async ({ page }) => {
+test('the photo is zoomed and clipped before the bundle runs, then settles to 1 and dissolves to opacity 1 (N33)', async ({ page }) => {
   await open(page, '?bundle=0')
   const before = await imageScale(page)
   expect(before.ratio).toBeCloseTo(1.12, 2)
-  expect(before.opacity).toBe(1)
+  expect(before.opacity).toBe(0)
   expect(await page.locator('.hero-fullbleed-centered_figure').evaluate((frame) => getComputedStyle(frame).overflow)).toBe('hidden')
 
   await page.goto(`${origin}${FIXTURE_PATH}`, { waitUntil: 'domcontentloaded' })

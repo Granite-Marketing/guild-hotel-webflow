@@ -42,36 +42,36 @@ const measure = () => {
   }
 }
 
-test('image starts larger than the frame, clipped by it, and settles to 1 with no fade', async ({ page }) => {
+test('image starts larger than the frame, clipped by it, and settles to 1 as it dissolves in (N33)', async ({ page }) => {
   await page.goto(`${origin}${FIXTURE_PATH}`)
   const start = await page.evaluate(measure)
   expect(start.overflow).toBe('hidden')
   expect(start.imageWidth).toBeGreaterThan(start.frameWidth)
-  expect(Number(start.opacity)).toBe(1)
 
-  await page.waitForFunction(() => document.querySelector<HTMLElement>('.hero-fullbleed-centered_image')!.style.transform === '')
+  await page.waitForFunction(() => document.querySelector<HTMLElement>('.hero-fullbleed-centered_image')!.getAnimations().length === 0)
   const end = await page.evaluate(measure)
   expect(end.imageWidth).toBeCloseTo(end.frameWidth, 0)
   expect(end.overflow).toBe('hidden')
   expect(Number(end.opacity)).toBe(1)
 })
 
-test('opacity never drops below 1 while it scales', async ({ page }) => {
+test('the photo dissolves in: opacity starts below 1 and ends at 1 (N33 overrides the old never-fades rule)', async ({ page }) => {
   await page.goto(`${origin}${FIXTURE_PATH}`)
   const lowest = await page.evaluate(
     () =>
       new Promise<number>((resolve) => {
         const image = document.querySelector<HTMLElement>('.hero-fullbleed-centered_image')!
         let min = 1
+        // sampled from the first frame, before the dissolve has progressed
         const tick = () => {
           min = Math.min(min, Number(getComputedStyle(image).opacity))
-          if (image.style.transform === '') resolve(min)
+          if (image.getAnimations().length === 0) resolve(min)
           else requestAnimationFrame(tick)
         }
         tick()
       }),
   )
-  expect(lowest).toBe(1)
+  expect(lowest).toBeLessThan(1)
 })
 
 test('reduced motion shows the photo still at normal size', async ({ page }) => {

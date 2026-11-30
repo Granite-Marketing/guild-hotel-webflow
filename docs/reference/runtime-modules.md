@@ -470,15 +470,17 @@ On-load word reveal for the hero heading.
 
 ### heroImageScale
 
-On-load scale-in for the full-bleed hero photo (M23). Wired in `src/index.ts`
-right after `scrollReveal()`; the hero text mask (scrollReveal `text-mask` on
-`.hero-fullbleed-centered_component`) is untouched.
+On-load hero order (M23, N33): the photo dissolves in while it scales, then the
+nav fades in (`HERO_NAV_DELAY` 0.7s), then the hero copy starts
+(`HERO_TEXT_DELAY` 1.1s, read by scrollReveal). Photo and nav are pre-hidden in
+`reveal-prehide.css` (the nav only on pages with a hero photo) with the same 3s
+fail-safe. Wired in `src/index.ts` right after `scrollReveal()`.
 
 - `.hero-fullbleed-centered_image` inside `.hero-fullbleed-centered_figure`
   (every Hero Fullbleed Centered instance). The figure gets `overflow: hidden`
   from code.
-- Scale 1.12 to 1 over 1.8s, `power2.out`. No opacity change. The transform is
-  cleared at the end. Reduced motion: nothing runs.
+- Scale 1.12 to 1 over 1.8s, `power2.out`; opacity 0 to 1 over 0.9s. Both are
+  Web Animations with no fill, so nothing is left on the photo. Reduced motion: nothing runs.
 - Check: `npx playwright test tests/visual/hero-image-scale.spec.ts`.
 
 ### mediaVideo

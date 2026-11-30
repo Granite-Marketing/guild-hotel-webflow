@@ -9,5 +9,8 @@ html.w-mod-js:not(.reveal-ready) :is([data-reveal], .hero-fullbleed-centered_com
 @keyframes reveal-failsafe { to { visibility: visible; } }
 /* M23 hero image zoom (heroImageScale.ts): start zoomed in before the bundle runs, so the photo never shows at full size and then jumps. Keep 1.12 in sync with HERO_IMAGE_START_SCALE. The same 3s fail-safe clears the zoom if the bundle never runs. */
 html.w-mod-js:not(.reveal-ready) .hero-fullbleed-centered_figure { overflow: hidden; }
-html.w-mod-js:not(.reveal-ready) .hero-fullbleed-centered_figure :is(img, video) { transform: scale(1.12); animation: hero-zoom-failsafe 0s 3s forwards; }
-@keyframes hero-zoom-failsafe { to { transform: none; } }
+html.w-mod-js:not(.reveal-ready) .hero-fullbleed-centered_figure :is(img, video) { transform: scale(1.12); opacity: 0; animation: hero-zoom-failsafe 0s 3s forwards; }
+@keyframes hero-zoom-failsafe { to { transform: none; opacity: 1; } }
+/* N33 hero load order: photo dissolves in first, then the nav, then the hero copy. The nav is held hidden only on pages that have a hero photo (the same pages heroImageScale.ts runs on); heroImageScale.ts fades it in after the photo. Same 3s fail-safe. */
+html.w-mod-js:not(.reveal-ready):has(.hero-fullbleed-centered_figure) [data-nav="header"] { opacity: 0; animation: hero-nav-failsafe 0s 3s forwards; }
+@keyframes hero-nav-failsafe { to { opacity: 1; } }
