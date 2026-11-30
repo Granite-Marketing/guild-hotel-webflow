@@ -58,6 +58,14 @@
       "width": 1000,
       "check": "measure",
       "note": "Stephen, 30 Nov, scrolling through The Guild Collection section: most of the logo gone. The dark logo must stay whole over the cream background; judge only the nav logo and Book now."
+    },
+    {
+      "id": "N41",
+      "image": "n41-stephen-neighborhood-subnav-order.webp",
+      "role": "bug",
+      "page": "/neighborhood",
+      "width": 1000,
+      "note": "Stephen, 30 Nov: the bottom sub-nav reads dining, arts, beyond downtown, services. It must read arts, beyond downtown, services, dining, the order of the sections on the page. Judge only the sub-nav pill."
     }
   ]
 }

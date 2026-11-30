@@ -177,3 +177,10 @@ Stephen (30 Nov): "Let's actually add these tasks too", for the cards Arts/Galle
 - **Stephen:** "Seems to be a nav bug here as well" (three desktop screenshots of /arts, "The Guild Collection" section: the dark "THE GUILD HOTEL" logo loses letters as the page scrolls).
 - **Cause:** the nav colour module counted the /arts gallery canvas photos, which sit hidden inside their clipped canvas, as photos behind the bar, so it switched the logo to cream over the cream background.
 - **Images:** `images/2026-11-28/n40-stephen-arts-logo-top.webp`, `n40-stephen-arts-logo-cut.webp`, `n40-stephen-arts-logo-gone.webp`.
+
+## Neighborhood sub-nav (all widths)
+
+### N41. Bottom sub-nav in the same order as the page
+- **Stephen:** "bottom nav here is out of order - dining should be last but right now it's first? Servies is second last but in menu it's last."
+- **Reading:** the /neighborhood sections run arts, beyond downtown, services, dining; the sticky bottom sub-nav reads dining, arts, beyond downtown, services. Reorder the sub-nav links to arts, beyond downtown, services, dining (Designer).
+- **Image:** `images/2026-11-28/n41-stephen-neighborhood-subnav-order.webp`.
