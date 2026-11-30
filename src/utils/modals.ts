@@ -87,6 +87,18 @@ const TITLE_FALLBACK_SELECTOR = 'h1, h2, h3, h4, h5, h6'
 const HASH_SCROLL_TIMEOUT = 5000
 const SCROLLABLE_OVERFLOW = ['auto', 'scroll']
 const NATIVE_ACTIVATION_SELECTOR = 'a[href], button, input, select, textarea, summary'
+// Art pieces and artists (feedback N29, 2026-11-28): stepping between two of these swaps their
+// content inside the open pop-up instead of sliding a second pop-up in; the panel stays put.
+const IN_PLACE_SELECTOR = '.is-art-piece'
+const IN_PLACE_PARTS_SELECTOR = '.overlay-detail-panel-modal_figure, .overlay-detail-panel-modal_content'
+const IN_PLACE_CLASS = 'is-in-place'
+const IN_PLACE_FADE_SECONDS = 0.7
+const IN_PLACE_STAGGER_SECONDS = 0.1
+const IN_PLACE_RISE_PIXELS = 24
+
+/** True when stepping between these two dialogs should swap content in place. */
+const isInPlaceSwap = (outgoing: Element | null, incoming: Element | null) =>
+  Boolean(outgoing?.matches(IN_PLACE_SELECTOR) && incoming?.matches(IN_PLACE_SELECTOR))
 
 export const modals = () => {
   const modalElements = document.querySelectorAll<HTMLElement>('[role="dialog"]')
@@ -228,6 +240,36 @@ export const modals = () => {
     modal.setAttribute('aria-hidden', 'true')
   }
 
+  /** Switch two dialogs without their slide, then fade and lift the incoming image and text in. */
+  function swapInPlace(outgoing: HTMLElement, incoming: HTMLElement) {
+    outgoing.classList.add(IN_PLACE_CLASS)
+    incoming.classList.add(IN_PLACE_CLASS)
+    hideModal(outgoing)
+    showModal(incoming)
+    // Flush styles so the class change lands without a transition, then restore the transitions.
+    void incoming.offsetHeight
+    window.requestAnimationFrame(() =>
+      window.requestAnimationFrame(() => {
+        outgoing.classList.remove(IN_PLACE_CLASS)
+        incoming.classList.remove(IN_PLACE_CLASS)
+      }),
+    )
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    gsap.fromTo(
+      incoming.querySelectorAll(IN_PLACE_PARTS_SELECTOR),
+      { autoAlpha: 0, y: IN_PLACE_RISE_PIXELS },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: IN_PLACE_FADE_SECONDS,
+        ease: 'power2.out',
+        stagger: IN_PLACE_STAGGER_SECONDS,
+        overwrite: true,
+        clearProps: 'opacity,visibility,transform',
+      },
+    )
+  }
+
   function openModal(
     modal: HTMLElement,
     trigger: HTMLElement | null,
@@ -268,7 +310,6 @@ export const modals = () => {
     expandedTrigger: HTMLElement | null,
   ) {
     const below = topEntry()
-    if (below) hideModal(below.modal)
 
     stack.push({ modal, trigger: returnTrigger })
 
@@ -276,7 +317,12 @@ export const modals = () => {
     // by the time the dialog is visible.
     loadModalImages(modal)
 
-    showModal(modal)
+    if (below && isInPlaceSwap(below.modal, modal)) {
+      swapInPlace(below.modal, modal)
+    } else {
+      if (below) hideModal(below.modal)
+      showModal(modal)
+    }
     if (expandedTrigger?.hasAttribute('data-modal-open')) {
       expandedTrigger.setAttribute('aria-expanded', 'true')
     }
@@ -302,11 +348,18 @@ export const modals = () => {
     focusAfterTransition(modal)
   }
 
+  /** An in-place swap keeps its content hidden while it fades in, and hidden elements cannot take focus yet. */
+  function inPlaceSettleMs(modal: HTMLElement): number {
+    if (!modal.classList.contains(IN_PLACE_CLASS)) return 0
+    const partCount = modal.querySelectorAll(IN_PLACE_PARTS_SELECTOR).length
+    return (IN_PLACE_FADE_SECONDS + IN_PLACE_STAGGER_SECONDS * partCount) * 1000
+  }
+
   function focusAfterTransition(modal: HTMLElement) {
     const computed = getComputedStyle(modal)
     const duration = parseSecondsList(computed.transitionDuration)
     const delay = parseSecondsList(computed.transitionDelay)
-    const waitMs = Math.max(50, (duration + delay) * 1000 + 50)
+    const waitMs = Math.max(50, (duration + delay) * 1000 + 50, inPlaceSettleMs(modal))
     window.setTimeout(() => {
       if (topModal() !== modal) return
       const focusable = getFocusableElements(modal)
@@ -339,9 +392,11 @@ export const modals = () => {
     if (stack.length <= depth) return
 
     let lastTrigger: HTMLElement | null = null
+    let lastModal: HTMLElement | null = null
     while (stack.length > depth) {
       const entry = stack.pop() as StackEntry
       hideModal(entry.modal)
+      lastModal = entry.modal
       if (entry.trigger?.hasAttribute('data-modal-open')) {
         entry.trigger.setAttribute('aria-expanded', 'false')
       }
@@ -350,7 +405,8 @@ export const modals = () => {
 
     const remaining = topEntry()
     if (remaining) {
-      showModal(remaining.modal)
+      if (lastModal && isInPlaceSwap(lastModal, remaining.modal)) swapInPlace(lastModal, remaining.modal)
+      else showModal(remaining.modal)
       startModalScroll(remaining.modal)
       if (restoreFocus) focusTriggerAfterTransition(remaining.modal, lastTrigger)
       return
@@ -376,6 +432,7 @@ export const modals = () => {
       (parseSecondsList(computed.transitionDuration) + parseSecondsList(computed.transitionDelay)) *
         1000 +
         50,
+      inPlaceSettleMs(modal),
     )
     window.setTimeout(() => {
       if (topModal() !== modal) return
