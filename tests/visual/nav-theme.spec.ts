@@ -96,3 +96,32 @@ test('a loose photo outside a figure keeps the nav cream; a small icon does not'
       { left: 400, hidden: false },
     ])
 })
+
+test('a photo cut off by an overflow-hidden container counts only where it shows (N40)', async ({ page }) => {
+  // MUTATION: drop the overflow-host clipping in navTheme; the hidden canvas photo then turns the logo cream on cream.
+  await page.setViewportSize({ width: 1000, height: 600 })
+  await page.setContent(
+    page_(`<div style="position:absolute;left:0;top:300px;width:1000px;height:400px;overflow:hidden">
+        <img style="position:absolute;left:300px;top:-300px;width:300px;height:400px" src="${picture('#181008')}">
+      </div>
+      <div style="position:absolute;left:0;top:0;width:500px;height:400px;overflow:hidden">
+        <img style="position:absolute;left:400px;top:0;width:300px;height:400px" src="${picture('#181008')}">
+      </div>`),
+  )
+  await page.addScriptTag({ content: await bundle() })
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const style = getComputedStyle(document.querySelector<HTMLElement>('body > [inert]')!)
+        return style.maskPosition.split(', ').map((position, index) => ({
+          left: parseFloat(position),
+          hidden: style.maskImage.split(/,\s*(?=linear-gradient)/)[index].includes('rgb(0, 0, 0)') === false,
+        }))
+      }),
+    )
+    .toEqual([
+      { left: 0, hidden: false },
+      { left: 400, hidden: true },
+      { left: 500, hidden: false },
+    ])
+})

@@ -168,3 +168,12 @@ Stephen (30 Nov): "Let's actually add these tasks too", for the cards Arts/Galle
 
 ### N39. Remove the bottom packages component
 - **Omar:** "remove packages/offers componenet from bottom of this page as its not needed"
+
+# Added 30 Nov: Stephen's staging review
+
+## Nav logo (all widths)
+
+### N40. Logo cut off on /arts while scrolling
+- **Stephen:** "Seems to be a nav bug here as well" (three desktop screenshots of /arts, "The Guild Collection" section: the dark "THE GUILD HOTEL" logo loses letters as the page scrolls).
+- **Cause:** the nav colour module counted the /arts gallery canvas photos, which sit hidden inside their clipped canvas, as photos behind the bar, so it switched the logo to cream over the cream background.
+- **Images:** `images/2026-11-28/n40-stephen-arts-logo-top.webp`, `n40-stephen-arts-logo-cut.webp`, `n40-stephen-arts-logo-gone.webp`.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.33
+
+### Patch Changes
+
+- Omar's 28 Nov round (spec 476) and N40: the nav ignores photos hidden inside clipped containers, so the logo stays dark over cream on /arts.
+
 ## 1.3.32
 
 ### Patch Changes

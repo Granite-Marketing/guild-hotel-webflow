@@ -118,7 +118,7 @@ export const navTheme = () => {
 
   let lightAreas: HTMLElement[] = []
   let darkAreas: HTMLElement[] = []
-  let photos: Array<{ element: HTMLElement; clipHost: HTMLElement | null }> = []
+  let photos: Array<{ element: HTMLElement; clipHost: HTMLElement | null; overflowHosts: HTMLElement[] }> = []
 
   const classifyAreas = () => {
     lightAreas = []
@@ -141,7 +141,7 @@ export const navTheme = () => {
           !element.matches(NOT_PHOTO_SELECTOR) &&
           !(element instanceof HTMLImageElement && /\.svg(\?|$)/i.test(element.currentSrc || element.src)),
       )
-      .map((element) => ({ element, clipHost: findClipHost(element) }))
+      .map((element) => ({ element, clipHost: findClipHost(element), overflowHosts: findOverflowHosts(element) }))
     measureBands()
   }
   // Each area's document band at the last measure; null means it moves with the viewport (pinned, sticky, fixed).
@@ -207,14 +207,22 @@ export const navTheme = () => {
     const barWidth = overlay.clientWidth
     const darkBlocks: DarkBlock[] = []
     const minPhotoWidth = window.innerWidth * PHOTO_MIN_WIDTH
-    photos.forEach(({ element, clipHost }) => {
+    photos.forEach(({ element, clipHost, overflowHosts }) => {
       if (!mayBeUnderBar(element)) return
       const rect = element.getBoundingClientRect()
       if (element instanceof HTMLImageElement && Math.min(rect.width, rect.height) < LOOSE_IMAGE_MIN_SIZE) return
-      const wide = rect.width >= minPhotoWidth
       if (rect.top > navHeight || rect.bottom < 0) return
-      let top = rect.top
-      let bottom = rect.bottom
+      let { top, bottom, left: photoLeft, right: photoRight } = rect
+      // N40: a photo cut off by an overflow-hidden ancestor (the /gallery and /arts canvas, sliders) only counts where it shows.
+      for (const host of overflowHosts) {
+        const hostRect = host.getBoundingClientRect()
+        top = Math.max(top, hostRect.top)
+        bottom = Math.min(bottom, hostRect.bottom)
+        photoLeft = Math.max(photoLeft, hostRect.left)
+        photoRight = Math.min(photoRight, hostRect.right)
+      }
+      if (photoRight <= photoLeft) return
+      const wide = photoRight - photoLeft >= minPhotoWidth
       if (clipHost) {
         const clipped = visibleVerticalRange(clipHost, clipHost.getBoundingClientRect())
         if (!clipped) return
@@ -228,8 +236,8 @@ export const navTheme = () => {
         return
       }
       // Whole pixels, so neighbouring columns never leave a seam.
-      const left = Math.max(0, Math.round(rect.left))
-      const right = Math.min(barWidth, Math.round(rect.right))
+      const left = Math.max(0, Math.round(photoLeft))
+      const right = Math.min(barWidth, Math.round(photoRight))
       if (right > left && isShown(element)) darkBlocks.push({ left, right, interval })
     })
 
@@ -355,6 +363,17 @@ const findClipHost = (element: HTMLElement): HTMLElement | null => {
     node = node.parentElement
   }
   return null
+}
+
+/** Ancestors that cut off what overflows them (overflow other than visible), below the body. */
+const findOverflowHosts = (element: HTMLElement): HTMLElement[] => {
+  const hosts: HTMLElement[] = []
+  let node = element.parentElement
+  while (node && node !== document.body) {
+    if (getComputedStyle(node).overflow !== 'visible') hosts.push(node)
+    node = node.parentElement
+  }
+  return hosts
 }
 
 /**
