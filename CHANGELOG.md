@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.35
+
+### Patch Changes
+
+- Nav goes dark over near-white photos such as the YMCA letterhead on /history (N42, Stephen 30 Nov).
+
 ## 1.3.34
 
 ### Patch Changes
