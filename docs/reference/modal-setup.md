@@ -92,6 +92,13 @@ page scroll lock and the overlay stay on while the stack is not empty.
 - A close control whose URL names a page section closes the whole stack, then
   scrolls.
 
+In-place swap (N29): when both the dialog beneath and the one opened carry the
+`is-art-piece` combo class (art piece to artist, and back), `modals.ts` does
+not slide a second pop-up in. It puts `is-in-place` on both for the switch
+(CSS in `modal-bar-align.css` turns their transitions off), then fades and
+lifts the incoming `_figure` and `_content` in with GSAP. The stack, focus
+return, ESC and scroll lock are unchanged; focus waits for the fade.
+
 Designer needs nothing new: the artwork modal's artist link just has to be a
 `data-modal-open` trigger or a `#{id}` link. Fixture:
 `tests/visual/fixtures/modal-back-chain.html`, spec
