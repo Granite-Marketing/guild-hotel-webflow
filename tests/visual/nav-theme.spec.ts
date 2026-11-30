@@ -220,3 +220,16 @@ test('an item straddling a photo edge takes one colour, never split (Stephen, 30
     })
   await expect.poll(columns).toEqual([0, 420, 900])
 })
+
+test('a frame with stacked pictures is judged by the one on show (/rooms quiz)', async ({ page }) => {
+  // MUTATION: read the first picture in the frame; the hidden dark one then keeps "book now" cream on the pale one.
+  await page.setViewportSize({ width: 1000, height: 600 })
+  await page.setContent(
+    page_(`<figure style="left:0;width:1000px"><img style="position:absolute;inset:0;opacity:0" src="${picture('#181008')}">
+      <img style="position:absolute;inset:0" src="${picture('#f8f8f8')}"></figure>`),
+  )
+  await page.addScriptTag({ content: await bundle() })
+  const shown = () =>
+    page.evaluate(() => getComputedStyle(document.querySelector<HTMLElement>('body > [inert]')!).maskImage.includes('rgb(0, 0, 0)'))
+  await expect.poll(shown).toBe(true)
+})
