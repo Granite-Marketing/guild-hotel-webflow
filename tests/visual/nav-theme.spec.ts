@@ -148,3 +148,26 @@ test('a two-thirds photo keeps the nav cream across its own width from the gutte
   })
   await expect.poll(columns).toEqual([{ left: 0, hidden: true }])
 })
+
+test('a full-width photo inset by its clip-path keeps the nav dark beside the clip (/arts venue card)', async ({ page }) => {
+  // MUTATION: apply only the vertical clip; the whole bar then turns cream and "book now" beyond the clip goes cream on cream.
+  await page.setViewportSize({ width: 1000, height: 600 })
+  await page.setContent(
+    page_(`<div style="position:absolute;inset:0 0 auto;height:400px;clip-path:polygon(70px 0, calc(100% - 70px) 0, calc(100% - 70px) 100%, 70px 100%)">
+      <figure style="left:0;width:1000px"><img src="${picture('#181008')}"></figure></div>`),
+  )
+  await page.addScriptTag({ content: await bundle() })
+  const columns = () =>
+    page.evaluate(() => {
+      const style = getComputedStyle(document.querySelector<HTMLElement>('body > [inert]')!)
+      return style.maskPosition.split(', ').map((position, index) => ({
+        left: parseFloat(position),
+        hidden: style.maskImage.split(/,\s*(?=linear-gradient)/)[index].includes('rgb(0, 0, 0)') === false,
+      }))
+    })
+  await expect.poll(columns).toEqual([
+    { left: 0, hidden: false },
+    { left: 70, hidden: true },
+    { left: 930, hidden: false },
+  ])
+})

@@ -228,17 +228,20 @@ export const navTheme = () => {
         photoLeft = Math.max(photoLeft, hostRect.left)
         photoRight = Math.min(photoRight, hostRect.right)
       }
+      // The clip-path narrows the sides too: the /arts venue card grows from an inset frame, so it is not edge to edge yet.
+      if (clipHost) {
+        const clipped = visibleRange(clipHost, clipHost.getBoundingClientRect())
+        if (!clipped) return
+        top = Math.max(top, clipped.top)
+        bottom = Math.min(bottom, clipped.bottom)
+        photoLeft = Math.max(photoLeft, clipped.left)
+        photoRight = Math.min(photoRight, clipped.right)
+      }
       if (photoRight <= photoLeft) return
       // N42: only a photo reaching both gutters covers the whole bar; a 2/3-width photo left "book now" cream on cream.
       if (photoLeft <= GUTTER_SNAP) photoLeft = 0
       if (photoRight >= barWidth - GUTTER_SNAP) photoRight = barWidth
       const wide = photoLeft === 0 && photoRight === barWidth
-      if (clipHost) {
-        const clipped = visibleVerticalRange(clipHost, clipHost.getBoundingClientRect())
-        if (!clipped) return
-        top = Math.max(top, clipped.top)
-        bottom = Math.min(bottom, clipped.bottom)
-      }
       const interval = bandInterval(top, bottom)
       if (!interval) return
       if (wide) {
@@ -423,32 +426,35 @@ const findOverflowHosts = (element: HTMLElement): HTMLElement[] => {
 }
 
 /**
- * The element's visible vertical range in viewport coordinates, narrowed by
- * an `inset()` or `polygon()` clip-path (as used by the mask reveals).
+ * The element's visible area in viewport coordinates, narrowed by an
+ * `inset()` or `polygon()` clip-path (as used by the mask reveals).
  */
-const visibleVerticalRange = (element: HTMLElement, rect: DOMRect) => {
+const visibleRange = (element: HTMLElement, rect: DOMRect) => {
+  const full = { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right }
   const clipPath = getComputedStyle(element).clipPath
-  if (!clipPath || clipPath === 'none') return { top: rect.top, bottom: rect.bottom }
+  if (!clipPath || clipPath === 'none') return full
 
-  const inset = clipPath.match(/^inset\((.*)\)$/)?.[1]
+  const inset = clipPath.match(/^inset\((.*)\)$/)?.[1]?.split(/\s+round\s+/)[0]
   if (inset) {
-    const values = inset.split(/\s+(?![^(]*\))/).map((value) => resolveLength(value, rect.height))
-    const topInset = values[0] ?? 0
-    const bottomInset = values[2] ?? topInset
-    return { top: rect.top + topInset, bottom: rect.bottom - bottomInset }
+    const [top = '0', right = top, bottom = top, left = right] = inset.split(/\s+(?![^(]*\))/)
+    return {
+      top: rect.top + resolveLength(top, rect.height),
+      bottom: rect.bottom - resolveLength(bottom, rect.height),
+      left: rect.left + resolveLength(left, rect.width),
+      right: rect.right - resolveLength(right, rect.width),
+    }
   }
 
   const polygon = clipPath.match(/^polygon\((.*)\)$/)?.[1]
   if (polygon) {
-    const ys = polygon
-      .split(',')
-      .map((point) => point.trim().split(/\s+(?![^(]*\))/)[1])
-      .map((value) => resolveLength(value, rect.height))
-    if (!ys.length) return null
-    return { top: rect.top + Math.min(...ys), bottom: rect.top + Math.max(...ys) }
+    const points = polygon.split(',').map((point) => point.trim().split(/\s+(?![^(]*\))/))
+    if (!points.length) return null
+    const xs = points.map(([x]) => resolveLength(x, rect.width))
+    const ys = points.map(([, y]) => resolveLength(y, rect.height))
+    return { top: rect.top + Math.min(...ys), bottom: rect.top + Math.max(...ys), left: rect.left + Math.min(...xs), right: rect.left + Math.max(...xs) }
   }
 
-  return { top: rect.top, bottom: rect.bottom }
+  return full
 }
 
 /** Resolves `12px`, `50%` and `calc(100% - 12px)` against a length. */
