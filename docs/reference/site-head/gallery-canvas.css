@@ -300,6 +300,13 @@ html:has([data-gallery-canvas].is-entered) {
   }
 
 }
+/* N31: one hand pointer on every canvas photo. Webflow's lightbox link sets zoom-in on /gallery;
+   /arts photos are plain links with pointer. */
+[data-gallery-canvas] .gallery-all_item a,
+[data-gallery-canvas] .gallery-all_item img {
+  cursor: pointer;
+}
+
 /* Gallery and Arts pills are cream with wine text (Figma 19 Nov "gallery/arts" pieces). */
 [data-gallery-canvas] .tab-pills-intro_tabs {
   background-color: #f4efdf;
@@ -328,9 +335,12 @@ html:has([data-gallery-canvas].is-entered) {
 
 }
 @media screen and (max-width: 767px) {
-  /* M36: small viewport height on phones so the controls stay above the browser bar */
+  /* M36 and N24: the window is the visible screen. svh is the fallback (controls above the
+     browser bar when it shows); dvh follows the bar as it hides, so no strip of the next
+     section shows below the canvas. galleryCanvas re-fits the camera when only the height changes. */
   [data-gallery-canvas] .gallery-all_scroller {
     height: 100svh;
+    height: 100dvh;
   }
 
   [data-gallery-canvas] .gallery-all_scroller::after {
