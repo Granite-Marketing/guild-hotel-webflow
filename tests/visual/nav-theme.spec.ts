@@ -2,8 +2,9 @@ import { expect, test } from '@playwright/test'
 import * as esbuild from 'esbuild'
 
 /**
- * navTheme: every narrow photo, dark or pale, turns the nav cream across its own
- * width only (Stephen, 26 Nov: all photos white), and a day/night click keeps the masks.
+ * navTheme: every narrow photo turns the nav cream across its own width only
+ * (Stephen, 26 Nov: all photos white), except a near-white one, which keeps the
+ * dark nav (Stephen, 30 Nov, N42), and a day/night click keeps the masks.
  */
 
 const picture = (colour: string, top = colour) =>
@@ -27,7 +28,7 @@ const page_ = (figures: string) => `
     <header data-nav="header"><div class="site-nav_bar"><span id="mode">mode</span><a href="#">logo</a></div></header>
     <section>${figures}</section>`
 
-test('narrow photos, dark or pale, turn the nav cream across their own width only', async ({ page }) => {
+test('a narrow photo turns the nav cream across its own width; a near-white one keeps it dark (N42)', async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 600 })
   await page.setContent(
     page_(`<figure style="left:100px"><img src="${picture('#181008')}"></figure>
@@ -55,9 +56,7 @@ test('narrow photos, dark or pale, turn the nav cream across their own width onl
   const expected = [
     { left: 0, width: 100, hidden: false },
     { left: 100, width: 300, hidden: true },
-    { left: 400, width: 200, hidden: false },
-    { left: 600, width: 300, hidden: true },
-    { left: 900, width: 100, hidden: false },
+    { left: 400, width: 600, hidden: false },
   ]
   await expect.poll(async () => (await masks()).clone).toEqual(expected)
   expect((await masks()).bar).toEqual(expected.map((column) => ({ ...column, hidden: !column.hidden })))
@@ -76,7 +75,7 @@ test('narrow photos, dark or pale, turn the nav cream across their own width onl
 test('a loose photo outside a figure keeps the nav cream; a small icon does not', async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 600 })
   await page.setContent(
-    page_(`<img style="position:absolute;left:100px;top:0;width:300px;height:400px" src="${picture('#f8f8f8')}">
+    page_(`<img style="position:absolute;left:100px;top:0;width:300px;height:400px" src="${picture('#181008')}">
       <img style="position:absolute;left:600px;top:0;width:40px;height:40px" src="${picture('#181008')}">`),
   )
   await page.addScriptTag({ content: await bundle() })

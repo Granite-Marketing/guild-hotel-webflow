@@ -27,6 +27,9 @@
  *     keeps the cream nav across its own width only, stretched to the bar
  *     edge when it starts in the gutter so the menu icon is never split (N42) (Stephen, 26 Nov: all photos white;
  *     replaces the P-E3 tone sampling);
+ *   - except a near-white picture (average luminance above 0.6, such as the
+ *     YMCA letterhead on /history), which is treated like the light page
+ *     around it so the nav goes dark over it (Stephen, 30 Nov, N42);
  *   - `[data-header-theme="dark"]` forces the dark nav over an element and
  *     `[data-header-theme="white"]` forces the cream nav (NGA contract).
  * Darker areas are subtracted from lighter ones.
@@ -50,6 +53,8 @@ const GUTTER_SNAP = 48
 const PHOTO_SELECTOR = 'figure, video, img:not(figure img)'
 const LOOSE_IMAGE_MIN_SIZE = 120
 const NOT_PHOTO_SELECTOR = '[class*="map"], [class*="map"] *'
+/** A picture brighter than this on average (a near-white letterhead, 0.69) keeps the dark nav; the brightest real photo is about 0.51 (N42, Stephen 30 Nov). */
+const PALE_PHOTO_LUMINANCE = 0.6
 /** How long the mask keeps updating after the last scroll, input or animation start (ms); covers the 3s tab move. */
 const ACTIVE_TAIL_MS = 3500
 const WAKE_EVENTS = ['scroll', 'wheel', 'touchmove', 'keydown', 'pointerover', 'pointerdown', 'click'] as const
@@ -210,6 +215,7 @@ export const navTheme = () => {
     const darkBlocks: DarkBlock[] = []
     photos.forEach(({ element, clipHost, overflowHosts }) => {
       if (!mayBeUnderBar(element)) return
+      if (isPalePhoto(element, () => wake())) return // wake is declared below; called only after a load
       const rect = element.getBoundingClientRect()
       if (element instanceof HTMLImageElement && Math.min(rect.width, rect.height) < LOOSE_IMAGE_MIN_SIZE) return
       if (rect.top > navHeight || rect.bottom < 0) return
@@ -347,6 +353,42 @@ const clearMask = (element: HTMLElement) => {
 /** Stacked tabs and hover images are in the layout but not on show. */
 const isShown = (element: HTMLElement) =>
   element.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true }) ?? true
+
+/** Average luminance per picture source; null while loading or unreadable (it then counts as a normal photo). */
+const photoLuminance = new Map<string, number | null>()
+
+/** A near-white picture (a letterhead, a document) is treated like the light page around it, so the nav goes dark over it (N42). */
+const isPalePhoto = (element: HTMLElement, onRead: () => void) => {
+  const image = element instanceof HTMLImageElement ? element : element.querySelector('img')
+  if (!image) return false
+  // The smallest srcset file is enough for an average.
+  const source = image.srcset.split(/\s+[\d.]+[wx]/)[0].trim() || image.currentSrc || image.src
+  if (!source) return false
+  if (!photoLuminance.has(source)) {
+    photoLuminance.set(source, null)
+    const sample = new Image()
+    sample.crossOrigin = 'anonymous' // pixels are only readable over CORS, which Webflow's CDN allows
+    sample.onload = () => {
+      const canvas = document.createElement('canvas')
+      canvas.width = canvas.height = 32
+      const context = canvas.getContext('2d', { willReadFrequently: true })
+      if (!context) return
+      context.drawImage(sample, 0, 0, 32, 32)
+      const { data } = context.getImageData(0, 0, 32, 32)
+      let total = 0
+      let count = 0
+      for (let pixel = 0; pixel < data.length; pixel += 4) {
+        if (data[pixel + 3] < 128) continue
+        total += luminance({ red: data[pixel], green: data[pixel + 1], blue: data[pixel + 2], alpha: 1 })
+        count++
+      }
+      if (count) photoLuminance.set(source, total / count)
+      onRead()
+    }
+    sample.src = source
+  }
+  return (photoLuminance.get(source) ?? 0) > PALE_PHOTO_LUMINANCE
+}
 
 /** The first opaque background colour on the element or its ancestors. */
 const effectiveBackground = (element: HTMLElement): Rgba | null => {
