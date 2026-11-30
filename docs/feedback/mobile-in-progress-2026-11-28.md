@@ -33,6 +33,7 @@ Images: none attached to these cards. Omar's main-nav design update (N4) has not
 
 ### N6. Sticky "Book" button opens the Book menu
 - **Omar:** "the book button you see on mobile homepage is a sticky 'book' button, which should open the book navigation (F&B, events, etc)"
+- **Decision (Stephen, 30 Nov):** the button's link is one setting for every width, so the desktop hero "book your stay" button also opens the Book menu now instead of going to /rooms. Stephen: "Yes, keep it" (**all widths**; overrides the round's "desktop must not change" rule for this item).
 
 ## Rooms (card #53)
 
