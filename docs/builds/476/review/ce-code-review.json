@@ -1,0 +1,279 @@
+{
+ "status": "complete",
+ "verdict": "Ready with fixes",
+ "scope": {
+  "base": "00fd9c7eb0e3f1b1e2fecafdba47a8d3baa335d1",
+  "branch": "build/476-spec-omar-s-in-progress-feedback-39-item",
+  "head_sha": "d0a66cd385b6e3fd4a11f3d3dc135daaa1875950",
+  "pr_url": null,
+  "files_changed": 39
+ },
+ "intent": "Intent: Build #476 applies Omar's 28 Nov \"In Progress\" feedback to the Guild Hotel Webflow site: the custom-code bundle (src/utils/*.ts, served via jsDelivr) plus reference copies of site-head / Designer-embed CSS (docs/reference/site-head/*.css). Items: phone auto-advancing carousels every 3s that pause on touch (N1 home Meetings & Events rows via mediaTabs, N3 image stack slider, N22 venue modal slider); caption-index numbers revealing with captions (N16); script heading descender not clipped (N13); Arts pop-up sticky back bar and arrow/label alignment (N25, N28, N36); in-place art piece <-> artist pop-up swap keeping focus/ESC/scroll lock (N29); gallery canvas height dvh and hand cursor (N24, N31); hero load order photo -> nav -> copy (N33); smooth-scroll jitter fix by removing :has() invalidation and quieting Lenis root class (N37); Omar's 7px chamfer shapes for submit inputs (N38); Book a table hover image swap that keeps the last photo (N35). Desktop behaviour must stay unchanged where stated. Done-when criteria: docs/builds/476/issue.md (read the Done-when section).\nScope: base 00fd9c7eb0e3f1b1e2fecafdba47a8d3baa335d1, current checkout (base: mode, local tree is the reviewed head). Untracked docs/builds/476/* files are out of scope; do NOT read docs/plans/**, docs/builds/476/research.md, implement.md, ASSUMPTIONS.md (off-limits to reviewers).\n",
+ "intent_confidence": "explicit",
+ "reviewers": [
+  "correctness",
+  "project-standards",
+  "testing",
+  "maintainability",
+  "adversarial",
+  "learnings-researcher"
+ ],
+ "findings": [
+  {
+   "#": 3,
+   "autofix_class": "manual",
+   "confidence": 75,
+   "evidence": [
+    "src/utils/hoverImageSwap.ts:65 -- clone.src = rowImage.currentSrc || rowImage.src",
+    "src/utils/hoverImageSwap.ts:67 -- clone.loading = 'eager'"
+   ],
+   "file": "src/utils/hoverImageSwap.ts",
+   "first_evidence": "src/utils/hoverImageSwap.ts:65 -- clone.src = rowImage.currentSrc || rowImage.src",
+   "independent_reviewers": [
+    "adversarial"
+   ],
+   "line": 65,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "adversarial"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Copy srcset and sizes onto the clone and use loading='lazy' (or build the clones on first open of #book-table or first row pointerenter); do not eager-load at page init.",
+   "title": "Book a table photo clones load eagerly at full size on every page",
+   "why_it_matters": "prepareVenueSwap runs on every page where #book-table exists (likely the global nav/footer) and appends one loading=eager clone per venue row. Row photos are lazy inside a hidden dialog, so currentSrc is empty and the clone takes rowImage.src, the original upload, with no srcset/sizes. Every page load (including phones) downloads all venue originals, and opening the pop-up fetches the responsive variants again.",
+   "validation_status": "confirmed",
+   "validation_reason": "hoverImageSwap.ts:65-67 sets clone.src from rowImage.currentSrc||rowImage.src with loading='eager' and no srcset/sizes, and hoverImageSwap() calls prepareVenueSwap at init whenever #book-table exists; page incidence and currentSrc emptiness for lazy hidden images were not measured."
+  },
+  {
+   "#": 4,
+   "autofix_class": "manual",
+   "confidence": 75,
+   "evidence": [
+    "src/utils/modals.ts:243 -- function swapInPlace(outgoing: HTMLElement, incoming: HTMLElement) {",
+    "grep for swapInPlace|IN_PLACE|is-in-place under tests/ returns no matches"
+   ],
+   "file": "src/utils/modals.ts",
+   "first_evidence": "src/utils/modals.ts:243 -- function swapInPlace(outgoing: HTMLElement, incoming: HTMLElement) {",
+   "independent_reviewers": [
+    "testing"
+   ],
+   "line": 243,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "testing"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Extract isInPlaceSwap/inPlaceSettleMs into pure helpers and unit test them. Add a Playwright spec for the open, swap, ESC and back-swap sequence.",
+   "title": "In-place art/artist pop-up swap has no test",
+   "why_it_matters": "The N29 swap adds new branches in openModal/closeTo (isInPlaceSwap, swapInPlace, inPlaceSettleMs, the lastModal swap on close) that decide focus, ESC and scroll lock. No test in the diff exercises any of them, so a regression such as focus landing on a hidden element, or a stale is-in-place class, would pass the suite. Add a DOM-level test (or a visual spec step) that opens an art piece, steps to an artist, then checks one dialog is open, focus is inside it, and ESC closes it.",
+   "validation_status": "confirmed",
+   "validation_reason": "grep for swapInPlace/is-in-place/inPlaceSettle across tests, src and docs/builds/476/visual matches only src/utils/modals.ts, so the new in-place swap branches have no test; incidence of a regression not measured."
+  },
+  {
+   "#": 5,
+   "autofix_class": "manual",
+   "confidence": 75,
+   "evidence": [
+    "src/utils/modals.ts:354 -- const partCount = modal.querySelectorAll(IN_PLACE_PARTS_SELECTOR).length",
+    "swapInPlace: if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return  (before gsap.fromTo)",
+    "src/utils/modals.ts:362 -- const waitMs = Math.max(50, (duration + delay) * 1000 + 50, inPlaceSettleMs(modal))"
+   ],
+   "file": "src/utils/modals.ts",
+   "first_evidence": "src/utils/modals.ts:354 -- const partCount = modal.querySelectorAll(IN_PLACE_PARTS_SELECTOR).length",
+   "independent_reviewers": [
+    "correctness"
+   ],
+   "line": 354,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "correctness"
+   ],
+   "severity": "P3",
+   "suggested_fix": "In inPlaceSettleMs return 0 when window.matchMedia('(prefers-reduced-motion: reduce)').matches.",
+   "title": "Reduced-motion users wait ~0.9s for focus after in-place swap",
+   "why_it_matters": "With prefers-reduced-motion, swapInPlace returns before any content is hidden or tweened, yet focusAfterTransition and focusTriggerAfterTransition still wait (0.7s + 0.1s per part) because is-in-place is on the dialog at call time. Keyboard and screen-reader users who asked for reduced motion get focus 0.9s late after stepping art piece <-> artist, while keys pressed meanwhile act on a hidden outgoing dialog. Skipping the settle wait when reduced motion is on fixes it. (also found by adversarial reviewer at line 362)",
+   "validation_status": "confirmed",
+   "validation_reason": "modals.ts:257 returns early under prefers-reduced-motion before any tween, but inPlaceSettleMs (352-355) ignores reduced motion and feeds Math.max at line 362 and focusTriggerAfterTransition (~435), so focus is delayed ~0.9s; delay not measured at runtime."
+  }
+ ],
+ "actionable_findings": [
+  {
+   "#": 3,
+   "autofix_class": "manual",
+   "confidence": 75,
+   "evidence": [
+    "src/utils/hoverImageSwap.ts:65 -- clone.src = rowImage.currentSrc || rowImage.src",
+    "src/utils/hoverImageSwap.ts:67 -- clone.loading = 'eager'"
+   ],
+   "file": "src/utils/hoverImageSwap.ts",
+   "first_evidence": "src/utils/hoverImageSwap.ts:65 -- clone.src = rowImage.currentSrc || rowImage.src",
+   "independent_reviewers": [
+    "adversarial"
+   ],
+   "line": 65,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "adversarial"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Copy srcset and sizes onto the clone and use loading='lazy' (or build the clones on first open of #book-table or first row pointerenter); do not eager-load at page init.",
+   "title": "Book a table photo clones load eagerly at full size on every page",
+   "why_it_matters": "prepareVenueSwap runs on every page where #book-table exists (likely the global nav/footer) and appends one loading=eager clone per venue row. Row photos are lazy inside a hidden dialog, so currentSrc is empty and the clone takes rowImage.src, the original upload, with no srcset/sizes. Every page load (including phones) downloads all venue originals, and opening the pop-up fetches the responsive variants again.",
+   "validation_status": "confirmed",
+   "validation_reason": "hoverImageSwap.ts:65-67 sets clone.src from rowImage.currentSrc||rowImage.src with loading='eager' and no srcset/sizes, and hoverImageSwap() calls prepareVenueSwap at init whenever #book-table exists; page incidence and currentSrc emptiness for lazy hidden images were not measured."
+  },
+  {
+   "#": 4,
+   "autofix_class": "manual",
+   "confidence": 75,
+   "evidence": [
+    "src/utils/modals.ts:243 -- function swapInPlace(outgoing: HTMLElement, incoming: HTMLElement) {",
+    "grep for swapInPlace|IN_PLACE|is-in-place under tests/ returns no matches"
+   ],
+   "file": "src/utils/modals.ts",
+   "first_evidence": "src/utils/modals.ts:243 -- function swapInPlace(outgoing: HTMLElement, incoming: HTMLElement) {",
+   "independent_reviewers": [
+    "testing"
+   ],
+   "line": 243,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "testing"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Extract isInPlaceSwap/inPlaceSettleMs into pure helpers and unit test them. Add a Playwright spec for the open, swap, ESC and back-swap sequence.",
+   "title": "In-place art/artist pop-up swap has no test",
+   "why_it_matters": "The N29 swap adds new branches in openModal/closeTo (isInPlaceSwap, swapInPlace, inPlaceSettleMs, the lastModal swap on close) that decide focus, ESC and scroll lock. No test in the diff exercises any of them, so a regression such as focus landing on a hidden element, or a stale is-in-place class, would pass the suite. Add a DOM-level test (or a visual spec step) that opens an art piece, steps to an artist, then checks one dialog is open, focus is inside it, and ESC closes it.",
+   "validation_status": "confirmed",
+   "validation_reason": "grep for swapInPlace/is-in-place/inPlaceSettle across tests, src and docs/builds/476/visual matches only src/utils/modals.ts, so the new in-place swap branches have no test; incidence of a regression not measured."
+  },
+  {
+   "#": 5,
+   "autofix_class": "manual",
+   "confidence": 75,
+   "evidence": [
+    "src/utils/modals.ts:354 -- const partCount = modal.querySelectorAll(IN_PLACE_PARTS_SELECTOR).length",
+    "swapInPlace: if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return  (before gsap.fromTo)",
+    "src/utils/modals.ts:362 -- const waitMs = Math.max(50, (duration + delay) * 1000 + 50, inPlaceSettleMs(modal))"
+   ],
+   "file": "src/utils/modals.ts",
+   "first_evidence": "src/utils/modals.ts:354 -- const partCount = modal.querySelectorAll(IN_PLACE_PARTS_SELECTOR).length",
+   "independent_reviewers": [
+    "correctness"
+   ],
+   "line": 354,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "correctness"
+   ],
+   "severity": "P3",
+   "suggested_fix": "In inPlaceSettleMs return 0 when window.matchMedia('(prefers-reduced-motion: reduce)').matches.",
+   "title": "Reduced-motion users wait ~0.9s for focus after in-place swap",
+   "why_it_matters": "With prefers-reduced-motion, swapInPlace returns before any content is hidden or tweened, yet focusAfterTransition and focusTriggerAfterTransition still wait (0.7s + 0.1s per part) because is-in-place is on the dialog at call time. Keyboard and screen-reader users who asked for reduced motion get focus 0.9s late after stepping art piece <-> artist, while keys pressed meanwhile act on a hidden outgoing dialog. Skipping the settle wait when reduced motion is on fixes it. (also found by adversarial reviewer at line 362)",
+   "validation_status": "confirmed",
+   "validation_reason": "modals.ts:257 returns early under prefers-reduced-motion before any tween, but inPlaceSettleMs (352-355) ignores reduced motion and feeds Math.max at line 362 and focusTriggerAfterTransition (~435), so focus is delayed ~0.9s; delay not measured at runtime."
+  }
+ ],
+ "triage_groups": [
+  {
+   "title": "In-place art/artist pop-up swap",
+   "findings": [
+    4,
+    5
+   ],
+   "context": "Both sit in the N29 swap code in modals.ts.",
+   "preferred_resolution": "Fix #5 first (inPlaceSettleMs returns 0 under reduced motion); then add the test for #4, which can cover that branch too.",
+   "kind": "apply-queue"
+  }
+ ],
+ "pre_existing_findings": [],
+ "requirements_completeness": null,
+ "learnings": [
+  {
+   "type": "known_pattern",
+   "title": "Smooth-scroll jitter from :has() invalidation",
+   "citation": "docs/solutions/integration-issues/smooth-scroll-jitter-has-invalidation-2026-11-30.md",
+   "note": "Nav pre-hide rule in reveal-prehide.css uses :has() before a descendant combinator; live only before reveal-ready."
+  },
+  {
+   "type": "known_pattern",
+   "title": "Two delivery paths for site-head CSS",
+   "citation": "docs/solutions/workflow-issues/site-head-css-two-delivery-paths.md",
+   "note": "Confirm delivery path for button-system.css, modal-bar-align.css, underline-hover.css before release."
+  }
+ ],
+ "agent_native_gaps": [],
+ "deployment_notes": [],
+ "residual_risks": [
+  "Two autoplay mechanisms (autoAdvance.ts timer vs Swiper autoplay in modalImageSlider.ts) share only the interval constant; pause semantics may drift.",
+  "Several tests are regex or constant checks on source text and do not run the code.",
+  "reveal-prehide.css adds html.w-mod-js:not(.reveal-ready):has(.hero-fullbleed-centered_figure) [data-nav=\"header\"], a :has() before a descendant combinator, the shape the N37 learning bans; only live before reveal-ready.",
+  "Submit-input ring colour baked only on resize.",
+  "HERO_TEXT_DELAY applies to every hero text reveal, including pages without a hero photo and reduced motion.",
+  "autoAdvance: mouse press released outside the carousel leaves touching=true.",
+  "mobile-variant-overrides: a stage with both .is-strip and .is-bleed now gets margin-top:0.",
+  "Site loads lenis@1.3.4 from CDN; nothing reads lenis-scrolling/lenis-smooth.",
+  "N24 dvh: canvas scroller height changes as the toolbar shows/hides mid-scroll; content below shifts.",
+  "Nav pre-hide :has() before combinator; permanent if bundle throws before reveal-ready (3s failsafe).",
+  "HERO_TEXT_DELAY applies to hero components without a photo.",
+  "Book a table keeps the last hovered photo across close and reopen.",
+  "hoverImageSwap.ts:36 Book a table ids and classes hard-coded in a data-attribute driven module; a Designer rename silently disables the swap (demoted, single maintainability reviewer, no violated contract).",
+  "modals.ts:92 in-place swap keyed on the .is-art-piece class rather than an opt-in data attribute (demoted, P3 single reviewer).",
+  "lenisRootClass.ts:38 Lenis updateClassName monkey-patch relies on Lenis internals; CDN loads lenis@1.3.4 while checked against 1.3.27 (anchor 50, suppressed).",
+  "reveal-prehide.css nav pre-hide rule uses :has() before a descendant combinator, the shape the N37 learning bans; live only until reveal-ready (learnings-researcher, project-standards, adversarial)."
+ ],
+ "testing_gaps": [
+  "bindAutoAdvance (pointerdown pause, IntersectionObserver visibility, reduced-motion bail-out, cleanup) has no test, only createAutoAdvance does.",
+  "modalImageSlider autoplay start/stop tied to the dialog is-open class is untested.",
+  "mediaTabs mobile matchMedia auto-advance wiring is untested.",
+  "No test covers rapid A->B->A in-place swaps or ESC mid-fade.",
+  "hoverImageSwap.ts:50 prepareVenueSwap (clone count, triggers, idempotence) has no test; only restoresDefaultOnLeave is covered (demoted from P2 testing finding)."
+ ],
+ "coverage": {
+  "depth": "full",
+  "notes": [
+   "Cross-model peer not run: this autonomous build pipeline requires every helper on Sonnet and permits no off-machine code egress; the adversarial lens ran in-process (Sonnet).",
+   "No REVIEW.md at base; no review policy applied.",
+   "project-standards returned no findings (one residual risk); no artifact file, compact return in raw-returns.json.",
+   "Untracked docs/builds/476 builder artefacts excluded.",
+   "Plan: none discovered; settlement suppression not evaluated.",
+   "Suppressed by confidence: 1 finding at anchor 50 (Lenis updateClassName monkey-patch), kept as residual risk text.",
+   "Semantic merges: correctness #354 and adversarial #362 reduced-motion focus delay merged into one finding (#5); more cautious class (manual) kept.",
+   "Mode-aware demotions: 3 (venue markup hard-coding P2 and art-piece class P3 to residual risks; prepareVenueSwap untested P2 to testing gaps).",
+   "first_evidence_backfilled: 0; quote-the-line demotions: 0.",
+   "Learnings: honoured 6 prior solutions; possible contradiction of N37 learning by nav pre-hide :has() rule recorded as residual risk. Confirm delivery path for button-system.css, modal-bar-align.css, underline-hover.css (site-head-css-two-delivery-paths).",
+   "Validator: one batch, 3 selected, 3 confirmed (incidence unmeasured for all three), 0 rejected, 0 unresolved, 0 malformed, 0 failed, 0 shortcut-skipped; no protected-subject reclassification."
+  ],
+  "suppressed_by_confidence": {
+   "50": 1
+  },
+  "demoted": 3,
+  "first_evidence_backfilled": 0,
+  "validator": {
+   "confirmed": 3,
+   "rejected": 0,
+   "unresolved": 0,
+   "malformed": 0,
+   "failed": 0,
+   "shortcut_skipped": 0
+  }
+ },
+ "peer": {
+  "outcome": "not-run",
+  "coverage": "Cross-model peer not run: this autonomous build pipeline requires every helper on Sonnet and permits no off-machine code egress; the adversarial lens ran in-process (Sonnet)."
+ },
+ "artifact_path": "/tmp/compound-engineering-1000/ce-code-review/20261130-141127-63e8f1ff",
+ "run_id": "20261130-141127-63e8f1ff"
+}
