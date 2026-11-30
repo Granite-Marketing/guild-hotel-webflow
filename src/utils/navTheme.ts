@@ -28,10 +28,12 @@
  *     edge when it starts in the gutter so the menu icon is never split (N42) (Stephen, 26 Nov: all photos white;
  *     replaces the P-E3 tone sampling);
  *   - except that over a light strip of a photo (median luminance above 0.3
- *     behind the bar's text, read from a small tone grid of the picture and
- *     darkened by any see-through overlay on it) the whole bar keeps the dark
- *     nav as one colour (Stephen, 30 Nov: "dark where light"; overrides his
- *     26 Nov "all photos white");
+ *     behind each nav item, read from a small tone grid of the picture and
+ *     darkened by any see-through overlay on it) each nav item keeps the dark
+ *     nav, judged by the strip right behind it; every item is one colour and
+ *     goes wholly with whichever side of a photo edge covers most of it
+ *     (Stephen, 30 Nov: "dark where light"; overrides his 26 Nov "all photos
+ *     white");
  *   - `[data-header-theme="dark"]` forces the dark nav over an element and
  *     `[data-header-theme="white"]` forces the cream nav (NGA contract).
  * Darker areas are subtracted from lighter ones.
@@ -198,15 +200,16 @@ export const navTheme = () => {
   classifyAreas()
 
   let navHeight = bar.offsetHeight
-  // The rows the bar's text and icons occupy; the photo strip behind them decides the colour (all widths, any group visible).
-  let textBand: Interval = { start: 0, end: 0 }
+  // The bar's visible items (menu, day/night, logo, Book now; on phones the icons). Each takes one colour, judged by
+  // the photo strip right behind it, so no item is ever split or mixed (Stephen, 30 Nov). Wrappers with no box are entered.
+  let targets: DOMRect[] = []
   const measureTargets = () => {
-    const rects = Array.from(bar.querySelectorAll<HTMLElement>('*'), (element) => element.getBoundingClientRect()).filter(
-      (rect) => rect.width > 0 && rect.height > 0,
-    )
-    textBand = rects.length
-      ? { start: Math.min(...rects.map((rect) => rect.top)), end: Math.max(...rects.map((rect) => rect.bottom)) }
-      : { start: 0, end: navHeight }
+    const collect = (element: Element): DOMRect[] =>
+      Array.from(element.children).flatMap((child) => {
+        const rect = child.getBoundingClientRect()
+        return rect.width > 0 && rect.height > 0 ? [rect] : collect(child)
+      })
+    targets = collect(bar)
   }
   measureTargets()
   let lastGradient = ''
@@ -267,12 +270,30 @@ export const navTheme = () => {
       const interval = bandInterval(top, bottom)
       if (!interval) return
       // Whole pixels, so neighbouring columns never leave a seam.
-      const left = Math.max(0, Math.round(photoLeft))
-      const right = Math.min(barWidth, Math.round(photoRight))
-      // The whole bar over a light strip of the photo keeps the dark nav, as one colour (Stephen, 30 Nov: "dark where light").
-      const covered = interval.start <= textBand.start + 1 && interval.end >= textBand.end - 1
-      const rows = { start: Math.max(interval.start, textBand.start - STRIP_PADDING), end: Math.min(interval.end, textBand.end + STRIP_PADDING) }
-      const lightCuts = isLightBehindNav(element, { start: left, end: right }, rows, covered, () => wake()) ? [{ start: left, end: right }] : []
+      let left = Math.max(0, Math.round(photoLeft))
+      let right = Math.min(barWidth, Math.round(photoRight))
+      // At a photo's side edge an item goes wholly with whichever side covers most of it, so it is never split.
+      targets.forEach((target) => {
+        const itemLeft = Math.round(target.left)
+        const itemRight = Math.round(target.right)
+        const overlap = Math.min(right, itemRight) - Math.max(left, itemLeft)
+        if (overlap <= 0 || (itemLeft >= left && itemRight <= right)) return
+        if (overlap * 2 >= itemRight - itemLeft) {
+          left = Math.min(left, itemLeft)
+          right = Math.max(right, itemRight)
+        } else if (itemLeft < left) left = itemRight
+        else right = itemLeft
+      })
+      if (right <= left) return
+      // Each item over a light strip of the photo keeps the dark nav (Stephen, 30 Nov: "dark where light").
+      const lightCuts = targets.flatMap((target, index) => {
+        const start = Math.max(left, Math.round(target.left))
+        const end = Math.min(right, Math.round(target.right))
+        if (end <= start) return []
+        const covered = interval.start <= target.top + 1 && interval.end >= target.bottom - 1
+        const rows = { start: Math.max(interval.start, target.top - STRIP_PADDING), end: Math.min(interval.end, target.bottom + STRIP_PADDING) }
+        return isLightBehindNav(element, index, { start, end }, rows, covered, () => wake()) ? [{ start, end }] : []
+      })
       if (wide && !lightCuts.length) {
         dark.push(interval)
         return
@@ -392,7 +413,7 @@ interface ToneGrid {
 }
 
 const toneGrids = new Map<string, ToneGrid | null>()
-const lightStrips = new WeakMap<HTMLElement, boolean>()
+const lightStrips = new WeakMap<HTMLElement, boolean[]>()
 /** A see-through colour layer over a photo (a hero's dark overlay), as its luminance and opacity. */
 const tints = new WeakMap<HTMLElement, { tone: number; alpha: number } | null>()
 
@@ -438,12 +459,14 @@ const photoTones = (element: HTMLElement, onRead: () => void): { grid: ToneGrid;
  * group's full height). Reads the tone grid through the image's object-fit,
  * so it follows the strip under the bar as the page scrolls.
  */
-const isLightBehindNav = (element: HTMLElement, columns: Interval, rows: Interval, covered: boolean, onRead: () => void) => {
+const isLightBehindNav = (element: HTMLElement, key: number, columns: Interval, rows: Interval, covered: boolean, onRead: () => void) => {
   const tones = photoTones(element, onRead)
   if (!tones) return false
   const { grid, image } = tones
-  const last = lightStrips.get(element) ?? false
-  // The bar changes colour only while the photo covers its text fully; at a photo edge it keeps the last one, so passing edges never flash.
+  const states = lightStrips.get(element) ?? []
+  lightStrips.set(element, states)
+  const last = states[key] ?? false
+  // An item changes colour only while the photo covers it fully; at a photo edge it keeps the last one, so passing edges never flash.
   if (!covered) return last
 
   const rect = image.getBoundingClientRect()
@@ -480,7 +503,7 @@ const isLightBehindNav = (element: HTMLElement, columns: Interval, rows: Interva
   const tint = tints.get(element)
   if (tint) median = median * (1 - tint.alpha) + tint.tone * tint.alpha
   const light = median > (last ? LIGHT_STRIP_LEAVE : LIGHT_STRIP_ENTER)
-  lightStrips.set(element, light)
+  states[key] = light
   return light
 }
 
