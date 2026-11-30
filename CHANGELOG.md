@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.38
+
+### Patch Changes
+
+- On phones the drawn edge of the room detail icon lines up with the title.
+
 ## 1.3.37
 
 ### Patch Changes
