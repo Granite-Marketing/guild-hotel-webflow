@@ -184,3 +184,10 @@ Stephen (30 Nov): "Let's actually add these tasks too", for the cards Arts/Galle
 - **Stephen:** "bottom nav here is out of order - dining should be last but right now it's first? Servies is second last but in menu it's last."
 - **Reading:** the /neighborhood sections run arts, beyond downtown, services, dining; the sticky bottom sub-nav reads dining, arts, beyond downtown, services. Reorder the sub-nav links to arts, beyond downtown, services, dining (Designer).
 - **Image:** `images/2026-11-28/n41-stephen-neighborhood-subnav-order.webp`.
+
+## Nav over large photos (all widths)
+
+### N42. "Book now" and the logo vanish over the History timeline photos
+- **Stephen:** "menu bug on neighbourhood section as well" (two desktop screenshots of /history, the 2019 timeline photo: "book now" disappears and the logo is cut where the photo meets the bar).
+- **Cause:** any photo wider than 60% of the screen turned the whole bar cream, so the part of the bar over the cream background beside a two-thirds photo went cream on cream. Now only a photo that reaches both page gutters covers the whole bar; others keep the nav cream across their own width.
+- **Images:** `images/2026-11-28/n42-stephen-history-book-now-missing.webp`, `n42-stephen-history-logo-cut.webp`.

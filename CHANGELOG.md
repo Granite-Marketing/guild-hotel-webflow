@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.34
+
+### Patch Changes
+
+- N42: only photos reaching both gutters turn the whole nav cream; book now stays dark beside the History timeline photos.
+
 ## 1.3.33
 
 ### Patch Changes

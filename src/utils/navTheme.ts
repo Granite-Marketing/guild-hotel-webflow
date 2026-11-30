@@ -20,11 +20,12 @@
  *     transparent section takes the colour of its nearest opaque ancestor
  *     (in the end the body);
  *   - a figure, video or loose image (not inside a figure, at least 120px,
- *     not an SVG) at least 60% of the viewport wide counts as dark
- *     (a photo keeps the cream nav), using its visible clip-path area.
+ *     not an SVG) that reaches both page gutters counts as dark across the
+ *     whole bar (a photo keeps the cream nav), using its visible clip-path area.
  *     Map artwork (any class containing "map") is not a photo;
- *   - a narrower photo (half of a split section, a card) also keeps the
- *     cream nav, across its own width only (Stephen, 26 Nov: all photos white;
+ *   - any other photo (a split half, a card, a 2/3-width timeline photo)
+ *     keeps the cream nav across its own width only, stretched to the bar
+ *     edge when it starts in the gutter so the menu icon is never split (N42) (Stephen, 26 Nov: all photos white;
  *     replaces the P-E3 tone sampling);
  *   - `[data-header-theme="dark"]` forces the dark nav over an element and
  *     `[data-header-theme="white"]` forces the cream nav (NGA contract).
@@ -43,7 +44,8 @@ const DARK_COLOR = 'var(--_primitives---colors--neutral-darkest, #262118)'
 const LIGHT_COLOR = 'var(--_primitives---colors--neutral-lightest, #f4efdf)'
 const OPEN_CLASS = 'is-nav-open'
 const LIGHT_LUMINANCE = 0.5
-const PHOTO_MIN_WIDTH = 0.6
+/** A photo edge this close to the viewport edge (the page gutter) counts as touching it. */
+const GUTTER_SNAP = 48
 // Loose images (the scattered timeline photos) count too; icons are filtered by size and SVG.
 const PHOTO_SELECTOR = 'figure, video, img:not(figure img)'
 const LOOSE_IMAGE_MIN_SIZE = 120
@@ -206,7 +208,6 @@ export const navTheme = () => {
     })
     const barWidth = overlay.clientWidth
     const darkBlocks: DarkBlock[] = []
-    const minPhotoWidth = window.innerWidth * PHOTO_MIN_WIDTH
     photos.forEach(({ element, clipHost, overflowHosts }) => {
       if (!mayBeUnderBar(element)) return
       const rect = element.getBoundingClientRect()
@@ -222,7 +223,10 @@ export const navTheme = () => {
         photoRight = Math.min(photoRight, hostRect.right)
       }
       if (photoRight <= photoLeft) return
-      const wide = photoRight - photoLeft >= minPhotoWidth
+      // N42: only a photo reaching both gutters covers the whole bar; a 2/3-width photo left "book now" cream on cream.
+      if (photoLeft <= GUTTER_SNAP) photoLeft = 0
+      if (photoRight >= barWidth - GUTTER_SNAP) photoRight = barWidth
+      const wide = photoLeft === 0 && photoRight === barWidth
       if (clipHost) {
         const clipped = visibleVerticalRange(clipHost, clipHost.getBoundingClientRect())
         if (!clipped) return

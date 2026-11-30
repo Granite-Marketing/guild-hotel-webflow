@@ -66,6 +66,24 @@
       "page": "/neighborhood",
       "width": 1000,
       "note": "Stephen, 30 Nov: the bottom sub-nav reads dining, arts, beyond downtown, services. It must read arts, beyond downtown, services, dining, the order of the sections on the page. Judge only the sub-nav pill."
+    },
+    {
+      "id": "N42",
+      "image": "n42-stephen-history-book-now-missing.webp",
+      "role": "bug",
+      "page": "/history",
+      "width": 1000,
+      "check": "measure",
+      "note": "Stephen, 30 Nov: \"book now\" missing beside the 2019 photo. The nav must stay readable: cream over the photo, dark over the cream background. Judge only the nav bar."
+    },
+    {
+      "id": "N42",
+      "image": "n42-stephen-history-logo-cut.webp",
+      "role": "bug",
+      "page": "/history",
+      "width": 1000,
+      "check": "measure",
+      "note": "Stephen, 30 Nov: logo and \"book now\" cut where the 2019 photo meets the bar. The nav must stay readable: cream over the photo, dark over the cream background. Judge only the nav bar."
     }
   ]
 }
