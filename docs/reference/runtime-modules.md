@@ -1121,6 +1121,10 @@ back up fans them out again.
   it through the Image Trio Text component, whose progress bar is
   `image-trio-text_progress` > `image-trio-text_progress-fill`.
 
+- The mobile slider advances every 3s (N3, Omar 28 Nov), wrapping to the
+  first slide, via `autoAdvance.ts`: paused while touched, a fresh 3s after
+  the finger lifts, idle off screen and under reduced motion.
+
 - Offsets are measured centre to centre from subpixel rects (with each
   item's own translate removed) and recomputed on every refresh
   (`invalidateOnRefresh`), so the stack stays aligned across resizes and
@@ -1274,6 +1278,10 @@ November 2026).
   is no cross-fade and no overlap. Media still crossfades, starting at the
   switch. A rapid second switch completes the running switch first.
 - Reduced motion: nothing is split; panels and media swap instantly.
+- Below 768px the rows step through on their own every 3s (N1, Omar 28 Nov),
+  using `autoAdvance.ts`: a touch on the section pauses it, a fresh 3s starts
+  after the finger lifts, and it only runs while the section is on screen.
+  Desktop is unchanged.
 - Guild home Meetings & Events: panels use `venue-card-fullbleed_panel`
   (grid row 1 across all columns, so they overlap). Order: slot D.
 
