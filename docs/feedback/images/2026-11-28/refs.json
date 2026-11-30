@@ -1,0 +1,6 @@
+{"refs": [
+  {"id": "N38", "image": "n38-omar-cta-hexagon-edges.webp", "role": "bug", "page": "/meetings", "width": 1440, "note": "Omar, 28 Nov: the angled corners of the outline hexagon button show extra inline steps and uneven edges. Judge only the button outline corners; ignore the divider line and the text."},
+  {"id": "N38", "image": "cta-outline.svg", "role": "target", "page": "/meetings", "width": 1440, "note": "Omar's outline button shape: 7px fixed chamfered corners, 2px stroke, the same corner angle at every button width."},
+  {"id": "N38", "image": "cta-fill.svg", "role": "target", "page": "/", "width": 1440, "note": "Omar's filled button shape: 7px fixed chamfered corners at every button width."},
+  {"id": "N38", "image": "sub-nav-base.svg", "role": "target", "page": "/dining", "width": 1440, "note": "Omar's sub-nav bar shape: the same 7px chamfered corners on a wide bar."}
+]}
