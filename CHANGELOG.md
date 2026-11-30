@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.40
+
+### Patch Changes
+
+- Nav turns dark wherever the photo strip right behind it is light (N44, Stephen 30 Nov).
+
 ## 1.3.39
 
 ### Patch Changes

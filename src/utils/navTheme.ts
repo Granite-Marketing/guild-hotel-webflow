@@ -27,9 +27,10 @@
  *     keeps the cream nav across its own width only, stretched to the bar
  *     edge when it starts in the gutter so the menu icon is never split (N42) (Stephen, 26 Nov: all photos white;
  *     replaces the P-E3 tone sampling);
- *   - except a near-white picture (average luminance above 0.6, such as the
- *     YMCA letterhead on /history), which is treated like the light page
- *     around it so the nav goes dark over it (Stephen, 30 Nov, N42);
+ *   - except that each nav group (menu and day/night, logo, Book now) over a
+ *     light strip of a photo (median luminance above 0.3, read from a small
+ *     tone grid of the picture) keeps the dark nav (Stephen, 30 Nov: "dark
+ *     where light"; overrides his 26 Nov "all photos white");
  *   - `[data-header-theme="dark"]` forces the dark nav over an element and
  *     `[data-header-theme="white"]` forces the cream nav (NGA contract).
  * Darker areas are subtracted from lighter ones.
@@ -53,8 +54,17 @@ const GUTTER_SNAP = 48
 const PHOTO_SELECTOR = 'figure, video, img:not(figure img)'
 const LOOSE_IMAGE_MIN_SIZE = 120
 const NOT_PHOTO_SELECTOR = '[class*="map"], [class*="map"] *'
-/** A picture brighter than this on average (a near-white letterhead, 0.69) keeps the dark nav; the brightest real photo is about 0.51 (N42, Stephen 30 Nov). */
-const PALE_PHOTO_LUMINANCE = 0.6
+/**
+ * A photo strip brighter than this behind a nav group turns that group dark (Stephen, 30 Nov: "dark where light").
+ * Cream text drops to about 2.6:1 contrast at 0.3; the lower leave limit stops the colour flickering at the edge.
+ */
+const LIGHT_STRIP_ENTER = 0.3
+const LIGHT_STRIP_LEAVE = 0.24
+const GRID_COLUMNS = 48
+const GRID_MAX_ROWS = 160
+const SAMPLE_STEP = 6
+/** The strip judged behind a nav group reaches this far above and below its text, so one detail never flips it. */
+const STRIP_PADDING = 24
 /** How long the mask keeps updating after the last scroll, input or animation start (ms); covers the 3s tab move. */
 const ACTIVE_TAIL_MS = 3500
 const WAKE_EVENTS = ['scroll', 'wheel', 'touchmove', 'keydown', 'pointerover', 'pointerdown', 'click'] as const
@@ -186,6 +196,12 @@ export const navTheme = () => {
   classifyAreas()
 
   let navHeight = bar.offsetHeight
+  // The bar's groups (menu and day/night, logo, Book now); each turns colour as one, judged by the photo strip behind it.
+  let targets: DOMRect[] = []
+  const measureTargets = () => {
+    targets = Array.from(bar.children, (element) => element.getBoundingClientRect()).filter((rect) => rect.width > 0)
+  }
+  measureTargets()
   let lastGradient = ''
   const bandInterval = (top: number, bottom: number): Interval | null => {
     const start = Math.max(0, Math.min(top, navHeight))
@@ -215,7 +231,6 @@ export const navTheme = () => {
     const darkBlocks: DarkBlock[] = []
     photos.forEach(({ element, clipHost, overflowHosts }) => {
       if (!mayBeUnderBar(element)) return
-      if (isPalePhoto(element, () => wake())) return // wake is declared below; called only after a load
       const rect = element.getBoundingClientRect()
       if (element instanceof HTMLImageElement && Math.min(rect.width, rect.height) < LOOSE_IMAGE_MIN_SIZE) return
       if (rect.top > navHeight || rect.bottom < 0) return
@@ -244,14 +259,24 @@ export const navTheme = () => {
       const wide = photoLeft === 0 && photoRight === barWidth
       const interval = bandInterval(top, bottom)
       if (!interval) return
-      if (wide) {
-        dark.push(interval)
-        return
-      }
       // Whole pixels, so neighbouring columns never leave a seam.
       const left = Math.max(0, Math.round(photoLeft))
       const right = Math.min(barWidth, Math.round(photoRight))
-      if (right > left && isShown(element)) darkBlocks.push({ left, right, interval })
+      // Each nav group over a light strip of the photo keeps the dark nav (Stephen, 30 Nov: "dark where light").
+      const lightCuts = targets.flatMap((target, index) => {
+        const start = Math.max(left, Math.round(target.left))
+        const end = Math.min(right, Math.round(target.right))
+        if (end <= start) return []
+        const covered = interval.start <= target.top + 1 && interval.end >= target.bottom - 1
+        const rows = { start: Math.max(interval.start, target.top - STRIP_PADDING), end: Math.min(interval.end, target.bottom + STRIP_PADDING) }
+        return isLightBehindNav(element, index, { start, end }, rows, covered, () => wake()) ? [{ start, end }] : []
+      })
+      if (wide && !lightCuts.length) {
+        dark.push(interval)
+        return
+      }
+      if (!wide && !isShown(element)) return
+      subtractIntervals([{ start: left, end: right }], lightCuts).forEach(({ start, end }) => darkBlocks.push({ left: start, right: end, interval }))
     })
 
     // One column per stretch between photo edges; a single full-width column when no narrow photo is under the bar.
@@ -327,6 +352,7 @@ export const navTheme = () => {
     () => {
       navHeight = bar.offsetHeight
       classifyAreas()
+      measureTargets()
       lastGradient = ''
       wake()
     },
@@ -357,40 +383,99 @@ const clearMask = (element: HTMLElement) => {
 const isShown = (element: HTMLElement) =>
   element.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true }) ?? true
 
-/** Average luminance per picture source; null while loading or unreadable (it then counts as a normal photo). */
-const photoLuminance = new Map<string, number | null>()
+/** A picture's luminance on a small grid, row by row; NaN where it is see-through. */
+interface ToneGrid {
+  columns: number
+  rows: number
+  tones: Float32Array
+}
 
-/** A near-white picture (a letterhead, a document) is treated like the light page around it, so the nav goes dark over it (N42). */
-const isPalePhoto = (element: HTMLElement, onRead: () => void) => {
+const toneGrids = new Map<string, ToneGrid | null>()
+const lightStrips = new WeakMap<HTMLElement, boolean[]>()
+
+/** The picture's tone grid once loaded; null while loading, unreadable, or a video (the nav then stays cream). */
+const photoTones = (element: HTMLElement, onRead: () => void): { grid: ToneGrid; image: HTMLImageElement } | null => {
   const image = element instanceof HTMLImageElement ? element : element.querySelector('img')
-  if (!image) return false
-  // The smallest srcset file is enough for an average.
+  if (!image) return null
+  // The smallest srcset file is enough to read tones.
   const source = image.srcset.split(/\s+[\d.]+[wx]/)[0].trim() || image.currentSrc || image.src
-  if (!source) return false
-  if (!photoLuminance.has(source)) {
-    photoLuminance.set(source, null)
+  if (!source) return null
+  if (!toneGrids.has(source)) {
+    toneGrids.set(source, null)
     const sample = new Image()
     sample.crossOrigin = 'anonymous' // pixels are only readable over CORS, which Webflow's CDN allows
     sample.onload = () => {
+      const columns = GRID_COLUMNS
+      const rows = Math.max(1, Math.min(GRID_MAX_ROWS, Math.round((columns * sample.naturalHeight) / sample.naturalWidth)))
       const canvas = document.createElement('canvas')
-      canvas.width = canvas.height = 32
+      canvas.width = columns
+      canvas.height = rows
       const context = canvas.getContext('2d', { willReadFrequently: true })
       if (!context) return
-      context.drawImage(sample, 0, 0, 32, 32)
-      const { data } = context.getImageData(0, 0, 32, 32)
-      let total = 0
-      let count = 0
-      for (let pixel = 0; pixel < data.length; pixel += 4) {
-        if (data[pixel + 3] < 128) continue
-        total += luminance({ red: data[pixel], green: data[pixel + 1], blue: data[pixel + 2], alpha: 1 })
-        count++
+      context.drawImage(sample, 0, 0, columns, rows)
+      const { data } = context.getImageData(0, 0, columns, rows)
+      const tones = new Float32Array(columns * rows)
+      for (let cell = 0; cell < tones.length; cell++) {
+        const pixel = cell * 4
+        tones[cell] =
+          data[pixel + 3] >= 128 ? luminance({ red: data[pixel], green: data[pixel + 1], blue: data[pixel + 2], alpha: 1 }) : NaN
       }
-      if (count) photoLuminance.set(source, total / count)
+      toneGrids.set(source, { columns, rows, tones })
       onRead()
     }
     sample.src = source
   }
-  return (photoLuminance.get(source) ?? 0) > PALE_PHOTO_LUMINANCE
+  const grid = toneGrids.get(source)
+  return grid ? { grid, image } : null
+}
+
+/**
+ * Whether the photo is light in the strip behind one nav group (columns and
+ * rows already narrowed to the photo; covered when the photo spans the
+ * group's full height). Reads the tone grid through the image's object-fit,
+ * so it follows the strip under the bar as the page scrolls.
+ */
+const isLightBehindNav = (element: HTMLElement, key: number, columns: Interval, rows: Interval, covered: boolean, onRead: () => void) => {
+  const tones = photoTones(element, onRead)
+  if (!tones) return false
+  const { grid, image } = tones
+  const states = lightStrips.get(element) ?? []
+  lightStrips.set(element, states)
+  // A group changes colour only while the photo covers it fully; at a photo edge it keeps the last one, so passing edges never flash.
+  if (!covered) return states[key] ?? false
+
+  const rect = image.getBoundingClientRect()
+  const style = getComputedStyle(image)
+  const naturalWidth = image.naturalWidth || grid.columns
+  const naturalHeight = image.naturalHeight || grid.rows
+  let scaleX = rect.width / naturalWidth
+  let scaleY = rect.height / naturalHeight
+  if (style.objectFit === 'cover') scaleX = scaleY = Math.max(scaleX, scaleY)
+  else if (style.objectFit === 'contain') scaleX = scaleY = Math.min(scaleX, scaleY)
+  else if (style.objectFit === 'none') scaleX = scaleY = 1
+  const drawnWidth = naturalWidth * scaleX
+  const drawnHeight = naturalHeight * scaleY
+  const [positionX, positionY = positionX] = style.objectPosition.split(/\s+(?![^(]*\))/)
+  const originX = rect.left + resolveLength(positionX, rect.width - drawnWidth)
+  const originY = rect.top + resolveLength(positionY, rect.height - drawnHeight)
+
+  const samples: number[] = []
+  for (let y = rows.start + SAMPLE_STEP / 2; y < rows.end; y += SAMPLE_STEP) {
+    const row = Math.floor(((y - originY) / drawnHeight) * grid.rows)
+    if (row < 0 || row >= grid.rows) continue
+    for (let x = columns.start + SAMPLE_STEP / 2; x < columns.end; x += SAMPLE_STEP) {
+      const column = Math.floor(((x - originX) / drawnWidth) * grid.columns)
+      if (column < 0 || column >= grid.columns) continue
+      const tone = grid.tones[row * grid.columns + column]
+      if (!Number.isNaN(tone)) samples.push(tone)
+    }
+  }
+  // The strip is outside the drawn picture: keep the last colour.
+  if (!samples.length) return states[key] ?? false
+  samples.sort((first, second) => first - second)
+  const median = samples[Math.floor(samples.length / 2)]
+  states[key] = median > (states[key] ? LIGHT_STRIP_LEAVE : LIGHT_STRIP_ENTER)
+  return states[key]
 }
 
 /** The first opaque background colour on the element or its ancestors. */
