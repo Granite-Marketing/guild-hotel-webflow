@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.44
+
+### Patch Changes
+
+- Nav items are judged by the photo right behind their own text and icons, and turn dark once cream would fall below 3:1 (N44).
+
 ## 1.3.43
 
 ### Patch Changes
