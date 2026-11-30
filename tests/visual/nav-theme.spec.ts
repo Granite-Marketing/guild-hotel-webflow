@@ -125,9 +125,9 @@ test('a photo cut off by an overflow-hidden container counts only where it shows
     )
     .toEqual([
       { left: 0, hidden: false },
-      // The logo (420 to 580) is half over the visible photo, so it goes wholly with the photo.
+      // The visible photo ends at 500, inside the logo (420 to 580); the colour splits there.
       { left: 400, hidden: true },
-      { left: 580, hidden: false },
+      { left: 500, hidden: false },
     ])
 })
 
@@ -207,10 +207,10 @@ test('a dark overlay inside the photo keeps the nav cream over a light picture (
   expect(await shown()).toBe(false)
 })
 
-test('an item straddling a photo edge takes one colour, never split (Stephen, 30 Nov)', async ({ page }) => {
-  // MUTATION: drop the majority rule at photo edges; the logo then shows half dark, half cream.
+test('an item straddling a photo edge splits its colour at the edge (Stephen, 30 Nov: "Split at the edge")', async ({ page }) => {
+  // MUTATION: give a straddling item wholly to the side covering most of it; the column edge then moves to 420.
   await page.setViewportSize({ width: 1000, height: 600 })
-  // A dark photo from 470 to 900: it covers 110 of the logo's 160px, so the whole logo goes cream.
+  // A dark photo from 470 to 900 runs through the logo (420 to 580): cream over the photo, dark beside it.
   await page.setContent(page_(`<figure style="left:470px;width:430px"><img src="${picture('#181008')}"></figure>`))
   await page.addScriptTag({ content: await bundle() })
   const columns = () =>
@@ -218,7 +218,7 @@ test('an item straddling a photo edge takes one colour, never split (Stephen, 30
       const style = getComputedStyle(document.querySelector<HTMLElement>('body > [inert]')!)
       return style.maskPosition.split(', ').map((position) => parseFloat(position))
     })
-  await expect.poll(columns).toEqual([0, 420, 900])
+  await expect.poll(columns).toEqual([0, 470, 900])
 })
 
 test('a frame with stacked pictures is judged by the one on show (/rooms quiz)', async ({ page }) => {

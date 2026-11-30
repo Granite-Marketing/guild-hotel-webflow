@@ -278,20 +278,9 @@ export const navTheme = () => {
       const interval = bandInterval(top, bottom)
       if (!interval) return
       // Whole pixels, so neighbouring columns never leave a seam.
-      let left = Math.max(0, Math.round(photoLeft))
-      let right = Math.min(barWidth, Math.round(photoRight))
-      // At a photo's side edge an item goes wholly with whichever side covers most of it, so it is never split.
-      targets.forEach((target) => {
-        const itemLeft = Math.round(target.left)
-        const itemRight = Math.round(target.right)
-        const overlap = Math.min(right, itemRight) - Math.max(left, itemLeft)
-        if (overlap <= 0 || (itemLeft >= left && itemRight <= right)) return
-        if (overlap * 2 >= itemRight - itemLeft) {
-          left = Math.min(left, itemLeft)
-          right = Math.max(right, itemRight)
-        } else if (itemLeft < left) left = itemRight
-        else right = itemLeft
-      })
+      // At a photo's side edge the colour splits exactly there, even through an item (Stephen, 30 Nov: "Split at the edge").
+      const left = Math.max(0, Math.round(photoLeft))
+      const right = Math.min(barWidth, Math.round(photoRight))
       if (right <= left) return
       // Each item over a light strip of the photo keeps the dark nav (Stephen, 30 Nov: "dark where light").
       const lightCuts = targets.flatMap((target, index) => {
