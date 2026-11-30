@@ -204,4 +204,11 @@ Stephen (30 Nov): "Let's actually add these tasks too", for the cards Arts/Galle
 ### N44. Dark nav wherever the photo behind it is light
 - **Found by:** the independent check, 30 Nov: over the lighter parts of ordinary photos (a pale courtyard wall, a beige ceiling) "BOOK NOW" stayed cream at 1.1 to 3:1 contrast on /history and /arts.
 - **Decision (Stephen, 30 Nov):** "Yes, dark where light". Each nav group (menu and day/night, logo, Book now) is judged by the photo strip right behind it and turns dark where that strip is light (median luminance above 0.3). This overrides his 26 Nov "all photos white" rule and replaces the near-white-photo rule from earlier the same day.
+- **Follow-up (Stephen, 30 Nov):** "The menu items colours are all mixed up within the same element" on /dining. Each group was judged on its own (on phones the icons were not measured at all) and the hero's 40% dark overlay was ignored. Now the whole bar takes one colour per photo, read through any see-through overlay on it (v1.3.41, v1.3.42).
+
+## Venue card descriptions (all widths)
+
+### N45. Descriptions wrap narrow on some venue cards
+- **Stephen:** "on dinings page why is this description narrow while the other isnt?", then "not just garden terrace - it's some of them" (phone screenshots of Garden Terrace and Solana Coffee).
+- **Cause:** the card's text box sized itself to its own lines, so lines measured while the card animated in locked narrow. The header and text now take the full width (text still capped at 41.25rem), on every page that uses the venue card.
 
