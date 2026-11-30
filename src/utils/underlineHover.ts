@@ -4,7 +4,8 @@
  * Every link drawn with an underline gets its text wrapped in an inline
  * span[data-underline] that carries the line (inside the roll label's text
  * for a [data-btn] link); the old underline's element gets
- * [data-underline-host]. CSS (docs/reference/site-head/underline-hover.css) swaps the text
+ * [data-underline-host], and a roll label holding the line gets
+ * [data-underline-label]. CSS (docs/reference/site-head/underline-hover.css) swaps the text
  * decoration for a 1px background line that, on hover, wipes out to the
  * right and then draws back in from the left. Runs after buttonHover so the
  * roll labels exist.
@@ -29,5 +30,8 @@ export const underlineHover = () => {
     line.dataset.underline = ''
     line.append(...Array.from(host.childNodes))
     host.append(line)
+    // N37: CSS keys the label off this marker, not :has([data-underline]); a :has() rule restyled the whole page on
+    // every DOM change mid-scroll (text splits, reveal starts), a visible scroll hitch.
+    if (label?.contains(line)) label.dataset.underlineLabel = ''
   })
 }

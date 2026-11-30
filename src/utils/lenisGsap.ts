@@ -19,9 +19,14 @@
  *
  * Do not combine Lenis with ScrollTrigger.normalizeScroll: they fight over
  * touch input.
+ *
+ * The `<html>` class keeps only `lenis` and `lenis-stopped`: Lenis' own
+ * `lenis-scrolling` and `lenis-smooth` toggles restyled the whole page at
+ * every scroll start and stop (N37, `$utils/lenisRootClass`).
  */
 
 import type { SmoothScrollEngine } from '$utils/smoothScroll'
+import { quietLenisRootClass } from '$utils/lenisRootClass'
 import { scrollTriggerRefresh } from '$utils/scrollTriggerRefresh'
 
 let instance: LenisInstance | null = null
@@ -64,6 +69,8 @@ export const lenisGsap = (
   scrollTrigger: ScrollTriggerStatic,
 ): void => {
   instance = new Lenis({ wrapper: window, content: document.body })
+  // N37: no whole-page restyle at every scroll start and stop (see lenisRootClass).
+  quietLenisRootClass(instance, document.documentElement)
 
   gsapInstance.registerPlugin(scrollTrigger)
 

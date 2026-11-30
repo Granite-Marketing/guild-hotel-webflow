@@ -1,11 +1,12 @@
 // Headless scroll frame-time check (docs/solutions/integration-issues/lenis-main-thread-jitter-2026-11-27.md).
-// Usage: node scripts/perf-scroll.mjs [--bundle dist/index.js] [--throttle 4] [--settle 4000] [--pages /,/meetings] [--base https://the-guild-hotel-c34e71.webflow.io]
+// Usage: node scripts/perf-scroll.mjs [--bundle dist/index.js] [--css dist/site.css] [--throttle 4] [--settle 4000] [--pages /,/meetings] [--base https://the-guild-hotel-c34e71.webflow.io]
 import { chromium } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 
 const args = process.argv.slice(2)
 const opt = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback)
 const bundle = opt('--bundle', null)
+const css = opt('--css', null)
 const throttle = Number(opt('--throttle', 1))
 const base = opt('--base', 'https://the-guild-hotel-c34e71.webflow.io')
 const pages = opt('--pages', '/rooms/guild-double,/,/meetings,/history,/legal-corporate/corporate').split(',')
@@ -69,6 +70,12 @@ for (const viewport of viewports) {
       const body = readFileSync(bundle)
       await page.route(/guild-hotel-webflow@[^/]+\/dist\/index\.js/, (route) =>
         route.fulfill({ body, contentType: 'application/javascript' }),
+      )
+    }
+    if (css) {
+      const stylesheet = readFileSync(css)
+      await page.route(/guild-hotel-webflow@[^/]+\/dist\/site\.css/, (route) =>
+        route.fulfill({ body: stylesheet, contentType: 'text/css' }),
       )
     }
     await page.goto(base + path, { waitUntil: 'load', timeout: 90000 })

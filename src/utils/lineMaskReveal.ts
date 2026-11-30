@@ -130,6 +130,8 @@ const splitNow = (element: Element) => {
  */
 const IDLE_MIN_MS = 10
 const SCROLL_QUIET_MS = 250
+// N37: a wheel, touch or key press comes a frame before the first scroll event; a split there hitched the scroll start.
+const SCROLL_INTENT_EVENTS = ['scroll', 'wheel', 'touchstart', 'touchmove', 'keydown'] as const
 const idleQueue: Element[] = []
 let idleStarted = false
 let lastScroll = 0
@@ -153,7 +155,8 @@ const queueIdleSplit = (element: Element) => {
   idleQueue.push(element)
   if (idleStarted) return
   idleStarted = true
-  window.addEventListener('scroll', () => (lastScroll = performance.now()), { passive: true })
+  const noteScroll = () => (lastScroll = performance.now())
+  SCROLL_INTENT_EVENTS.forEach((type) => window.addEventListener(type, noteScroll, { passive: true, capture: true }))
   const start = () => whenIdle(splitNextWhenIdle)
   if (document.readyState === 'complete') start()
   else window.addEventListener('load', start, { once: true })
