@@ -34,7 +34,10 @@ export const opticalAlign = () => {
     rows.forEach(({ title, row }) => {
       const firstText = firstTextElement(row)
       if (!firstText) return
-      const offset = sideBearing(context, title) - sideBearing(context, firstText)
+      // Phones put an icon (::before) ahead of the text; its edge is its ink.
+      const before = getComputedStyle(firstText, '::before')
+      const leadsWithIcon = before.content !== 'none' && before.display !== 'none' && parseFloat(before.width) > 0
+      const offset = sideBearing(context, title) - (leadsWithIcon ? 0 : sideBearing(context, firstText))
       row.style.marginLeft = `${Math.round(offset * 10) / 10}px`
     })
 

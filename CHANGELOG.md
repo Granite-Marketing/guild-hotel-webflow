@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.37
+
+### Patch Changes
+
+- On phones the room detail icon lines up with the title's first letter.
+
 ## 1.3.36
 
 ### Patch Changes

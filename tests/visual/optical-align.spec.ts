@@ -27,3 +27,25 @@ test('detail rows line up with the title ink for every first digit', async ({ pa
     })
   await expect.poll(async () => Math.max(...(await inkLefts()))).toBeLessThan(0.2)
 })
+
+test('a row led by an icon puts the icon edge on the title ink (phones)', async ({ page }) => {
+  const { outputFiles } = await esbuild.build({
+    stdin: { contents: "import { opticalAlign } from '$utils/opticalAlign'; opticalAlign()", resolveDir: '.' },
+    bundle: true,
+    write: false,
+    tsconfig: 'tsconfig.json',
+  })
+  await page.setContent(`<style>p::before{content:"";width:24px;height:24px;background:#000}</style><body style="margin:0 0 0 40px"><article>
+    <h3 class="rooms-collection-room-grid_heading" style="font:900 60px serif;margin:0">Guild</h3>
+    <div class="rooms-collection-room-grid_details"><p style="display:flex;font:900 18px serif;margin:0">2 guests</p></div></article></body>`)
+  await page.addScriptTag({ content: outputFiles[0].text })
+  const gap = () =>
+    page.evaluate(() => {
+      const context = document.createElement('canvas').getContext('2d')!
+      const title = document.querySelector('h3')!
+      context.font = getComputedStyle(title).font
+      const titleInk = title.getBoundingClientRect().left - context.measureText('G').actualBoundingBoxLeft
+      return Math.abs(document.querySelector('p')!.getBoundingClientRect().left - titleInk)
+    })
+  await expect.poll(gap).toBeLessThan(0.2)
+})
