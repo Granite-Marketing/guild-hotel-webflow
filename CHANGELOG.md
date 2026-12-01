@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.49
+
+### Patch Changes
+
+- Wellness detail pages: the hero button docks at the bottom of the screen like Reserve a Table on the dining pages.
+
 ## 1.3.48
 
 ### Patch Changes

@@ -88,6 +88,7 @@ import { underlineHover } from '$utils/underlineHover'
  */
 
 const DININGS_TEMPLATE_PAGE_ID = '6ad67d7416e13e66c2b76107'
+const WELLNESS_TEMPLATE_PAGE_ID = '6b088e0600f5e40ccd066971'
 
 // P-F5: before Webflow.push so screen readers never hear Day pressed on a night load; it only sets ARIA and classes, no CDN globals.
 dayNightPressed()
@@ -195,11 +196,14 @@ window.Webflow.push(() => {
   imageStackCollapse()
   // F36: sticky topic bar on /happenings, /blog, /press
   stickyTabs()
-  // F10: Reserve a Table on the Dinings template. The button sits in the
-  // shared Hero component, so it is scoped by the template's page id.
+  // F10: Reserve a Table on the Dinings template, and the hero button on the
+  // Wellness Experiences template (built like dining, 2026-12-01). The button
+  // sits in the shared Hero component, so it is scoped by the template page ids.
   // It leaves at "Other dining options" (DiningIndividual feedback, 2026-11-12).
   stickyCta(
-    `html[data-wf-page="${DININGS_TEMPLATE_PAGE_ID}"] .section_hero-fullbleed-centered .button`,
+    [DININGS_TEMPLATE_PAGE_ID, WELLNESS_TEMPLATE_PAGE_ID]
+      .map((pageId) => `html[data-wf-page="${pageId}"] .section_hero-fullbleed-centered .button`)
+      .join(', '),
     '.section_card-stagger-header-left, .section_card-carousel-header-left, .section_cta-booking-newsletter, .section_footer-links',
     { phoneShowAfter: 120 }, // Stephen 17 Nov: on phones it covered the copy or was cropped at the screen edge; show it docked after a short scroll
   )
