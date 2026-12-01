@@ -29,3 +29,10 @@ Independent headless check of the fixes made after the report above.
 - **/arts venue card: fixed.** The checker found "BOOK NOW" losing "OW" and the logo cut while the card grows from its inset frame; the nav now honours the frame's sides (v1.3.39), checked at 1440.
 - **Open, needs Stephen:** over the lighter parts of ordinary photos (not near-white overall), "BOOK NOW" stays cream and is hard to read: /history at about 4000, 9400, 16800 and 21200px down, /arts at about 3900, 7200 and 7500px, at 1440.
 
+
+## Update, 1 Dec (bundle v1.3.48)
+
+- **N43 room details alignment:** proven at 1024 and 390 on /rooms (independent check, v1.3.47).
+- **N45 venue card descriptions:** proven, all wrap at the same width at 390 on /dining.
+- **N42 and N44 nav colour:** reverted to the simple rule, cream over every photo and dark elsewhere. Stephen: "it looks much better now - I'm happy". Single photos that need the dark nav get `data-header-theme="dark"` in the Designer.
+- **Not done:** production publish; everything is on staging only.
