@@ -35,4 +35,3 @@ Independent headless check of the fixes made after the report above.
 - **N43 room details alignment:** proven at 1024 and 390 on /rooms (independent check, v1.3.47).
 - **N45 venue card descriptions:** proven, all wrap at the same width at 390 on /dining.
 - **N42 and N44 nav colour:** reverted to the simple rule, cream over every photo and dark elsewhere. Stephen: "it looks much better now - I'm happy". Single photos that need the dark nav get `data-header-theme="dark"` in the Designer.
-- **Not done:** production publish; everything is on staging only.
