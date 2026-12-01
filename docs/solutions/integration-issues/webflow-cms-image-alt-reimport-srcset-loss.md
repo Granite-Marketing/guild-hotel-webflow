@@ -30,6 +30,8 @@ tags:
 
 # Webflow Data API re-imports CMS images on every image-field write, dropping srcset variants
 
+> **Update 2026-12-01.** This incident is about images that had `srcset`. It was over-applied as "never write CMS alt through the API", which led to separate "Image Alt" PlainText fields. Those are gone: alt lives on the image (Stephen). On The Guild, every CMS image was API-imported and had no `srcset`, so writing `{ fileId, url, alt }` lost nothing; 17 of 49 writes even kept their `fileId`. Check for `srcset` in the live HTML before deciding; see [webflow-cms-image-emission.md](../conventions/webflow-cms-image-emission.md) rule 3.
+
 ## Problem
 
 Writing alt text to a Webflow CMS image field through the Data API v2 is not an in-place update. Every write to an Image or MultiImage field is "upload from `url`": Webflow fetches the file, stores a new copy under a new `fileId`, and points the field at the copy. Copies created this way never receive Webflow's responsive `srcset` variants. On a production project, a bulk alt-text pass over several hundred CMS images replaced every variant-bearing image with its full-size original, and the change was published before the verifier caught it.
@@ -47,7 +49,7 @@ Writing alt text to a Webflow CMS image field through the Data API v2 is not an 
 - **`{ fileId, alt }` without `url`:** rejected with the 400 above. There is no alt-only write shape for image fields.
 - **Re-importing from the asset library's S3 URL** (upload the original through the presigned asset flow, write its `hostedUrl` into the field): same double-id copy, no `srcset`. Variants are decided by the import path, not the file's source.
 - **Waiting for variants to appear:** CMS images imported through the API had no `srcset` five months later. Webflow does not backfill. Designer and Editor uploads (single-id filenames) do get variants, AVIF included.
-- **Moving alt into PlainText fields bound to the image element's alt:** avoids touching images, but needs one spare field per image slot, and the collection was at Webflow's field cap (see [webflow-cms-field-limit-migration.md](../workflow-issues/webflow-cms-field-limit-migration.md)).
+- **Moving alt into PlainText fields bound to the image element's alt:** no longer allowed (Stephen, 2026-12-01: alt lives on the image). It also needs one spare field per image slot, and the collection was at Webflow's field cap (see [webflow-cms-field-limit-migration.md](../workflow-issues/webflow-cms-field-limit-migration.md)).
 - **Resizing before re-import to offset the missing variants:** rejected on product grounds; the client reviewed on a large display and wanted untouched originals.
 
 ## Solution

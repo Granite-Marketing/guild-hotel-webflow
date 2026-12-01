@@ -142,16 +142,16 @@ pnpm alt:verify /projects/<slug> /team
 Every in-scope page should show full alt coverage. Any `SRCSET DROPPED`
 line means CMS images were re-imported; report it.
 
-## Safety: CMS image alt is a re-import
+## CMS image alt lives on the image
 
-- Every CMS Image or MultiImage write re-imports the file under a new fileId
-  and permanently loses srcset (one live page went from about 1.5MB to 34MB
-  of images). Sending `{ fileId, alt }` without `url` returns 400.
-- Alternatives that keep variants: set alt in the Webflow Editor UI, or bind
-  the image element's alt to a PlainText field if the collection has fields
-  to spare.
-- If re-import is accepted, send the original file untouched (no resizing).
-- Patch ONE item, publish it, diff the live HTML, then decide on the rest.
+- Write CMS alt as `{ fileId, url, alt }` on the image field. Never add or use
+  separate "Image Alt" PlainText fields (Stephen, 2026-12-01).
+- The write may save a new copy of the file. That only costs responsive
+  `srcset`, so first grep the live HTML for `srcset` on CMS images. None (all
+  API-imported, as on The Guild): write freely. Some: those images lose their
+  variants; decide first, or set their alt in the Editor.
+- Send the original file untouched (no resizing). Verify alt on read-back and
+  that every image URL still loads.
 
 ## Alt text rules
 
