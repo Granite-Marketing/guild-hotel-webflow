@@ -1,6 +1,6 @@
 {
  "base": "https://the-guild-hotel-c34e71.webflow.io",
- "generated": "2026-11-30T12:23:12.691Z",
+ "generated": "2026-12-01T22:01:20.865Z",
  "pages": [
   "/",
   "/accessibility",
@@ -39,7 +39,10 @@
   "/rooms/guild-loft-suite",
   "/rooms/society-king-ada",
   "/rooms/two-bedroom-loft-suite",
-  "/wellness"
+  "/wellness",
+  "/wellness-experiences/fitness-center",
+  "/wellness-experiences/in-room-wellness",
+  "/wellness-experiences/mindful-dining"
  ],
  "families": {
   "accordion": [
@@ -78,7 +81,10 @@
    "/rooms/guild-loft-suite",
    "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
-   "/wellness"
+   "/wellness",
+   "/wellness-experiences/fitness-center",
+   "/wellness-experiences/in-room-wellness",
+   "/wellness-experiences/mindful-dining"
   ],
   "article-card-staggered": [
    "/blog",
@@ -125,7 +131,10 @@
    "/rooms/guild-loft-suite",
    "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
-   "/wellness"
+   "/wellness",
+   "/wellness-experiences/fitness-center",
+   "/wellness-experiences/in-room-wellness",
+   "/wellness-experiences/mindful-dining"
   ],
   "card-carousel-header-left": [
    "/arts",
@@ -196,7 +205,10 @@
    "/rooms/guild-loft-suite",
    "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
-   "/wellness"
+   "/wellness",
+   "/wellness-experiences/fitness-center",
+   "/wellness-experiences/in-room-wellness",
+   "/wellness-experiences/mindful-dining"
   ],
   "cta-script-centered-dark": [
    "/contact"
@@ -237,7 +249,10 @@
    "/rooms/guild-loft-suite",
    "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
-   "/wellness"
+   "/wellness",
+   "/wellness-experiences/fitness-center",
+   "/wellness-experiences/in-room-wellness",
+   "/wellness-experiences/mindful-dining"
   ],
   "feature-grid-dark-eyebrow": [
    "/legal-corporate/corporate",
@@ -281,7 +296,10 @@
    "/rooms/guild-loft-suite",
    "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
-   "/wellness"
+   "/wellness",
+   "/wellness-experiences/fitness-center",
+   "/wellness-experiences/in-room-wellness",
+   "/wellness-experiences/mindful-dining"
   ],
   "form-contact-fields": [
    "/contact"
@@ -322,7 +340,10 @@
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
    "/rooms/society-king-ada",
-   "/rooms/two-bedroom-loft-suite"
+   "/rooms/two-bedroom-loft-suite",
+   "/wellness-experiences/fitness-center",
+   "/wellness-experiences/in-room-wellness",
+   "/wellness-experiences/mindful-dining"
   ],
   "guidelines-feature": [
    "/guidelines"
@@ -365,7 +386,10 @@
    "/rooms/guild-loft-suite",
    "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
-   "/wellness"
+   "/wellness",
+   "/wellness-experiences/fitness-center",
+   "/wellness-experiences/in-room-wellness",
+   "/wellness-experiences/mindful-dining"
   ],
   "history-landmark": [
    "/history"
@@ -387,7 +411,10 @@
    "/dining/dining-lobbybar",
    "/dining/dining-poollounge",
    "/dining/dining-zuma",
-   "/dining/solana-coffee"
+   "/dining/solana-coffee",
+   "/wellness-experiences/fitness-center",
+   "/wellness-experiences/in-room-wellness",
+   "/wellness-experiences/mindful-dining"
   ],
   "image-trio-text": [
    "/",
@@ -397,7 +424,10 @@
    "/dining/dining-zuma",
    "/dining/solana-coffee",
    "/legal-corporate/corporate",
-   "/legal-corporate/legal"
+   "/legal-corporate/legal",
+   "/wellness-experiences/fitness-center",
+   "/wellness-experiences/in-room-wellness",
+   "/wellness-experiences/mindful-dining"
   ],
   "map-feature": [
    "/",
@@ -444,7 +474,6 @@
    "/legal-corporate/legal",
    "/meetings",
    "/neighborhood",
-   "/packages",
    "/rooms",
    "/rooms/apprentice-king-ada",
    "/rooms/apprentice-queen-ada",
@@ -500,7 +529,10 @@
    "/rooms/guild-loft-suite",
    "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
-   "/wellness"
+   "/wellness",
+   "/wellness-experiences/fitness-center",
+   "/wellness-experiences/in-room-wellness",
+   "/wellness-experiences/mindful-dining"
   ],
   "quote-band-dark": [
    "/dining/dining-zuma"
@@ -612,7 +644,10 @@
    "/rooms/guild-loft-suite",
    "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
-   "/wellness"
+   "/wellness",
+   "/wellness-experiences/fitness-center",
+   "/wellness-experiences/in-room-wellness",
+   "/wellness-experiences/mindful-dining"
   ],
   "split-image-text-light": [
    "/",
@@ -637,7 +672,10 @@
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
    "/rooms/society-king-ada",
-   "/rooms/two-bedroom-loft-suite"
+   "/rooms/two-bedroom-loft-suite",
+   "/wellness-experiences/fitness-center",
+   "/wellness-experiences/in-room-wellness",
+   "/wellness-experiences/mindful-dining"
   ],
   "split-sticky-text-stacked-images": [
    "/legal-corporate/corporate",
@@ -682,7 +720,10 @@
    "/rooms/guild-loft-suite",
    "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
-   "/wellness"
+   "/wellness",
+   "/wellness-experiences/fitness-center",
+   "/wellness-experiences/in-room-wellness",
+   "/wellness-experiences/mindful-dining"
   ],
   "tab-pills-intro": [
    "/arts",
@@ -699,7 +740,10 @@
    "/dining/dining-lobbybar",
    "/dining/dining-poollounge",
    "/dining/dining-zuma",
-   "/dining/solana-coffee"
+   "/dining/solana-coffee",
+   "/wellness-experiences/fitness-center",
+   "/wellness-experiences/in-room-wellness",
+   "/wellness-experiences/mindful-dining"
   ],
   "timeline-scatter-images": [
    "/guidelines",
@@ -796,7 +840,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": []
   },
@@ -1162,7 +1209,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "currentYear"
@@ -1207,7 +1257,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "dayNight"
@@ -1259,7 +1312,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "eagerImages",
@@ -1305,7 +1361,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": []
   },
@@ -1419,7 +1478,10 @@
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
-    "/rooms/two-bedroom-loft-suite"
+    "/rooms/two-bedroom-loft-suite",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": []
   },
@@ -1512,7 +1574,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": []
   },
@@ -1650,7 +1715,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "hoverImageSwap"
@@ -1695,7 +1763,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "hoverImageSwap"
@@ -1740,7 +1811,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "hoverImageSwap"
@@ -1785,7 +1859,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "hoverImageSwap"
@@ -1838,7 +1915,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": []
   },
@@ -1849,7 +1929,10 @@
     "/dining/dining-lobbybar",
     "/dining/dining-poollounge",
     "/dining/dining-zuma",
-    "/dining/solana-coffee"
+    "/dining/solana-coffee",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "imageStackCollapse",
@@ -1863,7 +1946,10 @@
     "/dining/dining-lobbybar",
     "/dining/dining-poollounge",
     "/dining/dining-zuma",
-    "/dining/solana-coffee"
+    "/dining/solana-coffee",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "imageStackCollapse"
@@ -1876,7 +1962,10 @@
     "/dining/dining-lobbybar",
     "/dining/dining-poollounge",
     "/dining/dining-zuma",
-    "/dining/solana-coffee"
+    "/dining/solana-coffee",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "imageStackCollapse"
@@ -1959,7 +2048,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "historyStickyYear",
@@ -2153,7 +2245,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "modals"
@@ -2198,7 +2293,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "modals"
@@ -2258,7 +2356,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "modalTextMask",
@@ -2304,9 +2405,13 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
+    "heroImageScale",
     "lenisGsap",
     "navContrast",
     "navTheme",
@@ -2353,7 +2458,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": []
   },
@@ -2396,7 +2504,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "navToggle"
@@ -2441,7 +2552,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "navTheme"
@@ -2455,7 +2569,10 @@
     "/dining/dining-lobbybar",
     "/dining/dining-poollounge",
     "/dining/dining-zuma",
-    "/dining/solana-coffee"
+    "/dining/solana-coffee",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "dayNight"
@@ -2497,7 +2614,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "dayNight"
@@ -2539,7 +2659,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "dayNight"
@@ -2581,7 +2704,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "dayNight"
@@ -2600,7 +2726,6 @@
     "/legal-corporate/legal",
     "/meetings",
     "/neighborhood",
-    "/packages",
     "/rooms",
     "/rooms/apprentice-king-ada",
     "/rooms/apprentice-queen-ada",
@@ -2636,7 +2761,6 @@
     "/legal-corporate/legal",
     "/meetings",
     "/neighborhood",
-    "/packages",
     "/rooms",
     "/rooms/apprentice-king-ada",
     "/rooms/apprentice-queen-ada",
@@ -2671,7 +2795,6 @@
     "/legal-corporate/legal",
     "/meetings",
     "/neighborhood",
-    "/packages",
     "/rooms",
     "/rooms/apprentice-king-ada",
     "/rooms/apprentice-queen-ada",
@@ -2706,7 +2829,6 @@
     "/legal-corporate/legal",
     "/meetings",
     "/neighborhood",
-    "/packages",
     "/rooms",
     "/rooms/apprentice-king-ada",
     "/rooms/apprentice-queen-ada",
@@ -2741,7 +2863,6 @@
     "/legal-corporate/legal",
     "/meetings",
     "/neighborhood",
-    "/packages",
     "/rooms",
     "/rooms/apprentice-king-ada",
     "/rooms/apprentice-queen-ada",
@@ -2776,7 +2897,6 @@
     "/legal-corporate/legal",
     "/meetings",
     "/neighborhood",
-    "/packages",
     "/rooms",
     "/rooms/apprentice-king-ada",
     "/rooms/apprentice-queen-ada",
@@ -2837,7 +2957,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": []
   },
@@ -2921,7 +3044,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "revealStart",
@@ -2967,7 +3093,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "scrollReveal"
@@ -3406,7 +3535,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": []
   },
@@ -3462,7 +3594,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": []
   },
@@ -3520,7 +3655,18 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
+   ],
+   "readBy": []
+  },
+  "data-venue-modal-empty-items": {
+   "pages": [
+    "/legal-corporate/corporate",
+    "/legal-corporate/legal",
+    "/meetings"
    ],
    "readBy": []
   },
@@ -3560,7 +3706,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": [
     "mediaVideo"
@@ -3605,7 +3754,10 @@
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-experiences/fitness-center",
+    "/wellness-experiences/in-room-wellness",
+    "/wellness-experiences/mindful-dining"
    ],
    "readBy": []
   }

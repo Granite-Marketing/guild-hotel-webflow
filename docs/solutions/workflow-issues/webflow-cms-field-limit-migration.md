@@ -51,6 +51,8 @@ The peak never exceeds the starting count. Re-run the verify step immediately be
 
 Nothing is deleted, so it is a safe guard. Remove or rebind every binding first. Conditional visibility rules that reference a field trigger the same 409.
 
+**Stale binding record after headless unbinding (2026-12-01, Meeting Venues features).** Removing bound component props and elements through the MCP left the 409 in place, even after republishing and resetting the instance props: Webflow's record of where a field is used only refreshed when the page was opened in the Designer. To find it, open CMS > collection settings > the field > delete > **View connections** (it names the page and element). Opening that page in the Designer (the eye icon in that dialog) was enough; the API delete then returned 204.
+
 ### 3. Rebind custom attributes with the Webflow MCP (2.1+)
 
 The MCP can read and write CMS-bound attributes, so no manual Designer pass is needed:
