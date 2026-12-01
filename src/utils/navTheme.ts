@@ -27,13 +27,6 @@
  *     keeps the cream nav across its own width only, stretched to the bar
  *     edge when it starts in the gutter so the menu icon is never split (N42) (Stephen, 26 Nov: all photos white;
  *     replaces the P-E3 tone sampling);
- *   - except that over a light strip of a photo (median luminance above 0.25
- *     behind each nav item, read from a small tone grid of the picture and
- *     darkened by any see-through overlay on it) each nav item keeps the dark
- *     nav, judged by the strip right behind it; every item is one colour and
- *     goes wholly with whichever side of a photo edge covers most of it
- *     (Stephen, 30 Nov: "dark where light"; overrides his 26 Nov "all photos
- *     white");
  *   - `[data-header-theme="dark"]` forces the dark nav over an element and
  *     `[data-header-theme="white"]` forces the cream nav (NGA contract).
  * Darker areas are subtracted from lighter ones.
@@ -57,17 +50,6 @@ const GUTTER_SNAP = 48
 const PHOTO_SELECTOR = 'figure, video, img:not(figure img)'
 const LOOSE_IMAGE_MIN_SIZE = 120
 const NOT_PHOTO_SELECTOR = '[class*="map"], [class*="map"] *'
-/**
- * A photo strip brighter than this behind a nav group turns that group dark (Stephen, 30 Nov: "dark where light").
- * Cream text drops below 3:1 contrast above 0.25 (dark text there is about 4.6:1); the lower leave limit stops the colour flickering at the edge.
- */
-const LIGHT_STRIP_ENTER = 0.25
-const LIGHT_STRIP_LEAVE = 0.2
-const GRID_COLUMNS = 48
-const GRID_MAX_ROWS = 160
-const SAMPLE_STEP = 6
-/** The strip judged behind a nav group reaches this far above and below its text, so one detail never flips it. */
-const STRIP_PADDING = 24
 /** How long the mask keeps updating after the last scroll, input or animation start (ms); covers the 3s tab move. */
 const ACTIVE_TAIL_MS = 3500
 const WAKE_EVENTS = ['scroll', 'wheel', 'touchmove', 'keydown', 'pointerover', 'pointerdown', 'click'] as const
@@ -162,7 +144,6 @@ export const navTheme = () => {
           !(element instanceof HTMLImageElement && /\.svg(\?|$)/i.test(element.currentSrc || element.src)),
       )
       .map((element) => ({ element, clipHost: findClipHost(element), overflowHosts: findOverflowHosts(element) }))
-    photos.forEach(({ element }) => tints.set(element, findTint(element)))
     measureBands()
   }
   // Each area's document band at the last measure; null means it moves with the viewport (pinned, sticky, fixed).
@@ -200,24 +181,6 @@ export const navTheme = () => {
   classifyAreas()
 
   let navHeight = bar.offsetHeight
-  // The bar's visible items (menu, day/night, logo, Book now; on phones the icons). Each takes one colour, judged by
-  // the photo strip right behind it, so no item is ever split or mixed (Stephen, 30 Nov). Wrappers with no box are entered.
-  let targets: DOMRect[] = []
-  const measureTargets = () => {
-    // Down to the controls and text themselves: a group box (the right-hand group is 430px wide around a 100px
-    // "Book now") would judge the wrong part of the photo.
-    const isItem = (element: Element) =>
-      element.matches('a, button, [role="button"], svg, img') ||
-      !Array.from(element.children).some((child) => child.getBoundingClientRect().width > 0)
-    const collect = (element: Element): DOMRect[] =>
-      Array.from(element.children).flatMap((child) => {
-        const rect = child.getBoundingClientRect()
-        if (!rect.width || !rect.height) return collect(child)
-        return isItem(child) ? [rect] : collect(child)
-      })
-    targets = collect(bar)
-  }
-  measureTargets()
   let lastGradient = ''
   const bandInterval = (top: number, bottom: number): Interval | null => {
     const start = Math.max(0, Math.min(top, navHeight))
@@ -245,8 +208,6 @@ export const navTheme = () => {
     })
     const barWidth = overlay.clientWidth
     const darkBlocks: DarkBlock[] = []
-    // Light patches of photos: the dark nav shows there even over a dark section behind the photo (the /rooms quiz).
-    const lightBlocks: DarkBlock[] = []
     photos.forEach(({ element, clipHost, overflowHosts }) => {
       if (!mayBeUnderBar(element)) return
       const rect = element.getBoundingClientRect()
@@ -270,45 +231,30 @@ export const navTheme = () => {
         photoLeft = Math.max(photoLeft, clipped.left)
         photoRight = Math.min(photoRight, clipped.right)
       }
-      if (photoRight <= photoLeft || !isShown(element)) return
+      if (photoRight <= photoLeft) return
       // N42: only a photo reaching both gutters covers the whole bar; a 2/3-width photo left "book now" cream on cream.
       if (photoLeft <= GUTTER_SNAP) photoLeft = 0
       if (photoRight >= barWidth - GUTTER_SNAP) photoRight = barWidth
       const wide = photoLeft === 0 && photoRight === barWidth
       const interval = bandInterval(top, bottom)
       if (!interval) return
-      // Whole pixels, so neighbouring columns never leave a seam.
-      // At a photo's side edge the colour splits exactly there, even through an item (Stephen, 30 Nov: "Split at the edge").
-      const left = Math.max(0, Math.round(photoLeft))
-      const right = Math.min(barWidth, Math.round(photoRight))
-      if (right <= left) return
-      // Each item over a light strip of the photo keeps the dark nav (Stephen, 30 Nov: "dark where light").
-      const lightCuts = targets.flatMap((target, index) => {
-        const start = Math.max(left, Math.round(target.left))
-        const end = Math.min(right, Math.round(target.right))
-        if (end <= start) return []
-        const covered = interval.start <= target.top + 1 && interval.end >= target.bottom - 1
-        const rows = { start: Math.max(interval.start, target.top - STRIP_PADDING), end: Math.min(interval.end, target.bottom + STRIP_PADDING) }
-        return isLightBehindNav(element, index, { start, end }, rows, covered, () => wake()) ? [{ start, end }] : []
-      })
-      if (wide && !lightCuts.length) {
+      if (wide) {
         dark.push(interval)
         return
       }
-      subtractIntervals([{ start: left, end: right }], lightCuts).forEach(({ start, end }) => darkBlocks.push({ left: start, right: end, interval }))
-      lightCuts.forEach(({ start, end }) => lightBlocks.push({ left: start, right: end, interval }))
+      // Whole pixels, so neighbouring columns never leave a seam.
+      const left = Math.max(0, Math.round(photoLeft))
+      const right = Math.min(barWidth, Math.round(photoRight))
+      if (right > left && isShown(element)) darkBlocks.push({ left, right, interval })
     })
 
     // One column per stretch between photo edges; a single full-width column when no narrow photo is under the bar.
-    const edges = [...new Set([0, barWidth, ...[...darkBlocks, ...lightBlocks].flatMap(({ left, right }) => [left, right])])].sort(
-      (first, second) => first - second,
-    )
+    const edges = [...new Set([0, barWidth, ...darkBlocks.flatMap(({ left, right }) => [left, right])])].sort((first, second) => first - second)
     const fullBar = [{ start: 0, end: navHeight }]
     const columns = edges.slice(1).map((right, index) => {
       const left = edges[index]
       const blocks = darkBlocks.filter((block) => block.left <= left && block.right >= right)
-      const patches = lightBlocks.filter((block) => block.left <= left && block.right >= right).map(({ interval }) => interval)
-      const lightVisible = [...subtractIntervals(light, [...dark, ...blocks.map(({ interval }) => interval)]), ...patches]
+      const lightVisible = subtractIntervals(light, [...dark, ...blocks.map(({ interval }) => interval)])
       const shown = darkBase ? subtractIntervals(fullBar, lightVisible) : lightVisible
       return { left, right, shown }
     })
@@ -375,7 +321,6 @@ export const navTheme = () => {
     () => {
       navHeight = bar.offsetHeight
       classifyAreas()
-      measureTargets()
       lastGradient = ''
       wake()
     },
@@ -405,126 +350,6 @@ const clearMask = (element: HTMLElement) => {
 /** Stacked tabs and hover images are in the layout but not on show. */
 const isShown = (element: HTMLElement) =>
   element.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true }) ?? true
-
-/** A picture's luminance on a small grid, row by row; NaN where it is see-through. */
-interface ToneGrid {
-  columns: number
-  rows: number
-  tones: Float32Array
-}
-
-const toneGrids = new Map<string, ToneGrid | null>()
-const lightStrips = new WeakMap<HTMLElement, boolean[]>()
-/** A see-through colour layer over a photo (a hero's dark overlay), as its luminance and opacity. */
-const tints = new WeakMap<HTMLElement, { tone: number; alpha: number } | null>()
-
-/** The picture's tone grid once loaded; null while loading, unreadable, or a video (the nav then stays cream). */
-const photoTones = (element: HTMLElement, onRead: () => void): { grid: ToneGrid; image: HTMLImageElement } | null => {
-  // A frame can stack several pictures (the /rooms quiz); read the one on show.
-  const images = element instanceof HTMLImageElement ? [element] : Array.from(element.querySelectorAll('img'))
-  const image = images.find((candidate) => isShown(candidate)) ?? images[0]
-  if (!image) return null
-  // The smallest srcset file is enough to read tones.
-  const source = image.srcset.split(/\s+[\d.]+[wx]/)[0].trim() || image.currentSrc || image.src
-  if (!source) return null
-  if (!toneGrids.has(source)) {
-    toneGrids.set(source, null)
-    const sample = new Image()
-    sample.crossOrigin = 'anonymous' // pixels are only readable over CORS, which Webflow's CDN allows
-    sample.onload = () => {
-      const columns = GRID_COLUMNS
-      const rows = Math.max(1, Math.min(GRID_MAX_ROWS, Math.round((columns * sample.naturalHeight) / sample.naturalWidth)))
-      const canvas = document.createElement('canvas')
-      canvas.width = columns
-      canvas.height = rows
-      const context = canvas.getContext('2d', { willReadFrequently: true })
-      if (!context) return
-      context.drawImage(sample, 0, 0, columns, rows)
-      const { data } = context.getImageData(0, 0, columns, rows)
-      const tones = new Float32Array(columns * rows)
-      for (let cell = 0; cell < tones.length; cell++) {
-        const pixel = cell * 4
-        tones[cell] =
-          data[pixel + 3] >= 128 ? luminance({ red: data[pixel], green: data[pixel + 1], blue: data[pixel + 2], alpha: 1 }) : NaN
-      }
-      toneGrids.set(source, { columns, rows, tones })
-      onRead()
-    }
-    sample.src = source
-  }
-  const grid = toneGrids.get(source)
-  return grid ? { grid, image } : null
-}
-
-/**
- * Whether the photo is light in the strip behind one nav group (columns and
- * rows already narrowed to the photo; covered when the photo spans the
- * group's full height). Reads the tone grid through the image's object-fit,
- * so it follows the strip under the bar as the page scrolls.
- */
-const isLightBehindNav = (element: HTMLElement, key: number, columns: Interval, rows: Interval, covered: boolean, onRead: () => void) => {
-  const tones = photoTones(element, onRead)
-  if (!tones) return false
-  const { grid, image } = tones
-  const states = lightStrips.get(element) ?? []
-  lightStrips.set(element, states)
-  const last = states[key] ?? false
-  // An item changes colour only while the photo covers it fully; at a photo edge it keeps the last one, so passing edges never flash.
-  if (!covered) return last
-
-  const rect = image.getBoundingClientRect()
-  const style = getComputedStyle(image)
-  const naturalWidth = image.naturalWidth || grid.columns
-  const naturalHeight = image.naturalHeight || grid.rows
-  let scaleX = rect.width / naturalWidth
-  let scaleY = rect.height / naturalHeight
-  if (style.objectFit === 'cover') scaleX = scaleY = Math.max(scaleX, scaleY)
-  else if (style.objectFit === 'contain') scaleX = scaleY = Math.min(scaleX, scaleY)
-  else if (style.objectFit === 'none') scaleX = scaleY = 1
-  const drawnWidth = naturalWidth * scaleX
-  const drawnHeight = naturalHeight * scaleY
-  const [positionX, positionY = positionX] = style.objectPosition.split(/\s+(?![^(]*\))/)
-  const originX = rect.left + resolveLength(positionX, rect.width - drawnWidth)
-  const originY = rect.top + resolveLength(positionY, rect.height - drawnHeight)
-
-  const samples: number[] = []
-  for (let y = rows.start + SAMPLE_STEP / 2; y < rows.end; y += SAMPLE_STEP) {
-    const row = Math.floor(((y - originY) / drawnHeight) * grid.rows)
-    if (row < 0 || row >= grid.rows) continue
-    for (let x = columns.start + SAMPLE_STEP / 2; x < columns.end; x += SAMPLE_STEP) {
-      const column = Math.floor(((x - originX) / drawnWidth) * grid.columns)
-      if (column < 0 || column >= grid.columns) continue
-      const tone = grid.tones[row * grid.columns + column]
-      if (!Number.isNaN(tone)) samples.push(tone)
-    }
-  }
-  // The strip is outside the drawn picture: keep the last colour.
-  if (!samples.length) return last
-  samples.sort((first, second) => first - second)
-  let median = samples[Math.floor(samples.length / 2)]
-  // What the eye sees is the photo under its tint.
-  const tint = tints.get(element)
-  if (tint) median = median * (1 - tint.alpha) + tint.tone * tint.alpha
-  const light = median > (last ? LIGHT_STRIP_LEAVE : LIGHT_STRIP_ENTER)
-  states[key] = light
-  return light
-}
-
-/** A see-through colour layer laid over the photo by a child of it, a sibling, or a sibling of its wrapper (a hero overlay), if any. */
-const findTint = (element: HTMLElement) => {
-  const photo = element.getBoundingClientRect()
-  for (const host of [element, element.parentElement, element.parentElement?.parentElement]) {
-    for (const layer of Array.from(host?.children ?? [])) {
-      if (layer === element || layer.contains(element) || !(layer instanceof HTMLElement)) continue
-      const color = parseColor(getComputedStyle(layer).backgroundColor)
-      if (!color || color.alpha <= 0.05 || color.alpha >= 0.95) continue
-      const rect = layer.getBoundingClientRect()
-      const covers = rect.left <= photo.left + 1 && rect.right >= photo.right - 1 && rect.top <= photo.top + 1 && rect.bottom >= photo.bottom - 1
-      if (covers) return { tone: luminance(color), alpha: color.alpha }
-    }
-  }
-  return null
-}
 
 /** The first opaque background colour on the element or its ancestors. */
 const effectiveBackground = (element: HTMLElement): Rgba | null => {
