@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.48
+
+### Patch Changes
+
+- Nav back to the simple rule: cream over every photo, dark elsewhere (Stephen, 1 Dec).
+
 ## 1.3.47
 
 ### Patch Changes

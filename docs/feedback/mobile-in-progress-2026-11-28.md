@@ -208,6 +208,8 @@ Stephen (30 Nov): "Let's actually add these tasks too", for the cards Arts/Galle
 
 - **Decision (Stephen, 30 Nov):** where a photo edge runs through a nav item (the /rooms logo, half over the dark red quiz panel and half over a pale photo), the colour splits exactly at the edge so every letter stays readable. Stephen: "Split at the edge" (v1.3.47; replaces the rule that gave a straddling item wholly to one side).
 
+- **Reverted (Stephen, 1 Dec):** "things were so much simpler when images were cream and no images was darker. It's pretty broken at the moment" and "I can just change it where necessary". Back to the 26 Nov rule: the nav is cream over every photo and dark elsewhere (v1.3.48). The near-white photo rule (N42 decision), the per-item light reading (N44) and the split at photo edges are removed. Where one photo needs the dark nav, set `data-header-theme="dark"` on it in the Designer. The N40 and N42 photo-width fixes stay.
+
 ## Venue card descriptions (all widths)
 
 ### N45. Descriptions wrap narrow on some venue cards
