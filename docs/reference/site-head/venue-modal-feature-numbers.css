@@ -1,0 +1,7 @@
+/* Venue Detail Modal: number each feature row 1..n.
+   The rows come from a nested Collection List (Pop-up - Features), so the number span is empty and a CSS counter fills it.
+   Lives in an HTML embed inside the Venue Detail Modal component (Meetings, Legal and Corporate). Replaced the
+   empty-row stopgap on 2026-12-01. Only empty number spans get the counter, so static numbered rows elsewhere keep their text. */
+.overlay-detail-panel-modal_list { counter-reset: venue-feature; }
+.overlay-detail-panel-modal_item { counter-increment: venue-feature; }
+.overlay-detail-panel-modal_item-number:empty::before { content: counter(venue-feature); }

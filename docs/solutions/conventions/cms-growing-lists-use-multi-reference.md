@@ -23,6 +23,10 @@ Meeting Venues stores its pop-up features as five numbered field sets (`features
 - Numbered field sets are only for a fixed count that the design guarantees (for example exactly two hero images).
 - Mind the field cap: one multi-reference replaces many numbered fields.
 
-## Stopgap in place
+## How Meeting Venues did it (2026-12-01)
 
-Until Meeting Venues moves to a multi-reference, `docs/reference/site-head/venue-modal-empty-items.css` (an HTML embed inside the Venue Detail Modal component) hides any feature row whose title is empty.
+- New collection **✨ Venue Features** (one item per feature: Name is the title, Text, Image with alt on the image, Sort Order). Meeting Venues links to it with the multi-reference **Pop-up - Features**.
+- **A component cannot hold a Collection List when it sits inside another Collection List** (Webflow refuses it). So the Venue Detail Modal got a **slot**, and each page places the nested Collection List in that slot (Meetings, Legal & Corporate template). The list item keeps the old `overlay-detail-panel-modal_item` classes.
+- Nested list source: `{ "collectionId": <features>, "fieldSlug": "pop-up---features" }`, sorted by `sort-order`. This works headlessly on a page (not inside a component definition).
+- Numbers that used to be typed (1 to 5) come from a CSS counter in the modal's style embed (`docs/reference/site-head/venue-modal-feature-numbers.css`); it fills only empty number spans.
+- Migration: back up the parent items, create the child items in one `POST /items` call (image `{ fileId, url, alt }`), PATCH the multi-reference, read everything back (count, text, alt, image URL loads), then publish and check before unbinding and deleting the numbered fields.
