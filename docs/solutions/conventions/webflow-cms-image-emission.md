@@ -42,9 +42,11 @@ Webflow's responsive-variant pipeline runs only for images uploaded through the 
 
 **Tell by filename.** Designer and Editor uploads have single-id filenames (`<id>_name.jpg`) and carry `srcset` (AVIF included). API imports have double-id filenames (`<newId>_<oldId>_name.jpeg`) and never do. If the content pipeline imports CMS images through the API, assume no CMS image on the site has `srcset`, and size listing images accordingly (see [cms-listing-thumbnail-field-webp.md](../design-patterns/cms-listing-thumbnail-field-webp.md)).
 
-### 3. Any CMS image-field write is a re-import
+### 3. A CMS image-field write may re-import; that only costs `srcset`
 
-A Data API v2 write to an Image or MultiImage field, `{ fileId, url, alt }`, always uploads from `url`: a new `fileId`, a double-id filename, and no variants, even when `url` is the field's current value. `fileId` is read-only; `{ fileId, alt }` without `url` returns 400. There is no alt-only update. Before any bulk write, patch one item, publish it and diff the live HTML (`srcset` presence, image bytes). MultiImage writes replace the whole array. Full incident and verifier pattern: [webflow-cms-image-alt-reimport-srcset-loss.md](../integration-issues/webflow-cms-image-alt-reimport-srcset-loss.md).
+Alt lives on the CMS image itself, set through the API. Do not add separate "Image Alt" PlainText fields (Stephen, 2026-12-01: The Guild dropped all 12). The rule that blocked API alt writes was too broad: the cost of a re-import is the loss of `srcset`, and API-imported images have none to lose. Before a bulk write, grep the live HTML for `srcset` on CMS images (`cdn.prod.website-files.com/<cms-site-id>/`). None found: write freely. Some found: those items lose their variants; decide first.
+
+Observed on The Guild (2026-12-01, 49 items): 17 writes kept the same `fileId`, 32 got a new copy (bytes identical, every URL loaded, alt applied). A Data API v2 write to an Image or MultiImage field, `{ fileId, url, alt }`, can upload from `url`: a new `fileId`, a double-id filename, and no variants. `fileId` is read-only; `{ fileId, alt }` without `url` returns 400. There is no alt-only update. Before any bulk write, patch one item, publish it and diff the live HTML (`srcset` presence, image bytes). MultiImage writes replace the whole array. Full incident and verifier pattern: [webflow-cms-image-alt-reimport-srcset-loss.md](../integration-issues/webflow-cms-image-alt-reimport-srcset-loss.md).
 
 ### 4. Library alt via `PATCH /v2/assets/{id}` is safe
 

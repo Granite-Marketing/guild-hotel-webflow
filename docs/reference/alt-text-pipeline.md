@@ -115,11 +115,12 @@ with about 1.5MB of variant images into 34MB of originals.
 
 Rules that follow:
 
-- Library tier first, freely. CMS tier only after an explicit decision to
-  trade variants for alt.
-- Ways to keep variants: set CMS alt in the Webflow Editor, or bind the
-  image element's alt to a PlainText field (if the collection is under the
-  60-field cap).
+- Alt lives on the image. Never add "Image Alt" PlainText fields; bind
+  elements to the image's own alt (Stephen, 2026-12-01).
+- Check the live HTML for `srcset` on CMS images first. API-imported images
+  have none, so a CMS alt write costs nothing and needs no decision (The
+  Guild: none, 49 items migrated 2026-12-01). Only images with `srcset` need
+  an explicit decision to trade variants for alt (or set alt in the Editor).
 - If re-import is accepted, send the original file untouched (no resizing),
   so the only loss is the variants.
 - Probe one item, publish it, compare the live page against the baseline,

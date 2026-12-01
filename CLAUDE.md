@@ -129,7 +129,7 @@ Images, icons, and logos are exported from Figma and uploaded to Webflow via RES
 ### Alt text and CMS images
 - `/asset-metadata` runs the context-aware alt-text pipeline: inventory, cost estimate, batch generation, then apply. See `docs/reference/alt-text-pipeline.md`.
 - Alt text is under 200 characters, functional rather than decorative.
-- **Library alt (`PATCH /assets`) is safe. Any write to a CMS image field re-imports the file:** new fileId, and responsive srcset is lost for good. There is no alt-only CMS image update. Probe one item and check the live HTML before any bulk CMS image write. See `docs/solutions/conventions/webflow-cms-image-emission.md`.
+- **Alt lives on the image, never in a separate "Image Alt" field (Stephen, 2026-12-01).** Write CMS alt through the API as `{ fileId, url, alt }`; bind elements to the image's own alt. The write can save a new copy of the file, which only matters if that image had responsive `srcset`: check the live HTML first. API-imported CMS images (all of The Guild's) never have `srcset`, so the write costs nothing there. Verify alt and that every URL still loads. See `docs/solutions/conventions/webflow-cms-image-emission.md`.
 - Webflow's upload cap is 4MB. Resize the long edge only (preserve aspect ratio) and let Webflow's automatic AVIF handle compression. Use gifski for animated GIFs.
 
 ### API Tokens
