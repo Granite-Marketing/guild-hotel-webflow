@@ -1,0 +1,6 @@
+/* Venue Detail Modal: hide feature rows whose title is empty (a venue with fewer than five features).
+   Lives in an HTML embed inside the Venue Detail Modal component (Meetings, Legal and Corporate) (Stephen, 2026-12-01).
+   shortcut: numbered feature fields; lists that can grow should be a multi-reference instead. */
+.overlay-detail-panel-modal_item:has(.overlay-detail-panel-modal_item-title:empty) {
+  display: none;
+}
