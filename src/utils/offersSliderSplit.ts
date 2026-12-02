@@ -35,6 +35,7 @@ interface OffersSwiperInstance extends SwiperInstance {
   realIndex: number
   activeIndex: number
   slides: HTMLElement[]
+  slideNext(speed?: number): void
 }
 
 const padNumber = (value: number) => String(value).padStart(2, '0')
@@ -208,7 +209,9 @@ export const offersSliderSplit = () => {
       // slider has come into view, so the intro is never cut short.
       if (!autoAdvanceBound) {
         autoAdvanceBound = true
-        bindAutoAdvance(slider, () => swiper.slideTo(swiper.activeIndex + 1))
+        // slideNext, not slideTo(activeIndex + 1): only slideNext runs loopFix,
+        // so the last offer wraps back to the first.
+        bindAutoAdvance(slider, () => swiper.slideNext())
       }
       if (!eyebrowReveal) return showActive(swiper)
       eyebrowReveal.play()
