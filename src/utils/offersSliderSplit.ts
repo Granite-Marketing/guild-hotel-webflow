@@ -20,11 +20,15 @@
  * its right edge and, a beat apart, the eyebrow and slide copy line-mask in
  * and the slide's button, arrows and counter fade in.
  *
+ * Auto-play: advances every 3s at every width (autoAdvance.ts), pausing on
+ * touch or an arrow click and not at all under prefers-reduced-motion.
+ *
  * Slides hidden through a component visibility prop are not rendered, so
  * the total always matches the slides on the page. Uses its own `offers`
  * type class, so swiperSliders() leaves these wrappers alone.
  */
 
+import { bindAutoAdvance } from '$utils/autoAdvance'
 import { createLineMaskTimeline, type LineMaskTimeline } from '$utils/lineMaskReveal'
 
 interface OffersSwiperInstance extends SwiperInstance {
@@ -196,8 +200,16 @@ export const offersSliderSplit = () => {
       },
     }) as OffersSwiperInstance
 
+    let autoAdvanceBound = false
     const startCopy = () => {
       inView = true
+      // Auto-play every 3s at every width (Stephen, 2 Dec); a touch or an arrow
+      // click pauses it and a full interval later it carries on. Bound once the
+      // slider has come into view, so the intro is never cut short.
+      if (!autoAdvanceBound) {
+        autoAdvanceBound = true
+        bindAutoAdvance(slider, () => swiper.slideTo(swiper.activeIndex + 1))
+      }
       if (!eyebrowReveal) return showActive(swiper)
       eyebrowReveal.play()
       // The slide copy follows the eyebrow, one after another (B1).
