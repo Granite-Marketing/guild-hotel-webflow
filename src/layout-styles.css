@@ -1,0 +1,16 @@
+/* Layout styles: pasted into the "Layout Styles" HTML embed inside the Global Styles component (every page),
+   so the Designer shows what ships. After any change: pnpm build, then paste
+   <style data-layout-styles>{dist/layout-styles.css}</style> into that embed. Never link this file from the head. */
+@import '../docs/reference/site-head/mobile-variant-overrides.css';
+@import '../docs/reference/site-head/form-checkbox.css';
+@import '../docs/reference/site-head/script-tilt.css';
+@import '../docs/reference/site-head/desktop-spacing.css';
+@import '../docs/reference/site-head/contact-sticky.css';
+@import '../docs/reference/site-head/press.css';
+@import '../docs/reference/site-head/other-dining.css';
+@import '../docs/reference/site-head/beyond-downtown.css';
+@import '../docs/reference/site-head/room-list-scrollbar.css';
+@import '../docs/reference/site-head/rooms-individual-spacing.css';
+@import '../docs/reference/site-head/modal-bar-align.css';
+@import '../docs/reference/site-head/history-timeline-intro.css';
+@import '../docs/reference/site-head/offers-slider-buttons.css';

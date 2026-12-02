@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.50
+
+### Patch Changes
+
+- Layout CSS moves from the bundled site.css into the Layout Styles embed in Global Styles, so the Designer shows what ships. site.css keeps runtime-only styles.
+
 ## 1.3.49
 
 ### Patch Changes

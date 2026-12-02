@@ -11,7 +11,7 @@ const WATCH = process.argv.includes('--watch')
 const BUILD_DIRECTORY = process.env.GUILD_BUILD_DIR || 'dist'
 
 // Config entrypoint files
-const ENTRY_POINTS = ['src/index.ts', 'src/site.css']
+const ENTRY_POINTS = ['src/index.ts', 'src/site.css', 'src/layout-styles.css']
 
 // Local preview fixtures (dev only): each tests/visual/fixtures/<name>.html is
 // copied to dist/fixtures/ (gitignored) with its <name>.ts entry bundled next
