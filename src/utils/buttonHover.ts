@@ -67,38 +67,78 @@ const toPixels = (value: string, full: number) => {
   return number
 }
 
+/**
+ * Everything the art draws is measured in device pixels, never CSS pixels (D5, 2 Dec 2026).
+ * On a zoomed browser (Cmd +, or a non-integer display scale) one CSS pixel is 1.25, 1.5 or 3.1
+ * device pixels, so a 1px outline and a 7px corner landed between pixels and the diagonals
+ * stepped unevenly. The stroke is rounded to whole device pixels (at least 1) and the corner to
+ * a whole number of device pixels, so every edge and every angled edge covers whole pixels.
+ */
+export const deviceArtMetrics = (cssWidth: number, cssHeight: number, cssCornerX: number, cssCornerY: number, cssStroke: number, pixelRatio: number) => ({
+  width: Math.round(cssWidth * pixelRatio),
+  height: Math.round(cssHeight * pixelRatio),
+  cornerX: Math.round(cssCornerX * pixelRatio),
+  cornerY: Math.round(cssCornerY * pixelRatio),
+  strokeWidth: Math.max(1, Math.round(cssStroke * pixelRatio)),
+})
+
+const drawnButtons = new Set<HTMLElement>()
+
+const redrawButton = (button: HTMLElement, cssWidth: number, cssHeight: number) => {
+  if (!cssWidth || !cssHeight) return
+  const style = getComputedStyle(button)
+  const pixelRatio = window.devicePixelRatio || 1
+  const cssStroke = parseFloat(style.getPropertyValue('--btn-outline-width')) || 1
+  const cssCornerX = toPixels(style.getPropertyValue('--cx'), cssWidth)
+  const cssCornerY = toPixels(style.getPropertyValue('--cy'), cssHeight)
+  const metrics = deviceArtMetrics(cssWidth, cssHeight, cssCornerX, cssCornerY, cssStroke, pixelRatio)
+  if (isSubmitInput(button)) {
+    const colour = style.getPropertyValue('--btn-line').trim()
+    if (!colour) return
+    // The mask and ring stretch over the snapped box, so size them to that box's device pixels.
+    const rect = button.getBoundingClientRect()
+    const snappedWidth = Math.round(rect.right * pixelRatio) - Math.round(rect.left * pixelRatio)
+    const snappedHeight = Math.round(rect.bottom * pixelRatio) - Math.round(rect.top * pixelRatio)
+    const inputArt = buttonArt(snappedWidth || metrics.width, snappedHeight || metrics.height, metrics.cornerX, metrics.cornerY, metrics.strokeWidth, colour)
+    button.style.setProperty('--btn-art-mask', toDataUrl(inputArt.mask))
+    button.style.setProperty('--btn-art-ring', toDataUrl(inputArt.ring))
+    button.dataset.btnInputArt = ''
+    return
+  }
+  const art = button.querySelector<SVGSVGElement>(':scope > .btn-art')
+  if (!art) return
+  const points = toPoints(chamferPoints(metrics.width, metrics.height, metrics.cornerX, metrics.cornerY, metrics.strokeWidth / 2))
+  art.setAttribute('viewBox', `0 0 ${metrics.width} ${metrics.height}`)
+  // One viewBox unit is one device pixel: the svg is sized to that many device pixels, wherever the box sits.
+  art.style.width = `${metrics.width / pixelRatio}px`
+  art.style.height = `${metrics.height / pixelRatio}px`
+  art.querySelectorAll('polygon').forEach((polygon) => polygon.setAttribute('points', points))
+  // Inline, so it wins over the embed's `stroke-width: var(--btn-outline-width)`: in these user units 1 is a device pixel.
+  art.querySelector<SVGPolygonElement>('.ring')?.style.setProperty('stroke-width', `${metrics.strokeWidth}`)
+}
+
 const redrawArt = (entries: ResizeObserverEntry[]) =>
   entries.forEach((entry) => {
     const box = entry.borderBoxSize?.[0]
-    const width = box ? box.inlineSize : entry.contentRect.width
-    const height = box ? box.blockSize : entry.contentRect.height
-    const button = entry.target as HTMLElement
-    if (!width || !height) return
-    const style = getComputedStyle(button)
-    const strokeWidth = parseFloat(style.getPropertyValue('--btn-outline-width')) || 1
-    const half = strokeWidth / 2
-    if (isSubmitInput(button)) {
-      const colour = style.getPropertyValue('--btn-line').trim()
-      if (!colour) return
-      const cornerX = toPixels(style.getPropertyValue('--cx'), width)
-      const cornerY = toPixels(style.getPropertyValue('--cy'), height)
-      const inputArt = buttonArt(width, height, cornerX, cornerY, strokeWidth, colour)
-      button.style.setProperty('--btn-art-mask', toDataUrl(inputArt.mask))
-      button.style.setProperty('--btn-art-ring', toDataUrl(inputArt.ring))
-      button.dataset.btnInputArt = ''
-      return
-    }
-    const art = button.querySelector<SVGSVGElement>(':scope > .btn-art')
-    if (!art) return
-    const points = toPoints(chamferPoints(width, height, toPixels(style.getPropertyValue('--cx'), width), toPixels(style.getPropertyValue('--cy'), height), half))
-    art.setAttribute('viewBox', `0 0 ${width} ${height}`)
-    art.querySelectorAll('polygon').forEach((polygon) => polygon.setAttribute('points', points))
+    redrawButton(entry.target as HTMLElement, box ? box.inlineSize : entry.contentRect.width, box ? box.blockSize : entry.contentRect.height)
   })
 
 // Created on first use so the pure helpers above can be imported without a browser (tests).
 let artObserver: ResizeObserver | undefined
+const redrawAllOnZoom = () => {
+  drawnButtons.forEach((button) => {
+    if (!button.isConnected) return drawnButtons.delete(button)
+    // Re-observing delivers a fresh entry, so a zoom or a move to another screen redraws at the new pixel ratio.
+    artObserver?.unobserve(button)
+    artObserver?.observe(button)
+  })
+}
 const observeArt = (button: HTMLElement) => {
-  artObserver ??= new ResizeObserver(redrawArt)
+  if (!artObserver) {
+    artObserver = new ResizeObserver(redrawArt)
+    window.addEventListener('resize', redrawAllOnZoom)
+  }
+  drawnButtons.add(button)
   artObserver.observe(button)
 }
 
