@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.51
+
+### Patch Changes
+
+- Article cards alternate in the Designer too: a plain nth-child stagger in the Layout Styles embed that staggerCards() switches off live with is-staggered.
+
 ## 1.3.50
 
 ### Patch Changes
