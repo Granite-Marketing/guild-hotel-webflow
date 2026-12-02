@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.52
+
+### Patch Changes
+
+- FAQ chevron state moves from the site head into site.css; history divider and story mobile rules move into the Layout Styles embed.
+
 ## 1.3.51
 
 ### Patch Changes
