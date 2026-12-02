@@ -1,0 +1,1921 @@
+{
+  "run": "run-5",
+  "base": "https://the-guild-hotel-c34e71.webflow.io",
+  "required_routes": [],
+  "viewports": [
+    {
+      "name": "phone",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "path": "/",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "home-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": ".cta-booking-newsletter_form input",
+              "outcome": "focused",
+              "image": "home-phone-focus-1.png"
+            }
+          ],
+          "frames": [
+            {
+              "scrollTo": ".cta-booking-newsletter_form",
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "home-phone-frames-1-0ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > label",
+                      "found": true,
+                      "x": 19,
+                      "y": 378,
+                      "width": 1,
+                      "height": 1,
+                      "opacity": "0.2518",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 20,
+                      "y": 379,
+                      "width": 350,
+                      "height": 26,
+                      "opacity": "0.0199",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 400,
+                  "image": "home-phone-frames-1-400ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > label",
+                      "found": true,
+                      "x": 19,
+                      "y": 378,
+                      "width": 1,
+                      "height": 1,
+                      "opacity": "0.8878",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 20,
+                      "y": 379,
+                      "width": 350,
+                      "height": 26,
+                      "opacity": "0.7884",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 1000,
+                  "image": "home-phone-frames-1-1000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > label",
+                      "found": true,
+                      "x": 19,
+                      "y": 378,
+                      "width": 1,
+                      "height": 1,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 20,
+                      "y": 379,
+                      "width": 350,
+                      "height": 26,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 2000,
+                  "image": "home-phone-frames-1-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > label",
+                      "found": true,
+                      "x": 19,
+                      "y": 378,
+                      "width": 1,
+                      "height": 1,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 20,
+                      "y": 379,
+                      "width": 350,
+                      "height": 26,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "scrollTo": ".swiper.offers",
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "home-phone-frames-2-0ms.png",
+                  "measures": [
+                    {
+                      "selector": ".swiper.offers .swiper-wrapper",
+                      "found": true,
+                      "x": 0,
+                      "y": 50,
+                      "width": 390,
+                      "height": 744,
+                      "opacity": "1",
+                      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".swiper.offers .swiper-slide-active",
+                      "found": true,
+                      "x": 0,
+                      "y": 50,
+                      "width": 390,
+                      "height": 744,
+                      "opacity": "1",
+                      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 3500,
+                  "image": "home-phone-frames-2-3500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".swiper.offers .swiper-wrapper",
+                      "found": true,
+                      "x": 0,
+                      "y": 50,
+                      "width": 390,
+                      "height": 744,
+                      "opacity": "1",
+                      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".swiper.offers .swiper-slide-active",
+                      "found": true,
+                      "x": 0,
+                      "y": 50,
+                      "width": 390,
+                      "height": 744,
+                      "opacity": "1",
+                      "transform": "matrix(1, 0, 0, 1, -390, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 7000,
+                  "image": "home-phone-frames-2-7000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".swiper.offers .swiper-wrapper",
+                      "found": true,
+                      "x": 0,
+                      "y": 50,
+                      "width": 390,
+                      "height": 744,
+                      "opacity": "1",
+                      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".swiper.offers .swiper-slide-active",
+                      "found": true,
+                      "x": 0,
+                      "y": 50,
+                      "width": 390,
+                      "height": 744,
+                      "opacity": "1",
+                      "transform": "matrix(1, 0, 0, 1, -780, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 10500,
+                  "image": "home-phone-frames-2-10500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".swiper.offers .swiper-wrapper",
+                      "found": true,
+                      "x": 0,
+                      "y": 50,
+                      "width": 390,
+                      "height": 744,
+                      "opacity": "1",
+                      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".swiper.offers .swiper-slide-active",
+                      "found": true,
+                      "x": 0,
+                      "y": 50,
+                      "width": 390,
+                      "height": 744,
+                      "opacity": "1",
+                      "transform": "matrix(1, 0, 0, 1, -1170, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "home-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": ".cta-booking-newsletter_form input",
+              "outcome": "focused",
+              "image": "home-desktop-focus-1.png"
+            }
+          ],
+          "frames": [
+            {
+              "scrollTo": ".cta-booking-newsletter_form",
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "home-desktop-frames-1-0ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > label",
+                      "found": true,
+                      "x": 804,
+                      "y": 469,
+                      "width": 1,
+                      "height": 1,
+                      "opacity": "0.75",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 805,
+                      "y": 432,
+                      "width": 425,
+                      "height": 37,
+                      "opacity": "0.6094",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 400,
+                  "image": "home-desktop-frames-1-400ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > label",
+                      "found": true,
+                      "x": 804,
+                      "y": 469,
+                      "width": 1,
+                      "height": 1,
+                      "opacity": "0.9961",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 805,
+                      "y": 432,
+                      "width": 425,
+                      "height": 37,
+                      "opacity": "0.9648",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 1000,
+                  "image": "home-desktop-frames-1-1000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > label",
+                      "found": true,
+                      "x": 804,
+                      "y": 469,
+                      "width": 1,
+                      "height": 1,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 805,
+                      "y": 432,
+                      "width": 425,
+                      "height": 37,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 2000,
+                  "image": "home-desktop-frames-1-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > label",
+                      "found": true,
+                      "x": 804,
+                      "y": 469,
+                      "width": 1,
+                      "height": 1,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 805,
+                      "y": 432,
+                      "width": 425,
+                      "height": 37,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "scrollTo": ".swiper.offers",
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "home-desktop-frames-2-0ms.png",
+                  "measures": [
+                    {
+                      "selector": ".swiper.offers .swiper-wrapper",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".swiper.offers .swiper-slide-active",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 3500,
+                  "image": "home-desktop-frames-2-3500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".swiper.offers .swiper-wrapper",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".swiper.offers .swiper-slide-active",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "matrix(1, 0, 0, 1, -1440, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 7000,
+                  "image": "home-desktop-frames-2-7000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".swiper.offers .swiper-wrapper",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".swiper.offers .swiper-slide-active",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "matrix(1, 0, 0, 1, -2880, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 10500,
+                  "image": "home-desktop-frames-2-10500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".swiper.offers .swiper-wrapper",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".swiper.offers .swiper-slide-active",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "matrix(1, 0, 0, 1, -4320, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/rooms/guild-double",
+      "path": "/rooms/guild-double",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "rooms-guild-double-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": ".rooms-individual-description_list",
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "rooms-guild-double-phone-frames-1-0ms.png",
+                  "measures": [
+                    {
+                      "selector": ".rooms-individual-description_list li",
+                      "found": true,
+                      "x": 20,
+                      "y": 353,
+                      "width": 350,
+                      "height": 45,
+                      "opacity": "0.0832",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 400,
+                  "image": "rooms-guild-double-phone-frames-1-400ms.png",
+                  "measures": [
+                    {
+                      "selector": ".rooms-individual-description_list li",
+                      "found": true,
+                      "x": 20,
+                      "y": 353,
+                      "width": 350,
+                      "height": 45,
+                      "opacity": "0.7895",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 1000,
+                  "image": "rooms-guild-double-phone-frames-1-1000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".rooms-individual-description_list li",
+                      "found": true,
+                      "x": 20,
+                      "y": 353,
+                      "width": 350,
+                      "height": 45,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 2000,
+                  "image": "rooms-guild-double-phone-frames-1-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".rooms-individual-description_list li",
+                      "found": true,
+                      "x": 20,
+                      "y": 353,
+                      "width": 350,
+                      "height": 45,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "rooms-guild-double-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": ".rooms-individual-description_list",
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "rooms-guild-double-desktop-frames-1-0ms.png",
+                  "measures": [
+                    {
+                      "selector": ".rooms-individual-description_list li",
+                      "found": true,
+                      "x": 688,
+                      "y": 388,
+                      "width": 616,
+                      "height": 40,
+                      "opacity": "0.1211",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 400,
+                  "image": "rooms-guild-double-desktop-frames-1-400ms.png",
+                  "measures": [
+                    {
+                      "selector": ".rooms-individual-description_list li",
+                      "found": true,
+                      "x": 688,
+                      "y": 388,
+                      "width": 616,
+                      "height": 40,
+                      "opacity": "0.8086",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 1000,
+                  "image": "rooms-guild-double-desktop-frames-1-1000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".rooms-individual-description_list li",
+                      "found": true,
+                      "x": 688,
+                      "y": 388,
+                      "width": 616,
+                      "height": 40,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 2000,
+                  "image": "rooms-guild-double-desktop-frames-1-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".rooms-individual-description_list li",
+                      "found": true,
+                      "x": 688,
+                      "y": 388,
+                      "width": 616,
+                      "height": 40,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/dining",
+      "path": "/dining",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "dining-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "dining-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/dining/dining-lobbybar",
+      "path": "/dining/dining-lobbybar",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "dining-dining-lobbybar-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": ".cta-booking-newsletter_form",
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "dining-dining-lobbybar-phone-frames-1-0ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 20,
+                      "y": 379,
+                      "width": 350,
+                      "height": 26,
+                      "opacity": "0.199",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 400,
+                  "image": "dining-dining-lobbybar-phone-frames-1-400ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 20,
+                      "y": 379,
+                      "width": 350,
+                      "height": 26,
+                      "opacity": "0.7732",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 1000,
+                  "image": "dining-dining-lobbybar-phone-frames-1-1000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 20,
+                      "y": 379,
+                      "width": 350,
+                      "height": 26,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 2000,
+                  "image": "dining-dining-lobbybar-phone-frames-1-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 20,
+                      "y": 379,
+                      "width": 350,
+                      "height": 26,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "dining-dining-lobbybar-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": ".cta-booking-newsletter_form",
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "dining-dining-lobbybar-desktop-frames-1-0ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 805,
+                      "y": 431,
+                      "width": 425,
+                      "height": 37,
+                      "opacity": "0.6355",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 400,
+                  "image": "dining-dining-lobbybar-desktop-frames-1-400ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 805,
+                      "y": 431,
+                      "width": 425,
+                      "height": 37,
+                      "opacity": "0.9569",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 1000,
+                  "image": "dining-dining-lobbybar-desktop-frames-1-1000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 805,
+                      "y": 431,
+                      "width": 425,
+                      "height": 37,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 2000,
+                  "image": "dining-dining-lobbybar-desktop-frames-1-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 805,
+                      "y": 431,
+                      "width": 425,
+                      "height": 37,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/history",
+      "path": "/history",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "history-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": null,
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "history-phone-frames-1-0ms.png",
+                  "measures": [
+                    {
+                      "selector": ".hero-fullbleed-centered_figure",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 844,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure img",
+                      "found": true,
+                      "x": -21,
+                      "y": -45,
+                      "width": 432,
+                      "height": 935,
+                      "opacity": "0",
+                      "transform": "matrix(1.10744, 0, 0, 1.10744, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 45
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure video",
+                      "found": true,
+                      "x": -21,
+                      "y": -45,
+                      "width": 432,
+                      "height": 935,
+                      "opacity": "0",
+                      "transform": "matrix(1.10744, 0, 0, 1.10744, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 45
+                    }
+                  ]
+                },
+                {
+                  "ms": 300,
+                  "image": "history-phone-frames-1-300ms.png",
+                  "measures": [
+                    {
+                      "selector": ".hero-fullbleed-centered_figure",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 844,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure img",
+                      "found": true,
+                      "x": -15,
+                      "y": -33,
+                      "width": 420,
+                      "height": 910,
+                      "opacity": "0",
+                      "transform": "matrix(1.07795, 0, 0, 1.07795, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 33
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure video",
+                      "found": true,
+                      "x": -15,
+                      "y": -33,
+                      "width": 420,
+                      "height": 910,
+                      "opacity": "0",
+                      "transform": "matrix(1.07795, 0, 0, 1.07795, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 33
+                    }
+                  ]
+                },
+                {
+                  "ms": 800,
+                  "image": "history-phone-frames-1-800ms.png",
+                  "measures": [
+                    {
+                      "selector": ".hero-fullbleed-centered_figure",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 844,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure img",
+                      "found": true,
+                      "x": -5,
+                      "y": -10,
+                      "width": 400,
+                      "height": 865,
+                      "opacity": "0",
+                      "transform": "matrix(1.02478, 0, 0, 1.02478, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 10
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure video",
+                      "found": true,
+                      "x": -5,
+                      "y": -10,
+                      "width": 400,
+                      "height": 865,
+                      "opacity": "0",
+                      "transform": "matrix(1.02478, 0, 0, 1.02478, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 10
+                    }
+                  ]
+                },
+                {
+                  "ms": 1500,
+                  "image": "history-phone-frames-1-1500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".hero-fullbleed-centered_figure",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 844,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure img",
+                      "found": true,
+                      "x": 0,
+                      "y": -1,
+                      "width": 391,
+                      "height": 845,
+                      "opacity": "0",
+                      "transform": "matrix(1.00149, 0, 0, 1.00149, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 1
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure video",
+                      "found": true,
+                      "x": 0,
+                      "y": -1,
+                      "width": 391,
+                      "height": 845,
+                      "opacity": "0",
+                      "transform": "matrix(1.00149, 0, 0, 1.00149, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 1
+                    }
+                  ]
+                },
+                {
+                  "ms": 2500,
+                  "image": "history-phone-frames-1-2500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".hero-fullbleed-centered_figure",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 844,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure img",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 844,
+                      "opacity": "0",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure video",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 844,
+                      "opacity": "0",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 5000,
+                  "image": "history-phone-frames-1-5000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".hero-fullbleed-centered_figure",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 844,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure img",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 844,
+                      "opacity": "0",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure video",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 844,
+                      "opacity": "0",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 8000,
+                  "image": "history-phone-frames-1-8000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".hero-fullbleed-centered_figure",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 844,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure img",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 844,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure video",
+                      "found": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "scrollTo": ".cta-booking-newsletter_form",
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "history-phone-frames-2-0ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 20,
+                      "y": 379,
+                      "width": 350,
+                      "height": 26,
+                      "opacity": "0.3398",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 400,
+                  "image": "history-phone-frames-2-400ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 20,
+                      "y": 379,
+                      "width": 350,
+                      "height": 26,
+                      "opacity": "0.75",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 1000,
+                  "image": "history-phone-frames-2-1000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 20,
+                      "y": 379,
+                      "width": 350,
+                      "height": 26,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 2000,
+                  "image": "history-phone-frames-2-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 20,
+                      "y": 379,
+                      "width": 350,
+                      "height": 26,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "history-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": null,
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "history-desktop-frames-1-0ms.png",
+                  "measures": [
+                    {
+                      "selector": ".hero-fullbleed-centered_figure",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure img",
+                      "found": true,
+                      "x": -77,
+                      "y": -48,
+                      "width": 1595,
+                      "height": 997,
+                      "opacity": "0",
+                      "transform": "matrix(1.10744, 0, 0, 1.10744, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 77
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure video",
+                      "found": true,
+                      "x": -77,
+                      "y": -48,
+                      "width": 1595,
+                      "height": 997,
+                      "opacity": "0",
+                      "transform": "matrix(1.10744, 0, 0, 1.10744, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 77
+                    }
+                  ]
+                },
+                {
+                  "ms": 300,
+                  "image": "history-desktop-frames-1-300ms.png",
+                  "measures": [
+                    {
+                      "selector": ".hero-fullbleed-centered_figure",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure img",
+                      "found": true,
+                      "x": -56,
+                      "y": -35,
+                      "width": 1552,
+                      "height": 970,
+                      "opacity": "0",
+                      "transform": "matrix(1.07795, 0, 0, 1.07795, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 56
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure video",
+                      "found": true,
+                      "x": -56,
+                      "y": -35,
+                      "width": 1552,
+                      "height": 970,
+                      "opacity": "0",
+                      "transform": "matrix(1.07795, 0, 0, 1.07795, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 56
+                    }
+                  ]
+                },
+                {
+                  "ms": 800,
+                  "image": "history-desktop-frames-1-800ms.png",
+                  "measures": [
+                    {
+                      "selector": ".hero-fullbleed-centered_figure",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure img",
+                      "found": true,
+                      "x": -17,
+                      "y": -11,
+                      "width": 1474,
+                      "height": 921,
+                      "opacity": "0",
+                      "transform": "matrix(1.02372, 0, 0, 1.02372, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 17
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure video",
+                      "found": true,
+                      "x": -17,
+                      "y": -11,
+                      "width": 1474,
+                      "height": 921,
+                      "opacity": "0",
+                      "transform": "matrix(1.02372, 0, 0, 1.02372, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 17
+                    }
+                  ]
+                },
+                {
+                  "ms": 1500,
+                  "image": "history-desktop-frames-1-1500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".hero-fullbleed-centered_figure",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure img",
+                      "found": true,
+                      "x": -1,
+                      "y": -1,
+                      "width": 1443,
+                      "height": 902,
+                      "opacity": "0",
+                      "transform": "matrix(1.00183, 0, 0, 1.00183, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 1
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure video",
+                      "found": true,
+                      "x": -1,
+                      "y": -1,
+                      "width": 1443,
+                      "height": 902,
+                      "opacity": "0",
+                      "transform": "matrix(1.00183, 0, 0, 1.00183, 0, 0)",
+                      "visibility": "visible",
+                      "outsideViewportPx": 1
+                    }
+                  ]
+                },
+                {
+                  "ms": 2500,
+                  "image": "history-desktop-frames-1-2500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".hero-fullbleed-centered_figure",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure img",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "0",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure video",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "0",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 5000,
+                  "image": "history-desktop-frames-1-5000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".hero-fullbleed-centered_figure",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure img",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "0",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure video",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "0",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 8000,
+                  "image": "history-desktop-frames-1-8000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".hero-fullbleed-centered_figure",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure img",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_figure video",
+                      "found": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "scrollTo": ".cta-booking-newsletter_form",
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "history-desktop-frames-2-0ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 805,
+                      "y": 22152,
+                      "width": 425,
+                      "height": 37,
+                      "opacity": "0",
+                      "transform": "none",
+                      "visibility": "hidden",
+                      "outsideViewportPx": 21289
+                    }
+                  ]
+                },
+                {
+                  "ms": 400,
+                  "image": "history-desktop-frames-2-400ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 805,
+                      "y": 22152,
+                      "width": 425,
+                      "height": 37,
+                      "opacity": "0",
+                      "transform": "none",
+                      "visibility": "hidden",
+                      "outsideViewportPx": 21289
+                    }
+                  ]
+                },
+                {
+                  "ms": 1000,
+                  "image": "history-desktop-frames-2-1000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 805,
+                      "y": 22152,
+                      "width": 425,
+                      "height": 37,
+                      "opacity": "0",
+                      "transform": "none",
+                      "visibility": "hidden",
+                      "outsideViewportPx": 21289
+                    }
+                  ]
+                },
+                {
+                  "ms": 2000,
+                  "image": "history-desktop-frames-2-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": ".cta-booking-newsletter_form > input",
+                      "found": true,
+                      "x": 805,
+                      "y": 22152,
+                      "width": 425,
+                      "height": 37,
+                      "opacity": "0",
+                      "transform": "none",
+                      "visibility": "hidden",
+                      "outsideViewportPx": 21289
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/meetings",
+      "path": "/meetings",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "meetings-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "input[type=submit]",
+              "outcome": "not reachable by keyboard"
+            }
+          ],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "meetings-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "input[type=submit]",
+              "outcome": "not reachable by keyboard"
+            }
+          ],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/packages",
+      "path": "/packages",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "packages-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "packages-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/arts",
+      "path": "/arts",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "arts-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "button[data-tab-dropdown-toggle]",
+              "outcome": "focused",
+              "image": "arts-phone-focus-1.png"
+            }
+          ],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "arts-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "button[data-tab-dropdown-toggle]",
+              "outcome": "not reachable by keyboard"
+            }
+          ],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/gallery",
+      "path": "/gallery",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "gallery-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "gallery-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/rooms",
+      "path": "/rooms",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "rooms-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "rooms-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    }
+  ],
+  "blocked_hosts": [
+    "challenges.cloudflare.com",
+    "dl.dropboxusercontent.com",
+    "maps.googleapis.com",
+    "webflow-files-prod.global.ssl.fastly.net",
+    "www.opentable.com"
+  ],
+  "auth": "not configured",
+  "replaced": [
+    "https://cdn.jsdelivr.net/gh/Granite-Marketing/guild-hotel-webflow@v1.3.53/dist/index.js",
+    "https://cdn.jsdelivr.net/gh/Granite-Marketing/guild-hotel-webflow@v1.3.53/dist/site.css"
+  ],
+  "status": "captured",
+  "captured": 10,
+  "total": 10,
+  "problems": [],
+  "marker": "Visual capture: 10 of 10 pages captured"
+}

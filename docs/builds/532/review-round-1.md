@@ -1,0 +1,36 @@
+head: adcbc67877c412c211c037b11dfadc1a04b1c915
+round: 1
+
+## Actionable findings
+- P2 #1 src/utils/offersSliderSplit.ts:211 Offers auto-play calls `swiper.slideTo(swiper.activeIndex + 1)` on a `loop: true` Swiper, which may stop at the last offer because only slideNext() runs loopFix (D8 "advances every 3s"; needs a browser check) (autofix: gated_auto) fix: change it to `bindAutoAdvance(slider, () => swiper.slideNext())`, then confirm at 1440 that the counter goes from the last offer back to 01.
+- P2 #2 src/utils/autoAdvance.ts:108 On desktop, a mouse press on the slider or rows that is released outside the element never fires pointerup there, so `touching` stays true and auto-play stops until the next click inside (autoplay is now on at desktop widths) (autofix: manual) fix: in touchStart also listen for `pointerup` and `pointercancel` on `window` with `{ once: true }` (remove them in the cleanup), keeping the element listeners for touch.
+- P2 #3 src/utils/mediaVideo.ts:57 Video hero: the photo is hidden as soon as `data-video-hero` is set (line 40), but a refused autoplay is swallowed (`play().catch(() => {})` in embedVideo), so the hero stays empty for up to 6s and a slow video is then removed for good. D6 assumes the video "dissolves in once it can play" (autofix: manual) fix: give the file player a failure signal (play() rejection or the video `error` event) that calls finish(false) at once, and only remove a slow-starting video if it has failed, not just because 6s have passed.
+- P2 #4 docs/reference/runtime-modules.md:1300 The module reference is now wrong: mediaTabs still says "Below 768px ... Desktop is unchanged". The offersSliderSplit section has no auto-play note, and the heroImageScale and mediaVideo sections omit the D6 contract (`data-video-hero`, `hero-video-shown`, the 1.5s nav wait, the 6s give-up). CLAUDE.md names this file as the home of each module's DOM contract (autofix: manual) fix: rewrite the mediaTabs bullet to say every width with a mouse-hover pause, add one auto-play line to offersSliderSplit, and add the D6 contract to heroImageScale and mediaVideo.
+- P3 #5 src/utils/mediaVideo.ts:9 The header comment still says the image "stays underneath as poster and fallback ... heroImageScale keeps animating it", which is false for video heroes (autofix: manual) fix: add one sentence on the D6 hero path (photo hidden by CSS on the live site, zoomed together with the video, restored on give-up).
+- P3 #6 src/utils/galleryLightbox.ts:36 The video-frame attribute pair is hand-copied twice here and also lives in mediaVideo FRAME_SELECTOR, so an alias change can make the lightbox and tile behave differently (autofix: gated_auto) fix: import `FRAME_SELECTOR` from mediaVideo (or export one `VIDEO_FRAME_SELECTOR` from embedVideo) and use it on this line and at mediaVideo.ts:28.
+- P3 #7 src/utils/mediaVideo.ts:31 `HERO_FRAME_SELECTOR` repeats heroImageScale's `FRAME`. A rename in one file would leave video heroes half-wired (photo hidden, no zoom or nav hold) with no compile error (autofix: gated_auto) fix: export the frame selector from heroImageScale.ts and import it here (mediaVideo already imports from that module).
+- P3 #8 src/utils/tabDropdown.ts:90 The D2 rule `[data-gallery-canvas] [data-tab-dropdown-panel]{justify-content:flex-start}` also applies to /gallery, whose menu D2 names as the reference ("matching the Gallery filter menu") (autofix: advisory) fix: at 390, check that the /gallery menu's open and close are unchanged; if they changed, scope the rule to the /arts canvas only.
+- P3 #9 docs/reference/site-head/newsletter-turnstile.css:3 `.cta-booking-newsletter_form > div` takes every direct div child of the form out of flow, not just the Turnstile container (autofix: advisory) fix: narrow it to the Turnstile container (for example `> div:has(> .cf-turnstile)` or the attribute Webflow sets on it), after checking the live markup.
+- P3 #10 src/utils/mediaVideo.ts:28 Adding `[data-video-src]` to FRAME_SELECTOR also makes every /gallery tile with a video play inline, which D7 did not ask for. On /gallery, D7 only asks that the lightbox open the video (autofix: advisory) fix: confirm on staging that inline tile playback is wanted; if it is not, skip frames inside `[data-gallery-lightbox]` in mediaVideo.
+
+## Spec
+- D8 "advances every 3s ... on / and every page that uses it": the code is generic on the slider, but the slideTo-on-loop call (#1) could stall at the last slide. The diff has no evidence per page.
+- D8 "pausing on touch or arrow click": a pointer press pauses and then starts a fresh interval. A keyboard activation of an arrow does not pause it. A mouse release outside the element pauses it permanently (#2).
+- D8 Meetings venues "pausing while the pointer is over them": implemented through the hover element on the rows list, mouse only. The Image Trio desktop is left as the scroll stack, per the answered escalation. No existing test pinned phones-only auto-advance (checked across tests/); the new auto-advance tests cover hover, touch and pointerType.
+- D7 "/arts ... in place of the photo on the canvas and in its pop-up": nothing in the diff targets the pop-up. It works only if the Designer puts `data-video-src` on the modal's image frame, and nothing plays or pauses the video as the modal opens and closes. This needs the live check.
+- D7 /gallery lightbox: only file and Dropbox links become a video item. YouTube and Vimeo keep the photo, which is allowed only if the report says so.
+- D6: the init order is safe (mediaVideo runs before scrollReveal, `reveal-ready` and heroImageScale in index.ts), so the photo should not flash. The give-up path brings the photo back with no fade (#3).
+- D5: the code only rounds the stroke and corners to device pixels. The required per-variant and per-page list belongs in the visual report, not in the code.
+- D1 and D9: the selectors assume the dividers sit on each `li` and that the only div child of the form is Turnstile (#9). Both need the live check.
+- Not asked for: a global window resize listener that re-observes every chamfer button (it is not throttled), the 1.5s nav hold on video heroes, and the 6s video removal.
+
+## Standards
+- runtime-modules.md is out of date for mediaTabs, offersSliderSplit, heroImageScale and mediaVideo (#4). CLAUDE.md: "Each module's DOM contract and its required init order are in `docs/reference/runtime-modules.md`".
+- Judgement call (gsap-module-conventions rules 3 and 5): heroImageScale.ts holds the nav with inline `style.opacity = '0'` for up to 1.5s, so it stays clickable while invisible. mediaVideo.ts uses inline opacity on the video. These are WAAPI, not GSAP, so I am not counting them as violations; an attribute-keyed rule like the photo's would match the house pattern.
+- No other CLAUDE.md or canon breach found. The module pattern, init order, naming, runtime-only CSS placement and test MUTATION notes all comply.
+
+## Build vs buy lens
+none (no approved libraries declared; Swiper, GSAP and the Webflow lightbox are reused rather than re-implemented)
+
+## Verdict
+fix-first: no P0 or P1, but three P2 behaviour risks touch D8 and D6 directly: Offers auto-play may stall on the loop, desktop auto-play can stay paused for good, and a video hero can sit blank for 6s. Each is a small, contained fix.

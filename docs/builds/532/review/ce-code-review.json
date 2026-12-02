@@ -1,0 +1,397 @@
+{
+ "status": "complete",
+ "verdict": "Ready with fixes",
+ "scope": {
+  "base": "42baec16aa32d1115361a47f74fa72776ab82988",
+  "branch": "build/532-spec-2-dec-feedback-round-d1-to-d17-form",
+  "head_sha": "adcbc67877c412c211c037b11dfadc1a04b1c915",
+  "pr_url": null,
+  "files_changed": 21
+ },
+ "intent": "Webflow runtime bundle for The Guild: 2 Dec feedback round D1-D9 (room amenity stagger, newsletter no jump, /arts dropdown, chamfer button art in device pixels, video hero, data-video-src alias and gallery lightbox video, auto-advance for Offers slider and Meetings venues).",
+ "intent_confidence": "explicit",
+ "reviewers": [
+  "correctness",
+  "project-standards",
+  "testing",
+  "maintainability",
+  "julik-frontend-races",
+  "adversarial",
+  "learnings-researcher"
+ ],
+ "findings": [
+  {
+   "#": 1,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "evidence": [
+    "docs/reference/runtime-modules.md:1297 -- \"- Below 768px the rows step through on their own every 3s (N1, Omar 28 Nov),\" ... \"Desktop is unchanged.\"",
+    "CLAUDE.md: \"Each module's DOM contract and its required init order are in `docs/reference/runtime-modules.md`\"",
+    "src/utils/mediaTabs.ts diff: removed `gsap.matchMedia().add(MOBILE, ...)`, now `bindAutoAdvance(root, ..., AUTO_ADVANCE_MS, list ?? tabs[0].parentElement)` at every width"
+   ],
+   "file": "docs/reference/runtime-modules.md",
+   "first_evidence": "docs/reference/runtime-modules.md:1297 -- \"Below 768px the rows step through on their own every 3s (N1, Omar 28 Nov),\" ... \"Desktop is unchanged.\"",
+   "independent_reviewers": [
+    "project-standards"
+   ],
+   "line": 1297,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": false,
+   "reviewers": [
+    "project-standards"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Rewrite the bullet to: 'At every width the rows step through every 3s (Omar 28 Nov for phones, desktop added 2 Dec); a mouse over the rows pauses it.' Add auto-play and D6 hero-video notes to the offersSliderSplit and heroImageScale sections.",
+   "title": "runtime-modules.md still says mediaTabs auto-advance is phones-only",
+   "why_it_matters": "The module reference now contradicts the code: it says the Meetings rows step through only below 768px and that desktop is unchanged, but mediaTabs now auto-advances at every width and pauses on mouse hover. The Offers slider auto-play and the D6 video-hero flow (data-video-hero, hero-video-shown, nav wait) are also absent from their module sections. A later session trusting the reference will undo or mis-build these behaviours. Update the mediaTabs bullet and add one line each to the offersSliderSplit and heroImageScale sections."
+  },
+  {
+   "#": 2,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "evidence": [
+    "src/utils/autoAdvance.ts:108 -- element.addEventListener('pointerup', touchEnd)",
+    "src/utils/autoAdvance.ts:57 -- const touchEnd = () => { touching = false ... } is the only place touching is cleared",
+    "src/utils/offersSliderSplit.ts:211 -- bindAutoAdvance(slider, () => swiper.slideTo(swiper.activeIndex + 1)) binds the whole Swiper container, which accepts mouse drag (no allowTouchMove/simulateTouch override in the config)"
+   ],
+   "file": "src/utils/autoAdvance.ts",
+   "first_evidence": "src/utils/autoAdvance.ts:108 -- element.addEventListener('pointerup', touchEnd)",
+   "independent_reviewers": [
+    "julik-frontend-races"
+   ],
+   "line": 108,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "julik-frontend-races"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Listen for the release on window while a press is active: in touchStart add `window.addEventListener('pointerup', touchEnd, { once: true })` and `pointercancel` likewise (remove them in the cleanup), keeping the element listeners for touch. Alternatively clear `touching` in a mouse-only pointerleave handler.",
+   "title": "Mouse drag released outside element leaves auto-advance paused forever",
+   "why_it_matters": "Auto-play now runs on desktop (offers split slider, Swiper mouse-drag enabled by default). A visitor who presses on the slider, drags and releases the mouse outside the slider element never triggers pointerup on it, because mouse pointers have no implicit capture (touch did, which is why the phones-only version was safe). `touching` stays true, `sync()` keeps the timer stopped, and the carousel silently stops auto-advancing until the next full click inside it. Adding `pointerleave`/window-level `pointerup` handling, or resetting on `pointerleave` of the element, closes the gap.",
+   "validation_status": "confirmed",
+   "validation_reason": "src/utils/autoAdvance.ts clears `touching` only via pointerup/pointercancel on the element (lines 107-109), and mouse pointers have no implicit capture, so a mouse press released outside leaves the timer stopped; reachable on desktop now that offersSliderSplit binds the Swiper container (no allowTouchMove/simulateTouch override found); not run in a browser."
+  },
+  {
+   "#": 3,
+   "autofix_class": "manual",
+   "confidence": 75,
+   "evidence": [
+    "src/utils/mediaVideo.ts:57 -- window.setTimeout(() => finish(false), HERO_VIDEO_GIVE_UP_MS)",
+    "src/utils/embedVideo.ts:90 -- play: () => void video.play().catch(() => {}), (rejection discarded, ready only resolves on 'playing')",
+    "docs/reference/site-head/reveal-prehide.css -- html.w-mod-js .hero-fullbleed-centered_figure[data-video-hero] img { opacity: 0; }",
+    "src/utils/mediaVideo.ts:51 -- video.remove() on give-up, so a late-starting video is never shown"
+   ],
+   "file": "src/utils/mediaVideo.ts",
+   "first_evidence": "src/utils/mediaVideo.ts:57 -- window.setTimeout(() => finish(false), HERO_VIDEO_GIVE_UP_MS)",
+   "independent_reviewers": [
+    "adversarial"
+   ],
+   "line": 57,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "adversarial"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Have the file player's play() report rejection (e.g. return the promise, or add a `failed` promise) and call finish(false) immediately on rejection or a video `error` event. Keep the photo visible until 'playing' (hide it only when the video is ready) or raise the give-up time on a measured network. Assumption: the photo hiding stays CSS-attribute based.",
+   "title": "Hero stays blank up to 6s, then loses the video for good, when autoplay is blocked or slow",
+   "why_it_matters": "On a video hero the photo is hidden by CSS as soon as the frame is marked, and the video starts at opacity 0 until the browser fires `playing`. If autoplay is refused (iOS Low Power Mode, data saver) the `play()` rejection is swallowed, so nothing tells the code it failed. The visitor sees an empty hero for the full 6s while the nav appears at 1.5s over it. On a slow connection, a large Dropbox mp4 that needs more than 6s to start is then removed for good and the photo returns, so that visitor never gets the video. Reacting to the play() rejection and to `error` events would restore the photo at once; a slow start could keep the video and the photo as a fallback.",
+   "validation_status": "confirmed",
+   "validation_reason": "embedVideo.ts file player discards the play() rejection and resolves ready only on 'playing', while mediaVideo.ts dissolveHeroVideo sets the hide attribute immediately and only gives up after 6000ms (removing the video), so blocked autoplay shows a blank hero up to 6s and a slow start loses the video; real-network incidence not measured."
+  },
+  {
+   "#": 4,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "evidence": [
+    "src/utils/galleryLightbox.ts:36 -- const videoFrame = link.matches('[data-video-src], [data-video-link]') ? link : link.querySelector<HTMLElement>('[data-video-src], [data-video-link]')",
+    "src/utils/mediaVideo.ts:28 -- export const FRAME_SELECTOR = '[data-video-link], [data-video-src]'"
+   ],
+   "file": "src/utils/galleryLightbox.ts",
+   "first_evidence": "src/utils/galleryLightbox.ts:36 -- const videoFrame = link.matches('[data-video-src], [data-video-link]') ? link : link.querySelector<HTMLElement>('[data-video-src], [data-video-link]')",
+   "independent_reviewers": [
+    "maintainability"
+   ],
+   "line": 36,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": false,
+   "reviewers": [
+    "maintainability"
+   ],
+   "severity": "P3",
+   "suggested_fix": "Export one VIDEO_FRAME_SELECTOR from embedVideo.ts (next to frameVideoUrl), use it in mediaVideo's FRAME_SELECTOR and here via a single const.",
+   "title": "Video-frame attribute pair repeated as a literal in galleryLightbox",
+   "why_it_matters": "The set of attributes that mark a video frame now lives in three places: mediaVideo's FRAME_SELECTOR, frameVideoUrl in embedVideo.ts, and this hand-written selector (twice on one line). Adding or renaming an alias means editing each, and a miss makes /gallery lightbox and tile behaviour diverge silently."
+  },
+  {
+   "#": 5,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "evidence": [
+    "src/utils/mediaVideo.ts:48 -- const HERO_FRAME_SELECTOR = '.hero-fullbleed-centered_figure'",
+    "src/utils/heroImageScale.ts:22 -- const FRAME = '.hero-fullbleed-centered_figure'"
+   ],
+   "file": "src/utils/mediaVideo.ts",
+   "first_evidence": "src/utils/mediaVideo.ts:48 -- const HERO_FRAME_SELECTOR = '.hero-fullbleed-centered_figure'",
+   "independent_reviewers": [
+    "maintainability"
+   ],
+   "line": 48,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": false,
+   "reviewers": [
+    "maintainability"
+   ],
+   "severity": "P3",
+   "suggested_fix": "Export FRAME from heroImageScale.ts (e.g. HERO_FRAME_SELECTOR) and import it in mediaVideo.ts, deleting the local const.",
+   "title": "Hero frame selector duplicated in mediaVideo and heroImageScale",
+   "why_it_matters": "The D6 video hero works only if mediaVideo (which sets data-video-hero) and heroImageScale (which reads it) both match the same hero frame. Each now holds its own copy of '.hero-fullbleed-centered_figure', so renaming the class in one leaves video heroes half-wired (photo hidden, no zoom or nav hold) with no compile error. mediaVideo already imports constants from heroImageScale, so exporting FRAME and importing it adds no new coupling."
+  }
+ ],
+ "actionable_findings": [
+  {
+   "#": 1,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "evidence": [
+    "docs/reference/runtime-modules.md:1297 -- \"- Below 768px the rows step through on their own every 3s (N1, Omar 28 Nov),\" ... \"Desktop is unchanged.\"",
+    "CLAUDE.md: \"Each module's DOM contract and its required init order are in `docs/reference/runtime-modules.md`\"",
+    "src/utils/mediaTabs.ts diff: removed `gsap.matchMedia().add(MOBILE, ...)`, now `bindAutoAdvance(root, ..., AUTO_ADVANCE_MS, list ?? tabs[0].parentElement)` at every width"
+   ],
+   "file": "docs/reference/runtime-modules.md",
+   "first_evidence": "docs/reference/runtime-modules.md:1297 -- \"Below 768px the rows step through on their own every 3s (N1, Omar 28 Nov),\" ... \"Desktop is unchanged.\"",
+   "independent_reviewers": [
+    "project-standards"
+   ],
+   "line": 1297,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": false,
+   "reviewers": [
+    "project-standards"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Rewrite the bullet to: 'At every width the rows step through every 3s (Omar 28 Nov for phones, desktop added 2 Dec); a mouse over the rows pauses it.' Add auto-play and D6 hero-video notes to the offersSliderSplit and heroImageScale sections.",
+   "title": "runtime-modules.md still says mediaTabs auto-advance is phones-only",
+   "why_it_matters": "The module reference now contradicts the code: it says the Meetings rows step through only below 768px and that desktop is unchanged, but mediaTabs now auto-advances at every width and pauses on mouse hover. The Offers slider auto-play and the D6 video-hero flow (data-video-hero, hero-video-shown, nav wait) are also absent from their module sections. A later session trusting the reference will undo or mis-build these behaviours. Update the mediaTabs bullet and add one line each to the offersSliderSplit and heroImageScale sections."
+  },
+  {
+   "#": 2,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "evidence": [
+    "src/utils/autoAdvance.ts:108 -- element.addEventListener('pointerup', touchEnd)",
+    "src/utils/autoAdvance.ts:57 -- const touchEnd = () => { touching = false ... } is the only place touching is cleared",
+    "src/utils/offersSliderSplit.ts:211 -- bindAutoAdvance(slider, () => swiper.slideTo(swiper.activeIndex + 1)) binds the whole Swiper container, which accepts mouse drag (no allowTouchMove/simulateTouch override in the config)"
+   ],
+   "file": "src/utils/autoAdvance.ts",
+   "first_evidence": "src/utils/autoAdvance.ts:108 -- element.addEventListener('pointerup', touchEnd)",
+   "independent_reviewers": [
+    "julik-frontend-races"
+   ],
+   "line": 108,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "julik-frontend-races"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Listen for the release on window while a press is active: in touchStart add `window.addEventListener('pointerup', touchEnd, { once: true })` and `pointercancel` likewise (remove them in the cleanup), keeping the element listeners for touch. Alternatively clear `touching` in a mouse-only pointerleave handler.",
+   "title": "Mouse drag released outside element leaves auto-advance paused forever",
+   "why_it_matters": "Auto-play now runs on desktop (offers split slider, Swiper mouse-drag enabled by default). A visitor who presses on the slider, drags and releases the mouse outside the slider element never triggers pointerup on it, because mouse pointers have no implicit capture (touch did, which is why the phones-only version was safe). `touching` stays true, `sync()` keeps the timer stopped, and the carousel silently stops auto-advancing until the next full click inside it. Adding `pointerleave`/window-level `pointerup` handling, or resetting on `pointerleave` of the element, closes the gap.",
+   "validation_status": "confirmed",
+   "validation_reason": "src/utils/autoAdvance.ts clears `touching` only via pointerup/pointercancel on the element (lines 107-109), and mouse pointers have no implicit capture, so a mouse press released outside leaves the timer stopped; reachable on desktop now that offersSliderSplit binds the Swiper container (no allowTouchMove/simulateTouch override found); not run in a browser."
+  },
+  {
+   "#": 3,
+   "autofix_class": "manual",
+   "confidence": 75,
+   "evidence": [
+    "src/utils/mediaVideo.ts:57 -- window.setTimeout(() => finish(false), HERO_VIDEO_GIVE_UP_MS)",
+    "src/utils/embedVideo.ts:90 -- play: () => void video.play().catch(() => {}), (rejection discarded, ready only resolves on 'playing')",
+    "docs/reference/site-head/reveal-prehide.css -- html.w-mod-js .hero-fullbleed-centered_figure[data-video-hero] img { opacity: 0; }",
+    "src/utils/mediaVideo.ts:51 -- video.remove() on give-up, so a late-starting video is never shown"
+   ],
+   "file": "src/utils/mediaVideo.ts",
+   "first_evidence": "src/utils/mediaVideo.ts:57 -- window.setTimeout(() => finish(false), HERO_VIDEO_GIVE_UP_MS)",
+   "independent_reviewers": [
+    "adversarial"
+   ],
+   "line": 57,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "adversarial"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Have the file player's play() report rejection (e.g. return the promise, or add a `failed` promise) and call finish(false) immediately on rejection or a video `error` event. Keep the photo visible until 'playing' (hide it only when the video is ready) or raise the give-up time on a measured network. Assumption: the photo hiding stays CSS-attribute based.",
+   "title": "Hero stays blank up to 6s, then loses the video for good, when autoplay is blocked or slow",
+   "why_it_matters": "On a video hero the photo is hidden by CSS as soon as the frame is marked, and the video starts at opacity 0 until the browser fires `playing`. If autoplay is refused (iOS Low Power Mode, data saver) the `play()` rejection is swallowed, so nothing tells the code it failed. The visitor sees an empty hero for the full 6s while the nav appears at 1.5s over it. On a slow connection, a large Dropbox mp4 that needs more than 6s to start is then removed for good and the photo returns, so that visitor never gets the video. Reacting to the play() rejection and to `error` events would restore the photo at once; a slow start could keep the video and the photo as a fallback.",
+   "validation_status": "confirmed",
+   "validation_reason": "embedVideo.ts file player discards the play() rejection and resolves ready only on 'playing', while mediaVideo.ts dissolveHeroVideo sets the hide attribute immediately and only gives up after 6000ms (removing the video), so blocked autoplay shows a blank hero up to 6s and a slow start loses the video; real-network incidence not measured."
+  },
+  {
+   "#": 4,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "evidence": [
+    "src/utils/galleryLightbox.ts:36 -- const videoFrame = link.matches('[data-video-src], [data-video-link]') ? link : link.querySelector<HTMLElement>('[data-video-src], [data-video-link]')",
+    "src/utils/mediaVideo.ts:28 -- export const FRAME_SELECTOR = '[data-video-link], [data-video-src]'"
+   ],
+   "file": "src/utils/galleryLightbox.ts",
+   "first_evidence": "src/utils/galleryLightbox.ts:36 -- const videoFrame = link.matches('[data-video-src], [data-video-link]') ? link : link.querySelector<HTMLElement>('[data-video-src], [data-video-link]')",
+   "independent_reviewers": [
+    "maintainability"
+   ],
+   "line": 36,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": false,
+   "reviewers": [
+    "maintainability"
+   ],
+   "severity": "P3",
+   "suggested_fix": "Export one VIDEO_FRAME_SELECTOR from embedVideo.ts (next to frameVideoUrl), use it in mediaVideo's FRAME_SELECTOR and here via a single const.",
+   "title": "Video-frame attribute pair repeated as a literal in galleryLightbox",
+   "why_it_matters": "The set of attributes that mark a video frame now lives in three places: mediaVideo's FRAME_SELECTOR, frameVideoUrl in embedVideo.ts, and this hand-written selector (twice on one line). Adding or renaming an alias means editing each, and a miss makes /gallery lightbox and tile behaviour diverge silently."
+  },
+  {
+   "#": 5,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "evidence": [
+    "src/utils/mediaVideo.ts:48 -- const HERO_FRAME_SELECTOR = '.hero-fullbleed-centered_figure'",
+    "src/utils/heroImageScale.ts:22 -- const FRAME = '.hero-fullbleed-centered_figure'"
+   ],
+   "file": "src/utils/mediaVideo.ts",
+   "first_evidence": "src/utils/mediaVideo.ts:48 -- const HERO_FRAME_SELECTOR = '.hero-fullbleed-centered_figure'",
+   "independent_reviewers": [
+    "maintainability"
+   ],
+   "line": 48,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": false,
+   "reviewers": [
+    "maintainability"
+   ],
+   "severity": "P3",
+   "suggested_fix": "Export FRAME from heroImageScale.ts (e.g. HERO_FRAME_SELECTOR) and import it in mediaVideo.ts, deleting the local const.",
+   "title": "Hero frame selector duplicated in mediaVideo and heroImageScale",
+   "why_it_matters": "The D6 video hero works only if mediaVideo (which sets data-video-hero) and heroImageScale (which reads it) both match the same hero frame. Each now holds its own copy of '.hero-fullbleed-centered_figure', so renaming the class in one leaves video heroes half-wired (photo hidden, no zoom or nav hold) with no compile error. mediaVideo already imports constants from heroImageScale, so exporting FRAME and importing it adds no new coupling."
+  }
+ ],
+ "triage_groups": [
+  {
+   "title": "Video-frame selector constants duplicated",
+   "findings": [
+    4,
+    5
+   ],
+   "context": "Same attribute/class selectors are hand-copied across mediaVideo, heroImageScale, galleryLightbox and embedVideo.",
+   "preferred_resolution": "Export one selector const per concept and import it; handle #5 first (hero), then #4.",
+   "why": "One mechanical refactor; renames cannot half-wire the hero or lightbox.",
+   "kind": "apply-queue"
+  }
+ ],
+ "pre_existing_findings": [],
+ "requirements_completeness": null,
+ "learnings": [
+  {
+   "type": "known_pattern",
+   "title": "Learnings researcher notes",
+   "citation": "docs/solutions",
+   "note": "learnings-researcher: no pack-rule contradictions. Honoured: button-fill-static-clip, hero-background-video poster pattern (deliberate departure: photo hidden on video heroes), gsap-module-conventions, designer-visible-css-embed-component, scrolltrigger late-shift. Notes: mediaVideo.ts header comment now stale (says image stays underneath as poster); newsletter `> div` selector could catch w-form-done/w-form-fail if inside the form; suggest capturing hover-pause/pointerType learning in docs/solutions."
+  }
+ ],
+ "agent_native_gaps": [],
+ "deployment_notes": [],
+ "residual_risks": [
+  "Hero video give-up path (6s) removes the video and restores the photo with no fade, so a blocked or offline video shows the photo popping in late (nav is already released at 1.5s, so nothing else breaks).",
+  "D9 CSS takes every direct child div of .cta-booking-newsletter_form out of flow; if the Designer markup ever adds a real div inside that form it would also leave the flow. Could not confirm the form's full child list from the repo.",
+  "bindAutoAdvance hover pause only starts on a pointerenter event, so a mouse already resting over the carousel when it loads keeps auto-advancing until it moves out and in; minor.",
+  "buttonHover: redrawAllOnZoom unobserves and re-observes every chamfer button on every window resize event with no debounce or pixel-ratio check; on Android Chrome the toolbar collapse during scroll fires resize, so every button is redrawn (computed style, svg writes, data-URL regeneration for submit inputs) while scrolling. Not measured.",
+  "buttonHover: a move to a monitor with a different pixel ratio that does not fire a resize event would leave the art drawn at the old ratio.",
+  "mediaTabs: auto-advance now runs on desktop and only a mouse over the list pauses it; a keyboard user arrowing through the venue tabs is not paused and the active tab can change under them every 3s.",
+  "Swiper 12 slideTo(activeIndex + 1) with loop:true was checked in swiper-core slideTo (no loop index remapping), so the wrap relies on Swiper's loopFix; not exercised in a browser.",
+  "offersSliderSplit.ts:211 advances with `swiper.slideTo(swiper.activeIndex + 1)` on a `loop: true` Swiper; `slideNext()` also runs loopFix before sliding, so near the clone boundary slideTo may land on a clone or stall. Not confirmed at runtime (Swiper v12 from CDN, not inspected).",
+  "mediaTabs auto-advance is not paused by keyboard focus or arrow-key use; a tick can fire right after a key-driven change (timer is not restarted by commit). Timing-dependent, low impact.",
+  "buttonHover redrawAllOnZoom unobserves and re-observes every drawn button on each unthrottled window resize event, and drawnButtons only drops disconnected nodes on a resize; resize drags redraw all buttons every frame.",
+  "Hero video: heroImageScale relies on mediaVideo (index.ts line 143) running before heroImageScale (line 189) so data-video-hero is present; if the order changes, the photo animates and the nav waits no longer. Currently correct.",
+  "tests/visual/offers-slider-split.spec.ts asserts counters with waits; arrow clicks restart the interval so it should hold, but the initial 'current = 01' check after load could race the new 3s auto-play on a slow run. Not run here (Playwright).",
+  "docs/reference/runtime-modules.md is 1460 lines (already over 1k); the diff adds only one line, so no split requested.",
+  "tests reveal-rows and tab-dropdown-canvas-open assert on source text via regex, so reformatting the entries turns them red without a behaviour change.",
+  "src/utils/heroImageScale.ts and mediaVideo.ts hide the nav and video with inline style opacity (not autoAlpha); gsap-module-conventions rule 3 targets gsap tweens and the code uses WAAPI, so not flagged, but the nav is clickable-while-invisible for up to 1.5s on video heroes.",
+  "Offers slider: slideTo(activeIndex+1) on a loop:true Swiper may not wrap cleanly at the clone boundary (slideNext runs loopFix); unconfirmed in a browser (fast-pass, julik, adversarial).",
+  "buttonHover: submit-input art sized from getBoundingClientRect, which includes transforms at measure time (offset anchor 50).",
+  "Gallery thumbnails carrying data-video-src may now autoplay inline via mediaVideo FRAME_SELECTOR (adversarial, anchor 50; confirm on staging)."
+ ],
+ "testing_gaps": [
+  "No test covers the D6 handshake between mediaVideo (sets data-video-hero) and heroImageScale (reads it); it depends on mediaVideo() running before heroImageScale() in src/index.ts (currently lines 143 and 189).",
+  "No test for the hero video give-up path (autoplay rejected or video slower than 6s): the photo and nav state during the wait are untested.",
+  "No test covers autoAdvance with a pointerdown on the element followed by a release outside it (mouse), so the stuck-paused state is unguarded.",
+  "No test that auto-advance is idle under prefers-reduced-motion (bindAutoAdvance early return) or that cleanup removes hover listeners.",
+  "Image Trio desktop-stays-scroll-stack is not covered by any new test (imageStackCollapse still gates on MOBILE; unchanged).",
+  "Pointer-based pause: pointerdown/up mouse clicks on the whole slider restart the timer, tested only for generic element.",
+  "No test that offersSliderSplit and mediaTabs call bindAutoAdvance at all widths (testing, anchor 50)."
+ ],
+ "coverage": {
+  "suppressed_by_confidence": {
+   "50": 4
+  },
+  "suppressed_at_anchor_50": 4,
+  "demoted_to_soft_buckets": 4,
+  "first_evidence_backfilled": 0,
+  "quote_gate_demotions": 0,
+  "malformed_findings": 0,
+  "review_policy": "none",
+  "plan": "none discovered; settlement suppression not evaluated",
+  "fast_pass_merged": "fast-pass candidates (anchor 50) did not enter primary; demoted",
+  "removable_surface": null,
+  "agreement_promotion": "none; all primary findings single-reviewer, no independence_verified peer",
+  "depth": "full",
+  "validator": "One batch of 5 findings: 5 confirmed, 0 rejected, 0 unresolved, 0 malformed, 0 shortcut-skipped; verdicts landed within the bound. #2 and #3 confirmed with incidence not measured in a browser or on a real network.",
+  "peer": "Cross-model peer not run: the build pipeline requires every review agent on Sonnet and does not send client code to another provider unattended; the adversarial lens ran in-process.",
+  "demoted_to_soft_buckets_detail": [
+   {
+    "title": "Offers auto-play uses slideTo(activeIndex+1) on a loop:true Swiper",
+    "bucket": "residual_risks",
+    "reason": "anchor 50, unconfirmed at runtime"
+   },
+   {
+    "title": "Submit-input art sized from transformed getBoundingClientRect",
+    "bucket": "residual_risks",
+    "reason": "anchor 50, unconfirmed"
+   },
+   {
+    "title": "Gallery thumbnails with data-video-src autoplay inline",
+    "bucket": "residual_risks",
+    "reason": "anchor 50, depends on markup not confirmed"
+   },
+   {
+    "title": "No test for offersSliderSplit/mediaTabs auto-advance wiring",
+    "bucket": "testing_gaps",
+    "reason": "anchor 50 single-reviewer testing advisory"
+   }
+  ],
+  "notes": [
+   "Project standards came from the root CLAUDE.md (instruction-file fallback; no CODING_STANDARDS.md).",
+   "docs/builds/** excluded from the reviewed diff (pipeline artefacts the blind reviewer may not read).",
+   "No plan supplied; requirements completeness is checked separately against the issue's Done-when by the caller."
+  ]
+ },
+ "peer": {
+  "outcome": "not-run",
+  "coverage": "Cross-model peer not run: the build pipeline requires every review agent on Sonnet and does not send client code to another provider unattended; the adversarial lens ran in-process."
+ },
+ "artifact_path": "/tmp/compound-engineering-501/ce-code-review/20261202-224253-c08ac312",
+ "run_id": "20261202-224253-c08ac312"
+}
