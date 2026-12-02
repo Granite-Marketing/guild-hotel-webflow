@@ -17,6 +17,7 @@
 
 import { accordion } from '$utils/accordion'
 import { anchorScroll } from '$utils/anchorScroll'
+import { bookingLinks } from '$utils/bookingLinks'
 import { buttonHover } from '$utils/buttonHover'
 import { directionsLinks } from '$utils/directionsLinks'
 import { focusRing } from '$utils/focusRing'
@@ -170,6 +171,8 @@ window.Webflow.push(() => {
   // slot E: viewSwitcher(), cmsFilterLinks()
   // F30: CMS card and category links (Designer cannot bind current-item links headlessly)
   cmsItemLinks()
+  // D12 (after cmsItemLinks, which writes the listing hrefs): dining Book now and the hero button pick the venue's own booking site (new tab) or its #booking section.
+  bookingLinks()
   // F36: alternate CMS cards across groups (Figma)
   staggerCards()
   galleryFilter()
