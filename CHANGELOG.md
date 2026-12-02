@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.53
+
+### Patch Changes
+
+- D12: dining "Book now" and the hero "Reserve a table" open a venue's own booking site in a new tab when its CMS external booking link is set, and otherwise go to the OpenTable booking section on the venue page.
+
 ## 1.3.52
 
 ### Patch Changes
