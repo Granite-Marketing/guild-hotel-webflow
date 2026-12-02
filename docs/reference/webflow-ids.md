@@ -44,6 +44,7 @@ Last verified: 2026-10-20 via the Webflow Data API (K02 build pages and assets).
 | Happenings | `6adf8565c9208d434c321a85` | `/happenings` | F30 (2026-10-26), duplicate of /press; instance ids in the feedback batch 2 section below |
 | Blog | `6adf856512eff9c0216feca8` | `/blog` | F30 (2026-10-26), duplicate of /press; instance ids in the feedback batch 2 section below |
 | Packages | `6afc5759981249dd386c4008` | `/packages` | M41 (2026-11-17), Stephen's duplicate of /blog; lists read 🎁 Packages (see the M41 section) |
+| Wellness Events | `6b0ffef60a63c1ad9aa1a099` | `/wellness-events` | 2026-12-02, API duplicate of /happenings; see the Wellness Events section |
 
 Static pages created by Q004 on 2026-10-19 (slugs approved by Stephen: the four `-collection` Figma pages use clean slugs). CMS template pages (dining-*, legal, corporate, happenings-*, blog-*) are created with their collections in Q027 to Q030; add their rows then.
 
@@ -887,3 +888,14 @@ Bound template elements (26 Nov, copy round C6): Rooms template `6adf8f780ea92c0
 - New combo: `overlay-detail-panel-modal_figure is-venue` `775a4fd7-9b73-1047-6f43-adbf27645d2a` (venue and place pop-up figures; replaces `is-art` there so phones get the base landscape ratio; `/arts` keeps `is-art`).
 - Pages: Packages `6afc5759981249dd386c4008`, Legal Corporates template `6ad67d74943352af06e37850`, Rooms CMS template `6adf8f780ea92c0983eddac0`, Neighborhood `6ad66fdb02cc199b55b926ba`, Meetings `6ad66fd96684c3e22ea4d417`. Home hero instance `da3f4079-5f27-aa23-aac1-78021605338d`.
 - Dinings fields: `sort-order` (Zuma 1, Lobby Bar 2, Garden Terrace 3, Pool Lounge 4, Solana 5), `group-dining---heading`.
+
+### Wellness Events (2026-12-02)
+
+- Figma: listing [2612-2644](https://www.figma.com/design/7KV5sqOiFIoei8gxhptDOU/GUILD-WEB-NEW?node-id=2612-2644), detail [2612-3146](https://www.figma.com/design/7KV5sqOiFIoei8gxhptDOU/GUILD-WEB-NEW?node-id=2612-3146). Stephen: same layout as Happenings listing and detail, dummy content. Not in the `figma/` snapshot.
+- Built as a third category of 📰 Happenings & Stories (like Blog and Happenings), not a new collection: detail pages use the shared Happenings & Stories template at `/happenings-stories/<slug>`.
+- 🏷️ Post Categories item Wellness Events `6b0ffed9a2e5a8a601e79cb2` (slug `wellness-events`). 🔖 Topics item wellness `6b0ffed9a2e5a8a601e79cee` (sort order 4).
+- Placeholder posts (category Wellness Events, Card - Topic wellness, Topic option culture): sunrise-yoga-on-the-terrace `6b0ffef19a4e381532ee125c`, sound-bath-evening `6b0ffef19a4e381532ee125e`, mindful-dining-night `6b0ffef19a4e381532ee1260`.
+- /wellness-events page `6b0ffef60a63c1ad9aa1a099` (created with `create_page` `duplicateOf` /happenings, so element ids match /happenings): posts list `c706a153-ad4f-e4b8-e4f2-72ba26467fc5` filter Category = Wellness Events; Hero `954ba09c-c585-377c-a4e3-a643bbd37f21` (heading, Card - Tagline text, wellness image `6ad67000240d911fb18d77af`); tab-pills-intro `a0cf1b8c-6599-1aeb-0aad-3babaa7eef51`.
+- /wellness "discover more" link `19ae3491-560b-7f9e-3e3e-b6ea985dc86f` is now bound to Card - Link (it was "current collection page", which rendered `#` for all four cards). wellness events item Card - Link = `/wellness-events`.
+- Known gap: the template's "more posts" list (`4048e357-...10f9`) shows the latest two posts of any category; a bound Category filter is refused headless ("itemRef ... does not support bound filter values").
+
