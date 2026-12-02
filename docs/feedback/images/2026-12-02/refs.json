@@ -1,0 +1,13 @@
+{"refs": [
+  {"id": "D1", "image": "d1-live-guild-double.webp", "role": "bug", "page": "/rooms/guild-double", "width": 1440, "check": "motion", "note": "The numbered amenities rows on the right appear with no animation; they should fade in on scroll like the form fields. Ignore the hero script heading."},
+  {"id": "D1", "image": "d1-amenities-list.png", "role": "bug", "page": "/rooms/guild-double", "width": 1440, "note": "The amenities rows and dividers that must fade in."},
+  {"id": "D4", "image": "d4-bug-large-screen.webp", "role": "bug", "page": "/gallery", "width": 1920, "note": "Book menu dining panel on a large screen: BACK starts to the right of the venue photos' left edge. Judge only BACK against the photo column."},
+  {"id": "D4", "image": "d4-target-laptop.webp", "role": "target", "page": "/gallery", "width": 1440, "note": "On a laptop BACK lines up with the left edge of the venue photos. Must hold at every desktop width."},
+  {"id": "D5", "image": "d5-bug-meetings-discover-more-zoom.webp", "role": "bug", "page": "/meetings", "width": 1440, "note": "Zoomed hero Discover more outline button: angled corners look stepped and uneven. Judge only the button outline corners."},
+  {"id": "D5", "image": "d5-good-submit-your-request-zoom.webp", "role": "target", "page": "/meetings", "width": 1440, "note": "Submit your request: clean, even angled corners. Every hexagon button must look like this, cream and dark."},
+  {"id": "D6", "image": "d6-live-history-video.webp", "role": "bug", "page": "/history", "width": 1440, "check": "motion", "note": "Video hero: the still photo shows first, then the video appears with no zoom or fade. Target: no photo flash; the video zooms and dissolves in like photo heroes."},
+  {"id": "D8", "image": "d8-home-offers-slider.webp", "role": "bug", "page": "/", "width": 1440, "check": "motion", "note": "Offers & Packages slider (02 / 05) never advances on its own. Target: advances every 3s at every width."},
+  {"id": "D9", "image": "d9-newsletter-mobile.webp", "role": "bug", "page": "/", "width": 390, "check": "motion", "note": "Stay in the loop newsletter: the email field and Join us button must fade in steadily with no jitter, on every page."},
+  {"id": "D16", "image": "d16-footer-links-custom-props.webp", "role": "bug", "page": "/", "width": 1440, "check": "measure", "note": "Designer Custom properties panel holds margins and paddings Webflow can set natively. Judge the panel, not the page."},
+  {"id": "D17", "image": "d17-package-romance.webp", "role": "bug", "page": "/packages/romance-at-the-guild", "width": 1440, "note": "No sticky CTA on the package page; also the hero eyebrow reads DINING and sits over the nav logo."}
+]}
