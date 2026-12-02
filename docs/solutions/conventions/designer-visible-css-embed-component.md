@@ -28,3 +28,11 @@ The gallery canvas looked different in the Designer than on the live site. Its l
 ## Example
 
 Gallery canvas (2026-11-10): component "Gallery Canvas Styles" holds the minified `docs/reference/site-head/gallery-canvas.css`, with an instance at the top of the gallery section on /gallery and /arts. The board and photo positioning rules are scoped to `[data-gallery-canvas].is-canvas`, a class `galleryCanvas()` adds, so the Designer shows the normal grid inside the 100vh window with both pills in place.
+
+## Site-wide layout CSS (2026-12-02)
+
+Layout CSS that used to ship in the bundled `site.css` or the site head now lives in one embed, **Layout Styles** (`<style data-layout-styles>`), inside the Global Styles component, so it reaches every page and the Designer. Source: `src/layout-styles.css`, which imports the readable files in `docs/reference/site-head/`. After any change run `pnpm build` and paste `<style data-layout-styles>` + `dist/layout-styles.css` + `</style>` into that embed.
+
+`src/site.css` (linked from the head) keeps only runtime styles the Designer never shows: reveal pre-hide, day and night, Lenis, modal sliders and sticky bars, menu scroll, footer photo, hovers, the rooms quiz and the FAQ chevron state.
+
+Behaviour that a script adds still needs a Designer stand-in. Example: article cards alternate by `staggerCards()` (it restarts at each category), so Layout Styles staggers every second card by position, and the script marks the list `is-staggered` to switch that off live.

@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.3.52
+
+### Patch Changes
+
+- FAQ chevron state moves from the site head into site.css; history divider and story mobile rules move into the Layout Styles embed.
+
+## 1.3.51
+
+### Patch Changes
+
+- Article cards alternate in the Designer too: a plain nth-child stagger in the Layout Styles embed that staggerCards() switches off live with is-staggered.
+
+## 1.3.50
+
+### Patch Changes
+
+- Layout CSS moves from the bundled site.css into the Layout Styles embed in Global Styles, so the Designer shows what ships. site.css keeps runtime-only styles.
+
 ## 1.3.49
 
 ### Patch Changes

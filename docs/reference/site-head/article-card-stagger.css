@@ -1,0 +1,4 @@
+/* Article cards alternate left and right in the Designer too (Stephen, 2026-12-02). The Designer does not run the bundle, so every
+   even card takes the is-right look by position. Live, staggerCards() marks the list is-staggered and sets is-right itself
+   (restarting at each category), which this rule then leaves alone. */
+.article-card-staggered_list:not(.is-staggered)>.article-card-staggered_component:nth-child(2n){margin-left:auto;margin-right:0}

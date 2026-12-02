@@ -16,6 +16,8 @@
  *
  * Result: 2nd, 4th, ... card of each category gets `is-right`; headings never do.
  * Hidden cards are not counted. Order: after categoryListing().
+ * Each card's list gets `is-staggered`, which switches off the Designer's plain
+ * nth-child stagger (site-head/article-card-stagger.css) so `is-right` alone decides.
  */
 
 const CARD = '.article-card-staggered_component.is-cms-item, .article-card-staggered_component.is-cms'
@@ -36,6 +38,7 @@ export const staggerCards = () => {
     if (card.querySelector(CATEGORY_START) || section !== previousSection) position = 0
     previousSection = section
     card.classList.toggle('is-right', position % 2 === 1)
+    card.parentElement?.classList.add('is-staggered')
     position += 1
   })
 
