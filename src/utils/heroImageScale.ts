@@ -37,15 +37,47 @@ export const HERO_NAV_DURATION = 0.5
 /** Used by scrollReveal as the hero text start delay; later than the nav fade has begun. */
 export const HERO_TEXT_DELAY = 1.1
 
+/**
+ * D6 video heroes. mediaVideo marks a hero frame with `data-video-hero` when its video will play;
+ * the live-only CSS rule then hides the photo (the Designer never runs code, so it keeps showing it).
+ * mediaVideo dispatches HERO_VIDEO_SHOWN_EVENT on the frame when the video starts to dissolve in
+ * (or when it gave up and the photo is back); the nav follows that, and no later than HERO_VIDEO_NAV_WAIT.
+ */
+export const HERO_VIDEO_ATTRIBUTE = 'data-video-hero'
+export const HERO_VIDEO_SHOWN_EVENT = 'hero-video-shown'
+export const HERO_VIDEO_NAV_WAIT = 1.5
+
+const fadeNavIn = (nav: HTMLElement, delaySeconds: number) =>
+  nav.animate([{ opacity: 0 }, { opacity: 1 }], {
+    delay: delaySeconds * 1000,
+    duration: HERO_NAV_DURATION * 1000,
+    easing: 'ease-out',
+    fill: 'backwards',
+  })
+
 export const heroImageScale = () => {
   const frames = document.querySelectorAll<HTMLElement>(FRAME)
   if (!frames.length) return
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
+  let videoFrame: HTMLElement | null = null
   frames.forEach((frame) => {
     const image = frame.querySelector<HTMLElement>(IMAGE)
     if (!image) return
     frame.style.overflow = 'hidden'
+    if (frame.hasAttribute(HERO_VIDEO_ATTRIBUTE)) {
+      // D6: photo and video zoom together (same centre, same curve); the video's own dissolve is in mediaVideo.
+      videoFrame = frame
+      frame.querySelectorAll<HTMLElement>('img, video, iframe').forEach((media) => {
+        // A YouTube or Vimeo player is centred with a translate; keep it through the zoom.
+        const centre = media instanceof HTMLIFrameElement ? 'translate(-50%, -50%) ' : ''
+        media.animate([{ transform: `${centre}scale(${HERO_IMAGE_START_SCALE})` }, { transform: centre ? 'translate(-50%, -50%)' : 'none' }], {
+          duration: HERO_IMAGE_DURATION * 1000,
+          easing: POWER2_OUT,
+        })
+      })
+      return
+    }
     // A1 (Stephen 19 Nov: jittery during load): a Web Animation of transform runs on the
     // compositor, so page-load work on the main thread cannot drop its frames as a GSAP tween's.
     image.animate([{ transform: `scale(${HERO_IMAGE_START_SCALE})` }, { transform: 'none' }], {
@@ -55,11 +87,22 @@ export const heroImageScale = () => {
     image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: HERO_IMAGE_FADE_DURATION * 1000, easing: 'ease-out' })
   })
 
-  // The nav waits behind the photo; `backwards` fill holds it hidden through the delay, then nothing is left on it.
-  document.querySelector<HTMLElement>(NAV)?.animate([{ opacity: 0 }, { opacity: 1 }], {
-    delay: HERO_NAV_DELAY * 1000,
-    duration: HERO_NAV_DURATION * 1000,
-    easing: 'ease-out',
-    fill: 'backwards',
-  })
+  const nav = document.querySelector<HTMLElement>(NAV)
+  if (!nav) return
+  if (!videoFrame) {
+    // The nav waits behind the photo; `backwards` fill holds it hidden through the delay, then nothing is left on it.
+    fadeNavIn(nav, HERO_NAV_DELAY)
+    return
+  }
+  // D6: the nav waits for the video to start dissolving in (or the wait runs out), then follows it as usual.
+  nav.style.opacity = '0'
+  let released = false
+  const releaseNav = () => {
+    if (released) return
+    released = true
+    nav.style.opacity = ''
+    fadeNavIn(nav, HERO_NAV_DELAY)
+  }
+  ;(videoFrame as HTMLElement).addEventListener(HERO_VIDEO_SHOWN_EVENT, releaseNav, { once: true })
+  window.setTimeout(releaseNav, HERO_VIDEO_NAV_WAIT * 1000)
 }
