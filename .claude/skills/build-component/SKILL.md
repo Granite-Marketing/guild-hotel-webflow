@@ -106,6 +106,8 @@ For each layout pattern:
 2. Reuse the existing component family's class names if the pattern matches
 3. Only create new styles for truly unique layouts
 
+**Native controls only:** the style API saves a unitless `0` and shorthands (`gap`, `inset`, `flex`, `place-items`) as Custom properties, which the client then has to edit by hand. Write longhands with units (`0px`, or leave out a value that equals the default); use a Custom property only for what Webflow cannot express (clamp, calc, CSS variables).
+
 **Key principle:** Check existing → reuse → only then create new. Creating a duplicate style when one already exists causes inconsistency and bloat.
 
 ### Step 0.4: Update Inventory
@@ -706,6 +708,7 @@ Run before the first publish. Skip on subsequent iteration loops.
    - One component per layout. Variants only for small changes (alignment, colour, showing or hiding one or two elements); a different layout is a separate component.
    - IDs sit on the component (a Section ID prop), never on a wrapper element; plain Div Blocks, never Custom Elements with tag div.
    - Repeating content lives in a slot or a CMS list, never in numbered props.
+   - No Custom properties on any changed class except values Webflow cannot set natively (clamp, calc, CSS variables); move the rest into the native controls.
    - Every changed page loads with a clean browser console at 390 and 1440 (one module error stops every module after it).
 
 Present quality gate results to the user before proceeding:
