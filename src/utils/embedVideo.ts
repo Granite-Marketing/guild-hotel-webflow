@@ -113,3 +113,28 @@ export const embedVideo = (raw: string, frame: HTMLElement): EmbeddedVideo | nul
   )
   return { element: iframe, play: () => command('play'), pause: () => command('pause'), ready }
 }
+
+/**
+ * The frame's video link. `data-video-src` (D7: art and gallery items, bound to
+ * the Dropbox video field) is read exactly like `data-video-link`.
+ */
+export const frameVideoUrl = (frame: { dataset: DOMStringMap }) =>
+  (frame.dataset.videoLink?.trim() || frame.dataset.videoSrc?.trim()) ?? ''
+
+const VIDEO_WIDTH = 1280
+const VIDEO_HEIGHT = 720
+
+const escapeAttribute = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+
+/**
+ * D7: a photo whose frame carries `data-video-src` opens its video in the
+ * lightbox. Webflow's lightbox only embeds YouTube and Vimeo by itself, but a
+ * `video` item takes ready-made embed html, so a Dropbox (or plain file) link
+ * becomes a muted, looping, playing `<video>`. Anything else stays a photo.
+ */
+export const lightboxItem = (imageUrl: string, videoLink: string) => {
+  const source = videoLink ? parseVideoUrl(videoLink) : null
+  if (source?.kind !== 'file') return { type: 'image', url: imageUrl }
+  const html = `<video src="${escapeAttribute(source.url)}" poster="${escapeAttribute(imageUrl)}" autoplay muted loop playsinline controls style="width:100%;height:100%"></video>`
+  return { type: 'video', url: source.url, html, width: VIDEO_WIDTH, height: VIDEO_HEIGHT }
+}

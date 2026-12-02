@@ -10,8 +10,12 @@
  * Hidden photos get a group of their own. Re-runs Webflow's lightbox after
  * each change so it rebuilds its groups.
  *
+ * D7: a photo with `data-video-src` opens its video instead (see lightboxItem in embedVideo.ts).
+ *
  * Order: after galleryFilter (which toggles `hide` on the items).
  */
+
+import { frameVideoUrl, lightboxItem } from '$utils/embedVideo'
 
 const GROUP = 'gallery'
 const HIDDEN_CLASS = 'hide'
@@ -29,15 +33,22 @@ export const galleryLightbox = () => {
       json.className = 'w-json'
       link.append(json)
     }
-    return { link, json, item: link.closest<HTMLElement>('[data-gallery-filter-item]') ?? link, image: link.querySelector('img') }
+    const videoFrame = link.matches('[data-video-src], [data-video-link]') ? link : link.querySelector<HTMLElement>('[data-video-src], [data-video-link]')
+    return {
+      link,
+      json,
+      item: link.closest<HTMLElement>('[data-gallery-filter-item]') ?? link,
+      image: link.querySelector('img'),
+      videoLink: videoFrame ? frameVideoUrl(videoFrame) : '',
+    }
   })
 
   const sync = () => {
-    entries.forEach(({ json, item, image }, index) => {
+    entries.forEach(({ json, item, image, videoLink }, index) => {
       if (!image) return
       const shown = !item.classList.contains(HIDDEN_CLASS)
       json.textContent = JSON.stringify({
-        items: [{ type: 'image', url: image.currentSrc || image.src }],
+        items: [lightboxItem(image.currentSrc || image.src, videoLink)],
         group: shown ? GROUP : `${GROUP}-hidden-${index}`,
       })
     })

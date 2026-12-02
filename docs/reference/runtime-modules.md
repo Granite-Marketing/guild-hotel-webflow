@@ -498,6 +498,7 @@ Any media frame can show a video instead of its image (Y1, Y2, Y3). Replaces
 - `data-video-link` on the frame (the element that holds the `<img>`). Works on
   plain elements, inside components and inside Collection List items (every
   frame is handled independently), the hero frame included.
+- `data-video-src` (D7) is an alias read the same way: put it on an art or gallery item's image wrapper (`/arts` canvas and pop-up, `/gallery` tile), bound to the Dropbox video field. On `/gallery`, `galleryLightbox` also hands the link to the Webflow lightbox as a `video` item with an html `<video>` (muted, looping, autoplay, controls), so the photo opens its video; a link that is not a playable file keeps the photo.
 - Accepts a file (.mp4, .webm, .mov), Dropbox, YouTube or Vimeo link (shared
   parsing in `embedVideo.ts`). Empty or whitespace-only: nothing is injected.
 - Dropbox (#428): any `dropbox.com` or `dl.dropbox.com` link (`/scl/fi/` share
