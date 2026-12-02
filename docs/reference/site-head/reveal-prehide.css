@@ -14,3 +14,5 @@ html.w-mod-js:not(.reveal-ready) .hero-fullbleed-centered_figure :is(img, video)
 /* N33 hero load order: photo dissolves in first, then the nav, then the hero copy. The nav is held hidden only on pages that have a hero photo (the same pages heroImageScale.ts runs on); heroImageScale.ts fades it in after the photo. Same 3s fail-safe. */
 html.w-mod-js:not(.reveal-ready):has(.hero-fullbleed-centered_figure) [data-nav="header"] { opacity: 0; animation: hero-nav-failsafe 0s 3s forwards; }
 @keyframes hero-nav-failsafe { to { opacity: 1; } }
+/* D6 video heroes: mediaVideo.ts sets data-video-hero on a hero frame whose video will play. The photo then stays hidden on the live site and the video dissolves in over the frame's background. The Designer never runs the bundle, so it never gets the attribute and keeps showing the photo; if the video cannot play, the script removes the attribute and the photo returns. */
+html.w-mod-js .hero-fullbleed-centered_figure[data-video-hero] img { opacity: 0; }

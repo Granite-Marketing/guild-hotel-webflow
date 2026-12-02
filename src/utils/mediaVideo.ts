@@ -19,9 +19,43 @@
  */
 
 import { embedVideo, frameVideoUrl, parseVideoUrl } from '$utils/embedVideo'
+import {
+  HERO_IMAGE_FADE_DURATION,
+  HERO_VIDEO_ATTRIBUTE,
+  HERO_VIDEO_SHOWN_EVENT,
+} from '$utils/heroImageScale'
 
 export const FRAME_SELECTOR = '[data-video-link], [data-video-src]'
 const LEGACY_MARKER_SELECTOR = '[data-section-video]'
+
+const HERO_FRAME_SELECTOR = '.hero-fullbleed-centered_figure'
+/** If the video cannot play within this time, the photo comes back instead of an empty frame. */
+const HERO_VIDEO_GIVE_UP_MS = 6000
+
+/**
+ * D6: on a hero frame the photo stays hidden on the live site (the CSS rule keyed on HERO_VIDEO_ATTRIBUTE;
+ * the Designer never runs this code, so it keeps showing the photo) and the video dissolves in once it can play.
+ */
+const dissolveHeroVideo = (frame: HTMLElement, video: HTMLElement, ready: Promise<void>) => {
+  frame.setAttribute(HERO_VIDEO_ATTRIBUTE, '')
+  video.style.opacity = '0'
+  let settled = false
+  const finish = (played: boolean) => {
+    if (settled) return
+    settled = true
+    if (played) {
+      video.style.opacity = ''
+      video.animate([{ opacity: 0 }, { opacity: 1 }], { duration: HERO_IMAGE_FADE_DURATION * 1000, easing: 'ease-out' })
+    } else {
+      // Never played (blocked, offline): show the photo again rather than an empty frame.
+      video.remove()
+      frame.removeAttribute(HERO_VIDEO_ATTRIBUTE)
+    }
+    frame.dispatchEvent(new CustomEvent(HERO_VIDEO_SHOWN_EVENT))
+  }
+  void ready.then(() => finish(true))
+  window.setTimeout(() => finish(false), HERO_VIDEO_GIVE_UP_MS)
+}
 
 const coverFrame = (frame: HTMLElement, image: HTMLImageElement, url: string) => {
   const player = embedVideo(url, frame)
@@ -46,6 +80,7 @@ const coverFrame = (frame: HTMLElement, image: HTMLImageElement, url: string) =>
   }
   video.setAttribute('aria-hidden', 'true')
   frame.append(video)
+  if (frame.matches(HERO_FRAME_SELECTOR)) dissolveHeroVideo(frame, video, player.ready)
   player.play()
 }
 
