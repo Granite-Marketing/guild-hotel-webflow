@@ -10,7 +10,7 @@
  * never moved or replaced (heroImageScale keeps animating it).
  *
  * An empty or blank link changes nothing. Reduced motion keeps the image.
- * Links: file (.mp4, .webm, .mov), Dropbox, YouTube, Vimeo (see embedVideo.ts).
+ * `data-video-src` is an alias (D7, art and gallery items). Links: file (.mp4, .webm, .mov), Dropbox, YouTube, Vimeo (see embedVideo.ts).
  * Inside a hexagon scroll mask panel, scrollEnlargeSnap scales the whole frame
  * (image and video together) when `hasVideoLink(frame)` is true (#428).
  *
@@ -18,9 +18,9 @@
  * sits just before the section; its first image's parent is the frame.
  */
 
-import { embedVideo, parseVideoUrl } from '$utils/embedVideo'
+import { embedVideo, frameVideoUrl, parseVideoUrl } from '$utils/embedVideo'
 
-export const FRAME_SELECTOR = '[data-video-link]'
+export const FRAME_SELECTOR = '[data-video-link], [data-video-src]'
 const LEGACY_MARKER_SELECTOR = '[data-section-video]'
 
 const coverFrame = (frame: HTMLElement, image: HTMLImageElement, url: string) => {
@@ -51,7 +51,7 @@ const coverFrame = (frame: HTMLElement, image: HTMLImageElement, url: string) =>
 
 /** True when this frame will show a video: its link is set and playable. */
 export const hasVideoLink = (frame: HTMLElement) => {
-  const url = frame.dataset.videoLink?.trim()
+  const url = frameVideoUrl(frame)
   return Boolean(url && parseVideoUrl(url))
 }
 
@@ -62,7 +62,7 @@ export const mediaVideo = () => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
   frames.forEach((frame) => {
-    const url = frame.dataset.videoLink?.trim()
+    const url = frameVideoUrl(frame)
     const image = frame.querySelector<HTMLImageElement>('img')
     if (!url || !image || frame.querySelector('video, iframe')) return
     coverFrame(frame, image, url)
