@@ -69,3 +69,95 @@ test('restart gives a full fresh interval after a pause', () => {
   clock.tick(1)
   assert.equal(advances, 1)
 })
+
+// Browser stand-ins so bindAutoAdvance can run under node (D8).
+const bindWithFakes = ({ hoverElement = true } = {}) => {
+  const clock = fakeTimers()
+  const originalSetInterval = globalThis.setInterval
+  const originalClearInterval = globalThis.clearInterval
+  globalThis.setInterval = clock.api.setInterval
+  globalThis.clearInterval = clock.api.clearInterval
+  globalThis.window = { matchMedia: () => ({ matches: false }) }
+  let reportVisibility
+  globalThis.IntersectionObserver = class {
+    constructor(callback) {
+      reportVisibility = callback
+    }
+    observe() {}
+    disconnect() {}
+  }
+  const fakeElement = () => {
+    const listeners = new Map()
+    return {
+      addEventListener: (name, listener) => listeners.set(name, listener),
+      removeEventListener: (name) => listeners.delete(name),
+      fire: (name, event = {}) => listeners.get(name)?.(event),
+    }
+  }
+  return import('../../src/utils/autoAdvance.ts').then(({ bindAutoAdvance }) => {
+    const element = fakeElement()
+    const hover = hoverElement ? fakeElement() : null
+    let advances = 0
+    bindAutoAdvance(element, () => advances++, 3000, hover)
+    reportVisibility([{ isIntersecting: true }])
+    return {
+      clock,
+      element,
+      hover,
+      advances: () => advances,
+      restore: () => {
+        globalThis.setInterval = originalSetInterval
+        globalThis.clearInterval = originalClearInterval
+      },
+    }
+  })
+}
+
+// MUTATION: drop the `hovering` term from sync() and the paused ticks below go red.
+test('a mouse over the hover element pauses the carousel, leaving gives a fresh interval', async () => {
+  const rig = await bindWithFakes()
+  try {
+    rig.clock.tick(3000)
+    assert.equal(rig.advances(), 1)
+    rig.hover.fire('pointerenter', { pointerType: 'mouse' })
+    rig.clock.tick(30000)
+    assert.equal(rig.advances(), 1)
+    rig.hover.fire('pointerleave', { pointerType: 'mouse' })
+    rig.clock.tick(2999)
+    assert.equal(rig.advances(), 1)
+    rig.clock.tick(1)
+    assert.equal(rig.advances(), 2)
+  } finally {
+    rig.restore()
+  }
+})
+
+// MUTATION: remove the pointerType check and a tap leaves the carousel paused for good.
+test('a touch pointer entering the hover element does not pause the carousel', async () => {
+  const rig = await bindWithFakes()
+  try {
+    rig.hover.fire('pointerenter', { pointerType: 'touch' })
+    rig.clock.tick(3000)
+    assert.equal(rig.advances(), 1)
+  } finally {
+    rig.restore()
+  }
+})
+
+// MUTATION: make touchStart skip its sync() call and the 30s of ticks while touching go red.
+test('a touch (or arrow click) pauses, then a full fresh interval follows', async () => {
+  const rig = await bindWithFakes({ hoverElement: false })
+  try {
+    rig.clock.tick(2000)
+    rig.element.fire('pointerdown')
+    rig.clock.tick(30000)
+    assert.equal(rig.advances(), 0)
+    rig.element.fire('pointerup')
+    rig.clock.tick(2999)
+    assert.equal(rig.advances(), 0)
+    rig.clock.tick(1)
+    assert.equal(rig.advances(), 1)
+  } finally {
+    rig.restore()
+  }
+})
