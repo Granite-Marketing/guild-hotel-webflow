@@ -17,3 +17,7 @@ Tier 4: the Done-when for #537 asks Image Trio Text on / and /dining/* to auto-a
 ## What decisions.md said
 
 Nothing on Image Trio, imageStackCollapse or desktop auto-advance. The round notes (D8 reading) assumed the block already auto-plays on phones as a carousel and would simply do so on desktop too.
+
+## Answer (2026-12-02 22:23)
+
+Leave it as the scroll stack on desktop; it already auto-plays on phones (recommended)

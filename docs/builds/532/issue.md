@@ -197,3 +197,8 @@ DOM contract set by the D7 Designer ticket: an art or gallery item whose video f
 ## Blocked by
 None (can start immediately)
 
+### Clarifications
+
+Answered escalations; each amends the criteria above.
+
+- 2026-12-02: On desktop, the three-photo strip on the home and dining pages is not a carousel: it slides into a single stack as you scroll, so there is nothing to auto-play every 3 seconds. Everything else in this Answer: Leave it as the scroll stack on desktop; it already auto-plays on phones (recommended)

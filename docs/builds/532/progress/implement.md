@@ -1,12 +1,7 @@
 status: done
-approach: six independent tickets, one Sonnet implementer each in a nested worktree (tdd), merged back into the build branch, then preflight, typecheck, lint and report.
-
-- [x] dispatch implementers #533 #534 #535 #536 #537 #538
-- [x] merge #533
-- [x] merge #534
-- [x] merge #535
-- [x] merge #536
-- [x] merge #537
-- [x] merge #538
-- [x] preflight + pnpm check + test:factory + build:check + em dash grep
-- [x] implement.md, report, cleanup worktrees
+approach: all six tickets already merged on the branch; apply Stephen's answer (Image Trio stays a scroll stack on desktop, no code), confirm the phone-only Image Trio auto-play is intact, re-run checks, write the record.
+- [x] read issue, escalation answer and branch state: docs/builds/532/issue.md
+- [x] confirm Image Trio desktop untouched and phone auto-play intact: src/utils/imageStackCollapse.ts unchanged since base
+- [x] run preflight, typecheck, factory tests, build check, em dash and lint checks: 178 pass
+- [x] write implement.md, ASSUMPTIONS, report: docs/builds/532/implement.md
+- [x] commit: see git log
