@@ -12,6 +12,8 @@ on:
     paths:
       - .github/workflows/video-posters.yml
       - scripts/api/webflow/video-posters.mjs
+      - scripts/api/lib/webflow-client.cjs
+      - scripts/api/anthropic/lib/alt-text-prompt.mjs
 
 # One run at a time; a change that lands mid-run gets its own run after it.
 concurrency:
