@@ -265,7 +265,8 @@ export const createLineMaskTimeline = (
           const start = offset + lineIndex * LINE_STAGGER
           const indexes = words.filter(isIndex)
           const rest = words.filter((word) => !isIndex(word))
-          if (indexes.length) timeline.fromTo(indexes, from, WORD_SHOWN, start)
+          // Pixels only: the number's box is zero tall, so GSAP folded a mixed yPercent + y tween to nothing and the number popped in (Stephen 3 Dec).
+          if (indexes.length) timeline.fromTo(indexes, { yPercent: 0, y: (_index: number, word: HTMLElement) => (line ? extraDrop(word, line) : 0) }, { ...SHOWN, y: 0 }, start)
           if (rest.length) timeline.fromTo(rest, from, WORD_SHOWN, start + lead)
         })
         return
