@@ -77,7 +77,7 @@ const bindWithFakes = ({ hoverElement = true } = {}) => {
   const originalClearInterval = globalThis.clearInterval
   globalThis.setInterval = clock.api.setInterval
   globalThis.clearInterval = clock.api.clearInterval
-  globalThis.window = { matchMedia: () => ({ matches: false }) }
+  globalThis.window = { matchMedia: () => ({ matches: false }), addEventListener: () => {}, removeEventListener: () => {} }
   let reportVisibility
   globalThis.IntersectionObserver = class {
     constructor(callback) {
@@ -159,5 +159,50 @@ test('a touch (or arrow click) pauses, then a full fresh interval follows', asyn
     assert.equal(rig.advances(), 1)
   } finally {
     rig.restore()
+  }
+})
+
+// #558 P2 #2: a mouse press released outside the slider must not leave auto-play paused.
+import { bindAutoAdvance } from '../../src/utils/autoAdvance.ts'
+
+const listenerTarget = () => {
+  const handlers = {}
+  return {
+    handlers,
+    addEventListener: (name, handler) => ((handlers[name] ||= new Set()).add(handler)),
+    removeEventListener: (name, handler) => handlers[name]?.delete(handler),
+    fire: (name) => [...(handlers[name] ?? [])].forEach((handler) => handler({ pointerType: 'mouse' })),
+  }
+}
+
+test('a press released outside the element resumes auto-play, and cleanup removes the window listeners', () => {
+  // MUTATION: dropping the window pointerup listener leaves the interval stopped, and this goes red.
+  const clock = fakeTimers()
+  const windowTarget = listenerTarget()
+  let observerCallback
+  globalThis.window = { ...windowTarget, matchMedia: () => ({ matches: false }) }
+  globalThis.IntersectionObserver = class {
+    constructor(callback) {
+      observerCallback = callback
+    }
+    observe() {}
+    disconnect() {}
+  }
+  const saved = { setInterval: globalThis.setInterval, clearInterval: globalThis.clearInterval }
+  Object.assign(globalThis, clock.api)
+  try {
+    const element = listenerTarget()
+    const cleanup = bindAutoAdvance(element, () => {})
+    observerCallback([{ isIntersecting: true }])
+    assert.equal(clock.activeCount(), 1)
+    element.fire('pointerdown')
+    assert.equal(clock.activeCount(), 0)
+    windowTarget.fire('pointerup')
+    assert.equal(clock.activeCount(), 1)
+    cleanup()
+    assert.equal(windowTarget.handlers.pointerup?.size ?? 0, 0)
+    assert.equal(windowTarget.handlers.pointercancel?.size ?? 0, 0)
+  } finally {
+    Object.assign(globalThis, saved)
   }
 })

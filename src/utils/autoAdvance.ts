@@ -78,6 +78,9 @@ export const bindAutoAdvance = (
   const touchStart = () => {
     touching = true
     sync()
+    // A mouse press released outside the element never fires pointerup on it; the window still hears it.
+    window.addEventListener('pointerup', touchEnd, { once: true })
+    window.addEventListener('pointercancel', touchEnd, { once: true })
   }
   const touchEnd = () => {
     touching = false
@@ -116,6 +119,8 @@ export const bindAutoAdvance = (
     element.removeEventListener('pointerdown', touchStart)
     element.removeEventListener('pointerup', touchEnd)
     element.removeEventListener('pointercancel', touchEnd)
+    window.removeEventListener('pointerup', touchEnd)
+    window.removeEventListener('pointercancel', touchEnd)
     hoverElement?.removeEventListener('pointerenter', hoverEnter)
     hoverElement?.removeEventListener('pointerleave', hoverLeave)
     timer.stop()

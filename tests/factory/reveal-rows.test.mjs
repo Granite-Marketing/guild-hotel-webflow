@@ -19,7 +19,9 @@ test('room page numbered rows are staggered fade-only reveals grouped by their l
 test('the Turnstile container is taken out of the newsletter form flow', () => {
   // MUTATION: dropping the absolute position on the form's child div (or the css import in site.css) turns this red.
   const rules = readRules('docs/reference/site-head/newsletter-turnstile.css')
-  assert.match(rules, /\.cta-booking-newsletter_form\s*>\s*div\s*\{[^}]*position:\s*absolute/)
+  // #558 P3 #9: only the bare (classless) Turnstile div leaves the flow, never a Designer-built child.
+  assert.match(rules, /\.cta-booking-newsletter_form\s*>\s*div:not\(\[class\]\)\s*\{[^}]*position:\s*absolute/)
+  assert.doesNotMatch(rules, /\.cta-booking-newsletter_form\s*>\s*div\s*\{/)
   assert.match(rules, /\.cta-booking-newsletter_form\s*\{[^}]*position:\s*relative/)
   assert.match(readSource('src/site.css'), /@import '\.\.\/docs\/reference\/site-head\/newsletter-turnstile\.css';/)
 })
