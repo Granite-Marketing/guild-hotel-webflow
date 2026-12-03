@@ -20,7 +20,7 @@ await Promise.all([0, 1, 2].map(async () => {
       const sections = await page.evaluate(() => {
         const BLOCKS = 'h1,h2,h3,h4,h5,h6,p,li,figcaption,blockquote,a,button,[class*="eyebrow"],[class*="tag"],[class*="label"],[class*="caption"]'
         const GROUP = '.w-dyn-item, .swiper-slide, [role="listitem"], [class*="_item"], [class*="_card"], [class*="_slide"], [class*="_option"]'
-        const SKIP = 'form label, form input, form select, form textarea, nav, [data-category-tab], [data-category-tabs], [fs-cmsfilter-field], [class*="filter"], [class*="pagination"], [class*="counter"], [class*="progress"], [data-modal-close], [class*="swiper-button"], [class*="_nav"], [class*="arrow"], script, style, .w-embed, .w-condition-invisible'
+        const SKIP = 'form label, form input, form select, form textarea, nav, [data-category-tab], [data-category-tabs], [fs-cmsfilter-field], [class*="_filter"], [class*="_pagination"], .swiper-pagination, [class*="_counter"], [class*="_progress"], [data-modal-close], .swiper-button-prev, .swiper-button-next, [class*="_nav"], [class*="_arrow"], script, style, .w-embed, .w-condition-invisible'
         const UI = /^(\d+\s*\/\s*\d+|\d{1,2}|back|close|prev|previous|next|menu|view more|load more|read more|show more|all)$/i
         const kind = (el) => {
           const t = el.tagName.toLowerCase()
