@@ -56,7 +56,7 @@ HEAD = PatternFill('solid', fgColor='2B2A28'); HFONT = Font(color='FFFFFF', bold
 SEC = PatternFill('solid', fgColor='D6D6D6'); BANDS = [PatternFill('solid', fgColor='FFFFFF'), PatternFill('solid', fgColor='EEF2F6')]
 WRAP = Alignment(wrap_text=True, vertical='top'); edge = Side(style='medium', color='8A8A8A')
 LINKF = Font(color='0563C1', underline='single')
-PAGE_COLS = [('Section / item', 30), ('Screenshot', 46), ('Where it lives', 18), ('Block', 11), ('On the site now', 60), ('Night version', 32), ('Status', 15), ('Your copy (leave blank if happy)', 60), ('Open', 9)]
+PAGE_COLS = [('Section / item', 30), ('Screenshot', 46), ('Where it lives', 30), ('Block', 11), ('On the site now', 60), ('Night version', 32), ('Status', 15), ('Your copy (leave blank if happy)', 60), ('Open', 9)]
 IMG_W = 320
 counts = {'placeholder': 0, 'docs': 0, 'check': 0, 'empty': 0}
 
@@ -84,6 +84,10 @@ def section_label(sec, n):
 
 seen_shared = {}  # component sections already listed, by their texts
 
+def page_name(path):
+    if path in TEMPLATES: return f'Template - {TEMPLATES[path][0]}'
+    return PAGE_NAMES.get(path) or path.strip('/').replace('-', ' ').title()
+
 def where(sec, path, blocks):
     """Page, Component or Template for the non-CMS copy of a section."""
     if path in TEMPLATES: return 'template'
@@ -108,8 +112,13 @@ def write_page(ws, path, title_for_cms):
     for sec in sections.get(path, []):
         blocks = sec['blocks']
         if not blocks: continue
+        # A slide or card counts as CMS only if one of its longer lines is CMS text; short labels ("rooms", "dining") match by accident.
+        by_group = {}
         for b in blocks:
-            if b['group'] is not None and not b['cms'] and len(b['text']) >= 4 and cms_index.get(norm(b['text'])): b['cms'] = True
+            if b['group'] is not None and not b['cms']: by_group.setdefault(b['group'], []).append(b)
+        for g, items in by_group.items():
+            if any(len(b['text']) >= 15 and cms_index.get(norm(b['text'])) for b in items):
+                for b in items: b['cms'] = True
         cms_blocks = [b for b in blocks if b['cms']]
         own_blocks = [b for b in blocks if not b['cms']]
         loc = where(sec, path, blocks)
@@ -127,7 +136,7 @@ def write_page(ws, path, title_for_cms):
         if sec['dialog']: ws.cell(row=hr, column=5, value='Pop-up: opens from a button on this page.').font = Font(italic=True)
         row += 1
         if loc == 'component' and key in seen_shared and own_blocks:
-            c = ws.cell(row=row, column=5, value=f'Same component as on {seen_shared[key]}: fill it in there once, it updates everywhere.'); c.font = Font(italic=True, color='666666'); c.alignment = WRAP
+            c = ws.cell(row=row, column=5, value=f'Same as on the {page_name(seen_shared[key])} tab: fill it in there once and it updates everywhere.'); c.font = Font(italic=True, color='666666'); c.alignment = WRAP
             row += 1
         else:
             if loc == 'component' and own_blocks: seen_shared[key] = path
@@ -145,13 +154,12 @@ def write_page(ws, path, title_for_cms):
                     vals = [glabel, None, None, b['kind'], b['text'], b['night'], st, '', 'Open']
                     for j, v in enumerate(vals, 1):
                         c = ws.cell(row=row, column=j, value=v); c.alignment = WRAP; c.fill = fill
-                    tag(ws.cell(row=row, column=3), loc)
+                    ws.cell(row=row, column=3).fill = PatternFill('solid', fgColor=C[loc][1])
                     ws.cell(row=row, column=7).fill = PatternFill('solid', fgColor=STATUS_FILL[k])
                     oc = ws.cell(row=row, column=9)
                     if sec['dialog']: oc.hyperlink = STAGING + path
                     else: oc.hyperlink = link(path, b['text'])
                     oc.font = LINKF
-                    ws.row_dimensions[row].height = max(18, min(120, 15 * (len(b['text']) // 70 + 1)))
                     row += 1
         if cms_blocks:
             # one collection per section, by majority over the longer lines (short labels like "book now" match many collections)
@@ -162,9 +170,9 @@ def write_page(ws, path, title_for_cms):
             coll_ = max(votes, key=votes.get) if votes else title_for_cms
             cols = {coll_: {b['group'] for b in cms_blocks}}
             for coll, gs in cols.items():
-                tag(ws.cell(row=row, column=3), 'cms', f"CMS: {coll.split(' ', 1)[-1]}")
                 short = coll.split(' ', 1)[-1]
-                msg = f'{len(gs)} items from {short}: fill these in on the "CMS - {short}" tab.' if path not in TEMPLATES else f'This page has its own copy in {short}: fill it in on the "CMS - {short}" tab.'
+                tag(ws.cell(row=row, column=3), 'cms', 'CMS' if short == 'CMS' else f'CMS: {short}')
+                msg = (f'{len(gs)} items from the CMS.' if short == 'CMS' else f'{len(gs)} items from {short}: fill these in on the "CMS - {short}" tab.') if path not in TEMPLATES else f'This page has its own copy in {short}: fill it in on the "CMS - {short}" tab.'
                 c = ws.cell(row=row, column=5, value=msg); c.font = Font(italic=True, color='5B2D9E'); c.alignment = WRAP
                 row += 1
         # screenshot on the header row
@@ -174,8 +182,16 @@ def write_page(ws, path, title_for_cms):
             os.makedirs(f'{CAP}/thumbs', exist_ok=True)
             thumb = f"{CAP}/thumbs/{sec['img'].replace('/', '_')}"
             im.resize((IMG_W, ih)).save(thumb, quality=70)
-            need = ih * 0.75 - sum((ws.row_dimensions[r].height or 15) for r in range(hr, row))
-            if need > 0: ws.row_dimensions[row - 1].height = (ws.row_dimensions[row - 1].height or 15) + need
+            # estimate the wrapped height of the section's rows; any picture left over goes into a spacer row
+            est = 0
+            for r in range(hr, row):
+                longest = max(len(str(ws.cell(row=r, column=j).value or '')) / w for j, w in ((1, 30), (5, 60), (6, 32)))
+                est += 15 * max(1, -(-int(longest) // 1) if longest > 1 else 1)
+            need = ih * 0.75 - est
+            if need > 0:
+                ws.row_dimensions[row].height = need
+                for j in range(1, 10): ws.cell(row=row, column=j)
+                row += 1
             ws.add_image(XImage(thumb), f'B{hr}')
         row += 1  # blank line between sections
 
@@ -183,13 +199,12 @@ def write_page(ws, path, title_for_cms):
 static_paths = [p for p in sections if p not in TEMPLATES]
 static_paths.sort(key=lambda p: (p != '/', p))
 for p in static_paths:
-    name = PAGE_NAMES.get(p) or p.strip('/').replace('-', ' ').title()
-    write_page(tab(name, PAGE_COLS), p, 'CMS')
+    write_page(tab(page_name(p), PAGE_COLS), p, 'CMS')
 for p, (name, coll) in TEMPLATES.items():
     if p in sections: write_page(tab(f'Template - {name}', PAGE_COLS), p, coll)
 
 # Collection tabs
-COLL_COLS = [('Item', 30), ('Field', 30), ('Where it lives', 18), ('On the site now', 70), ('Status', 15), ('Your copy (leave blank if happy)', 70), ('Open', 9)]
+COLL_COLS = [('Item', 30), ('Field', 30), ('Where it lives', 30), ('On the site now', 70), ('Status', 15), ('Your copy (leave blank if happy)', 70), ('Open', 9)]
 templ_url = {}
 for col in json.load(open(os.path.join(os.path.dirname(CAP), 'cms.json'))) if os.path.exists(os.path.join(os.path.dirname(CAP), 'cms.json')) else []:
     if col.get('templateUrl'): templ_url[col['name']] = col['slug']
