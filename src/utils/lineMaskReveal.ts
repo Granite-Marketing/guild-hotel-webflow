@@ -39,6 +39,8 @@ const TEXT_TAGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'P'])
 const DURATION = 0.9
 const LINE_STAGGER = 0.08
 const ELEMENT_STAGGER = 0.12
+/** How long a caption number leads its words (taste). */
+const INDEX_LEAD = 0.35
 /** Reverse runs faster than the reveal so a leaving panel clears quickly. */
 const REVERSE_SPEED = 1.6
 const HIDDEN = { yPercent: 110 }
@@ -254,14 +256,17 @@ export const createLineMaskTimeline = (
     splitParts.forEach((part) => {
       const offset = parts.indexOf(part) * ELEMENT_STAGGER
       if (part.kind === 'text') {
+        // The caption number rises first and every line of its words follows (N16, Omar 28 Nov; Stephen 3 Dec: "the text is still coming in first").
+        const isIndex = (word: HTMLElement) => word.matches(CAPTION_INDEX_SELECTOR)
+        const lead = part.lineWords.some((words) => words.some(isIndex)) ? INDEX_LEAD : 0
         part.lineWords.forEach((words, lineIndex) => {
           const line = part.lines[lineIndex]
-          timeline.fromTo(
-            words,
-            { ...HIDDEN, y: (_index: number, word: HTMLElement) => (line ? extraDrop(word, line) : 0) },
-            WORD_SHOWN,
-            offset + lineIndex * LINE_STAGGER,
-          )
+          const from = { ...HIDDEN, y: (_index: number, word: HTMLElement) => (line ? extraDrop(word, line) : 0) }
+          const start = offset + lineIndex * LINE_STAGGER
+          const indexes = words.filter(isIndex)
+          const rest = words.filter((word) => !isIndex(word))
+          if (indexes.length) timeline.fromTo(indexes, from, WORD_SHOWN, start)
+          if (rest.length) timeline.fromTo(rest, from, WORD_SHOWN, start + lead)
         })
         return
       }
