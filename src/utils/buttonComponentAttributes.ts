@@ -2,7 +2,7 @@
  * Button component attributes
  *
  * The Global > Button component binds its hook attributes (data-reveal, data-reveal-delay,
- * data-cms-link-path, data-night-text, data-night-href, data-modal-open, data-modal-close,
+ * data-cms-link-path, data-cms-link-slug, data-night-text, data-night-href, data-modal-open, data-modal-close,
  * aria-haspopup, aria-expanded) to text props. Webflow
  * publishes an empty prop as an empty attribute, and an empty data-reveal or data-night-text
  * still matches every module's [attr] selector. This drops the empty ones so an instance
@@ -14,6 +14,7 @@ const BUTTON_PROP_ATTRIBUTES = [
   'data-reveal',
   'data-reveal-delay',
   'data-cms-link-path',
+  'data-cms-link-slug',
   'data-night-text',
   'data-night-href',
   'data-modal-open',
