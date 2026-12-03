@@ -8,13 +8,15 @@
    Lives in the "Button Styles" embed component inside Site Nav (Designer-visible). Minify: npx esbuild docs/reference/site-head/button-system.css --minify --target=chrome100 */
 :root{--btn-outline-width:1px;--btn-dur:.45s;--btn-ease:cubic-bezier(.65,0,.35,1);--btn-chamfer:polygon(0 .4375rem,.4375rem 0,calc(100% - .4375rem) 0,100% .4375rem,100% calc(100% - .4375rem),calc(100% - .4375rem) 100%,.4375rem 100%,0 calc(100% - .4375rem))}
 
-/* Colour pairs: --btn-colour is the fill, --btn-ink the label on the fill, --btn-outline the outline and its label (the fill colour unless set).
+/* Button component (Global > Button): Webflow writes the chosen variant as data-wf--button--variant="<variant name, kebab-case>" on the root,
+   so each look below matches its combo class or that attribute. Renaming the component or a variant changes the attribute: update these selectors with it.
+   Colour pairs: --btn-colour is the fill, --btn-ink the label on the fill, --btn-outline the outline and its label (the fill colour unless set).
    Burgundy and blue buttons sit on photos, so they outline in their light label colour to stay legible. */
 .button.is-chamfer:not(#_),.overlay-detail-panel-modal_item-button:not(#_){--btn-colour:var(--_primitives---colors--neutral-lightest);--btn-ink:var(--_primitives---colors--neutral-darkest)}
-.button.is-chamfer.is-text-burgundy:not(#_),.overlay-detail-panel-modal_item-button:not(#_){--btn-ink:var(--_primitives---colors--burgundy)}
-.button.is-chamfer.is-dark:not(#_){--btn-colour:var(--_primitives---colors--neutral-darkest);--btn-ink:var(--_primitives---colors--neutral-lightest)}
-.button.is-chamfer.is-burgundy:not(#_){--btn-colour:var(--_primitives---colors--burgundy);--btn-ink:var(--_primitives---colors--secondary);--btn-outline:var(--btn-ink)}
-.button.is-chamfer.is-blue:not(#_){--btn-colour:var(--_primitives---colors--blue);--btn-ink:var(--_primitives---colors--secondary);--btn-outline:var(--btn-ink)}
+.button.is-chamfer:is(.is-text-burgundy,[data-wf--button--variant=burgundy-label]):not(#_),.overlay-detail-panel-modal_item-button:not(#_){--btn-ink:var(--_primitives---colors--burgundy)}
+.button.is-chamfer:is(.is-dark,[data-wf--button--variant^=dark]):not(#_){--btn-colour:var(--_primitives---colors--neutral-darkest);--btn-ink:var(--_primitives---colors--neutral-lightest)}
+.button.is-chamfer:is(.is-burgundy,[data-wf--button--variant=burgundy]):not(#_){--btn-colour:var(--_primitives---colors--burgundy);--btn-ink:var(--_primitives---colors--secondary);--btn-outline:var(--btn-ink)}
+.button.is-chamfer:is(.is-blue,[data-wf--button--variant=blue]):not(#_){--btn-colour:var(--_primitives---colors--blue);--btn-ink:var(--_primitives---colors--secondary);--btn-outline:var(--btn-ink)}
 /* Component variants that only recolour their button (keyed on the variant wrapper, which keeps its variant class). The Retail and Arts & Culture sliders are components of their own: a plain class on their section. */
 .hero-fullbleed-centered_footer.w-variant-81c5f9ea-386b-7949-fba8-9ed7d1d78407 .button.is-chamfer:not(#_){--btn-colour:var(--_primitives---colors--burgundy);--btn-ink:var(--_primitives---colors--secondary);--btn-outline:var(--btn-ink)}
 .hero-fullbleed-centered_footer.w-variant-e8c11cfd-fe49-cdf5-9556-32d89df58988 .button.is-chamfer:not(#_){--btn-colour:var(--_primitives---colors--blue);--btn-ink:var(--_primitives---colors--secondary);--btn-outline:var(--btn-ink)}
@@ -50,13 +52,13 @@
  & :not([data-btn-copy]){color:inherit}
  & [data-btn-copy]{color:var(--btn-hover)}
  /* Outlined at rest. Same 7px corner as the filled buttons (Figma 19 Nov softer corners). */
- &:is(.is-outline,[class*="w-variant-72048989"]){--fill:0%;--fill-y:100%;--fy:1;--btn-rest:var(--btn-line);--btn-hover:var(--btn-ink)}
+ &:is(.is-outline,[class*="w-variant-72048989"],[data-wf--button--variant*=outline]){--fill:0%;--fill-y:100%;--fy:1;--btn-rest:var(--btn-line);--btn-hover:var(--btn-ink)}
  &:focus-visible{--fill:0%}
- &:is(.is-outline,[class*="w-variant-72048989"]):focus-visible{--fill:100%}
+ &:is(.is-outline,[class*="w-variant-72048989"],[data-wf--button--variant*=outline]):focus-visible{--fill:100%}
  &:not([data-btn]):focus-visible{color:var(--btn-hover)}
  @media (hover:hover){
   &:hover{--fill:0%}
-  &:is(.is-outline,[class*="w-variant-72048989"]):hover{--fill:100%}
+  &:is(.is-outline,[class*="w-variant-72048989"],[data-wf--button--variant*=outline]):hover{--fill:100%}
   &:not([data-btn]):hover{color:var(--btn-hover)}
  }
  /* Floating dine buttons (stickyCta, is-stuck) cross cream, green and photo grounds, so they stay solid and swap colours instead
@@ -69,8 +71,8 @@
  &.is-outline.is-active,&.is-outline.is-active:is(:hover,:focus-visible){--fill:100%;--btn-rest:var(--_primitives---colors--burgundy);--btn-hover:var(--_primitives---colors--burgundy)}
  /* Home art stories: dark outline on desktop, filled below 768px. */
  @media (max-width:767px){
-  &.is-outline.is-dark-mobile{--fill:100%;--fill-y:0%;--fy:0;--btn-rest:var(--btn-ink);--btn-hover:var(--btn-line)}
-  &.is-outline.is-dark-mobile:is(:hover,:focus-visible){--fill:0%}
+  &:is(.is-outline.is-dark-mobile,[data-wf--button--variant=dark-outline-mobile-fill]){--fill:100%;--fill-y:0%;--fy:0;--btn-rest:var(--btn-ink);--btn-hover:var(--btn-line)}
+  &:is(.is-outline.is-dark-mobile,[data-wf--button--variant=dark-outline-mobile-fill]):is(:hover,:focus-visible){--fill:0%}
  }
  @media (prefers-reduced-motion:reduce){
   transition:color .15s linear;
