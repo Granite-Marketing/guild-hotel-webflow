@@ -13,7 +13,7 @@
    Colour pairs: --btn-colour is the fill, --btn-ink the label on the fill, --btn-outline the outline and its label (the fill colour unless set).
    Burgundy and blue buttons sit on photos, so they outline in their light label colour to stay legible. */
 .button.is-chamfer:not(#_),.overlay-detail-panel-modal_item-button:not(#_){--btn-colour:var(--_primitives---colors--neutral-lightest);--btn-ink:var(--_primitives---colors--neutral-darkest)}
-.button.is-chamfer:is(.is-text-burgundy,[data-wf--button--variant=burgundy-label]):not(#_),.overlay-detail-panel-modal_item-button:not(#_){--btn-ink:var(--_primitives---colors--burgundy)}
+.button.is-chamfer:is(.is-text-burgundy,[data-wf--button--variant^=burgundy-label]):not(#_),.overlay-detail-panel-modal_item-button:not(#_){--btn-ink:var(--_primitives---colors--burgundy)}
 .button.is-chamfer:is(.is-dark,[data-wf--button--variant^=dark]):not(#_){--btn-colour:var(--_primitives---colors--neutral-darkest);--btn-ink:var(--_primitives---colors--neutral-lightest)}
 .button.is-chamfer:is(.is-burgundy,[data-wf--button--variant=burgundy]):not(#_){--btn-colour:var(--_primitives---colors--burgundy);--btn-ink:var(--_primitives---colors--secondary);--btn-outline:var(--btn-ink)}
 .button.is-chamfer:is(.is-blue,[data-wf--button--variant=blue]):not(#_){--btn-colour:var(--_primitives---colors--blue);--btn-ink:var(--_primitives---colors--secondary);--btn-outline:var(--btn-ink)}
