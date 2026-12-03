@@ -107,10 +107,22 @@ const SPLIT_AHEAD = 1
 let splitQueue: Array<{ element: HTMLElement; split: () => void }> = []
 let splitObserver: IntersectionObserver | null = null
 
+/**
+ * Text that comes near while the page scrolls splits one block per frame: a whole row of blocks (the
+ * gallery mosaic captions) splitting in one observer callback froze a frame for each, and under Lenis a
+ * frozen frame jumps the whole page. The observer fires a viewport ahead, so the spread costs nothing.
+ */
+const nearQueue: Element[] = []
+const splitNextNear = () => {
+  const next = nearQueue.shift()
+  if (next) splitNow(next)
+  if (nearQueue.length) requestAnimationFrame(splitNextNear)
+}
 const splitWhenNear = (entries: IntersectionObserverEntry[]) => {
   entries.forEach((entry) => {
     if (!entry.isIntersecting) return
-    splitNow(entry.target)
+    splitObserver?.unobserve(entry.target)
+    if (nearQueue.push(entry.target) === 1) requestAnimationFrame(splitNextNear)
   })
 }
 const splitCallbacks = new WeakMap<Element, () => void>()
@@ -252,6 +264,17 @@ export const createLineMaskTimeline = (
     const time = timeline.time()
     const joined = splitParts.length !== builtParts
     builtParts = splitParts.length
+    // Every word is measured before any tween writes: measuring inside each tween's start (a read after the
+    // previous word's write) forced one page layout per word, a scroll hitch each time text split mid-scroll.
+    const drops = new Map<HTMLElement, number>()
+    splitParts.forEach((part) => {
+      if (part.kind !== 'text') return
+      part.lineWords.forEach((words, lineIndex) => {
+        const line = part.lines[lineIndex]
+        words.forEach((word) => drops.set(word, line ? extraDrop(word, line) : 0))
+      })
+    })
+    const dropOf = (_index: number, word: HTMLElement) => drops.get(word) ?? 0
     timeline.clear()
     splitParts.forEach((part) => {
       const offset = parts.indexOf(part) * ELEMENT_STAGGER
@@ -260,14 +283,12 @@ export const createLineMaskTimeline = (
         const isIndex = (word: HTMLElement) => word.matches(CAPTION_INDEX_SELECTOR)
         const lead = part.lineWords.some((words) => words.some(isIndex)) ? INDEX_LEAD : 0
         part.lineWords.forEach((words, lineIndex) => {
-          const line = part.lines[lineIndex]
-          const from = { ...HIDDEN, y: (_index: number, word: HTMLElement) => (line ? extraDrop(word, line) : 0) }
           const start = offset + lineIndex * LINE_STAGGER
           const indexes = words.filter(isIndex)
           const rest = words.filter((word) => !isIndex(word))
           // Pixels only: the number's box is zero tall, so GSAP folded a mixed yPercent + y tween to nothing and the number popped in (Stephen 3 Dec).
-          if (indexes.length) timeline.fromTo(indexes, { yPercent: 0, y: (_index: number, word: HTMLElement) => (line ? extraDrop(word, line) : 0) }, { ...SHOWN, y: 0 }, start)
-          if (rest.length) timeline.fromTo(rest, from, WORD_SHOWN, start + lead)
+          if (indexes.length) timeline.fromTo(indexes, { yPercent: 0, y: dropOf }, { ...SHOWN, y: 0 }, start)
+          if (rest.length) timeline.fromTo(rest, { ...HIDDEN, y: dropOf }, WORD_SHOWN, start + lead)
         })
         return
       }

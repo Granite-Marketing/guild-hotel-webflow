@@ -28,7 +28,9 @@
  */
 
 export const scrollTriggerRefresh = (contentElement: HTMLElement) => {
-  ScrollTrigger.config({ ignoreMobileResize: true })
+  // No built-in `load` refresh: it re-measures the whole page at once, mid-scroll when the last images land
+  // as the visitor scrolls (most first visits); layer 2 below refreshes on load once the scroll settles.
+  ScrollTrigger.config({ ignoreMobileResize: true, autoRefreshEvents: 'visibilitychange,DOMContentLoaded,resize' })
 
   window.addEventListener('load', () => ScrollTrigger.refresh(true), { once: true })
 

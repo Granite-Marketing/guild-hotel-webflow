@@ -76,8 +76,12 @@ export const lenisGsap = (
 
   instance.on('scroll', scrollTrigger.update)
 
+  // Lenis eases by the time between frames. GSAP's clock is read in whole milliseconds whenever its callback
+  // happens to run (14 to 18ms apart at 60Hz), so each frame's scroll step was uneven and the whole page juddered
+  // on 60Hz monitors (Stephen 3 Dec: shaky on an external monitor, smooth on the 120Hz laptop screen). The frame
+  // time every animation in this frame shares is exactly one display refresh apart.
   gsapInstance.ticker.add((time: number) => {
-    instance?.raf(time * 1000)
+    instance?.raf(Number(document.timeline?.currentTime ?? time * 1000))
   })
 
   gsapInstance.ticker.lagSmoothing(0)
