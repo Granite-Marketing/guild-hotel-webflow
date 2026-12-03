@@ -58,6 +58,7 @@ def item_of(path):
 
 def page_name(path):
     if path == '/': return 'Home'
+    if path == '__global__': return 'Global'
     it = item_of(path)
     if it: return re.sub(r'[\\/*?:\[\]]', '', f"{PAGE_COLLECTIONS[it[0]]} - {item_name.get(it, it[1])}")[:31]
     return path.strip('/').replace('-', ' ').title()[:31]
@@ -91,6 +92,7 @@ def tag(cell, key, label=None):
     cell.value = label or name; cell.fill = PatternFill('solid', fgColor=fill); cell.font = Font(color=color, bold=True)
 
 def section_label(sec, n):
+    if sec['dialog'] and sec.get('_path'): return f"{n}. {sec['title']}"
     if sec['dialog']: return f"{n}. Pop-up: {sec['id'].replace('-', ' ') or sec['title'] or 'pop-up'}"
     if sec['title']: return f"{n}. {sec['title']}"
     heading = next((b['text'] for b in sec['blocks'] if b['kind'] == 'Heading'), None)
@@ -108,9 +110,20 @@ def write_page(ws, path):
         own_values = [norm(line) for v in sources['cms'] if v['collection'] == coll and v['itemSlug'] == it[1] for line in [v['value'], *v['value'].split('\n')] if line.strip()]
     page = sources['pages'].get(path, {})
     static = {norm(t) for t in page.get('static', [])}; props = {norm(t) for t in page.get('props', [])}
+    real_path = path
     for sec in sections.get(path, []):
         blocks = sec['blocks']
         if not blocks: continue
+        path = sec.get('_path', real_path)
+        if real_path != '__global__' and gkey(sec) in GLOBALS:
+            n += 1
+            for j in range(1, 10):
+                c = ws.cell(row=row, column=j); c.fill = SEC; c.border = Border(top=edge)
+            ws.cell(row=row, column=1, value=f'{n}. {GLOBALS[gkey(sec)][0]}').font = Font(bold=True, size=12)
+            tag(ws.cell(row=row, column=3), 'component', 'Global')
+            c = ws.cell(row=row, column=5, value=f'Global: {GLOBALS[gkey(sec)][0]}, see the "Global" tab.'); c.font = NOTE
+            row += 2
+            continue
         # this page's own CMS fields are just this page's copy
         for b in blocks:
             t = norm(b['text'])
@@ -122,6 +135,13 @@ def write_page(ws, path):
         for g, items in by_group.items():
             if any(len(b['text']) >= 15 and cms_index.get(norm(b['text'])) for b in items):
                 for b in items: b['cms'] = True
+        # sliders that loop add copies of their slides: keep the first of each identical group
+        seen_groups, dup = set(), set()
+        for g in dict.fromkeys(b['group'] for b in blocks if b['group'] is not None):
+            sig = tuple(b['text'] for b in blocks if b['group'] == g)
+            if sig in seen_groups: dup.add(g)
+            seen_groups.add(sig)
+        blocks = [b for b in blocks if b['group'] not in dup]
         list_blocks = [b for b in blocks if b['cms'] and not b['own']]
         own_blocks = [b for b in blocks if not (b['cms'] and not b['own'])]
         key = tuple(b['text'] for b in own_blocks if not b['own'])
@@ -139,9 +159,11 @@ def write_page(ws, path):
         h = ws.cell(row=hr, column=1, value=section_label(sec, n)); h.font = Font(bold=True, size=12); h.alignment = WRAP
         label = None
         if it and loc == 'component' and key not in seen_shared: label = f'Same on every {PAGE_COLLECTIONS[it[0]]} page'
+        if real_path == '__global__': loc, label = 'component', 'Global'
         tag(ws.cell(row=hr, column=3), loc, label)
         lc = ws.cell(row=hr, column=9, value='Open'); lc.hyperlink = STAGING + path; lc.font = LINKF
-        if sec['dialog']: ws.cell(row=hr, column=5, value='Pop-up: opens from a button on this page.').font = Font(italic=True)
+        note = ' '.join(x for x in [('Pop-up: opens from a button on the page.' if sec['dialog'] else ''), sec.get('_used', '')] if x)
+        if note: ws.cell(row=hr, column=5, value=note).font = Font(italic=True)
         row += 1
         if loc == 'component' and key in seen_shared and key:
             c = ws.cell(row=row, column=5, value=f'Same as on the "{seen_shared[key]}" tab: fill it in there once and it updates everywhere.'); c.font = NOTE; c.alignment = WRAP
@@ -154,7 +176,7 @@ def write_page(ws, path):
             for g, items in groups.items():
                 fill = BANDS[band % 2] if g is not None else BANDS[0]
                 if g is not None: band += 1
-                first = next((b['text'] for b in items if b['kind'] in ('Heading', 'Button')), items[0]['text'])
+                first = next((b['text'] for k_ in ('Heading', 'Label', 'Text', 'Button') for b in items if b['kind'] == k_), items[0]['text'])
                 glabel = f"{items[0]['groupKind']} {g + 1}: {first[:40]}" if g is not None and len(groups) > 1 else ''
                 for b in items:
                     st, k = status(b['text']); counts[k] += 1
@@ -191,7 +213,7 @@ def write_page(ws, path):
                 for b in list_blocks: groups.setdefault(b['group'], []).append(b)
                 for band, (g, items) in enumerate(groups.items()):
                     fill = BANDS[band % 2]
-                    first = next((b['text'] for b in items if b['kind'] in ('Heading', 'Button', 'Label')), items[0]['text'])
+                    first = next((b['text'] for k_ in ('Heading', 'Label', 'Text', 'Button') for b in items if b['kind'] == k_), items[0]['text'])
                     glabel = f"{items[0]['groupKind'] or 'Item'} {(g or 0) + 1}: {first[:40]}"
                     for b in items:
                         st, k = status(b['text']); counts[k] += 1
@@ -215,8 +237,31 @@ def write_page(ws, path):
             ws.add_image(XImage(thumb), f'B{hr}')
         row += 1
 
+# Globals: sections with the same copy on many pages (booking banner, footer, offers slider...). Listed once on the Global tab.
+FRIENDLY = {'cta-booking-newsletter': 'Booking banner', 'footer': 'Footer', 'overlay-detail-panel-modal': 'Booking pop-up',
+            'faq-accordion': 'FAQs section', 'offers-slider': 'Offers slider', 'map-feature': 'Neighborhood map'}
+gkey = lambda sec: (sec['cls'], tuple(b['text'] for b in sec['blocks'] if not b['cms']))
+occ = {}
+for p_, secs in sections.items():
+    for sec in secs:
+        k = gkey(sec)
+        if k[1]: occ.setdefault(k, []).append((p_, sec))
+GLOBALS = {}
+for k, uses in occ.items():
+    pages_ = {u[0] for u in uses}
+    if len(pages_) >= 10 or (len(pages_) >= 3 and any(not item_of(x) for x in pages_)):
+        name = next((v for c_, v in FRIENDLY.items() if c_ in k[0]), None) or uses[0][1]['title'] or k[0]
+        first = sorted(uses, key=lambda u: (u[0] != '/', u[0]))[0]
+        GLOBALS[k] = (name, len(pages_), first)
+gws = tab('Global', PAGE_COLS)
+sections['__global__'] = []
+for k, (name, npages, (p_, sec)) in sorted(GLOBALS.items(), key=lambda x: -x[1][1]):
+    g = dict(sec); g['title'] = name; g['_path'] = p_; g['_used'] = f'Used on {npages} pages' if npages < len(sections) - 1 else 'Used on every page'
+    sections['__global__'].append(g)
+write_page(gws, '__global__')
+
 # Page tabs: static pages, then CMS pages grouped by kind
-static_paths = sorted([p for p in sections if not item_of(p)], key=lambda p: (p != '/', p))
+static_paths = sorted([p for p in sections if not item_of(p) and p != '__global__'], key=lambda p: (p != '/', p))
 item_paths = sorted([p for p in sections if item_of(p)], key=lambda p: (list(PAGE_COLLECTIONS).index(item_of(p)[0]), page_name(p)))
 names = set()
 for p in static_paths + item_paths:
@@ -284,6 +329,7 @@ lines = [(f'{SITE}: website copy', 16, True), ('', 11, False),
     ('Where it lives', 12, True),
     ('Page (blue): written on that page only.', 11, False),
     ('Component (green): a block reused across pages. "Component (shared)" or "Same on every ... page" means the same text everywhere, so it is listed once and changing it changes it everywhere. "Component, text set on this page" means the block is reused but its words are set per page.', 11, False),
+    ('Global (green): blocks that appear on many pages, like the booking banner, footer and offers slider. They are written once on the Global tab, and each page just shows where they sit.', 11, False),
     ('List (purple): content pulled from a list, like the offers slider or the FAQs. Lists have their own tabs at the end, see "About the lists".', 11, False),
     ('', 11, False), ('Status colours', 12, True),
     ('Needs copy (red): placeholder, please write it.   From your docs (green): placed from your copy docs, just check it.   Please check (yellow): on the site but not in your docs, confirm or replace.', 11, False),
