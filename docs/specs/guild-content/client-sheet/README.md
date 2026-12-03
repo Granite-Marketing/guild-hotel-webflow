@@ -1,6 +1,6 @@
 # Client copy sheet
 
-`Guild-website-copy.xlsx` (v2, 3 Dec 2026): one tab per static page, one per CMS template page, one per CMS collection. Each section has a grey header row with its screenshot; slides, cards and items alternate shading; "Where it lives" says Page (blue), Component (green, shared or text set on this page) or CMS (purple, with the collection tab to fill in). Every row links to the live page with that line highlighted. Shared components and CMS items are listed once.
+`Guild-website-copy.xlsx` (v3, 3 Dec 2026): one tab per live page named after the page (static pages and CMS pages such as "Dining - Zuma San Diego"), then "About the lists", then one "List - X" tab per collection that is not a page (Offers, FAQs, Map Places...). List content also shows in place on the pages, tagged purple, except FAQs and anything repeated word for word. Sections have a grey header row with a screenshot; items alternate shading; "Where it lives" says Page, Component or List. Decisions questions live in `decisions.json`.
 
 Rebuild (headless, read only; run from the repo root):
 
