@@ -536,16 +536,22 @@ Any media frame can show a video instead of its image (Y1, Y2, Y3). Replaces
   (group Background) on its figure. When set it is the `<video poster>` (the
   lightbox video's too); when empty the photo is. It never replaces or moves
   the normal image.
-  `pnpm video-posters` fills it from each video's first frame (dry run by
-  default; `--apply` to write, `--force` to redo filled ones).
-- Hero frames (`.hero-fullbleed-centered_figure`, D6) load and autoplay at
-  once and get `data-video-hero`, which hides the photo on the live site
-  only. With a poster the video shows it at once and plays on from it; without
-  one the video starts at opacity 0 and dissolves in when playing. The photo
-  comes back at once when `play()` is refused (Low Power Mode, autoplay off)
-  or the video fires `error`, and after `HERO_VIDEO_GIVE_UP_MS` (3s) if it is
-  still not playing (decision 5). Either way the frame fires `hero-video-shown`
-  for the nav and hero copy (see heroImageScale).
+  `pnpm video-posters` fills it from each video's first frame with alt text
+  (dry run by default; `--apply` to write, `--force` to redo, `--hero` for the
+  History hero). The Video posters GitHub Action runs it on every Gallery or
+  Arts change (README, "Video posters").
+- Hero frames (`.hero-fullbleed-centered_figure`) load and autoplay at once.
+  With a poster (3 Dec): `reveal-prehide.css` shows the poster from the first
+  paint (no script needed) and hides the photo for good; the video dissolves
+  in over it whenever it plays, with no time limit, and a refused autoplay or
+  a broken file just leaves the poster. The nav and hero copy do not wait.
+  Without a poster (D6): the frame gets `data-video-hero`, which hides the
+  photo on the live site only, and the video dissolves in when playing. The
+  photo comes back at once when `play()` is refused (Low Power Mode, autoplay
+  off) or the video fires `error`, and after `HERO_VIDEO_GIVE_UP_MS` (3s) if it
+  is still not playing (decision 5). Either way the frame fires
+  `hero-video-shown` for the nav and hero copy (see heroImageScale).
+  Poster and video sit above the hero's darkening overlay.
 - Every other frame (gallery and art tiles, panels, the Dinings section) is
   lazy (decision 6): `preload="none"`, no autoplay; an IntersectionObserver
   (`rootMargin: 50% 0px`) loads and plays it when it comes within half a
@@ -1468,7 +1474,7 @@ M19: open and close are animated with GSAP. The panel's height eases from the pi
 ### Animation feedback round 2 (2026-11-09)
 
 - `data-reveal="image-fade"` (scrollReveal): the block fades in while its media settles from 1.12 scale. Use it where a bottom-up mask feels heavy (mosaics, card photos).
-- Offers Slider Split masks each slide's copy in line by line on change, and the incoming image opens through a clip-path window on its `.offers-slider-split_figure` (next from the right edge, prev from the left; the image never moves). Swiper switches at speed 0 and the module owns slide opacity and z-index, keeping the outgoing slide visible underneath until the window is open. `data-slide-mask="off"` on `[data-offers-slider]` turns both off and restores the 800ms crossfade.
+- Offers Slider Split masks each slide's copy in line by line on change, and the incoming image opens through a clip-path window on its `.offers-slider-split_figure` (next from the right edge, prev from the left; the image never moves). Swiper switches at speed 0 and the module owns slide opacity and z-index, keeping the outgoing slide visible underneath until the window is open. The slide's button (`.offers-slider-split_footer`) stays out of the mask and swaps with the incoming one in the same frame, so it never moves during a change (Stephen, 3 Dec). `data-slide-mask="off"` on `[data-offers-slider]` turns both off and restores the 800ms crossfade.
 - Underlined `[data-btn]` links redraw the underline only; the label roll is suppressed by `underline-hover.css`.
 
 

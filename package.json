@@ -50,7 +50,8 @@
     "figma:queue": "node scripts/api/figma/build-queue.mjs",
     "where-used": "node scripts/api/webflow/where-used.mjs",
     "heading-check": "node scripts/api/webflow/heading-check.mjs",
-    "video-posters": "node --experimental-strip-types scripts/api/webflow/video-posters.mjs"
+    "video-posters": "node --experimental-strip-types scripts/api/webflow/video-posters.mjs",
+    "video-posters:webhooks": "node scripts/api/webflow/video-poster-webhooks.mjs"
   },
   "keywords": [
     "webflow",
