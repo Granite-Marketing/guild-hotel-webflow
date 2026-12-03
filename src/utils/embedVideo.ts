@@ -11,7 +11,8 @@ type Source = { kind: 'file'; url: string } | { kind: 'youtube'; id: string } | 
 
 export type EmbeddedVideo = {
   element: HTMLElement
-  play: () => void
+  // Rejects when a file video refuses to play (autoplay blocked, broken file); iframes always resolve.
+  play: () => Promise<void>
   pause: () => void
   // Resolves once the player can show moving frames (iframes: shortly after load).
   ready: Promise<void>
@@ -87,7 +88,7 @@ export const embedVideo = (raw: string, frame: HTMLElement): EmbeddedVideo | nul
     Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'none' })
     video.src = source.url
     const ready = new Promise<void>((resolve) => video.addEventListener('playing', () => resolve(), { once: true }))
-    return { element: video, play: () => void video.play().catch(() => {}), pause: () => video.pause(), ready }
+    return { element: video, play: () => video.play(), pause: () => video.pause(), ready }
   }
 
   const iframe = document.createElement('iframe')
@@ -95,6 +96,8 @@ export const embedVideo = (raw: string, frame: HTMLElement): EmbeddedVideo | nul
   iframe.allow = 'autoplay; fullscreen; picture-in-picture'
   iframe.tabIndex = -1
   iframe.title = ''
+  // Players off screen (gallery tiles, lower sections) wait until the page scrolls near them.
+  iframe.loading = 'lazy'
   Object.assign(iframe.style, {
     position: 'absolute',
     top: '50%',
@@ -111,7 +114,15 @@ export const embedVideo = (raw: string, frame: HTMLElement): EmbeddedVideo | nul
   const ready = new Promise<void>((resolve) =>
     iframe.addEventListener('load', () => window.setTimeout(resolve, IFRAME_SETTLE_MS), { once: true }),
   )
-  return { element: iframe, play: () => command('play'), pause: () => command('pause'), ready }
+  return {
+    element: iframe,
+    play: () => {
+      command('play')
+      return Promise.resolve()
+    },
+    pause: () => command('pause'),
+    ready,
+  }
 }
 
 /**
@@ -120,6 +131,15 @@ export const embedVideo = (raw: string, frame: HTMLElement): EmbeddedVideo | nul
  */
 export const frameVideoUrl = (frame: { dataset: DOMStringMap }) =>
   (frame.dataset.videoLink?.trim() || frame.dataset.videoSrc?.trim()) ?? ''
+
+/**
+ * The frame's optional video poster (the video's first frame); empty when unset. Read from
+ * `data-video-poster="{url}"` on the frame, or from a hidden `<img data-video-poster>` inside it:
+ * Webflow cannot bind a CMS image field or image prop to an attribute, so the Designer binds the
+ * "Video poster" field to that hidden image instead (same pattern as the night image).
+ */
+export const frameVideoPoster = (frame: Pick<HTMLElement, 'dataset' | 'querySelector'>) =>
+  frame.dataset.videoPoster?.trim() || frame.querySelector('img[data-video-poster]')?.getAttribute('src')?.trim() || ''
 
 const VIDEO_WIDTH = 1280
 const VIDEO_HEIGHT = 720
@@ -131,10 +151,11 @@ const escapeAttribute = (value: string) => value.replace(/&/g, '&amp;').replace(
  * lightbox. Webflow's lightbox only embeds YouTube and Vimeo by itself, but a
  * `video` item takes ready-made embed html, so a Dropbox (or plain file) link
  * becomes a muted, looping, playing `<video>`. Anything else stays a photo.
+ * The video's poster is the frame's video poster when set, else the photo.
  */
-export const lightboxItem = (imageUrl: string, videoLink: string) => {
+export const lightboxItem = (imageUrl: string, videoLink: string, posterUrl = '') => {
   const source = videoLink ? parseVideoUrl(videoLink) : null
   if (source?.kind !== 'file') return { type: 'image', url: imageUrl }
-  const html = `<video src="${escapeAttribute(source.url)}" poster="${escapeAttribute(imageUrl)}" autoplay muted loop playsinline controls style="width:100%;height:100%"></video>`
+  const html = `<video src="${escapeAttribute(source.url)}" poster="${escapeAttribute(posterUrl || imageUrl)}" autoplay muted loop playsinline controls style="width:100%;height:100%"></video>`
   return { type: 'video', url: source.url, html, width: VIDEO_WIDTH, height: VIDEO_HEIGHT }
 }

@@ -15,7 +15,8 @@
  * Order: after galleryFilter (which toggles `hide` on the items).
  */
 
-import { frameVideoUrl, lightboxItem } from '$utils/embedVideo'
+import { frameVideoPoster, frameVideoUrl, lightboxItem } from '$utils/embedVideo'
+import { FRAME_SELECTOR } from '$utils/mediaVideo'
 
 const GROUP = 'gallery'
 const HIDDEN_CLASS = 'hide'
@@ -33,22 +34,23 @@ export const galleryLightbox = () => {
       json.className = 'w-json'
       link.append(json)
     }
-    const videoFrame = link.matches('[data-video-src], [data-video-link]') ? link : link.querySelector<HTMLElement>('[data-video-src], [data-video-link]')
+    const videoFrame = link.matches(FRAME_SELECTOR) ? link : link.querySelector<HTMLElement>(FRAME_SELECTOR)
     return {
       link,
       json,
       item: link.closest<HTMLElement>('[data-gallery-filter-item]') ?? link,
       image: link.querySelector('img'),
       videoLink: videoFrame ? frameVideoUrl(videoFrame) : '',
+      poster: videoFrame ? frameVideoPoster(videoFrame) : '',
     }
   })
 
   const sync = () => {
-    entries.forEach(({ json, item, image, videoLink }, index) => {
+    entries.forEach(({ json, item, image, videoLink, poster }, index) => {
       if (!image) return
       const shown = !item.classList.contains(HIDDEN_CLASS)
       json.textContent = JSON.stringify({
-        items: [lightboxItem(image.currentSrc || image.src, videoLink)],
+        items: [lightboxItem(image.currentSrc || image.src, videoLink, poster)],
         group: shown ? GROUP : `${GROUP}-hidden-${index}`,
       })
     })

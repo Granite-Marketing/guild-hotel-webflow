@@ -19,7 +19,7 @@
  * hover zooms and later layout are not affected.
  */
 
-const FRAME = '.hero-fullbleed-centered_figure'
+export const FRAME = '.hero-fullbleed-centered_figure'
 const NAV = '[data-nav="header"]'
 // The photo carries the shared u-image class, not a family class.
 const IMAGE = 'img, video'
@@ -41,11 +41,28 @@ export const HERO_TEXT_DELAY = 1.1
  * D6 video heroes. mediaVideo marks a hero frame with `data-video-hero` when its video will play;
  * the live-only CSS rule then hides the photo (the Designer never runs code, so it keeps showing it).
  * mediaVideo dispatches HERO_VIDEO_SHOWN_EVENT on the frame when the video starts to dissolve in
- * (or when it gave up and the photo is back); the nav follows that, and no later than HERO_VIDEO_NAV_WAIT.
+ * (or when it gave up and the photo is back); the nav and the hero copy follow that (afterHeroVideo),
+ * and no later than HERO_VIDEO_NAV_WAIT, so neither can stay hidden.
  */
 export const HERO_VIDEO_ATTRIBUTE = 'data-video-hero'
 export const HERO_VIDEO_SHOWN_EVENT = 'hero-video-shown'
 export const HERO_VIDEO_NAV_WAIT = 1.5
+
+/** Runs `then` once the video hero has shown (or given up), at the latest after HERO_VIDEO_NAV_WAIT; at once without a video hero. */
+export const afterHeroVideo = (
+  then: () => void,
+  frame = document.querySelector<HTMLElement>(`${FRAME}[${HERO_VIDEO_ATTRIBUTE}]`),
+) => {
+  if (!frame) return then()
+  let done = false
+  const run = () => {
+    if (done) return
+    done = true
+    then()
+  }
+  frame.addEventListener(HERO_VIDEO_SHOWN_EVENT, run, { once: true })
+  window.setTimeout(run, HERO_VIDEO_NAV_WAIT * 1000)
+}
 
 const fadeNavIn = (nav: HTMLElement, delaySeconds: number) =>
   nav.animate([{ opacity: 0 }, { opacity: 1 }], {
@@ -96,13 +113,8 @@ export const heroImageScale = () => {
   }
   // D6: the nav waits for the video to start dissolving in (or the wait runs out), then follows it as usual.
   nav.style.opacity = '0'
-  let released = false
-  const releaseNav = () => {
-    if (released) return
-    released = true
+  afterHeroVideo(() => {
     nav.style.opacity = ''
     fadeNavIn(nav, HERO_NAV_DELAY)
-  }
-  ;(videoFrame as HTMLElement).addEventListener(HERO_VIDEO_SHOWN_EVENT, releaseNav, { once: true })
-  window.setTimeout(releaseNav, HERO_VIDEO_NAV_WAIT * 1000)
+  }, videoFrame as HTMLElement)
 }

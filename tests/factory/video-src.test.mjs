@@ -44,3 +44,25 @@ test('a quote in the link cannot break out of the src attribute', () => {
   assert.equal(item.type, 'video')
   assert.ok(!item.html.includes('"onerror'))
 })
+
+// Video poster (3 Dec): an optional data-video-poster, never the normal image.
+import { frameVideoPoster } from '../../src/utils/embedVideo.ts'
+
+const posterImage = (src) => ({ getAttribute: (name) => (name === 'src' ? src : null) })
+const frame = (dataset, image = null) => ({ dataset, querySelector: (selector) => (selector === 'img[data-video-poster]' ? image : null) })
+
+test('the video poster is read from data-video-poster, trimmed, empty when unset', () => {
+  assert.equal(frameVideoPoster(frame({ videoPoster: ' https://cdn.example.com/poster.jpg ' })), 'https://cdn.example.com/poster.jpg')
+  assert.equal(frameVideoPoster(frame({})), '')
+})
+
+test('the video poster falls back to the hidden CMS-bound poster image; an empty binding reads as none', () => {
+  // MUTATION: dropping the hidden-image fallback leaves CMS posters unread, and this goes red.
+  assert.equal(frameVideoPoster(frame({}, posterImage('https://cdn.example.com/first-frame.jpg'))), 'https://cdn.example.com/first-frame.jpg')
+  assert.equal(frameVideoPoster(frame({}, posterImage(''))), '')
+})
+
+test('the lightbox video uses the video poster when set, else the photo', () => {
+  assert.ok(lightboxItem(PHOTO, SHARE, 'https://cdn.example.com/poster.jpg').html.includes('poster="https://cdn.example.com/poster.jpg"'))
+  assert.ok(lightboxItem(PHOTO, SHARE, '').html.includes(`poster="${PHOTO}"`))
+})

@@ -482,6 +482,15 @@ fail-safe. Wired in `src/index.ts` right after `scrollReveal()`.
   from code.
 - Scale 1.12 to 1 over 1.8s, `power2.out`; opacity 0 to 1 over 0.9s. Both are
   Web Animations with no fill, so nothing is left on the photo. Reduced motion: nothing runs.
+- D6 video heroes (frame carries `data-video-hero`, set by `mediaVideo`): photo,
+  poster and video zoom together and the photo never dissolves (it stays
+  hidden by `reveal-prehide.css`). The nav and the hero copy both wait on
+  `afterHeroVideo()`: they start their usual delays (`HERO_NAV_DELAY`,
+  `HERO_TEXT_DELAY`) once the frame fires `hero-video-shown` (video showing, or
+  given up and the photo back), and no later than `HERO_VIDEO_NAV_WAIT` (1.5s),
+  so neither can stay hidden (decision 4, 3 Dec). Pages without a video hero
+  are unchanged.
+- Check: `node --experimental-strip-types --test tests/factory/hero-video-load.test.mjs`.
 - Check: `npx playwright test tests/visual/hero-image-scale.spec.ts`.
 
 ### mediaVideo
@@ -511,16 +520,42 @@ Any media frame can show a video instead of its image (Y1, Y2, Y3). Replaces
   `scrollEnlargeSnap` settles the whole frame from `scale: 1.2`, so the video
   and image move together; blank or broken links keep the image-only move.
   Check: `npx playwright test tests/visual/scroll-enlarge-snap-video.spec.ts`.
-- Injects a muted, looping, `playsinline`, autoplay `<video>` (or the iframe
+- Injects a muted, looping, `playsinline` `<video>` (or the iframe
   for YouTube/Vimeo) absolutely covering the frame, copying the image's
   `object-fit` and `object-position`. The image stays underneath as poster and
   fallback and is never moved, so `heroImageScale` still animates it (it
   finds the `<img>` first). Frame gets `position: relative` if static and
   `overflow: hidden`.
+- Video poster (3 Dec): optional `data-video-poster="{image url}"` on the same
+  frame, or a hidden `<img class="hide" data-video-poster>` inside it (after
+  the photo). Webflow cannot bind an image field or image prop to an
+  attribute, so the Designer uses the hidden image, bound to: Gallery Photos and
+  Art Collection "Video poster" (`video-poster`) on the `/gallery` lightbox and
+  `/arts` tile links; the Art Detail Modal "Video poster" prop (bound to the
+  same field) on its figure; the Hero Fullbleed Centered "Video Poster" prop
+  (group Background) on its figure. When set it is the `<video poster>` (the
+  lightbox video's too); when empty the photo is. It never replaces or moves
+  the normal image.
+  `pnpm video-posters` fills it from each video's first frame (dry run by
+  default; `--apply` to write, `--force` to redo filled ones).
+- Hero frames (`.hero-fullbleed-centered_figure`, D6) load and autoplay at
+  once and get `data-video-hero`, which hides the photo on the live site
+  only. With a poster the video shows it at once and plays on from it; without
+  one the video starts at opacity 0 and dissolves in when playing. The photo
+  comes back at once when `play()` is refused (Low Power Mode, autoplay off)
+  or the video fires `error`, and after `HERO_VIDEO_GIVE_UP_MS` (3s) if it is
+  still not playing (decision 5). Either way the frame fires `hero-video-shown`
+  for the nav and hero copy (see heroImageScale).
+- Every other frame (gallery and art tiles, panels, the Dinings section) is
+  lazy (decision 6): `preload="none"`, no autoplay; an IntersectionObserver
+  (`rootMargin: 50% 0px`) loads and plays it when it comes within half a
+  screen of the viewport and pauses it when it leaves. Its poster (or photo)
+  shows until then. YouTube and Vimeo iframes use `loading="lazy"`.
 - Reduced motion: no video, image stays.
 - Legacy Dinings markup still works: a hidden `[data-section-video="{url}"]`
   just before the section; the section's first image's parent is the frame.
-- Check: `npx playwright test tests/visual/media-video.spec.ts`.
+- Check: `npx playwright test tests/visual/media-video.spec.ts`,
+  `node --experimental-strip-types --test tests/factory/hero-video-load.test.mjs tests/factory/video-src.test.mjs`.
 
 ### navToggle
 

@@ -70,3 +70,104 @@ test('a photo hero is unchanged: the photo zooms and dissolves, the nav fades on
   assert.equal(log.filter((entry) => entry.tag === 'nav').length, 1)
   assert.equal(Object.keys(listeners).length, 0)
 })
+
+// Decisions 4 and 5 (3 Dec): the hero copy waits with the nav; a refused or broken video gives the photo back at once, a slow one after 3s.
+
+import { afterHeroVideo, HERO_VIDEO_NAV_WAIT } from '../../src/utils/heroImageScale.ts'
+import { build } from 'esbuild'
+
+test('afterHeroVideo runs at once without a video hero', () => {
+  globalThis.document = { querySelector: () => null }
+  let ran = 0
+  afterHeroVideo(() => ran++)
+  assert.equal(ran, 1)
+})
+
+test('afterHeroVideo waits for the video event, once, with the nav wait as the cap', () => {
+  // MUTATION: dropping the timeout (the copy could stay hidden) or the once guard turns this red.
+  const listeners = {}
+  const timers = []
+  globalThis.window = { setTimeout: (callback, delay) => timers.push({ callback, delay }) }
+  const frame = { addEventListener: (name, handler) => (listeners[name] = handler) }
+  let ran = 0
+  afterHeroVideo(() => ran++, frame)
+  assert.equal(ran, 0)
+  assert.equal(timers[0].delay, HERO_VIDEO_NAV_WAIT * 1000)
+  listeners[HERO_VIDEO_SHOWN_EVENT]()
+  timers[0].callback()
+  assert.equal(ran, 1)
+})
+
+test('scrollReveal holds the hero copy behind afterHeroVideo', () => {
+  // MUTATION: calling gsap.delayedCall for the hero directly again turns this red.
+  const source = readFileSync(new URL('../../src/utils/scrollReveal.ts', import.meta.url), 'utf8')
+  assert.match(source, /afterHeroVideo\(\(\) => gsap\.delayedCall\(delay \+ HERO_TEXT_DELAY, reveal\.play\)\)/)
+})
+
+const loadMediaVideo = async () => {
+  const result = await build({
+    entryPoints: [new URL('../../src/utils/mediaVideo.ts', import.meta.url).pathname],
+    bundle: true,
+    format: 'esm',
+    write: false,
+    logLevel: 'silent',
+  })
+  return import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString('base64')}`)
+}
+
+const runDissolve = async ({ play = () => new Promise(() => {}), showsPoster = false } = {}) => {
+  const { dissolveHeroVideo, HERO_VIDEO_GIVE_UP_MS } = await loadMediaVideo()
+  const timers = []
+  globalThis.window = { setTimeout: (callback, delay) => timers.push({ callback, delay }) }
+  const attributes = new Set()
+  const events = []
+  const frame = {
+    setAttribute: (name) => attributes.add(name),
+    removeAttribute: (name) => attributes.delete(name),
+    dispatchEvent: (event) => events.push(event.type),
+  }
+  const videoListeners = {}
+  const video = {
+    style: {},
+    removed: false,
+    remove() {
+      this.removed = true
+    },
+    animate: () => ({}),
+    addEventListener: (name, handler) => (videoListeners[name] = handler),
+  }
+  const player = { ready: new Promise(() => {}), play, pause: () => {}, element: video }
+  dissolveHeroVideo(frame, video, player, showsPoster)
+  await new Promise((resolve) => setImmediate(resolve))
+  return { HERO_VIDEO_GIVE_UP_MS, timers, attributes, events, video, videoListeners }
+}
+
+test('a slow hero video gives up after 3s', async () => {
+  const { HERO_VIDEO_GIVE_UP_MS, timers, video, attributes } = await runDissolve()
+  assert.equal(HERO_VIDEO_GIVE_UP_MS, 3000)
+  assert.equal(timers[0].delay, 3000)
+  assert.equal(video.removed, false)
+  timers[0].callback()
+  assert.equal(video.removed, true)
+  assert.equal(attributes.has(HERO_VIDEO_ATTRIBUTE), false)
+})
+
+test('a refused autoplay brings the photo back at once', async () => {
+  // MUTATION: swallowing the play() rejection again leaves the frame empty until the timer, and this goes red.
+  const { video, attributes, events } = await runDissolve({ play: () => Promise.reject(new Error('NotAllowedError')) })
+  assert.equal(video.removed, true)
+  assert.equal(attributes.has(HERO_VIDEO_ATTRIBUTE), false)
+  assert.deepEqual(events, [HERO_VIDEO_SHOWN_EVENT])
+})
+
+test('a broken video file brings the photo back at once', async () => {
+  const { video, videoListeners, events } = await runDissolve()
+  videoListeners.error()
+  assert.equal(video.removed, true)
+  assert.deepEqual(events, [HERO_VIDEO_SHOWN_EVENT])
+})
+
+test('with a poster the video shows at once; without one it starts hidden to dissolve in', async () => {
+  assert.equal((await runDissolve({ showsPoster: true })).video.style.opacity, undefined)
+  assert.equal((await runDissolve()).video.style.opacity, '0')
+})

@@ -145,7 +145,7 @@ const swapVideo = (element: HTMLElement, mode: Mode) => {
     Object.assign(video.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'cover' })
   }
   element.append(video)
-  player.play()
+  player.play().catch(() => {})
 }
 
 const swapHref = (element: HTMLElement, mode: Mode) => {
