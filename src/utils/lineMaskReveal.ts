@@ -371,7 +371,7 @@ export const prepareLineMaskReveal = (container: HTMLElement, speed = 1) => {
 }
 
 /**
- * Puts a non-text element inside a block that clips it vertically. A wrapper (not
+ * Puts a non-text element inside a block that clips it. A wrapper (not
  * overflow on the element itself) keeps a chamfered button's own shape
  * intact.
  */
@@ -382,8 +382,11 @@ const wrapInClip = (element: HTMLElement) => {
   clip.dataset.lineMaskClip = ''
   const display = getComputedStyle(element).display
   clip.style.display = display.startsWith('inline') ? 'inline-block' : 'block'
-  // Overflow snapped its edge to whole pixels and shaved a chamfer button's outline (3 Dec, uneven buttons). Sides are open and 2px spare top and bottom stays inside HIDDEN's 110%.
-  clip.style.clipPath = 'inset(-2px -100vw)'
+  clip.style.overflow = 'hidden'
+  // 1px of room on every side: overflow snaps its edge to whole pixels and shaved a chamfer button's right outline (3 Dec,
+  // uneven buttons). Overflow, not clip-path, so a fixed child (the sticky CTA) is never clipped.
+  clip.style.padding = '1px'
+  clip.style.margin = '-1px'
   parent.insertBefore(clip, element)
   clip.appendChild(element)
 }
