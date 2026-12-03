@@ -23,6 +23,10 @@
  * Auto-play: advances every 3s at every width (autoAdvance.ts), pausing on
  * touch or an arrow click and not at all under prefers-reduced-motion.
  *
+ * Slide changes (Stephen, 3 Dec): only the copy and the image animate. The
+ * slide's button (`.offers-slider-split_footer`) stays put: it is left out of
+ * the line mask and swaps with the incoming slide's button in the same frame.
+ *
  * Slides hidden through a component visibility prop are not rendered, so
  * the total always matches the slides on the page. Uses its own `offers`
  * type class, so swiperSliders() leaves these wrappers alone.
@@ -53,6 +57,10 @@ const INTRO_COPY_AT = 0.1
 const INTRO_STAGGER = 0.1
 const INTRO_FADE_AT = 0.35
 const INTRO_FADE_DURATION = 0.8
+const FOOTER = '.offers-slider-split_footer'
+const footerOf = (slide: HTMLElement) => slide.querySelector<HTMLElement>(FOOTER)
+/** The slide's copy without its button, the part that fades and masks on a change. */
+const copyOf = (slide: HTMLElement) => Array.from(slide.querySelectorAll<HTMLElement>(`[class*="_content"] > :not(${FOOTER})`))
 
 export const offersSliderSplit = () => {
   const sliders = document.querySelectorAll<HTMLElement>('[data-offers-slider]')
@@ -102,7 +110,7 @@ export const offersSliderSplit = () => {
     const masked = slider.dataset.slideMask !== 'off'
     if (masked) container.querySelectorAll<HTMLElement>('.swiper-slide').forEach((slide) => {
       const content = slide.querySelector<HTMLElement>('[class*="_content"]')
-      if (content) reveals.set(slide, createLineMaskTimeline(content))
+      if (content) reveals.set(slide, createLineMaskTimeline(content, 1, `${FOOTER}, ${FOOTER} *`))
     })
     let inView = false
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -132,13 +140,15 @@ export const offersSliderSplit = () => {
       const incoming = instance.slides[instance.activeIndex]
       if (!incoming) return
       // Outgoing copy fades out early so two headings never overlap; its image stays underneath.
+      // The button swaps in the same frame (the incoming one sits on top), so it never moves.
       visibleSlides.forEach((slide) => {
         if (slide === incoming) return
-        const content = slide.querySelector<HTMLElement>('[class*="_content"]')
-        if (content) gsap.to(content, { autoAlpha: 0, duration: TEXT_FADE_DURATION, ease: 'power2.out', overwrite: true })
+        gsap.to(copyOf(slide), { autoAlpha: 0, duration: TEXT_FADE_DURATION, ease: 'power2.out', overwrite: true })
+        const footer = footerOf(slide)
+        if (footer) gsap.set(footer, { autoAlpha: 0, overwrite: true })
       })
-      const incomingContent = incoming.querySelector<HTMLElement>('[class*="_content"]')
-      if (incomingContent) gsap.set(incomingContent, { autoAlpha: 1, overwrite: true })
+      const incomingFooter = footerOf(incoming)
+      gsap.set(incomingFooter ? [...copyOf(incoming), incomingFooter] : copyOf(incoming), { autoAlpha: 1, overwrite: true })
       topLayer += 1
       incoming.style.zIndex = String(topLayer)
       visibleSlides.add(incoming)

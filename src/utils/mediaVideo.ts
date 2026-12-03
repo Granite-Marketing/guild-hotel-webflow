@@ -13,11 +13,15 @@
  * the video's first frame, filled by `pnpm video-posters`) is the `<video>`
  * poster instead of the photo. The photo itself is never replaced.
  *
- * Hero frames (D6) load at once and keep the photo hidden on the live site:
- * with a poster, the poster shows at once and playback continues from it;
- * without one, the video dissolves in over the frame. A refused autoplay, a
- * broken file or a video still not playing after HERO_VIDEO_GIVE_UP_MS brings
- * the photo back. Every other frame (gallery and art tiles, panels) loads and
+ * Hero frames load at once and dissolve the video in when it plays.
+ * With a poster (3 Dec): CSS shows the poster from the first paint and hides
+ * the photo (reveal-prehide.css), so there is never a grey frame or a photo;
+ * the video dissolves in over the poster whenever it can play, with no time
+ * limit, and a refused autoplay (Low Power Mode) or a broken file simply
+ * leaves the poster. The nav and heading do not wait for it.
+ * Without a poster (D6): the photo stays hidden on the live site while the
+ * video loads; a refused autoplay, a broken file or a video still not playing
+ * after HERO_VIDEO_GIVE_UP_MS brings the photo back. Every other frame (gallery and art tiles, panels) loads and
  * plays only near the viewport and pauses when it leaves; until then its
  * poster (or photo) shows.
  *
@@ -46,22 +50,24 @@ export const HERO_VIDEO_GIVE_UP_MS = 3000
 /** Non-hero players start loading this far outside the viewport (decision 6, 3 Dec). */
 const NEAR_VIEWPORT_MARGIN = '50% 0px'
 
+const fadeIn = (video: HTMLElement) => {
+  video.style.opacity = ''
+  video.animate([{ opacity: 0 }, { opacity: 1 }], { duration: HERO_IMAGE_FADE_DURATION * 1000, easing: 'ease-out' })
+}
+
 /**
  * D6: on a hero frame the photo stays hidden on the live site (the CSS rule keyed on HERO_VIDEO_ATTRIBUTE;
  * the Designer never runs this code, so it keeps showing the photo) and the video dissolves in once it can play.
  */
-export const dissolveHeroVideo = (frame: HTMLElement, video: HTMLElement, player: EmbeddedVideo, showsPoster: boolean) => {
+export const dissolveHeroVideo = (frame: HTMLElement, video: HTMLElement, player: EmbeddedVideo) => {
   frame.setAttribute(HERO_VIDEO_ATTRIBUTE, '')
-  // A poster is the video's first frame: it shows at once and playback carries on from it, so nothing dissolves.
-  if (!showsPoster) video.style.opacity = '0'
+  video.style.opacity = '0'
   let settled = false
   const finish = (played: boolean) => {
     if (settled) return
     settled = true
-    if (played && !showsPoster) {
-      video.style.opacity = ''
-      video.animate([{ opacity: 0 }, { opacity: 1 }], { duration: HERO_IMAGE_FADE_DURATION * 1000, easing: 'ease-out' })
-    } else if (!played) {
+    if (played) fadeIn(video)
+    else {
       // Never played (blocked, offline): show the photo again rather than an empty frame.
       video.remove()
       frame.removeAttribute(HERO_VIDEO_ATTRIBUTE)
@@ -72,6 +78,15 @@ export const dissolveHeroVideo = (frame: HTMLElement, video: HTMLElement, player
   player.play().catch(() => finish(false))
   video.addEventListener('error', () => finish(false), { once: true })
   window.setTimeout(() => finish(false), HERO_VIDEO_GIVE_UP_MS)
+}
+
+/** A poster hero: the poster (shown by CSS) stays until the video plays, however long that takes. */
+export const playOverPoster = (video: HTMLElement, player: EmbeddedVideo) => {
+  video.style.opacity = '0'
+  const giveUp = () => video.remove()
+  void player.ready.then(() => video.isConnected && fadeIn(video))
+  player.play().catch(giveUp)
+  video.addEventListener('error', giveUp, { once: true })
 }
 
 /** Decision 6: load and play only near the viewport, pause off screen. */
@@ -114,8 +129,9 @@ const coverFrame = (frame: HTMLElement, image: HTMLImageElement, url: string) =>
   }
   video.setAttribute('aria-hidden', 'true')
   frame.append(video)
-  if (hero) dissolveHeroVideo(frame, video, player, Boolean(poster) && video instanceof HTMLVideoElement)
-  else playNearViewport(frame, player)
+  if (!hero) playNearViewport(frame, player)
+  else if (poster) playOverPoster(video, player)
+  else dissolveHeroVideo(frame, video, player)
 }
 
 /** True when this frame will show a video: its link is set and playable. */

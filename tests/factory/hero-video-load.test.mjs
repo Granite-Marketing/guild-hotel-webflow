@@ -115,7 +115,7 @@ const loadMediaVideo = async () => {
   return import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString('base64')}`)
 }
 
-const runDissolve = async ({ play = () => new Promise(() => {}), showsPoster = false } = {}) => {
+const runDissolve = async ({ play = () => new Promise(() => {}) } = {}) => {
   const { dissolveHeroVideo, HERO_VIDEO_GIVE_UP_MS } = await loadMediaVideo()
   const timers = []
   globalThis.window = { setTimeout: (callback, delay) => timers.push({ callback, delay }) }
@@ -137,7 +137,7 @@ const runDissolve = async ({ play = () => new Promise(() => {}), showsPoster = f
     addEventListener: (name, handler) => (videoListeners[name] = handler),
   }
   const player = { ready: new Promise(() => {}), play, pause: () => {}, element: video }
-  dissolveHeroVideo(frame, video, player, showsPoster)
+  dissolveHeroVideo(frame, video, player)
   await new Promise((resolve) => setImmediate(resolve))
   return { HERO_VIDEO_GIVE_UP_MS, timers, attributes, events, video, videoListeners }
 }
@@ -167,7 +167,52 @@ test('a broken video file brings the photo back at once', async () => {
   assert.deepEqual(events, [HERO_VIDEO_SHOWN_EVENT])
 })
 
-test('with a poster the video shows at once; without one it starts hidden to dissolve in', async () => {
-  assert.equal((await runDissolve({ showsPoster: true })).video.style.opacity, undefined)
+test('without a poster the video starts hidden to dissolve in', async () => {
   assert.equal((await runDissolve()).video.style.opacity, '0')
+})
+
+// 3 Dec: with a poster the poster stays until the video plays; the photo never comes back and nothing waits.
+const runPoster = async ({ play = () => new Promise(() => {}), ready = new Promise(() => {}) } = {}) => {
+  const { playOverPoster } = await loadMediaVideo()
+  const timers = []
+  globalThis.window = { setTimeout: (callback, delay) => timers.push({ callback, delay }) }
+  const listeners = {}
+  const animations = []
+  const video = {
+    style: {},
+    isConnected: true,
+    removed: false,
+    remove() {
+      this.removed = true
+      this.isConnected = false
+    },
+    animate: (keyframes) => animations.push(keyframes),
+    addEventListener: (name, handler) => (listeners[name] = handler),
+  }
+  playOverPoster(video, { ready, play, pause: () => {}, element: video })
+  await new Promise((resolve) => setImmediate(resolve))
+  return { video, timers, listeners, animations }
+}
+
+test('a poster hero never gives up on a slow video and dissolves it in when it plays', async () => {
+  // MUTATION: adding the 3s give-up timer to the poster path turns this red.
+  const { video, timers, animations } = await runPoster({ ready: Promise.resolve() })
+  assert.equal(timers.length, 0)
+  assert.equal(video.removed, false)
+  assert.equal(video.style.opacity, '')
+  assert.equal(animations.length, 1)
+})
+
+test('a refused autoplay on a poster hero only drops the video; the poster stays', async () => {
+  const { video, animations } = await runPoster({ play: () => Promise.reject(new Error('NotAllowedError')) })
+  assert.equal(video.removed, true)
+  assert.equal(animations.length, 0)
+})
+
+test('the poster shows from first paint by CSS and hides the photo; the pre-hide leaves it alone', () => {
+  // MUTATION: dropping the :not([data-video-poster]) from the pre-hide, or the poster display rule, turns this red.
+  const css = readFileSync(new URL('../../docs/reference/site-head/reveal-prehide.css', import.meta.url), 'utf8')
+  assert.match(css, /:not\(\.reveal-ready\) \.hero-fullbleed-centered_figure :is\(img:not\(\[data-video-poster\]\), video\)/)
+  assert.match(css, /:has\(> img\[data-video-poster\]:not\(\[src=""\]\)\) > img\[data-video-poster\] \{ display: block !important;/)
+  assert.match(css, /:has\(> img\[data-video-poster\]:not\(\[src=""\]\)\) > img:not\(\[data-video-poster\]\) \{ visibility: hidden; \}/)
 })
