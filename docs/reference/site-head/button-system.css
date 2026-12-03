@@ -18,6 +18,10 @@
 .button.is-chamfer:is(.is-burgundy,[data-wf--button--variant=burgundy]):not(#_){--btn-colour:var(--_primitives---colors--burgundy);--btn-ink:var(--_primitives---colors--secondary);--btn-outline:var(--btn-ink)}
 .button.is-chamfer:is(.is-blue,[data-wf--button--variant=blue]):not(#_){--btn-colour:var(--_primitives---colors--blue);--btn-ink:var(--_primitives---colors--secondary);--btn-outline:var(--btn-ink)}
 /* Component variants that only recolour their button (keyed on the variant wrapper, which keeps its variant class). The Retail and Arts & Culture sliders are components of their own: a plain class on their section. */
+/* Button component sizes (Cream Wide, Burgundy Label Small Wide): the same values as the is-wide and is-small combos. Here, not in variant styles,
+   because a variant style on "is-chamfer" lands on whichever class of that name Webflow resolves first. */
+.button.is-chamfer[data-wf--button--variant$=wide]{min-width:12.125rem}
+.button.is-chamfer[data-wf--button--variant*=small]{font-size:.875rem;letter-spacing:-.05em}
 .hero-fullbleed-centered_footer.w-variant-81c5f9ea-386b-7949-fba8-9ed7d1d78407 .button.is-chamfer:not(#_){--btn-colour:var(--_primitives---colors--burgundy);--btn-ink:var(--_primitives---colors--secondary);--btn-outline:var(--btn-ink)}
 .hero-fullbleed-centered_footer.w-variant-e8c11cfd-fe49-cdf5-9556-32d89df58988 .button.is-chamfer:not(#_){--btn-colour:var(--_primitives---colors--blue);--btn-ink:var(--_primitives---colors--secondary);--btn-outline:var(--btn-ink)}
 .section_offers-slider-split.blue .button.is-chamfer:not(#_){--btn-colour:var(--_primitives---colors--neutral-darkest);--btn-ink:#b2c5d5}
