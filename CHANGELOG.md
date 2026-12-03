@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.54
+
+### Patch Changes
+
+- 2 Dec feedback round (D1 to D17): video hero posters, lazy gallery videos, slider auto-advance, amenity and newsletter fades, hexagon button outlines, automatic video posters with alt text.
+
 ## 1.3.53
 
 ### Patch Changes
