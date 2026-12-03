@@ -371,7 +371,7 @@ export const prepareLineMaskReveal = (container: HTMLElement, speed = 1) => {
 }
 
 /**
- * Puts a non-text element inside a block that clips it. A wrapper (not
+ * Puts a non-text element inside a block that clips it vertically. A wrapper (not
  * overflow on the element itself) keeps a chamfered button's own shape
  * intact.
  */
@@ -382,7 +382,8 @@ const wrapInClip = (element: HTMLElement) => {
   clip.dataset.lineMaskClip = ''
   const display = getComputedStyle(element).display
   clip.style.display = display.startsWith('inline') ? 'inline-block' : 'block'
-  clip.style.overflow = 'hidden'
+  // Overflow snapped its edge to whole pixels and shaved a chamfer button's outline (3 Dec, uneven buttons). Sides are open and 2px spare top and bottom stays inside HIDDEN's 110%.
+  clip.style.clipPath = 'inset(-2px -100vw)'
   parent.insertBefore(clip, element)
   clip.appendChild(element)
 }
