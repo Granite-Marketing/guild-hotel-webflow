@@ -86,6 +86,8 @@ const STYLES = `
  [data-tab-dropdown-toggle]{display:flex;align-items:center;justify-content:space-between;gap:2.5rem;height:2.5rem;margin:0;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
  [data-tab-dropdown-label]{white-space:nowrap;margin-top:-.1875rem;padding-bottom:.25rem;border-bottom:1px solid currentColor;text-box:trim-both cap alphabetic}
  [data-tab-dropdown-menu],[data-tab-dropdown-close]{flex-shrink:0}
+ /* Canvas filter (gallery, arts): the header row is first (order -1), so pack from the top; flex-end pushed it above the panel's clipped top edge while the height grew or shrank, and "All" and "Filter by" popped in late and out early (D2). */
+ [data-gallery-canvas] [data-tab-dropdown-panel]{justify-content:flex-start}
  [data-tab-dropdown-close],[data-tab-dropdown].is-open:not(.is-closing) [data-tab-dropdown-menu]{display:none}
  [data-tab-dropdown].is-open:not(.is-closing) [data-tab-dropdown-close]{display:block}
 }`

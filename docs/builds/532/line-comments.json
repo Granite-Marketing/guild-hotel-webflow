@@ -1,0 +1,136 @@
+[
+ {
+  "kind": "assumption",
+  "title": "Room rows fade via code selector",
+  "detail": "The numbered room rows fade in through a code selector on the existing list class.",
+  "why": "Rich-text children cannot carry a Designer attribute.",
+  "question": "Is a code-side selector fine here?",
+  "path": "src/utils/scrollReveal.ts",
+  "line": 149
+ },
+ {
+  "kind": "assumption",
+  "title": "Cloudflare box leaves the layout",
+  "detail": "The Cloudflare check box in the newsletter form no longer takes up space, so a challenge shows just under the form.",
+  "why": "This was the real cause of the 24px jump.",
+  "question": "Fine, or should the form keep space for it?",
+  "path": "docs/reference/site-head/newsletter-turnstile.css",
+  "line": 3
+ },
+ {
+  "kind": "assumption",
+  "title": "Button outline rounds to whole pixels",
+  "detail": "At browser zoom the button outline rounds to whole screen pixels, about 1px at any zoom.",
+  "why": "It is the only way the angled edges stay even.",
+  "question": "Is a roughly 1px outline at any zoom right?",
+  "path": "src/utils/buttonHover.ts",
+  "line": 82
+ },
+ {
+  "kind": "assumption",
+  "title": "Nav waits for video, text does not",
+  "detail": "On a video hero the nav waits for the video fade (at most 1.5s); the hero text keeps its usual timer.",
+  "why": "Holding the text too meant changing the shared reveal timing.",
+  "question": "Should the hero text also wait for the video?",
+  "path": "src/utils/heroImageScale.ts",
+  "line": 48
+ },
+ {
+  "kind": "assumption",
+  "title": "Photo returns after 6 seconds",
+  "detail": "If the hero video has not played after 6s the photo comes back.",
+  "why": "Better than an empty hero.",
+  "question": "Is 6s right?",
+  "path": "src/utils/mediaVideo.ts",
+  "line": 33
+ },
+ {
+  "kind": "assumption",
+  "title": "Gallery tiles play video too",
+  "detail": "On /gallery a video item also plays in its grid tile, as on /arts.",
+  "why": "Same shared video code, no extra work.",
+  "question": "Or a still photo in the tile, video only in the lightbox?",
+  "path": "src/utils/mediaVideo.ts",
+  "line": 28
+ },
+ {
+  "kind": "leftover",
+  "title": "Auto-play can stay paused",
+  "detail": "A mouse press released outside a slider leaves auto-play paused until the next click inside.",
+  "severity": "P2",
+  "path": "src/utils/autoAdvance.ts",
+  "line": 108
+ },
+ {
+  "kind": "leftover",
+  "title": "Video hero can sit empty",
+  "detail": "If the browser refuses autoplay, the hero can be empty for up to 6 seconds.",
+  "severity": "P2",
+  "path": "src/utils/mediaVideo.ts",
+  "line": 57
+ },
+ {
+  "kind": "leftover",
+  "title": "Module docs out of date",
+  "detail": "The reference notes for four modules do not mention the new behaviour.",
+  "severity": "P2",
+  "path": "docs/reference/runtime-modules.md",
+  "line": 1300
+ },
+ {
+  "kind": "leftover",
+  "title": "Zoomed button shots missing",
+  "detail": "The visual check had no zoomed shots of the hexagon buttons, and the Submit input was not reached by keyboard.",
+  "severity": "P2",
+  "path": "src/utils/buttonHover.ts",
+  "line": 77
+ },
+ {
+  "kind": "leftover",
+  "title": "Stale header comment",
+  "detail": "A code comment says the photo stays under the video, which is no longer true for video heroes.",
+  "severity": "P3",
+  "path": "src/utils/mediaVideo.ts",
+  "line": 9
+ },
+ {
+  "kind": "leftover",
+  "title": "Duplicated video selector",
+  "detail": "The video attribute pair is written twice instead of shared.",
+  "severity": "P3",
+  "path": "src/utils/galleryLightbox.ts",
+  "line": 36
+ },
+ {
+  "kind": "leftover",
+  "title": "Duplicated hero frame selector",
+  "detail": "The hero frame selector repeats one in another file.",
+  "severity": "P3",
+  "path": "src/utils/mediaVideo.ts",
+  "line": 31
+ },
+ {
+  "kind": "leftover",
+  "title": "Arts menu fix also hits Gallery",
+  "detail": "The /arts menu fix also applies to /gallery; worth a look at 390.",
+  "severity": "P3",
+  "path": "src/utils/tabDropdown.ts",
+  "line": 90
+ },
+ {
+  "kind": "leftover",
+  "title": "Newsletter rule too broad",
+  "detail": "The newsletter rule moves every direct child div out of flow, not only the Cloudflare one.",
+  "severity": "P3",
+  "path": "docs/reference/site-head/newsletter-turnstile.css",
+  "line": 3
+ },
+ {
+  "kind": "leftover",
+  "title": "Video hero not seen playing",
+  "detail": "Headless capture could not play the video, so the zoom and fade were not observed; also /history newsletter at 1440 was not shown.",
+  "severity": "P3",
+  "path": "src/utils/mediaVideo.ts",
+  "line": 57
+ }
+]

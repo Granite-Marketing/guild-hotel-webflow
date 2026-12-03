@@ -29,6 +29,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { DIR, loadConfig, loadEnv, parseArgs, readJson, relative } from './lib/alt-text-config.mjs'
+import { cleanLine, modelParams, systemPrompt, textOf } from './lib/alt-text-prompt.mjs'
 
 const HELP = `Usage: pnpm alt:generate --tier <tier> [mode] [options]
 
@@ -95,24 +96,7 @@ function pickSample (list, size) {
   return picked
 }
 
-const namingRules = Object.values(config.collections)
-  .filter(collection => !collection.lookupOnly && collection.entity && collection.namingRule)
-  .map(collection => `  - ${collection.entity}: ${collection.namingRule}`)
-const brandOnHeroEntities = Object.values(config.collections).filter(c => c.brandOnHero && c.entity).map(c => c.entity)
-
-const SYSTEM = `You write alt text for images on the website of ${BRAND}${config.brand?.description ? `, ${config.brand.description}` : ''}.
-
-Imagine you're describing this image to someone over the phone who can't see it. Provide a concise, descriptive alt text that conveys the key information and context of the image to someone who is visually impaired.
-
-Rules:
-- Be specific and succinct. Don't be overly descriptive. Describe information, not aesthetics. Think about the function of the image.
-- Use normal punctuation. Don't include copyright information or photo credits.
-- Never start with "Image of", "Photo of", "Picture of", "A photo showing".
-- Under ${MAX_CHARS} characters. You must NOT write more than ${MAX_CHARS} characters.
-- Context rule: when the image belongs to an entity, the line MUST name it. Work the name in naturally, not as a label.${namingRules.length ? `\n${namingRules.join('\n')}` : ''}
-${brandOnHeroEntities.length ? `- Hero images of a ${brandOnHeroEntities.join(' or ')} may add "by ${BRAND}"; other images do not repeat the brand name.\n` : ''}- When no entity context is given, describe the image on its own and invent nothing: no project names, no people's names.
-- Logos name the brand. Black and white photographs are described as such.
-- Output the alt text line only. No quotes, no preamble, no trailing full stop.${config.promptExamples.length ? `\n\nExamples of the expected shape:\n${config.promptExamples.map(example => `- ${example}`).join('\n')}` : ''}`
+const SYSTEM = systemPrompt(config)
 
 const contextText = (entry) => {
   const context = { ...entry.context }
@@ -172,19 +156,7 @@ for (const sub of ['cache', 'batches', 'output', 'review']) fs.mkdirSync(path.jo
 const { default: Anthropic } = await import('@anthropic-ai/sdk')
 const client = new Anthropic()
 
-/** Thinking off for a short description task; the accepted shape differs by model. */
-function thinkingFor (model) {
-  if (config.thinking) return config.thinking
-  if (model === 'claude-sonnet-5-5') return { type: 'between_tools' }
-  if (model === 'claude-opus-5-5') return undefined // cannot be disabled; low effort keeps it short
-  return { type: 'disabled' }
-}
-const baseParams = () => {
-  const params = { model: MODEL, max_tokens: 400, output_config: { effort: 'low' } }
-  const thinking = thinkingFor(MODEL)
-  if (thinking) params.thinking = thinking
-  return params
-}
+const baseParams = () => modelParams(config)
 
 const cachePath = (entry) => path.join(CACHE, createHash('md5').update(entry.url).digest('hex'))
 
@@ -220,11 +192,6 @@ const requestParams = (entry, jpegPath) => ({
     ]
   }]
 })
-
-const textOf = (message) => message.content.find(block => block.type === 'text')?.text || ''
-
-// Strip quotes and a trailing full stop unless it closes an abbreviation like "D.C."
-const cleanLine = (text) => text.trim().replace(/^["'“”]+|["'“”]+$/g, '').replace(/\s+/g, ' ').replace(/(?<![A-Z])\.$/, '').trim()
 
 const manualSuggestion = (entry) => {
   const name = (entry.displayName || entry.itemName || '').replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ').trim()

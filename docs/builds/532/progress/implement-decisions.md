@@ -1,0 +1,1 @@
+- No new code for #537's Image Trio desktop clause; alternatives: build a desktop cycle or carousel; why: Stephen's 2 Dec answer keeps the desktop scroll stack and the phone auto-play already exists; landed: docs/builds/532/implement.md

@@ -27,7 +27,8 @@
  * STAGGERED_REVEALS tags repeated rows in code with a per-row delay (0.1s a
  * row, capped at 0.5s): each FAQ question line-masks in with its row's
  * divider fading in (M12), and the contact and Request for Proposal form
- * groups and fields fade in with `fade-only` (M30). They skip the `form`
+ * groups and fields fade in with `fade-only` (M30), and the room page's numbered
+ * amenity rows fade in with `fade-only` (D1). They skip the `form`
  * guard on purpose; fields never contain other reveals.
  *
  * MOBILE_REVEALS run only below 768px (gsap.matchMedia, undone on resize past
@@ -45,7 +46,7 @@
  */
 
 import { prepareLineMaskReveal } from '$utils/lineMaskReveal'
-import { HERO_TEXT_DELAY } from '$utils/heroImageScale'
+import { afterHeroVideo, HERO_TEXT_DELAY } from '$utils/heroImageScale'
 import { parseRevealStart } from '$utils/revealStart'
 
 const EASE = 'power3.out'
@@ -144,6 +145,8 @@ const STAGGERED_REVEALS: { mode: string; selector: string; group: string }[] = [
   { mode: 'fade-only', selector: '.form-contact-fields_footer', group: '.form-contact-fields_form' },
   // Footer newsletter fields stagger in (M30); the footer's headings, button and logo carry their own Designer attributes (Stephen 18 Nov).
   { mode: 'fade-only', selector: '.cta-booking-newsletter_form > :is(label, input)', group: '.cta-booking-newsletter_form' },
+  // Room pages (D1): the numbered rows of beds, guests and size (a rich text list, so no Designer attribute can sit on a row) fade in one after the other; each row carries its own divider.
+  { mode: 'fade-only', selector: '.rooms-individual-description_list li', group: '.rooms-individual-description_list' },
 ]
 
 /**
@@ -279,8 +282,9 @@ export const scrollReveal = () => {
     if (kind === 'text-mask') {
       const reveal = prepareLineMaskReveal(element, TEXT_MASK_SPEED)
       // The hero copy plays on load, after the photo dissolve and the nav fade (N33), never on scroll: on phones it sits below `top 90%` and waited for a scroll (M20, M21).
+      // D6: on a video hero the copy waits for the video with the nav (same signal, same wait cap).
       if (element.matches(HERO_SELECTOR)) {
-        gsap.delayedCall(delay + HERO_TEXT_DELAY, reveal.play)
+        afterHeroVideo(() => gsap.delayedCall(delay + HERO_TEXT_DELAY, reveal.play))
         return
       }
       ScrollTrigger.create({

@@ -9,8 +9,24 @@
  * object-position; the image stays underneath as poster and fallback and is
  * never moved or replaced (heroImageScale keeps animating it).
  *
+ * Optional `data-video-poster="{image url}"` (the CMS "Video poster" field,
+ * the video's first frame, filled by `pnpm video-posters`) is the `<video>`
+ * poster instead of the photo. The photo itself is never replaced.
+ *
+ * Hero frames load at once and dissolve the video in when it plays.
+ * With a poster (3 Dec): CSS shows the poster from the first paint and hides
+ * the photo (reveal-prehide.css), so there is never a grey frame or a photo;
+ * the video dissolves in over the poster whenever it can play, with no time
+ * limit, and a refused autoplay (Low Power Mode) or a broken file simply
+ * leaves the poster. The nav and heading do not wait for it.
+ * Without a poster (D6): the photo stays hidden on the live site while the
+ * video loads; a refused autoplay, a broken file or a video still not playing
+ * after HERO_VIDEO_GIVE_UP_MS brings the photo back. Every other frame (gallery and art tiles, panels) loads and
+ * plays only near the viewport and pauses when it leaves; until then its
+ * poster (or photo) shows.
+ *
  * An empty or blank link changes nothing. Reduced motion keeps the image.
- * Links: file (.mp4, .webm, .mov), Dropbox, YouTube, Vimeo (see embedVideo.ts).
+ * `data-video-src` is an alias (D7, art and gallery items). Links: file (.mp4, .webm, .mov), Dropbox, YouTube, Vimeo (see embedVideo.ts).
  * Inside a hexagon scroll mask panel, scrollEnlargeSnap scales the whole frame
  * (image and video together) when `hasVideoLink(frame)` is true (#428).
  *
@@ -18,10 +34,72 @@
  * sits just before the section; its first image's parent is the frame.
  */
 
-import { embedVideo, parseVideoUrl } from '$utils/embedVideo'
+import { embedVideo, frameVideoPoster, frameVideoUrl, parseVideoUrl, type EmbeddedVideo } from '$utils/embedVideo'
+import {
+  FRAME as HERO_FRAME_SELECTOR,
+  HERO_IMAGE_FADE_DURATION,
+  HERO_VIDEO_ATTRIBUTE,
+  HERO_VIDEO_SHOWN_EVENT,
+} from '$utils/heroImageScale'
 
-export const FRAME_SELECTOR = '[data-video-link]'
+export const FRAME_SELECTOR = '[data-video-link], [data-video-src]'
 const LEGACY_MARKER_SELECTOR = '[data-section-video]'
+
+/** If the video cannot play within this time, the photo comes back instead of an empty frame (decision 5, 3 Dec). */
+export const HERO_VIDEO_GIVE_UP_MS = 3000
+/** Non-hero players start loading this far outside the viewport (decision 6, 3 Dec). */
+const NEAR_VIEWPORT_MARGIN = '50% 0px'
+
+const fadeIn = (video: HTMLElement) => {
+  video.style.opacity = ''
+  video.animate([{ opacity: 0 }, { opacity: 1 }], { duration: HERO_IMAGE_FADE_DURATION * 1000, easing: 'ease-out' })
+}
+
+/**
+ * D6: on a hero frame the photo stays hidden on the live site (the CSS rule keyed on HERO_VIDEO_ATTRIBUTE;
+ * the Designer never runs this code, so it keeps showing the photo) and the video dissolves in once it can play.
+ */
+export const dissolveHeroVideo = (frame: HTMLElement, video: HTMLElement, player: EmbeddedVideo) => {
+  frame.setAttribute(HERO_VIDEO_ATTRIBUTE, '')
+  video.style.opacity = '0'
+  let settled = false
+  const finish = (played: boolean) => {
+    if (settled) return
+    settled = true
+    if (played) fadeIn(video)
+    else {
+      // Never played (blocked, offline): show the photo again rather than an empty frame.
+      video.remove()
+      frame.removeAttribute(HERO_VIDEO_ATTRIBUTE)
+    }
+    frame.dispatchEvent(new CustomEvent(HERO_VIDEO_SHOWN_EVENT))
+  }
+  void player.ready.then(() => finish(true))
+  player.play().catch(() => finish(false))
+  video.addEventListener('error', () => finish(false), { once: true })
+  window.setTimeout(() => finish(false), HERO_VIDEO_GIVE_UP_MS)
+}
+
+/** A poster hero: the poster (shown by CSS) stays until the video plays, however long that takes. */
+export const playOverPoster = (video: HTMLElement, player: EmbeddedVideo) => {
+  video.style.opacity = '0'
+  const giveUp = () => video.remove()
+  void player.ready.then(() => video.isConnected && fadeIn(video))
+  player.play().catch(giveUp)
+  video.addEventListener('error', giveUp, { once: true })
+}
+
+/** Decision 6: load and play only near the viewport, pause off screen. */
+const playNearViewport = (frame: HTMLElement, player: EmbeddedVideo) => {
+  new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return player.pause()
+      if (player.element instanceof HTMLVideoElement) player.element.preload = 'auto'
+      player.play().catch(() => {})
+    },
+    { rootMargin: NEAR_VIEWPORT_MARGIN },
+  ).observe(frame)
+}
 
 const coverFrame = (frame: HTMLElement, image: HTMLImageElement, url: string) => {
   const player = embedVideo(url, frame)
@@ -30,11 +108,16 @@ const coverFrame = (frame: HTMLElement, image: HTMLImageElement, url: string) =>
   frame.style.overflow = 'hidden'
 
   const video = player.element
+  const hero = frame.matches(HERO_FRAME_SELECTOR)
+  const poster = frameVideoPoster(frame)
   if (video instanceof HTMLVideoElement) {
     const imageStyle = getComputedStyle(image)
-    video.autoplay = true
-    video.preload = 'auto'
-    video.poster = image.currentSrc || image.src
+    // Only the hero loads at once; other players keep embedVideo's preload none until they come near.
+    if (hero) {
+      video.autoplay = true
+      video.preload = 'auto'
+    }
+    video.poster = poster || image.currentSrc || image.src
     Object.assign(video.style, {
       position: 'absolute',
       inset: '0',
@@ -46,12 +129,14 @@ const coverFrame = (frame: HTMLElement, image: HTMLImageElement, url: string) =>
   }
   video.setAttribute('aria-hidden', 'true')
   frame.append(video)
-  player.play()
+  if (!hero) playNearViewport(frame, player)
+  else if (poster) playOverPoster(video, player)
+  else dissolveHeroVideo(frame, video, player)
 }
 
 /** True when this frame will show a video: its link is set and playable. */
 export const hasVideoLink = (frame: HTMLElement) => {
-  const url = frame.dataset.videoLink?.trim()
+  const url = frameVideoUrl(frame)
   return Boolean(url && parseVideoUrl(url))
 }
 
@@ -62,7 +147,7 @@ export const mediaVideo = () => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
   frames.forEach((frame) => {
-    const url = frame.dataset.videoLink?.trim()
+    const url = frameVideoUrl(frame)
     const image = frame.querySelector<HTMLImageElement>('img')
     if (!url || !image || frame.querySelector('video, iframe')) return
     coverFrame(frame, image, url)

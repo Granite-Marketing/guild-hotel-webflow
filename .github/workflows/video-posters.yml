@@ -1,0 +1,47 @@
+# Video posters: gives every Gallery and Arts video its first frame as a poster, with alt text.
+# Started by the video-poster-relay Cloudflare Worker (repository_dispatch, on Webflow CMS changes),
+# by hand (Actions tab > Video posters > Run workflow), or when this automation itself changes.
+# Secrets: WEBFLOW_API_TOKEN, ANTHROPIC_API_KEY. Variable: WEBFLOW_SITE_ID. See README "Video posters".
+name: Video posters
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [video-posters]
+  push:
+    paths:
+      - .github/workflows/video-posters.yml
+      - scripts/api/webflow/video-posters.mjs
+      - scripts/api/lib/webflow-client.cjs
+      - scripts/api/anthropic/lib/alt-text-prompt.mjs
+
+# One run at a time; a change that lands mid-run gets its own run after it.
+concurrency:
+  group: video-posters
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  posters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Fill missing or outdated posters
+        run: pnpm video-posters --apply
+        env:
+          WEBFLOW_API_TOKEN: ${{ secrets.WEBFLOW_API_TOKEN }}
+          WEBFLOW_SITE_ID: ${{ vars.WEBFLOW_SITE_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

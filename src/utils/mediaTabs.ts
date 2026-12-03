@@ -33,23 +33,23 @@
  * them; Home and End jump to the first and last. Inactive panels are set to
  * autoAlpha 0 (never tweened), so they never intercept clicks.
  *
- * Below 768px there is no hover, so the rows step through on their own every
- * 3s (Omar 28 Nov): the active row, image and copy advance together, a touch
- * on the section pauses it, and a full interval after the finger lifts it
- * carries on from the current row (see autoAdvance.ts). Not under
- * prefers-reduced-motion. Desktop is unchanged.
+ * At every width the rows step through on their own every 3s (Omar 28 Nov for
+ * phones, extended to desktop by Stephen on 2 Dec): the active row, image and
+ * copy advance together, a touch on the section pauses it, and a full interval
+ * after the finger lifts it carries on from the current row (see
+ * autoAdvance.ts). On desktop a mouse over the rows pauses it too, so hover
+ * previews still work. Not under prefers-reduced-motion.
  *
  * prefers-reduced-motion: media swaps instantly too.
  */
 
-import { bindAutoAdvance } from '$utils/autoAdvance'
+import { AUTO_ADVANCE_MS, bindAutoAdvance } from '$utils/autoAdvance'
 
 const ROOT_SELECTOR = '[data-media-tabs]'
 const ACTIVE_CLASS = 'is-active'
 const FADE_DURATION = 0.6
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 const HOVER_POINTER = '(hover: hover) and (pointer: fine)'
-const MOBILE = '(max-width: 767px)'
 
 let instanceCount = 0
 
@@ -168,8 +168,12 @@ const setupTabs = (root: HTMLElement) => {
     if (canHover.matches) activate(committedIndex, true)
   })
 
-  gsap.matchMedia().add(MOBILE, () =>
-    bindAutoAdvance(root, () => commit((activeIndex + 1) % tabs.length)),
+  // Every width (Stephen, 2 Dec): on desktop a mouse over the rows pauses it.
+  bindAutoAdvance(
+    root,
+    () => commit((activeIndex + 1) % tabs.length),
+    AUTO_ADVANCE_MS,
+    list ?? tabs[0].parentElement,
   )
 }
 

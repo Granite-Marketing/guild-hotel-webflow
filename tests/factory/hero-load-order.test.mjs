@@ -16,7 +16,8 @@ test('hero load order: photo dissolves first, the nav starts before the photo is
 test('the first-screen pre-hide holds the photo and the nav until the bundle runs, with a fail-safe', () => {
   // MUTATION: removing the opacity: 0 on the hero photo or the nav rule from reveal-prehide.css turns this red.
   const css = readFileSync(new URL('../../docs/reference/site-head/reveal-prehide.css', import.meta.url), 'utf8')
-  assert.match(css, /\.hero-fullbleed-centered_figure :is\(img, video\) \{[^}]*opacity: 0/)
+  // The video poster (img[data-video-poster]) is left out: it shows from the first paint (3 Dec).
+  assert.match(css, /\.hero-fullbleed-centered_figure :is\(img:not\(\[data-video-poster\]\), video\) \{[^}]*opacity: 0/)
   assert.match(css, /:has\(\.hero-fullbleed-centered_figure\) \[data-nav="header"\] \{[^}]*opacity: 0[^}]*animation: hero-nav-failsafe/)
   assert.match(css, /@keyframes hero-zoom-failsafe \{ to \{[^}]*opacity: 1/)
   assert.match(css, /@keyframes hero-nav-failsafe \{ to \{ opacity: 1/)
