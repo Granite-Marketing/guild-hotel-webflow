@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.56
+
+### Patch Changes
+
+- cf0a69e: Button component: button system CSS keys looks and sizes on the Button variant attribute; empty Button hook attributes are removed before other modules run.
+
 ## 1.3.55
 
 ### Patch Changes
