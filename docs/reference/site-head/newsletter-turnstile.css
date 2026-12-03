@@ -1,0 +1,5 @@
+/* D9 newsletter without a jump: Webflow's Turnstile script appends an empty widget container to the newsletter form (a flex column with a 24px gap) as the form scrolls into view, which grew the form by 24px and pushed everything below it down while the fields were fading in. The container leaves the flow, so the form keeps the height it had at load; a visible challenge would still show, just under the form.
+   Only that container moves: it is the one classless div (Webflow injects it bare; every Designer-built child has a class), so fields and any later Designer div stay in flow (#558 P3 #9). */
+.cta-booking-newsletter_form { position: relative; }
+/* :not([class]) rather than :has(cf-turnstile-response): the container is bare from the moment it is appended, before Turnstile fills it. */
+.cta-booking-newsletter_form > div:not([class]) { position: absolute; top: 100%; left: 0; }

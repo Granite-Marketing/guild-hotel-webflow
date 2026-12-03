@@ -1,0 +1,129 @@
+{
+ "routes": [
+  {
+   "path": "/",
+   "focus": [
+    ".cta-booking-newsletter_form input"
+   ],
+   "frames": [
+    {
+     "at_ms": [
+      0,
+      400,
+      1000,
+      2000
+     ],
+     "scroll_to": ".cta-booking-newsletter_form",
+     "measure": [
+      ".cta-booking-newsletter_form > label",
+      ".cta-booking-newsletter_form > input"
+     ]
+    },
+    {
+     "at_ms": [
+      0,
+      3500,
+      7000,
+      10500
+     ],
+     "scroll_to": ".swiper.offers",
+     "measure": [
+      ".swiper.offers .swiper-wrapper",
+      ".swiper.offers .swiper-slide-active"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "/rooms/guild-double",
+   "frames": [
+    {
+     "at_ms": [
+      0,
+      400,
+      1000,
+      2000
+     ],
+     "scroll_to": ".rooms-individual-description_list",
+     "measure": [
+      ".rooms-individual-description_list li"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "/dining"
+  },
+  {
+   "path": "/dining/dining-lobbybar",
+   "frames": [
+    {
+     "at_ms": [
+      0,
+      400,
+      1000,
+      2000
+     ],
+     "scroll_to": ".cta-booking-newsletter_form",
+     "measure": [
+      ".cta-booking-newsletter_form > input"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "/history",
+   "frames": [
+    {
+     "at_ms": [
+      0,
+      300,
+      800,
+      1500,
+      2500,
+      5000,
+      8000
+     ],
+     "measure": [
+      ".hero-fullbleed-centered_figure",
+      ".hero-fullbleed-centered_figure img",
+      ".hero-fullbleed-centered_figure video"
+     ]
+    },
+    {
+     "at_ms": [
+      0,
+      400,
+      1000,
+      2000
+     ],
+     "scroll_to": ".cta-booking-newsletter_form",
+     "measure": [
+      ".cta-booking-newsletter_form > input"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "/meetings",
+   "focus": [
+    "input[type=submit]"
+   ]
+  },
+  {
+   "path": "/packages"
+  },
+  {
+   "path": "/arts",
+   "focus": [
+    "button[data-tab-dropdown-toggle]"
+   ]
+  },
+  {
+   "path": "/gallery"
+  },
+  {
+   "path": "/rooms"
+  }
+ ]
+}

@@ -9,8 +9,14 @@ html.w-mod-js:not(.reveal-ready) :is([data-reveal], .hero-fullbleed-centered_com
 @keyframes reveal-failsafe { to { visibility: visible; } }
 /* M23 hero image zoom (heroImageScale.ts): start zoomed in before the bundle runs, so the photo never shows at full size and then jumps. Keep 1.12 in sync with HERO_IMAGE_START_SCALE. The same 3s fail-safe clears the zoom if the bundle never runs. */
 html.w-mod-js:not(.reveal-ready) .hero-fullbleed-centered_figure { overflow: hidden; }
-html.w-mod-js:not(.reveal-ready) .hero-fullbleed-centered_figure :is(img, video) { transform: scale(1.12); opacity: 0; animation: hero-zoom-failsafe 0s 3s forwards; }
+html.w-mod-js:not(.reveal-ready) .hero-fullbleed-centered_figure :is(img:not([data-video-poster]), video) { transform: scale(1.12); opacity: 0; animation: hero-zoom-failsafe 0s 3s forwards; }
 @keyframes hero-zoom-failsafe { to { transform: none; opacity: 1; } }
 /* N33 hero load order: photo dissolves in first, then the nav, then the hero copy. The nav is held hidden only on pages that have a hero photo (the same pages heroImageScale.ts runs on); heroImageScale.ts fades it in after the photo. Same 3s fail-safe. */
 html.w-mod-js:not(.reveal-ready):has(.hero-fullbleed-centered_figure) [data-nav="header"] { opacity: 0; animation: hero-nav-failsafe 0s 3s forwards; }
 @keyframes hero-nav-failsafe { to { opacity: 1; } }
+/* D6 video heroes: mediaVideo.ts sets data-video-hero on a hero frame whose video will play. The photo then stays hidden on the live site and the video dissolves in over the frame's background. The Designer never runs the bundle, so it never gets the attribute and keeps showing the photo; if the video cannot play (autoplay refused, broken file, or not playing after 3s), the script removes the attribute and the photo returns. With data-video-poster set, the video element shows that poster (its first frame) at once, so the frame is never empty. */
+html.w-mod-js .hero-fullbleed-centered_figure[data-video-hero] img { opacity: 0; }
+/* Video poster heroes (Stephen, 3 Dec): when the hero has a video link and its hidden poster image (Video Poster prop, img[data-video-poster]) has a file, the poster shows from the very first paint, before any script, and the photo stays hidden for good. mediaVideo.ts dissolves the video in over it whenever it can play and never brings the photo back. Poster and video sit above the darkening overlay, as the video already did. The pre-hide above leaves the poster alone. */
+.hero-fullbleed-centered_figure[data-video-link]:not([data-video-link=""]):has(> img[data-video-poster]:not([src=""])) > img[data-video-poster] { display: block !important; position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.hero-fullbleed-centered_figure[data-video-link]:not([data-video-link=""]):has(> img[data-video-poster]:not([src=""])) > img:not([data-video-poster]) { visibility: hidden; }
+.hero-fullbleed-centered_figure > video { z-index: 1; }

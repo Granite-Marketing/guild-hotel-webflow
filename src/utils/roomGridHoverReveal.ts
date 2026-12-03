@@ -66,7 +66,7 @@ export const roomGridHoverReveal = () => {
     }
     const playVideo = () => {
       if (!placeholder || !videoUrl || !placeholder.parentElement) {
-        player?.play()
+        player?.play().catch(() => {})
         if (player) player.ready.then(showVideo)
         return
       }
@@ -75,7 +75,7 @@ export const roomGridHoverReveal = () => {
       player.element.className = placeholder.className
       player.element.setAttribute('aria-hidden', 'true')
       placeholder.replaceWith(player.element)
-      player.play()
+      player.play().catch(() => {})
       player.ready.then(showVideo)
     }
     const stopVideo = () => {

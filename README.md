@@ -64,3 +64,36 @@ Context-aware alt text: `pnpm alt:*` scripts and the `/asset-metadata` skill, do
 - Never reconcile local and Webflow state silently. Inspect, diff, decide, then mutate.
 - Do not claim Webflow can reconstruct imported React implementation source.
 - Production library updates are explicit and versioned; no project follows “latest” automatically.
+
+## Video posters (The Guild)
+
+Every Gallery and Arts item with a video shows a still from the video (its first frame) until the video plays. The still lives in the item's **Video poster** field, with alt text written by Claude, and **Video poster source** records which video link it was made from. Editors never fill either field by hand.
+
+**How it runs**
+
+1. An editor saves a Gallery or Arts item in Webflow.
+2. Webflow sends a webhook (`collection_item_created`, `collection_item_changed`) to the `video-poster-relay` Cloudflare Worker (`workers/video-poster-relay/`). The Worker checks Webflow's signature, ignores items whose poster is already current, and asks GitHub to run the **Video posters** Action.
+3. The Action (`.github/workflows/video-posters.yml`) runs `pnpm video-posters --apply`: it downloads each video that has no current poster, takes the first frame with ffmpeg, uploads it to Webflow with alt text, and fills the two fields. It never publishes; the poster goes live with the next site publish.
+
+You can also run it by hand: GitHub > Actions > Video posters > Run workflow, or locally `pnpm video-posters` (a dry run that lists what it would do) and `pnpm video-posters --apply`.
+
+**History hero (manual).** Webflow's API cannot set a component prop on a static page, so the hero poster is made by hand: `pnpm video-posters --hero --apply`, then set the hero's **Video Poster** prop in the Designer to the asset it prints.
+
+**Where the secrets live** (never in this repository, which is public)
+
+| Secret | Where | What it is |
+| --- | --- | --- |
+| `WEBFLOW_API_TOKEN` | GitHub repo secrets | Webflow site token (CMS read and write, assets read and write) |
+| `ANTHROPIC_API_KEY` | GitHub repo secrets | Claude key for the alt text (about one cent per poster) |
+| `WEBFLOW_SITE_ID` | GitHub repo variables | The site id (not secret) |
+| `WEBFLOW_WEBHOOK_SECRETS` | Cloudflare Worker secrets | The Webflow webhooks' secret keys, set by `pnpm video-posters:webhooks` |
+| `GITHUB_TOKEN` | Cloudflare Worker secrets | Fine-grained GitHub token for this repository only, permission Contents: read and write |
+
+**First-time setup**
+
+1. `cd workers/video-poster-relay && npx wrangler login && npx wrangler deploy` (prints the Worker URL).
+2. Create the GitHub token (Settings > Developer settings > Fine-grained tokens: this repository only, Contents read and write), then `npx wrangler secret put GITHUB_TOKEN` in the same folder and paste it.
+3. `pnpm video-posters:webhooks <Worker URL> --apply` creates both Webflow webhooks and stores their secret keys in the Worker.
+4. Set the GitHub secrets and variable above (`gh secret set`, `gh variable set`).
+
+**Handing over to the client.** Transfer the repository (or fork it into their GitHub organisation), move the Worker to their Cloudflare account (repeat step 1 there), and replace every secret above with tokens from their own Webflow, Anthropic, GitHub and Cloudflare accounts. Nothing else is tied to Granite. The only running cost is the Claude call per new poster; the Worker and the Action fit in the free tiers.

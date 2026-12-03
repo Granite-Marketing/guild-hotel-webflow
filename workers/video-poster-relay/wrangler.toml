@@ -1,0 +1,8 @@
+# Cloudflare Worker that turns Webflow CMS webhooks into a GitHub Actions run (see src/index.js and the README).
+# Deploy from this folder: npx wrangler deploy. Secrets: npx wrangler secret put WEBFLOW_WEBHOOK_SECRETS / GITHUB_TOKEN.
+name = "video-poster-relay"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+GITHUB_REPO = "Granite-Marketing/guild-hotel-webflow"

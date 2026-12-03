@@ -128,7 +128,8 @@ class WebflowClient {
   }
 
   async updateAsset (assetId, updates) {
-    return this._request(`/sites/${this.siteId}/assets/${assetId}`, {
+    // The v2 route is /assets/{id}; the site-scoped path 404s (found by the video poster Action, 3 Dec).
+    return this._request(`/assets/${assetId}`, {
       method: 'PATCH',
       json: updates
     })
