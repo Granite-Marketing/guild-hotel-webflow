@@ -126,7 +126,9 @@ export const hoverFollowImage = () => {
     }
 
     items.forEach((item) => {
+      // css-impossible: shows one shared photo elsewhere in the zone and moves it with the pointer
       item.addEventListener('pointerenter', (event) => show(item, event))
+      // css-impossible: hides the shared photo only when the pointer leaves every item
       item.addEventListener('pointerleave', (event) => {
         const next = event.relatedTarget
         if (next instanceof Element && next.closest('[data-hover-image-item]')) return
@@ -137,6 +139,7 @@ export const hoverFollowImage = () => {
 
     // Preload every item photo once, so the first hover never flashes the previous one.
     zone.addEventListener(
+      // css-impossible: preloads the item photos on first entry
       'pointerenter',
       () => {
         items.forEach((item) => {

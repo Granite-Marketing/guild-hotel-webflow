@@ -258,7 +258,9 @@ const buildMap = async (root: HTMLElement, points: MapPoint[]) => {
 
   points.forEach((point, index) => {
     const pin = pins[index]
+    // css-impossible: highlights the matching list item and repaints the pin icon on the map
     pin.addEventListener('mouseenter', () => highlight(index))
+    // css-impossible: returns the highlight to the clicked place, which is script state
     pin.addEventListener('mouseleave', () => highlight(pinnedIndex))
     pin.addEventListener('focus', () => highlight(index))
     pin.addEventListener('blur', () => highlight(pinnedIndex))
@@ -267,7 +269,9 @@ const buildMap = async (root: HTMLElement, points: MapPoint[]) => {
     const item = point.item
     if (!item) return
     item.style.cursor = 'pointer'
+    // css-impossible: highlights the matching pin on the Google map
     item.addEventListener('mouseenter', () => highlight(index))
+    // css-impossible: returns the highlight to the clicked place, which is script state
     item.addEventListener('mouseleave', () => highlight(pinnedIndex))
     item.addEventListener('focusin', () => highlight(index))
     item.addEventListener('focusout', () => highlight(pinnedIndex))

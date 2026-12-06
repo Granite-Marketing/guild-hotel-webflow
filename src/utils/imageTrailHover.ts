@@ -128,6 +128,7 @@ const startTrail = (
   }
 
   zone.addEventListener('pointermove', handlePointerMove)
+  // css-impossible: clears the trail of images the script spawned at the pointer
   zone.addEventListener('pointerleave', handlePointerLeave)
 
   return () => {

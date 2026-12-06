@@ -42,6 +42,7 @@ export const roomListHoverPreview = () => {
 
   triggers.forEach((trigger) => {
     const key = keyOf(trigger, 'data-room-preview-trigger')
+    // css-impossible: shows that room photo and details in a separate panel
     trigger.addEventListener('mouseenter', () => activate(key))
     trigger.addEventListener('focus', () => activate(key))
   })
