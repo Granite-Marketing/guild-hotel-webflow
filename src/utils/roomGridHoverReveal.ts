@@ -119,7 +119,9 @@ export const roomGridHoverReveal = () => {
       })
     }
 
+    // css-impossible: starts the card hover video, which CSS cannot play
     card.addEventListener('mouseenter', reveal)
+    // css-impossible: pauses the card hover video
     card.addEventListener('mouseleave', conceal)
     card.addEventListener('focusin', reveal)
     card.addEventListener('focusout', conceal)

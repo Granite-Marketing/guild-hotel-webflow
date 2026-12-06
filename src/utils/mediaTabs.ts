@@ -159,11 +159,13 @@ const setupTabs = (root: HTMLElement) => {
       tabs[target].focus()
       commit(target)
     })
+    // css-impossible: previews a different tab panel and image elsewhere in the section
     tab.addEventListener('mouseenter', () => {
       if (canHover.matches) activate(index, true)
     })
   })
 
+  // css-impossible: returns to the committed tab, which is script state
   ;(list ?? tabs[0].parentElement)?.addEventListener('mouseleave', () => {
     if (canHover.matches) activate(committedIndex, true)
   })

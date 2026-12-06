@@ -110,7 +110,9 @@ export const bindAutoAdvance = (
   element.addEventListener('pointerdown', touchStart)
   element.addEventListener('pointerup', touchEnd)
   element.addEventListener('pointercancel', touchEnd)
+  // css-impossible: hovering pauses the auto-advance timer, which is script state
   hoverElement?.addEventListener('pointerenter', hoverEnter)
+  // css-impossible: leaving restarts the auto-advance timer
   hoverElement?.addEventListener('pointerleave', hoverLeave)
   observer.observe(element)
 

@@ -132,6 +132,7 @@ const setupSwap = (root: HTMLElement) => {
 
   triggers.forEach((trigger) => {
     const key = trigger.dataset.hoverSwapTrigger ?? ''
+    // css-impossible: crossfades a separate photo elsewhere in the step
     trigger.addEventListener('mouseenter', () => {
       if (hoverQuery.matches) show(key)
     })
@@ -140,6 +141,7 @@ const setupSwap = (root: HTMLElement) => {
 
   const list = root.querySelector<HTMLElement>('[data-hover-swap-list]') ?? root
   const restoreOnLeave = restoresDefaultOnLeave(root)
+  // css-impossible: restores the default photo in a separate figure
   list.addEventListener('mouseleave', () => {
     if (restoreOnLeave) show(DEFAULT_KEY)
   })
