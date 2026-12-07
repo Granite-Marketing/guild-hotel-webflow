@@ -1,8 +1,8 @@
-status: paused, escalated (category scheme for new press items)
+status: complete
 
-- #579: not merged as a CMS change yet. Built and committed on this branch: read-only reconcile script `scripts/api/webflow/press-reconcile.mjs`, tests `tests/scripts/press-reconcile.test.mjs` (9 tests), sheet snapshot `docs/feedback/source/2026-12-07/guild-press-links-2026-11-30.csv`, report `docs/feedback/press-links-2026-12-07.md`.
-- Red runs: the suite ran red before the module existed (1 fail, module missing), and the conflict and logo tests ran red (2 fail) before the conflict pre-pass and logo rule were added.
-- Live checks: 16 new SVGs present in the Press logos folder (6b10884fdecf48235c096a5f), not re-uploaded; 17 sheet links already in the CMS with real article links; site has no custom domain.
-- CMS writes (42 new items, logos) wait for Stephen's category answer: see ESCALATION.md.
-- Assumptions: rows 1 to 5 in ASSUMPTIONS.md.
-- Lint: no ESLint config or Prettier binary in the repo; files follow .prettierrc style by hand. `pnpm check`, `pnpm test:factory` pass.
+- #579: commit 265a3e9 on build/579-press-add-the-client-s-links-to-the-cms- (on top of d53e4b2). Tests added in tests/scripts/press-reconcile.test.mjs: five-tab filing with link overrides, write plan (only filed links created, unique slugs, logos only where missing), stand-in photos (only darker approved photos, never over an existing photo). 12 of 12 pass with `node --test tests/scripts/press-reconcile.test.mjs`.
+- Red runs: removing the unfiled guard in pressWrites made the write-plan test fail (10 pass, 1 fail); removing the "has a photo" check made the stand-in test fail (11 pass, 1 fail). Both restored.
+- Live writes: 42 Press items created, 1 logo added (Architectural Digest), 42 stand-in photos set, site published to the webflow.io domain only. Every kept sheet link now appears as a card link on staging /press (checked against the page HTML); Visit California is held on purpose.
+- Screens: /press at 390 and 1440, day and night, no horizontal overflow; new cards show their cream logo over a darker hotel photo.
+- Checks: `node scripts/build-preflight.mjs packages && pnpm check` pass. ESLint has no flat config for .mjs files in this repo and Prettier is not installed, so neither could run. The client's CSV snapshot keeps its original em dashes as source data; published titles replace them with hyphens.
+- Assumptions: docs/builds/579/ASSUMPTIONS.md rows 1 to 9.

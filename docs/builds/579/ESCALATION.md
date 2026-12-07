@@ -16,3 +16,7 @@ Tier 4: the spec says Stephen is still confirming the categories and the Done-wh
 ## What decisions.md said
 
 Nothing on Guild press categories (grepped for guild, press, webflow, cms).
+
+## Answer (2026-12-07 11:34)
+
+Keep the five current tabs; I file each new link into one and list every choice for you to check before merge (recommended)

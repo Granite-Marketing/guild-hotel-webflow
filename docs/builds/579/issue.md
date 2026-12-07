@@ -126,3 +126,8 @@ None (can start immediately)
 
 <!-- filed-from-slack: chief-of-staff -->
 
+### Clarifications
+
+Answered escalations; each amends the criteria above.
+
+- 2026-12-07: Which press tabs should the 42 new press links go under on the Press page? The client's sheet groups them as Hotel and design, Zuma at The Guild, Art and culture, Holiday and seasonal, Tourism Authori Answer: Keep the five current tabs; I file each new link into one and list every choice for you to check before merge (recommended)
