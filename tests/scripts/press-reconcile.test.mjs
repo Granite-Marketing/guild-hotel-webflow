@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { normaliseUrl, logoSlugFor, reconcilePress, categoryFor, pressWrites, standInImages, renderReport, PRESS_CATEGORY_IDS } from '../../scripts/api/webflow/press-reconcile.mjs'
+import { normaliseUrl, logoSlugFor, reconcilePress, categoryFor, pressWrites, standInImages, renderReport, differsFromSheet, OLD_LOGOS_FOLDER_NOTE, STAND_IN_FILE_IDS, PRESS_CATEGORY_IDS } from '../../scripts/api/webflow/press-reconcile.mjs'
 
 const sheetRow = (overrides) => ({
   section: 'New (add)',
@@ -180,4 +180,66 @@ test('the report states why a link is unverified instead of copying the sheet no
   assert.doesNotMatch(report, /manually|by hand/i)
   assert.match(report, /Past event series; the outlet's site refuses automated requests, so the link is unverified/)
   assert.match(report, /Redirects to the publisher homepage \(article gone\)/)
+})
+
+test('Luxury Travel Diary is not given the Luxury Travel Daily logo, and a wrong logo already on its card is cleared', () => {
+  assert.equal(logoSlugFor('Luxury Travel Diary'), null)
+  assert.equal(logoSlugFor('Luxury Travel Daily'), 'luxurytraveldaily')
+  const assets = [...logoAssets, { id: 'asset-ltd', displayName: 'press-logo-luxurytraveldaily.svg', hostedUrl: 'u' }, { id: 'library-old', displayName: 'Guild old badge.png' }]
+  const plan = reconcilePress({
+    sheetRows: [
+      sheetRow({ outlet: 'Luxury Travel Diary', link: 'https://ltdiary.com/a', action: 'Transfer' }),
+      sheetRow({ outlet: 'Luxury Travel Daily', link: 'https://ltdaily.com/b', action: 'Transfer' }),
+      sheetRow({ outlet: 'Some Blog', link: 'https://blog.com/c', action: 'Transfer' }),
+      sheetRow({ outlet: 'Observer', link: 'https://observer.com/d', action: 'Transfer' }),
+    ],
+    cmsItems: [
+      { id: 'diary', fieldData: { 'external-url': 'https://ltdiary.com/a', logo: { fileId: 'cms-copy', url: 'https://cdn.example/cms-copy_6b10_press-logo-luxurytraveldaily.svg' } } },
+      { id: 'daily', fieldData: { 'external-url': 'https://ltdaily.com/b', logo: { fileId: 'asset-ltd' } } },
+      { id: 'blog', fieldData: { 'external-url': 'https://blog.com/c', logo: { fileId: 'library-old' } } },
+      { id: 'obs', fieldData: { 'external-url': 'https://observer.com/d', logo: { fileId: 'asset-ltd' } } },
+    ],
+    logoAssets: assets,
+  })
+  assert.deepEqual(plan.outletsWithoutLogo, ['Luxury Travel Diary'])
+  const { updates } = pressWrites(plan, { logoAssets: assets })
+  assert.deepEqual(updates.map((update) => [update.id, update.fieldData.logo?.fileId ?? update.fieldData.logo]), [['diary', null], ['obs', 'asset-observer']])
+})
+
+test('a link that cannot be read is listed, not thrown on, and the rest of the sheet still reconciles', () => {
+  assert.equal(normaliseUrl('www.observer.com/no-scheme'), null)
+  assert.equal(normaliseUrl(''), '')
+  const plan = reconcilePress({
+    sheetRows: [sheetRow({ link: 'not a url' }), sheetRow({ link: 'not a url', action: 'Drop' }), sheetRow({ link: 'https://observer.com/ok' })],
+    cmsItems: [cmsItem('broken', 'also not a url')],
+    logoAssets,
+  })
+  assert.deepEqual(plan.unreadable.map((entry) => entry.rowNumber), [2, 3])
+  assert.equal(plan.toCreate.length, 1)
+  assert.deepEqual(plan.cmsNotInSheet.map((item) => item.id), ['broken'])
+  assert.match(renderReport(plan, []), /## Links that cannot be read \(not added\) \(2\)/)
+})
+
+test('matched items whose title or outlet differs from the sheet are listed', () => {
+  const item = (name, publication) => ({ item: { fieldData: { name, publication } } })
+  assert.equal(differsFromSheet({ headline: 'A — headline', outlet: 'The Observer', ...item('A - Headline', 'Observer') }), false)
+  assert.equal(differsFromSheet({ headline: '7 Ways in San Diego', outlet: 'Forbes', ...item("13 Ways Houston's", 'Forbes') }), true)
+  assert.equal(differsFromSheet({ headline: 'Same', outlet: 'National Geographic', ...item('Same', 'Architectural Digest') }), true)
+})
+
+test('the report lists stand-in photo cards and the unreachable old logos folder', () => {
+  const plan = reconcilePress({
+    sheetRows: [sheetRow({ link: 'https://observer.com/a', action: 'Transfer' }), sheetRow({ link: 'https://observer.com/b', action: 'Transfer', headline: 'Own image' })],
+    cmsItems: [
+      { id: 'a', fieldData: { name: 'A headline', publication: 'Observer', slug: 'stand-in-card', 'external-url': 'https://observer.com/a', image: { fileId: STAND_IN_FILE_IDS[0] } } },
+      { id: 'b', fieldData: { name: 'Own image', publication: 'Observer', slug: 'own-card', 'external-url': 'https://observer.com/b', image: { fileId: 'article-photo' } } },
+    ],
+    logoAssets,
+  })
+  const report = renderReport(plan, [])
+  assert.match(report, /## Cards showing a stand-in hotel photo \(send the article image for each\) \(1\)/)
+  const standInSection = report.split('## Cards showing a stand-in hotel photo')[1].split('\n## ')[0]
+  assert.match(standInSection, /stand-in-card/)
+  assert.doesNotMatch(standInSection, /own-card/)
+  assert.ok(report.includes(OLD_LOGOS_FOLDER_NOTE))
 })

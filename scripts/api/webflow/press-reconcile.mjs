@@ -63,6 +63,7 @@ export function categoryFor(entry) {
 // Logo file slug (press-logo-<slug>.svg) to the outlet names the sheet uses.
 // press-logo-sandiego.svg is left out on purpose: it could be San Diego
 // Magazine or the San Diego Tourism Authority, so it is listed, not guessed.
+// Luxury Travel Diary is a different outlet from Luxury Travel Daily and has no SVG.
 const LOGO_OUTLETS = {
   'architectural-digest': ['architectural digest'],
   axios: ['axios', 'axios san diego'],
@@ -74,7 +75,7 @@ const LOGO_OUTLETS = {
   hospitalitynet: ['hospitality net'],
   infatuation: ['infatuation'],
   'national-geographic': ['national geographic'],
-  luxurytraveldaily: ['luxury travel daily', 'luxury travel diary'],
+  luxurytraveldaily: ['luxury travel daily'],
   nrn: ['nrn', "nation's restaurant news"],
   observer: ['observer'],
   sandiegouniontribune: ['san diego union-tribune'],
@@ -86,9 +87,15 @@ const LOGO_OUTLETS = {
 
 const ADDABLE_ACTIONS = new Set(['add', 'transfer', 'replace link'])
 
+/** Host and path of a link, '' when blank, null when it cannot be read as a URL. */
 export function normaliseUrl(url) {
   if (!url) return ''
-  const parsed = new URL(url.trim())
+  let parsed
+  try {
+    parsed = new URL(url.trim())
+  } catch {
+    return null
+  }
   const host = parsed.hostname.toLowerCase().replace(/^www\./, '')
   return `${host}${parsed.pathname.replace(/\/+$/, '')}`
 }
@@ -108,7 +115,8 @@ export function reconcilePress({ sheetRows, cmsItems, logoAssets }) {
   const cmsByUrl = new Map(cmsItems.map((item) => [normaliseUrl(item.fieldData['external-url']), item]))
   const assetBySlug = new Map(logoAssets.map((asset) => [logoSlugOfAsset(asset), asset]))
   const firstRowByUrl = new Map()
-  const plan = { matched: [], toCreate: [], fixOrDrop: [], conflicts: [], repeats: [], cmsNotInSheet: [], outletsWithoutLogo: [], logosWithoutRow: [] }
+  const slugByAssetId = new Map(logoAssets.map((asset) => [asset.id, logoSlugOfAsset(asset)]))
+  const plan = { matched: [], toCreate: [], fixOrDrop: [], conflicts: [], repeats: [], unreadable: [], cmsNotInSheet: [], outletsWithoutLogo: [], logosWithoutRow: [] }
   const usedLogoSlugs = new Set()
   const outletsWithoutLogo = new Set()
   const linkOf = (row) => row.replacement_link || row.link
@@ -131,6 +139,10 @@ export function reconcilePress({ sheetRows, cmsItems, logoAssets }) {
       action: row.action || '',
       link,
     }
+    if (key === null) {
+      plan.unreadable.push(entry)
+      return
+    }
     if (keptUrls.has(key) && droppedUrls.has(key)) {
       plan.conflicts.push(entry)
       return
@@ -146,10 +158,16 @@ export function reconcilePress({ sheetRows, cmsItems, logoAssets }) {
     firstRowByUrl.set(key, rowNumber)
     const item = cmsByUrl.get(key)
     const logoSlug = logoSlugFor(entry.outlet)
+    // A supplied outlet logo on an item whose outlet is a different one is wrong and is cleared.
+    // A CMS image write saves its own copy of the file, so the slug is also read from the hosted file name.
+    const currentLogo = item?.fieldData.logo
+    const currentLogoSlug = slugByAssetId.get(currentLogo?.fileId) ?? currentLogo?.url?.match(/press-logo-([a-z0-9-]+)\.svg$/i)?.[1].toLowerCase()
+    if (currentLogoSlug && currentLogoSlug in LOGO_OUTLETS && currentLogoSlug !== logoSlug) entry.clearLogo = true
+    const hasLogo = Boolean(item?.fieldData.logo) && !entry.clearLogo
     if (logoSlug && assetBySlug.has(logoSlug)) {
       usedLogoSlugs.add(logoSlug)
       entry.logoAssetId = assetBySlug.get(logoSlug).id
-    } else if (!item?.fieldData.logo) {
+    } else if (!hasLogo) {
       outletsWithoutLogo.add(entry.outlet)
     }
     if (item) plan.matched.push({ ...entry, item })
@@ -239,12 +257,22 @@ export function pressWrites(plan, { logoAssets, existingSlugs = [], standIns = [
   const updates = plan.matched
     .map((entry) => {
       const fieldData = {}
-      if (entry.logoAssetId && !entry.item.fieldData.logo) fieldData.logo = logoField(assetById.get(entry.logoAssetId))
+      if (entry.logoAssetId && (!entry.item.fieldData.logo || entry.clearLogo)) fieldData.logo = logoField(assetById.get(entry.logoAssetId))
+      else if (entry.clearLogo) fieldData.logo = null
       if (!entry.item.fieldData.image && standInFor(entry.rowNumber)) fieldData.image = standInFor(entry.rowNumber)
       return { id: entry.item.id, fieldData }
     })
     .filter((update) => Object.keys(update.fieldData).length)
   return { creates, updates, unfiled }
+}
+
+export const OLD_LOGOS_FOLDER_NOTE = "The old logos folder on Stephen's Mac (guild-press-old) could not be reached from the build machine, so none of its files were checked or uploaded. Send any logo from it that is still wanted."
+
+const comparable = (text) => houseStyle(text).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+
+/** True when a matched item's title or publication is not the sheet's headline or outlet. */
+export function differsFromSheet(entry) {
+  return comparable(entry.headline) !== comparable(entry.item.fieldData.name) || comparable(normaliseOutlet(entry.outlet)) !== comparable(normaliseOutlet(entry.item.fieldData.publication ?? ''))
 }
 
 export function renderReport(plan, categories) {
@@ -259,14 +287,18 @@ export function renderReport(plan, categories) {
   }
   lines.push('# Press links reconcile', '', 'Generated by `scripts/api/webflow/press-reconcile.mjs` from the client sheet snapshot and the live Press CMS. The Tab column is the tab each link is filed under: check every one before merge.', '')
   lines.push(`Live Press Categories: ${categories.map((category) => category.fieldData.name).join(', ')}.`, '')
-  table('In the CMS (link matches)', ['Sheet row', 'Sheet group', 'Tab', 'Outlet', 'Headline', 'Logo', 'CMS item'], plan.matched.map((entry) => [entry.rowNumber, entry.group || '(none, old /media/ link)', categoryName.get(entry.item.fieldData['press-category']) || '?', entry.outlet, entry.headline, entry.item.fieldData.logo || entry.logoAssetId ? 'yes' : 'no SVG', entry.item.fieldData.slug]))
+  table('In the CMS (link matches)', ['Sheet row', 'Sheet group', 'Tab', 'Outlet', 'Headline', 'Logo', 'CMS item'], plan.matched.map((entry) => [entry.rowNumber, entry.group || '(none, old /media/ link)', categoryName.get(entry.item.fieldData['press-category']) || '?', entry.outlet, entry.headline, (entry.item.fieldData.logo && !entry.clearLogo) || entry.logoAssetId ? 'yes' : 'no SVG', entry.item.fieldData.slug]))
   table('New links not yet in the CMS', ['Sheet row', 'Sheet group', 'Tab', 'Outlet', 'Headline', 'Logo', 'Link'], plan.toCreate.map((entry) => [entry.rowNumber, entry.group || '(none, old /media/ link)', categoryFor(entry) || 'not filed', entry.outlet, entry.headline, entry.logoAssetId ? 'yes' : 'no SVG', entry.link]))
   table('Fix or drop, or no action (not added)', ['Sheet row', 'Outlet', 'Action', 'Note', 'Link'], plan.fixOrDrop.map((entry) => [entry.rowNumber, entry.outlet, entry.action || '(blank)', reportNote(entry.note), entry.link]))
   table('Same link both kept and dropped in the sheet (held)', ['Sheet row', 'Outlet', 'Action', 'Note', 'Link'], plan.conflicts.map((entry) => [entry.rowNumber, entry.outlet, entry.action || '(blank)', reportNote(entry.note), entry.link]))
   table('Repeated links in the sheet (first row kept)', ['Sheet row', 'Same link as row', 'Outlet', 'Headline here', 'Action here'], plan.repeats.map((entry) => [entry.rowNumber, entry.firstRow, entry.outlet, entry.headline, entry.action]))
+  table('Links that cannot be read (not added)', ['Sheet row', 'Outlet', 'Headline', 'Link as written'], plan.unreadable.map((entry) => [entry.rowNumber, entry.outlet, entry.headline, entry.link]))
+  table('Matched items whose title or outlet differs from the sheet (left as they are, decide which is right)', ['Sheet row', 'Sheet outlet', 'Sheet headline', 'CMS publication', 'CMS title', 'CMS item'], plan.matched.filter(differsFromSheet).map((entry) => [entry.rowNumber, entry.outlet, entry.headline, entry.item.fieldData.publication, entry.item.fieldData.name, entry.item.fieldData.slug]))
+  table('Cards showing a stand-in hotel photo (send the article image for each)', ['Sheet row', 'Outlet', 'Headline', 'CMS item'], plan.matched.filter((entry) => STAND_IN_FILE_IDS.includes(entry.item.fieldData.image?.fileId)).map((entry) => [entry.rowNumber, entry.outlet, entry.headline, entry.item.fieldData.slug]))
   table('CMS items not in the sheet (left as they are)', ['CMS item', 'Title', 'Link'], plan.cmsNotInSheet.map((item) => [item.fieldData.slug, item.fieldData.name, item.fieldData['external-url']]))
   table('Outlets with no supplied SVG and no logo on their CMS item', ['Outlet'], plan.outletsWithoutLogo.map((outlet) => [outlet]))
   table('Supplied SVGs with no press row', ['Asset'], plan.logosWithoutRow.map((name) => [name]))
+  lines.push('## Old logos folder', '', OLD_LOGOS_FOLDER_NOTE, '')
   return lines.join('\n')
 }
 

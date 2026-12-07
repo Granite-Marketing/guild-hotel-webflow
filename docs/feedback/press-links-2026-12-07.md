@@ -11,8 +11,8 @@ Live Press Categories: F&B, Reviews, Community, Design, Lists.
 | 2 | Hotel and design | Design | San Diego Union-Tribune | Historic downtown hotel gets a step up in luxury - plus its first pool | yes | historic-downtown-hotel-gets-a-step-up-in-luxury-plus-its-first-pool |
 | 3 | Hotel and design | Design | Times of San Diego | High design and haute cuisine define new era for downtown's historic Guild Hotel | yes | high-design-and-haute-cuisine-define-new-era-for-downtown-s-historic-guild-hotel |
 | 4 | Hotel and design | Design | Hoodline | Downtown's Historic Guild Hotel Lands Zuma's California Debut After $80M Rebirth | yes | downtown-s-historic-guild-hotel-lands-zuma-s-california-debut-after-80m-rebirth |
-| 5 | Hotel and design | Reviews | Luxury Travel Diary | Review: The Guild Hotel, San Diego Downtown | yes | review-the-guild-hotel-san-diego-downtown |
-| 6 | Hotel and design | Lists | Luxury Travel Diary | Best Luxury Hotels in San Diego | yes | best-luxury-hotels-in-san-diego |
+| 5 | Hotel and design | Reviews | Luxury Travel Diary | Review: The Guild Hotel, San Diego Downtown | no SVG | review-the-guild-hotel-san-diego-downtown |
+| 6 | Hotel and design | Lists | Luxury Travel Diary | Best Luxury Hotels in San Diego | no SVG | best-luxury-hotels-in-san-diego |
 | 7 | Hotel and design | Design | Observer | Art as Infrastructure: How Cultural Programming Is Redefining Luxury Hospitality | yes | art-as-infrastructure-how-cultural-programming-is-redefining-luxury-hospitality |
 | 8 | Zuma at The Guild | F&B | The Infatuation | Zuma - Review - Downtown | yes | zuma-review-downtown |
 | 9 | Zuma at The Guild | Lists | Eater San Diego | The Best New Restaurants in and Around San Diego, November 2026 | no SVG | the-best-new-restaurants-in-and-around-san-diego-november-2026 |
@@ -103,6 +103,85 @@ None.
 | 72 | 40 | Sportsnaut | Visiting Petco Park: This is what you need to know | Transfer |
 | 73 | 41 | Global Grasshopper | Top 20 Cool and Unusual Hotels in San Diego 2023 | Transfer |
 
+## Links that cannot be read (not added) (0)
+
+None.
+
+## Matched items whose title or outlet differs from the sheet (left as they are, decide which is right) (17)
+
+| Sheet row | Sheet outlet | Sheet headline | CMS publication | CMS title | CMS item |
+|---|---|---|---|---|---|
+| 37 | National Geographic | The best San Diego hotels for every kind of traveler | Whether you’re looking for a splurge or a pet-friendly spot, these accommodations fit the bill. | The best San Diego hotels for every kind of traveler | architectural-digest |
+| 38 | Forbes | The 12 Best Hotels In San Diego | With its moderate climate, soft sand beaches and surfable waves, San Diego is a popular vacation destination for a reason. | The 12 Best Hotels In San Diego / The Guild Hotel | the-12-best-hotels-in-san-diego-the-guild-hotel |
+| 40 | Sportsnaut | Visiting Petco Park: This is what you need to know | Petco Park is one of the best stadiums in Major League Baseball, allowing fans to experience beautiful sights and taste a wide array of delicious food as they enjoy watching one of the best teams in MLB. | Visiting Petco Park: This is what you need to know | visiting-petco-park-this-is-what-you-need-to-know |
+| 45 | SmarterTravel | The 13 Best Hotels in San Diego, California | San Diego’s hotel offerings are equally varied, with options ranging from budget-friendly to five-star luxury. | The 13 Best Hotels in San Diego, California | the-13-best-hotels-in-san-diego-california |
+| 46 | Modern Luxury | 7 Ways To Celebrate National Tequila Day At San Diego’s Top Bars & Restaurants | National Tequila Day is Sunday, July 24 and we’ve rounded up some fabulous specials and hot spots for refreshing specialty tequila cocktails at some of Houston’s top restaurants and bars. | 13 Ways To Celebrate National Tequila Day At Houston's Top Bars & Restaurants | 13-ways-to-celebrate-national-tequila-day-at-houstons-top-bars-restaurants |
+| 49 | Eater | 18 Picturesque San Diego Restaurants for Your Wedding Day | Couples looking to tie the knot in San Diego have myriad restaurant destinations to choose from. | The Best San Diego Restaurants for Your Wedding Day | the-best-san-diego-restaurants-for-your-wedding-day |
+| 51 | Modern Luxury | The 15 Best Cocktail Lounges in San Diego. | Here are the best cocktail lounges in San Diego, no matter what type of drink suits your mood. | The 15 Best Cocktail Lounges in San Diego | the-15-best-cocktail-lounges-in-san-diego |
+| 52 | The Boston Globe | ‘Car-free in California’ was our organizing motto for a recent girlfriend getaway. Here’s how to do it. | Here’s how to do it. | ‘Car-free in California’ was our organizing motto for a recent girlfriend getaway. | car-free-in-california-was-our-organizing-motto-for-a-recent-girlfriend-getaway |
+| 54 | There San Diego | Must-Try Spring Menus From Some Of San Diego’s Best Restaurants | Spring is in the air, which means the sunny days are getting longer, and your favorite San Diego restaurants are rolling out fresh new menus that highlight the best seasonal ingredients. | 14 Must-Try Spring Menus From Some Of San Diego’s Best Restaurants | 14-must-try-spring-menus-from-some-of-san-diegos-best-restaurants |
+| 55 | VinePair | We Asked 7 Bartenders: What’s the Most Underrated Tequila? | VinePair turned to bartenders to give us the scoop on the unheralded bottles they love and think more people should reach for. | We Asked 7 Bartenders: What’s the Most Underrated Tequila? | we-asked-7-bartenders-whats-the-most-underrated-tequila |
+| 56 | Not shown | The Aisle Launch Party at The Guild Hotel | Watch The Aisle launch video | The Aisle Launch Party at The Guild Hotel | the-aisle-launch-party-at-the-guild-hotel |
+| 57 | San Diego Magazine | Where to Eat for Valentine’s Day in San Diego This Year | 30 places where you can sip, dine, and admire the view for two | Where to Eat for Valentine’s Day in San Diego This Year | where-to-eat-for-valentines-day-in-san-diego-this-year |
+| 61 | There San Diego | The Re-Launched Guild Bar Captures The Spirit of the Roaring 20’s With Sophistication and Style | Capturing the spirit of the last “Roaring 20s” era, The Guild Bar seamlessly blends its contemporary setting with a modern nostalgic feel, featuring eight era-specific cocktails, and bringing a sophisticated new option to downtown San Diego’s nightlife scene. | The Re-Launched Guild Bar Captures The Spirit of the Roaring 20’s With Sophistication and Style | the-re-launched-guild-bar-captures-the-spirit-of-the-roaring-20s-with-sophistication-and-style |
+| 63 | Architectural Digest | Here Are the Must-See San Diego Hotels on Our Radar | Here Are the Must-See San Diego Hotels on Our Radar | Here Are the Must-See San Diego Hotels on Our Radar | here-are-the-must-see-san-diego-hotels-on-our-radar |
+| 64 | Vogue | A Travel Guide to San Diego, America’s Finest City | As you watch the sunset, perched on the cliffs in La Jolla not too far away from the ever-present flock of seals, you’ll wonder why you hadn’t visited sooner. | A Travel Guide to San Diego, America’s Finest City | a-travel-guide-to-san-diego-americas-finest-city |
+| 67 | Business Insider | “A real respite from the crowds with a peaceful courtyard and charming, historic details…” – Business Insider | Ships have been sailing in and out of San Diego's bay since the 16th century, but it's easy to forget the past when staying in vibrant, revived, and bustling downtown. | “A real respite from the crowds with a peaceful courtyard and charming, historic details…” – Business Insider | a-real-respite-from-the-crowds-with-a-peaceful-courtyard-and-charming-historic-details---business-insider |
+| 68 | Hospitality Interiors | “One of San Diego’s revered architectural gems…” – Hospitality Interiors | Given its fascinating past and handsome architecture, it’s no surprise that San Diego’s iconic Army-Navy YMCA building sparked the imagination of Alvin Mansour of Oram Hotels, and Rick Mansur of Azul Hospitality Group. | One of San Diego’s revered architectural gems has undergone an £80m renovation to emerge as a 162-key luxury boutique hotel. | one-of-san-diegos-revered-architectural-gems-has-undergone-an-ps80m-renovation-to-emerge-as-a-162-key-luxury-boutique-hotel |
+
+## Cards showing a stand-in hotel photo (send the article image for each) (48)
+
+| Sheet row | Outlet | Headline | CMS item |
+|---|---|---|---|
+| 2 | San Diego Union-Tribune | Historic downtown hotel gets a step up in luxury - plus its first pool | historic-downtown-hotel-gets-a-step-up-in-luxury-plus-its-first-pool |
+| 3 | Times of San Diego | High design and haute cuisine define new era for downtown's historic Guild Hotel | high-design-and-haute-cuisine-define-new-era-for-downtown-s-historic-guild-hotel |
+| 4 | Hoodline | Downtown's Historic Guild Hotel Lands Zuma's California Debut After $80M Rebirth | downtown-s-historic-guild-hotel-lands-zuma-s-california-debut-after-80m-rebirth |
+| 5 | Luxury Travel Diary | Review: The Guild Hotel, San Diego Downtown | review-the-guild-hotel-san-diego-downtown |
+| 6 | Luxury Travel Diary | Best Luxury Hotels in San Diego | best-luxury-hotels-in-san-diego |
+| 7 | Observer | Art as Infrastructure: How Cultural Programming Is Redefining Luxury Hospitality | art-as-infrastructure-how-cultural-programming-is-redefining-luxury-hospitality |
+| 8 | The Infatuation | Zuma - Review - Downtown | zuma-review-downtown |
+| 9 | Eater San Diego | The Best New Restaurants in and Around San Diego, November 2026 | the-best-new-restaurants-in-and-around-san-diego-november-2026 |
+| 10 | There San Diego | The Best Bars in San Diego Right Now (2026 Guide) | the-best-bars-in-san-diego-right-now-2026-guide |
+| 11 | Modern Luxury San Diego | San Diego's Best New Restaurants and Bars to Try | san-diego-s-best-new-restaurants-and-bars-to-try |
+| 12 | FOX 5 San Diego | Looking for a date-night spot? Zuma San Diego brings the wow factor | looking-for-a-date-night-spot-zuma-san-diego-brings-the-wow-factor |
+| 13 | Nation's Restaurant News | London-based Zuma just opened its first California restaurant in downtown San Diego | london-based-zuma-just-opened-its-first-california-restaurant-in-downtown-san-di |
+| 14 | San Diego Business Journal | Zuma's San Diego Debut Signals New Era for City's Culinary Scene | zuma-s-san-diego-debut-signals-new-era-for-city-s-culinary-scene |
+| 15 | Eater San Diego | Global Japanese Izakaya Chain Zuma Debuts Its First California Location in San Diego | global-japanese-izakaya-chain-zuma-debuts-its-first-california-location-in-san-d |
+| 16 | Axios San Diego | Zuma chooses San Diego for its first California location | zuma-chooses-san-diego-for-its-first-california-location |
+| 17 | San Diego Magazine | First Look: Zuma San Diego | first-look-zuma-san-diego |
+| 18 | San Diego Union-Tribune | The Dish: Zuma to open first West Coast location Monday in downtown San Diego | the-dish-zuma-to-open-first-west-coast-location-monday-in-downtown-san-diego |
+| 19 | There San Diego | Grab a Seat at Zuma, the Global Izakaya Brand Making Its California Debut at the Guild Hotel | grab-a-seat-at-zuma-the-global-izakaya-brand-making-its-california-debut-at-the |
+| 20 | San Diego Magazine | Global Brand Zuma Opening First California Outpost at The Guild Hotel | global-brand-zuma-opening-first-california-outpost-at-the-guild-hotel |
+| 21 | San Diego Magazine | Restaurant Review: Zuma | restaurant-review-zuma |
+| 22 | San Diego Tourism Authority | Art is Everywhere in San Diego, If You Know Where to Look | art-is-everywhere-in-san-diego-if-you-know-where-to-look |
+| 23 | There San Diego | David Mont Virgen's "For the Love of Self" Opens at The Guild Hotel | david-mont-virgen-s-for-the-love-of-self-opens-at-the-guild-hotel |
+| 24 | San Diego Union-Tribune | 2 downtown hotels will become 'home away from home' for emerging artists | 2-downtown-hotels-will-become-home-away-from-home-for-emerging-artists |
+| 25 | San Diego Magazine | UCSD's Stuart Collection Launches Arts-in-Residence Program | ucsd-s-stuart-collection-launches-arts-in-residence-program |
+| 26 | Hospitality Net | Oram Hotels Launches Artist-in-Residence Program | oram-hotels-launches-artist-in-residence-program |
+| 27 | Travel And Tour World | Oram Hotels Launches Unique Artist Residency Program in San Diego, California to Transform Downtown into a Cultural Hub | oram-hotels-launches-unique-artist-residency-program-in-san-diego-california-to |
+| 28 | San Diego Tourism Authority | Holiday and Christmas Pop-Up Bars in San Diego | holiday-and-christmas-pop-up-bars-in-san-diego |
+| 29 | Chilled Magazine | 5 Festive Cocktails to Try When Visiting San Diego Mixology Hot Spots | 5-festive-cocktails-to-try-when-visiting-san-diego-mixology-hot-spots |
+| 30 | San Diego Tourism Authority | San Diego invites you to the Bright Side in 2027 | san-diego-invites-you-to-the-bright-side-in-2027 |
+| 31 | San Diego Tourism Authority | New & Notable Fall 2026 in San Diego: Events & Openings | new-notable-fall-2026-in-san-diego-events-openings |
+| 32 | San Diego Tourism Authority | San Diego Welcomes Fall 2026 with New Restaurants, Festivals and Experiences | san-diego-welcomes-fall-2026-with-new-restaurants-festivals-and-experiences |
+| 33 | Hello Jetlag | The Guild Hotel San Diego Review: A Luxury Boutique Hotel in Downtown | the-guild-hotel-san-diego-review-a-luxury-boutique-hotel-in-downtown |
+| 34 | Wallpaper* | The Guild Hotel - San Diego, USA | the-guild-hotel-san-diego-usa |
+| 35 | San Diego Union-Tribune | Here is San Diego's best and worst architecture in 2020 | here-is-san-diego-s-best-and-worst-architecture-in-2020 |
+| 36 | San Diego Union-Tribune | San Diego's Guild Hotel nabs a top 10 ranking from USA Today | san-diego-s-guild-hotel-nabs-a-top-10-ranking-from-usa-today |
+| 37 | National Geographic | The best San Diego hotels for every kind of traveler | architectural-digest |
+| 38 | Forbes | The 12 Best Hotels In San Diego | the-12-best-hotels-in-san-diego-the-guild-hotel |
+| 41 | Global Grasshopper | Top 20 Cool and Unusual Hotels in San Diego 2022 | top-20-cool-and-unusual-hotels-in-san-diego-2022 |
+| 48 | Forbes | The 10 Best Hotels In San Diego | the-10-best-hotels-in-san-diego |
+| 51 | Modern Luxury | The 15 Best Cocktail Lounges in San Diego. | the-15-best-cocktail-lounges-in-san-diego |
+| 57 | San Diego Magazine | Where to Eat for Valentine’s Day in San Diego This Year | where-to-eat-for-valentines-day-in-san-diego-this-year |
+| 58 | Brides | The Best Wedding Venues in San Diego | the-best-wedding-venues-in-san-diego |
+| 59 | The San Diego Union-Tribune | Here are the best small companies to work for in San Diego County | here-are-the-best-small-companies-to-work-for-in-san-diego-county |
+| 60 | Times of San Diego | Sipping back to the Roaring Twenties | sipping-back-to-the-roaring-twenties |
+| 61 | There San Diego | The Re-Launched Guild Bar Captures The Spirit of the Roaring 20’s With Sophistication and Style | the-re-launched-guild-bar-captures-the-spirit-of-the-roaring-20s-with-sophistication-and-style |
+| 62 | Thrillist | 10 Actually Fun Things to Do in San Diego This Weekend | 10-actually-fun-things-to-do-in-san-diego-this-weekend |
+| 65 | Martha Stewart | This Yahtzee-Inspired Wedding’s True Theme Was Centered Around Togetherness | this-yahtzee-inspired-wedding-s-true-theme-was-centered-around-togetherness |
+| 67 | Business Insider | “A real respite from the crowds with a peaceful courtyard and charming, historic details…” – Business Insider | a-real-respite-from-the-crowds-with-a-peaceful-courtyard-and-charming-historic-details---business-insider |
+
 ## CMS items not in the sheet (left as they are) (7)
 
 | CMS item | Title | Link |
@@ -115,10 +194,11 @@ None.
 | the-guild-hotel-hosts-free-monthly-sculpt-flow-series-with-barre-bay-wreath | The Guild Hotel Hosts Free Monthly Sculpt + Flow Series With BARRE + Bay Wreath | https://theresandiego.com/event/barre-bay-wreath-full-body-workout-guild-hotel/ |
 | the-guild-hotel-kicks-off-new-cocktail-exploration-series-featuring-batch-22 | The Guild Hotel Kicks Off New Cocktail Exploration Series Featuring Batch 22 | https://theresandiego.com/event/guild-hotel-cocktail-exploration-series/ |
 
-## Outlets with no supplied SVG and no logo on their CMS item (10)
+## Outlets with no supplied SVG and no logo on their CMS item (11)
 
 | Outlet |
 |---|
+| Luxury Travel Diary |
 | Eater San Diego |
 | There San Diego |
 | Modern Luxury San Diego |
@@ -130,10 +210,15 @@ None.
 | Thrillist |
 | Martha Stewart |
 
-## Supplied SVGs with no press row (1)
+## Supplied SVGs with no press row (2)
 
 | Asset |
 |---|
+| press-logo-luxurytraveldaily.svg |
 | press-logo-sandiego.svg |
+
+## Old logos folder
+
+The old logos folder on Stephen's Mac (guild-press-old) could not be reached from the build machine, so none of its files were checked or uploaded. Send any logo from it that is still wanted.
 
 "Press logos" folder holds 16 SVGs: press-logo-nrn.svg, press-logo-ttw.svg, press-logo-axios.svg, press-logo-chilledmag.svg, press-logo-fox5.svg, press-logo-hellojetlag.svg, press-logo-hoodline.svg, press-logo-hospitalitynet.svg, press-logo-infatuation.svg, press-logo-luxurytraveldaily.svg, press-logo-observer.svg, press-logo-sandiegouniontribune.svg, press-logo-sandiego.svg, press-logo-sandiegobusinessjournal.svg, press-logo-timesofsandiego.svg, press-logo-wallpaper.svg.
