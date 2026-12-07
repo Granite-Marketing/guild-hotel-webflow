@@ -28,6 +28,16 @@ Create clients through `pnpm create:client`; never fork this private factory as 
 - **The eye wins (Stephen, 2026-11-30).** If something looks off, it is off, even when the boxes measure aligned. Align by what the eye sees (glyph ink, optical centre), not by element edges; never answer a visual report with "it measures aligned". Text whose first glyph varies (numbers, CMS titles) is aligned by `opticalAlign` (`src/utils/opticalAlign.ts`).
 - **Fixes follow the build loop too.** A fix to an existing block is done only after capture, compare, iterate: screenshot the live block at the target width, put it next to the Figma crop, check line breaks, spacing above, below and between elements, and sizes, and repeat until they match. A session's or subagent's "fixed" report is not evidence. Never add line breaks to text; use max-width.
 - **Record learnings.** When a project hits a reusable gotcha, write it to that project's `docs/solutions/` with frontmatter, then back-port it here once a second project would benefit.
+- **Client feedback overrides Figma and standing rules.** When Omar's feedback contradicts the design or a rule here, follow the feedback and update the rule; note the contradiction in the feedback batch doc. Ask only where the feedback itself is ambiguous.
+- **Shared things change everywhere.** For a fix or feature on anything shared (component, class family, data attribute, CMS list), list every page that uses it first (crawl staging, not just the reported page), change all of them, and check each on staging.
+- **Desktop fixes cascade.** Webflow is desktop-first, so check every desktop fix at 1440, 991, 800, 650 and 390. Desktop-only layout (sticky, grid moves) starts at `min-width: 992px`. Spacing fixes carry down to tablet and landscape unless mobile has its own design.
+- **"Remove that line" means measure.** Scan every element and its `::before`/`::after` between the neighbours for `border-top`/`border-bottom` or 1 to 2px backgrounds at the exact width, remove the one found, and report its selector. Never conclude "already gone" from a screenshot.
+- **Animations are `data-reveal` on the element itself.** Put the attribute on the exact element that animates, in the Designer, with `data-reveal-delay` for staggers. Never on a wrapper so children animate, never added in code by class name.
+- **CMS collection names are client-facing labels** that start with an emoji (`🍜 Dining`), never `cms-dining` style names. Slugs stay plain. Field display names are readable too.
+- **Fix obvious typos in client copy** (missing space, wrong name, a section pasted from the wrong room) while uploading, and log old and fixed text in the report. Only real wording choices go to the client.
+- **Publish once.** Make all edits first, then publish. On a 429 ("once per minute"), wait the stated delay and make one call; never retry-spam. Report only "live, you can preview" with the URL.
+- **Staging is the only site.** There is no production yet; in recaps say "live on staging" and never list a production publish as pending.
+- **Trello board:** work the Guild-Dev-QA board (https://trello.com/b/Jvfr4sv3) through the signed-in browser, not the Trello MCP (it cannot see the board). Do not post comments; hand Stephen the comment text (casual, starts with Omar's mention, only decisions and deviations). Stephen moves cards.
 
 ---
 
