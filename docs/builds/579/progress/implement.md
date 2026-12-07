@@ -4,3 +4,4 @@ approach: inline (budget), extend press-reconcile with Stephen's five-tab filing
 - [x] write items to Press CMS and publish staging
 - [x] verify /press at 390 and 1440
 - [x] report, assumptions, implement.md, checks
+- [x] fix gate feedback: report notes no longer carry the sheet's hand-check wording (83c6193)
