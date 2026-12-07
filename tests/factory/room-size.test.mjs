@@ -77,3 +77,25 @@ test('the fix script patches only rooms that show two sizes, and only the fields
     { id: 'a', slug: 'society-king-ada', fieldData: { 'size-label': '314\u2011340sqft', 'room-description---details': '<ul><li>1 King</li><li>314\u2011340sqft</li></ul>' } },
   ])
 })
+
+test('more than one square-feet figure is two sizes however they are joined, and becomes one smallest-to-largest range', () => {
+  const joined = [
+    ['180sqft / 16sqm | 200sqft / 18sqm | 225sqft / 20sqm', '180\u2011225sqft / 16\u201120sqm'],
+    ['180sqft / 16sqm\n206sqft / 19sqm.', '180\u2011206sqft / 16\u201119sqm'],
+    ['180sqft / 206sqft', '180\u2011206sqft'],
+    ['206 sq. ft. | 180 sq. ft. | 1,020 sq ft', '180\u20111,020sqft'],
+    ['180sqft / 16sqm | 206sqft', '180\u2011206sqft'],
+  ]
+  for (const [stored, shown] of joined) {
+    assert.equal(hasTwoRoomSizes(stored), true, stored)
+    assert.equal(oneRoomSize(stored), shown, stored)
+    assert.equal(hasTwoRoomSizes(oneRoomSize(stored)), false, stored)
+  }
+  assert.deepEqual(roomSizeProblems([{ fieldData: { slug: 'three', 'size-label': '1sqft | 2sqft | 3sqft', 'room-description---details': '<ul><li>180sqft\n206sqft</li></ul>' } }]).map((problem) => problem.field), ['size-label', 'room-description---details'])
+})
+
+test('one square-feet figure is one size, however many square-metre figures or other numbers sit beside it', () => {
+  for (const stored of ['163sqm | 1809sqft', '2 Guests | 463sqft / 42sqm', '1 King Bed', '', '16sqm | 19sqm']) {
+    assert.equal(hasTwoRoomSizes(stored), false, stored)
+  }
+})

@@ -3,7 +3,9 @@
 // rewrites it as one range, through the same roomFieldValue the copy upload uses.
 // Usage: node scripts/api/webflow/fix-room-sizes.mjs            dry run: lists what it would change
 //        node scripts/api/webflow/fix-room-sizes.mjs --check    exits 1 if any room shows two sizes
-//        node scripts/api/webflow/fix-room-sizes.mjs --apply    writes the items, sets the size field help text, publishes the items
+//        node scripts/api/webflow/fix-room-sizes.mjs --apply    writes the items and sets the size field help text; the items stay
+//                                                               staged for the next site publish, like the other CMS scripts
+//        node scripts/api/webflow/fix-room-sizes.mjs --apply --publish   also publishes the patched items
 // Credentials: WEBFLOW_API_TOKEN from the environment.
 import { pathToFileURL } from 'node:url'
 import { ROOM_SIZE_FIELDS, roomFieldValue, roomSizeProblems } from './lib/room-size.mjs'
@@ -48,6 +50,7 @@ export async function main(argv) {
   await api('PATCH', `/v2/collections/${ROOMS_COLLECTION}/fields/${SIZE_LABEL_FIELD}`, { helpText: SIZE_HELP_TEXT })
   if (!patches.length) return
   await api('PATCH', `/v2/collections/${ROOMS_COLLECTION}/items`, { items: patches.map((patch) => ({ id: patch.id, fieldData: patch.fieldData })) })
+  if (!argv.includes('--publish')) return
   const published = await api('POST', `/v2/collections/${ROOMS_COLLECTION}/items/publish`, { itemIds: patches.map((patch) => patch.id) })
   console.log('published', JSON.stringify(published).slice(0, 200))
 }

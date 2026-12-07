@@ -11,25 +11,30 @@ const SQM = /(\d[\d,]*)\s*(?:sq\.?\s?m(?:eters?)?\b|sqm)/i
 
 export const ROOM_SIZE_FIELDS = ['size-label', 'room-description---details']
 
-const sizeParts = (text) => (text || '').split('|').map((part) => ({
-  sqft: SQFT.exec(part)?.[1] ?? null,
-  sqm: SQM.exec(part)?.[1] ?? null,
-}))
+const SQFT_ALL = new RegExp(SQFT.source, 'gi')
+const SQM_ALL = new RegExp(SQM.source, 'gi')
+const figures = (text, pattern) => [...(text || '').matchAll(pattern)].map((match) => match[1])
 
-// Two sizes means two parts that each carry square feet. "1809sqft | 163sqm." is one size in two units.
+// Two sizes means more than one square-feet figure, however they are joined ("|", a new line, " / ")
+// and however many there are. "1809sqft | 163sqm." is one size in two units; "180‑206sqft" is one range.
 export function hasTwoRoomSizes(text) {
-  const parts = sizeParts(text)
-  return parts.length === 2 && parts.every((part) => part.sqft)
+  return figures(text, SQFT_ALL).length > 1
 }
 
 export const RANGE_HYPHEN = '\u2011'
-const range = (from, to, unit) => (from === to ? `${from}${unit}` : `${from}${RANGE_HYPHEN}${to}${unit}`)
+const byValue = (figure) => Number(figure.replace(/,/g, ''))
+// Smallest to largest of the figures, as one range ("446‑463sqft"), or the figure alone when they agree.
+const range = (values, unit) => {
+  const sorted = [...values].sort((first, second) => byValue(first) - byValue(second))
+  const [from, to] = [sorted[0], sorted[sorted.length - 1]]
+  return byValue(from) === byValue(to) ? `${from}${unit}` : `${from}${RANGE_HYPHEN}${to}${unit}`
+}
 
 export function oneRoomSize(text) {
   if (!hasTwoRoomSizes(text)) return (text || '').replace(/(\d)\s*[-\u2013]\s*(\d)/g, `$1${RANGE_HYPHEN}$2`) || text
-  const [smaller, larger] = sizeParts(text)
-  const feet = range(smaller.sqft, larger.sqft, 'sqft')
-  return smaller.sqm && larger.sqm ? `${feet} / ${range(smaller.sqm, larger.sqm, 'sqm')}` : feet
+  const feet = range(figures(text, SQFT_ALL), 'sqft')
+  const metres = figures(text, SQM_ALL)
+  return metres.length > 1 ? `${feet} / ${range(metres, 'sqm')}` : feet
 }
 
 // The details rich text: rewrite only list lines that hold two sizes.

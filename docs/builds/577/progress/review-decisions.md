@@ -1,0 +1,2 @@
+## Round 1
+- Ran the ce-code-review and two-axis passes inline as the lead instead of through the skills; alternatives: invoke both skills with their Sonnet sub-agent fan-out; why: the session's USD budget had under $5 left and the fan-out risked ending the run without the artefact, while the diff is 238 lines across 5 files; landed: docs/builds/577/review/ce-code-review.json, docs/builds/577/review/two-axis.md
