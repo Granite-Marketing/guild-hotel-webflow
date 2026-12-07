@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { normaliseUrl, logoSlugFor, reconcilePress } from '../../scripts/api/webflow/press-reconcile.mjs'
+import { normaliseUrl, logoSlugFor, reconcilePress, categoryFor, pressWrites, standInImages, PRESS_CATEGORY_IDS } from '../../scripts/api/webflow/press-reconcile.mjs'
 
 const sheetRow = (overrides) => ({
   section: 'New (add)',
@@ -115,4 +115,52 @@ test('a matched CMS item that already has a logo is not listed as missing one', 
     logoAssets,
   })
   assert.deepEqual(plan.outletsWithoutLogo, ['Architectural Digest'])
+})
+
+test('new links are filed into the five live tabs by group, with link overrides', () => {
+  assert.equal(categoryFor({ group: 'Zuma at The Guild', link: 'https://zuma.com/a' }), 'F&B')
+  assert.equal(categoryFor({ group: 'Hotel and design', link: 'https://hellojetlag.com/the-guild-hotel-san-diego/' }), 'Reviews')
+  assert.equal(categoryFor({ group: '', link: 'https://www.brides.com/modern-wedding-venues-5224434' }), 'Lists')
+  assert.equal(categoryFor({ group: '', link: 'https://unknown.example/x' }), null)
+  assert.ok(Object.keys(PRESS_CATEGORY_IDS).includes(categoryFor({ group: 'Awards', link: 'https://x.example/y' })))
+})
+
+test('writes create only filed links, with a unique slug and logo, and add logos only where missing', () => {
+  // MUTATION: drop the unfiled guard in pressWrites and the ungrouped row is created with no tab.
+  const plan = reconcilePress({
+    sheetRows: [
+      sheetRow({ headline: 'High design \u2014 haute cuisine', link: 'https://observer.com/new' }),
+      sheetRow({ group: '', outlet: 'Nobody', link: 'https://unknown.example/x' }),
+      sheetRow({ outlet: 'Axios', link: 'https://axios.com/old', action: 'Transfer' }),
+      sheetRow({ outlet: 'Axios', link: 'https://axios.com/has-logo', action: 'Transfer' }),
+    ],
+    cmsItems: [cmsItem('needs-logo', 'https://axios.com/old'), { id: 'has-logo', fieldData: { 'external-url': 'https://axios.com/has-logo', logo: { fileId: 'kept' } } }],
+    logoAssets,
+  })
+  const writes = pressWrites(plan, { logoAssets: logoAssets.map((asset) => ({ ...asset, hostedUrl: `https://cdn/${asset.id}` })), existingSlugs: ['high-design-haute-cuisine'] })
+  assert.deepEqual(writes.creates.map((write) => write.fieldData.slug), ['high-design-haute-cuisine-2'])
+  assert.equal(writes.creates[0].fieldData.name, 'High design - haute cuisine')
+  assert.equal(writes.creates[0].fieldData['press-category'], PRESS_CATEGORY_IDS.Design)
+  assert.deepEqual(writes.creates[0].fieldData.logo, { fileId: 'asset-observer', url: 'https://cdn/asset-observer' })
+  assert.deepEqual(writes.unfiled.map((entry) => entry.outlet), ['Nobody'])
+  assert.deepEqual(writes.updates.map((update) => update.id), ['needs-logo'])
+})
+
+test('cards with no photo get a stand-in from the existing press photos, cards with one keep it', () => {
+  // MUTATION: drop the image check in pressWrites and the item that has a photo is overwritten.
+  const photo = { fileId: 'photo-1', url: 'https://cdn/photo-1', alt: 'Courtyard' }
+  const cmsItems = [
+    { id: 'has-photo', fieldData: { 'external-url': 'https://observer.com/a', logo: { fileId: 'logo' }, image: photo } },
+    { id: 'no-photo', fieldData: { 'external-url': 'https://observer.com/b', logo: { fileId: 'logo' } } },
+  ]
+  const standIns = standInImages([...cmsItems, { id: 'light', fieldData: { image: { fileId: 'too-light', url: 'https://cdn/light' } } }], ['photo-1'])
+  assert.deepEqual(standIns, [photo])
+  const plan = reconcilePress({
+    sheetRows: [sheetRow({ link: 'https://observer.com/a', action: 'Transfer' }), sheetRow({ link: 'https://observer.com/b', action: 'Transfer' }), sheetRow({ link: 'https://observer.com/c' })],
+    cmsItems,
+    logoAssets: [],
+  })
+  const writes = pressWrites(plan, { logoAssets: [], standIns })
+  assert.deepEqual(writes.updates, [{ id: 'no-photo', fieldData: { image: photo } }])
+  assert.deepEqual(writes.creates[0].fieldData.image, photo)
 })
