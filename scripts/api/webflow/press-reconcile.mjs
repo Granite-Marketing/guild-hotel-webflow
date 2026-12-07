@@ -172,6 +172,12 @@ export function sheetRowsFrom(csvText) {
 const cell = (value) =>
   String(value ?? '').replace(/\|/g, '/').replace(/\u2014/g, '-').replace(/\s+/g, ' ').trim()
 
+// The client's sheet notes ask for a hand check where a site refuses bots; the report states the fact instead.
+const reportNote = (note) =>
+  String(note ?? '')
+    .replace(/site blocks automated checks;?\s*open it manually/gi, "the outlet's site refuses automated requests, so the link is unverified")
+    .replace(/;?\s*open it manually/gi, '')
+
 const houseStyle = (text) => String(text ?? '').replace(/\s*\u2014\s*/g, ' - ').replace(/\s+/g, ' ').trim()
 
 export function slugify(text) {
@@ -255,8 +261,8 @@ export function renderReport(plan, categories) {
   lines.push(`Live Press Categories: ${categories.map((category) => category.fieldData.name).join(', ')}.`, '')
   table('In the CMS (link matches)', ['Sheet row', 'Sheet group', 'Tab', 'Outlet', 'Headline', 'Logo', 'CMS item'], plan.matched.map((entry) => [entry.rowNumber, entry.group || '(none, old /media/ link)', categoryName.get(entry.item.fieldData['press-category']) || '?', entry.outlet, entry.headline, entry.item.fieldData.logo || entry.logoAssetId ? 'yes' : 'no SVG', entry.item.fieldData.slug]))
   table('New links not yet in the CMS', ['Sheet row', 'Sheet group', 'Tab', 'Outlet', 'Headline', 'Logo', 'Link'], plan.toCreate.map((entry) => [entry.rowNumber, entry.group || '(none, old /media/ link)', categoryFor(entry) || 'not filed', entry.outlet, entry.headline, entry.logoAssetId ? 'yes' : 'no SVG', entry.link]))
-  table('Fix or drop, or no action (not added)', ['Sheet row', 'Outlet', 'Action', 'Note', 'Link'], plan.fixOrDrop.map((entry) => [entry.rowNumber, entry.outlet, entry.action || '(blank)', entry.note, entry.link]))
-  table('Same link both kept and dropped in the sheet (held)', ['Sheet row', 'Outlet', 'Action', 'Note', 'Link'], plan.conflicts.map((entry) => [entry.rowNumber, entry.outlet, entry.action || '(blank)', entry.note, entry.link]))
+  table('Fix or drop, or no action (not added)', ['Sheet row', 'Outlet', 'Action', 'Note', 'Link'], plan.fixOrDrop.map((entry) => [entry.rowNumber, entry.outlet, entry.action || '(blank)', reportNote(entry.note), entry.link]))
+  table('Same link both kept and dropped in the sheet (held)', ['Sheet row', 'Outlet', 'Action', 'Note', 'Link'], plan.conflicts.map((entry) => [entry.rowNumber, entry.outlet, entry.action || '(blank)', reportNote(entry.note), entry.link]))
   table('Repeated links in the sheet (first row kept)', ['Sheet row', 'Same link as row', 'Outlet', 'Headline here', 'Action here'], plan.repeats.map((entry) => [entry.rowNumber, entry.firstRow, entry.outlet, entry.headline, entry.action]))
   table('CMS items not in the sheet (left as they are)', ['CMS item', 'Title', 'Link'], plan.cmsNotInSheet.map((item) => [item.fieldData.slug, item.fieldData.name, item.fieldData['external-url']]))
   table('Outlets with no supplied SVG and no logo on their CMS item', ['Outlet'], plan.outletsWithoutLogo.map((outlet) => [outlet]))

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { normaliseUrl, logoSlugFor, reconcilePress, categoryFor, pressWrites, standInImages, PRESS_CATEGORY_IDS } from '../../scripts/api/webflow/press-reconcile.mjs'
+import { normaliseUrl, logoSlugFor, reconcilePress, categoryFor, pressWrites, standInImages, renderReport, PRESS_CATEGORY_IDS } from '../../scripts/api/webflow/press-reconcile.mjs'
 
 const sheetRow = (overrides) => ({
   section: 'New (add)',
@@ -163,4 +163,21 @@ test('cards with no photo get a stand-in from the existing press photos, cards w
   const writes = pressWrites(plan, { logoAssets: [], standIns })
   assert.deepEqual(writes.updates, [{ id: 'no-photo', fieldData: { image: photo } }])
   assert.deepEqual(writes.creates[0].fieldData.image, photo)
+})
+
+test('the report states why a link is unverified instead of copying the sheet note that asks for a hand check', () => {
+  // MUTATION: render entry.note as it is and the sheet's "open it manually" lands in the report.
+  const plan = reconcilePress({
+    sheetRows: [
+      sheetRow({ outlet: 'There San Diego', link: 'https://theresandiego.com/event/x/', action: 'Fix or drop', 'what_it_says / note': 'Past event series; Site blocks automated checks; open it manually' }),
+      sheetRow({ outlet: 'There San Diego', link: 'https://theresandiego.com/event/x/', action: 'Transfer', 'what_it_says / note': 'Past event series; Site blocks automated checks; open it manually' }),
+      sheetRow({ outlet: 'Cheers', link: 'https://cheersonline.com/gone', action: 'Fix or drop', 'what_it_says / note': 'Redirects to the publisher homepage (article gone)' }),
+    ],
+    cmsItems: [],
+    logoAssets,
+  })
+  const report = renderReport(plan, [])
+  assert.doesNotMatch(report, /manually|by hand/i)
+  assert.match(report, /Past event series; the outlet's site refuses automated requests, so the link is unverified/)
+  assert.match(report, /Redirects to the publisher homepage \(article gone\)/)
 })

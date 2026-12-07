@@ -86,11 +86,11 @@ None.
 
 | Sheet row | Outlet | Action | Note | Link |
 |---|---|---|---|---|
-| 39 | There San Diego | Transfer | Past event series; Site blocks automated checks; open it manually | https://theresandiego.com/event/guild-hotel-cocktail-exploration-series/ |
-| 42 | There San Diego | Transfer | Past event series; Site blocks automated checks; open it manually | https://theresandiego.com/event/barre-bay-wreath-full-body-workout-guild-hotel/ |
+| 39 | There San Diego | Transfer | Past event series; the outlet's site refuses automated requests, so the link is unverified | https://theresandiego.com/event/guild-hotel-cocktail-exploration-series/ |
+| 42 | There San Diego | Transfer | Past event series; the outlet's site refuses automated requests, so the link is unverified | https://theresandiego.com/event/barre-bay-wreath-full-body-workout-guild-hotel/ |
 | 43 | Visit California | Fix or drop | 404 at Visit California | https://media.visitcalifornia.com/story-inspiration/discover-story-ideas/not-to-miss-design |
-| 71 | There San Diego | Fix or drop | Past event series; Site blocks automated checks; open it manually | https://theresandiego.com/event/guild-hotel-cocktail-exploration-series/ |
-| 74 | There San Diego | Fix or drop | Past event series; Site blocks automated checks; open it manually | https://theresandiego.com/event/barre-bay-wreath-full-body-workout-guild-hotel/ |
+| 71 | There San Diego | Fix or drop | Past event series; the outlet's site refuses automated requests, so the link is unverified | https://theresandiego.com/event/guild-hotel-cocktail-exploration-series/ |
+| 74 | There San Diego | Fix or drop | Past event series; the outlet's site refuses automated requests, so the link is unverified | https://theresandiego.com/event/barre-bay-wreath-full-body-workout-guild-hotel/ |
 | 75 | Visit California | Transfer | 405 at Visit California | https://media.visitcalifornia.com/story-inspiration/discover-story-ideas/not-to-miss-design |
 
 ## Repeated links in the sheet (first row kept) (5)
