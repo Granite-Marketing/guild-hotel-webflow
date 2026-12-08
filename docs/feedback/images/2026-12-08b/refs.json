@@ -1,0 +1,5 @@
+{"refs": [
+ {"id": "P3", "image": "p3-packages-topic-and-label.webp", "role": "bug", "page": "/packages", "width": 2000, "note": "CMS screenshot (Packages settings), context only: Settings - Topic (reference) and Settings - Topic Label (option) do the same job. Judge on the CMS through the API."},
+ {"id": "P5", "image": "p5-wellness-offer-cta.webp", "role": "bug", "page": "/wellness", "width": 1440, "note": "Offers & packages slider on /wellness: DISCOVER MORE must open that package's own page, not a general page. Ignore the Loom frame."},
+ {"id": "M1", "image": "m1-neighbourhood-map.webp", "role": "target", "page": "/", "width": 1440, "note": "The illustrated neighbourhood map with numbered places. The home page section that was meant to animate from an image becomes this map, showing only the places chosen for the home page. Ignore the browser chrome."}
+]}
