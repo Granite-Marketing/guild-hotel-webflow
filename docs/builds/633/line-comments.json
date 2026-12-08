@@ -1,0 +1,6 @@
+[
+ {"kind":"assumption","title":"Old option name still works","detail":"The old Elevator proximity option gives the same results as Best value.","why":"The live option keeps the old name until the CMS rename, and 20 answer sets would show no room without this.","question":"Keep this fallback after the rename, or remove it once Best value is live?","path":"src/utils/roomsQuizResults.ts","line":19},
+ {"kind":"assumption","title":"Main room always shown first","detail":"Shown cards are moved to the end of the list in the client table's order.","why":"The CMS order often puts the alternate room first.","question":"Is it fine that card order comes from the table, not the CMS?","path":"src/utils/roomsQuiz.ts","line":184},
+ {"kind":"leftover","title":"Where-used index is out of date","detail":"The index still lists the removed quiz attributes and lacks the new ones.","why":"","question":"","severity":"P3","path":"docs/reference/where-used.md","line":126},
+ {"kind":"leftover","title":"Missing room gives silent empty results","detail":"A table room with no card on the page is dropped without any message.","why":"","question":"","severity":"P3","path":"src/utils/roomsQuiz.ts","line":178}
+]
