@@ -40,12 +40,12 @@ Lenis 1.3.4 (the CDN version) can set `isScrolling` to `'native'` on a scroll ev
 | | 1440 old | 1440 new | 390 old | 390 new |
 |---|---|---|---|---|
 | wheels the page received, of 92 | 78 | 92 | 78 | 92 |
-| stalled frames over the iframe | 12 of 34 | 4 of 59 | 16 of 40 | 6 of 62 |
-| stalled frames elsewhere (headless baseline) | 16 of 263 | 17 of 292 | 16 of 252 | 13 of 265 |
-| jumps (step over twice the median) | 8 | 0 | 5 | 0 |
-| largest frame step | 60px | 20px | 60px | 14px |
+| stalled frames over the iframe | 12 of 40 | 4 of 50 | 13 of 39 | 5 of 60 |
+| stalled frames elsewhere (headless baseline) | 19 of 282 | 18 of 291 | 15 of 250 | 14 of 264 |
+| jumps (step over twice the median) | 6 | 0 | 5 | 0 |
+| largest frame step | 60px | 15px | 60px | 14px |
 | clickable once stopped | yes | yes | yes | yes |
 
-Over the iframe, stalls drop from 35 to 40 percent of frames to 7 to 10 percent, close to the 6 percent elsewhere. With the velocity check removed, the clickable step reports `pointer-events: none` at both widths, so it guards that case. Iframe and section boxes are the same with either bundle at 1440 and 390.
+Over the iframe, stalls drop from 30 to 33 percent of frames to 8 percent, against the 5 to 6 percent headless baseline elsewhere. Numbers are from the committed run in docs/builds/597/c4-iframe-scroll-evidence.md. With the velocity check removed, the clickable step reports `pointer-events: none` at both widths, so it guards that case. Iframe and section boxes are the same with either bundle at 1440 and 390.
 
 Tests: tests/factory/iframe-scroll.test.mjs.
