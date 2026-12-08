@@ -58,6 +58,95 @@ const imageAspect = (item: HTMLElement) => {
   return width && height ? width / height : FALLBACK_ASPECT
 }
 
+const MAX_LAST_ROW_STRETCH = 1.15
+
+// Greedy brick rows: close a row where it lands nearest the target width.
+const greedyRows = (naturalWidths: number[], gap: number, targetWidth: number) => {
+  const rows: number[][] = [[]]
+  let rowWidth = 0
+  naturalWidths.forEach((width, index) => {
+    const currentRow = rows[rows.length - 1]
+    const withItem = rowWidth + (currentRow.length ? gap : 0) + width
+    if (currentRow.length && withItem - targetWidth > targetWidth - rowWidth) {
+      rows.push([index])
+      rowWidth = width
+    } else {
+      currentRow.push(index)
+      rowWidth = withItem
+    }
+  })
+  return rows
+}
+
+const WIDTH_STEP = 0.05
+const WIDTH_STEPS = 8
+
+// Cheapest rows of two or more photos for one flush row width: a row costs the
+// squared log of how far it must stretch to reach that width, so every row stays
+// as close to its natural shape as the constraint allows. The last row is never
+// charged for more than the largest stretch it would still take (it then keeps
+// its natural width and is centred).
+const cheapestRows = (naturalWidths: number[], gap: number, rowWidth: number) => {
+  const count = naturalWidths.length
+  const rowCost = (from: number, to: number) => {
+    const content = naturalWidths.slice(from, to).reduce((total, width) => total + width, 0)
+    const stretch = (rowWidth - gap * (to - from - 1)) / content
+    return Math.log(to === count ? Math.min(stretch, MAX_LAST_ROW_STRETCH) : stretch) ** 2
+  }
+
+  // best[end]: cheapest cost of packing photos [0, end) into rows of 2 or more.
+  const best: number[] = [0]
+  const previousBreak: number[] = []
+  for (let end = 2; end <= count; end += 1) {
+    best[end] = Infinity
+    // Four or more photos always make at least two rows (one row would be shrunk to nothing).
+    const firstBreak = end === count && count >= 4 ? 2 : 0
+    for (let from = firstBreak; from <= end - 2; from += 1) {
+      if (best[from] === undefined || best[from] === Infinity) continue
+      const cost = best[from] + rowCost(from, end)
+      if (cost < best[end]) {
+        best[end] = cost
+        previousBreak[end] = from
+      }
+    }
+  }
+
+  const rows: number[][] = []
+  for (let end = count; end > 0; end = previousBreak[end]) {
+    const from = previousBreak[end]
+    rows.unshift(Array.from({ length: end - from }, (_, offset) => from + offset))
+  }
+  return { rows, cost: best[count] }
+}
+
+// Rows of photo indexes in reading order, plus the width full rows stretch to.
+// No row holds a single photo while two or more are shown (a lone photo, usually
+// the last, looks stranded). When the greedy rows leave one, repack with the
+// cheapest breaks. Taking a photo out of a full row can push the others past the
+// 15% stretch, so the flush width may move up to 40% either way when that
+// distorts the photos less, but never below `minRowWidth` (the board's minimum
+// width). `fixedWidth` (the page fixes the board width) keeps the target.
+export const packRows = (
+  naturalWidths: number[],
+  gap: number,
+  targetWidth: number,
+  minRowWidth: number,
+  fixedWidth: boolean,
+) => {
+  const greedy = greedyRows(naturalWidths, gap, targetWidth)
+  if (naturalWidths.length < 2 || greedy.every((row) => row.length >= 2)) {
+    return { rows: greedy, rowWidth: targetWidth }
+  }
+  let chosen = { ...cheapestRows(naturalWidths, gap, targetWidth), rowWidth: targetWidth }
+  for (let step = -WIDTH_STEPS; !fixedWidth && step <= WIDTH_STEPS; step += 1) {
+    const rowWidth = targetWidth * (1 + WIDTH_STEP * step)
+    if (rowWidth < minRowWidth) continue
+    const candidate = { ...cheapestRows(naturalWidths, gap, rowWidth), rowWidth }
+    if (candidate.cost < chosen.cost) chosen = candidate
+  }
+  return { rows: chosen.rows, rowWidth: chosen.rowWidth }
+}
+
 type Camera = { x: number; y: number; scale: number }
 type Bounds = { minX: number; maxX: number; minY: number; maxY: number }
 
@@ -115,21 +204,17 @@ export const galleryCanvas = () => {
       // Pack natural widths into rows, closing a row where it lands nearest the
       // target width, then stretch each full row flush (object-fit crops the
       // few percent) so both edges line up like the Figma rows.
-      const rows: number[][] = [[]]
-      let rowWidth = 0
-      naturalWidths.forEach((width, index) => {
-        const currentRow = rows[rows.length - 1]
-        const withItem = rowWidth + (currentRow.length ? gap : 0) + width
-        if (currentRow.length && withItem - targetWidth > targetWidth - rowWidth) {
-          rows.push([index])
-          rowWidth = width
-        } else {
-          currentRow.push(index)
-          rowWidth = withItem
-        }
-      })
+      const { rows, rowWidth: flushWidth } = packRows(
+        naturalWidths,
+        gap,
+        targetWidth,
+        windowWidth * minWidthRatio,
+        fixedRatio > 0,
+      )
 
-      const fullRowWidth = rows.length > 1 ? targetWidth : rowWidth
+      const singleRowWidth =
+        naturalWidths.reduce((total, width) => total + width, 0) + gap * Math.max(naturalWidths.length - 1, 0)
+      const fullRowWidth = rows.length > 1 ? flushWidth : singleRowWidth
       const slots: Array<{ left: number; top: number; width: number; height: number }> = []
       rows.forEach((row, rowIndex) => {
         const contentWidth = row.reduce((total, index) => total + naturalWidths[index], 0)
