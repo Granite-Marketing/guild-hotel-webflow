@@ -1,26 +1,28 @@
 verdict: ship
 
-What this change does: Lenis (the smooth-scroll library) used to turn off mouse events on iframes while the page scrolled. An earlier change removed that, so the OpenTable booking widget caught the wheel and the page stalled. This PR puts the rule back inline, per iframe, with no class change on the page root. It looks up iframes fresh at each scroll start, so late-injected embeds are covered. A new script (scripts/iframe-scroll.mjs) and a solutions note back it up.
+What this change does: Page scrolling stalled when the pointer sat over the OpenTable booking iframe, because the iframe caught the wheel. The PR sets pointer-events none on every iframe when Lenis starts scrolling and restores each one's own value when it stops. It also adds a headless timing script, a unit test file and a docs note. Load assumed: one visitor per browser tab, a few iframes per page.
 
 Must fix: none.
 
-Should fix: none.
+Should fix:
+1. **Iframe added mid-scroll is not covered until the next scroll** (src/utils/lenisRootClass.ts, pauseIframesWhileScrolling)
+   - What this is: Iframes are looked up once, at the moment scrolling starts.
+   - Problem: An iframe that appears during a long scroll can still catch the wheel until the next scroll starts. OpenTable injects late, so this is possible but short-lived.
+   - Fix: None needed now. The Done-when item (late iframes) is met for every scroll after injection.
+   - If we skip it: At worst one stalled scroll on a slow connection.
 
-Nice to have:
-1. Stale element after removal (`src/utils/lenisRootClass.ts`, pauseIframesWhileScrolling)
-   - What this is: the saved list of paused iframes lives until the scroll ends.
-   - Problem: an iframe removed mid-scroll gets one harmless write on a detached node. No visible effect.
-   - Fix: none needed.
-   - If we skip it: nothing happens.
-2. Iframe injected mid-scroll (same file)
-   - What this is: an iframe that appears during an ongoing scroll is not paused until the next scroll starts.
-   - Problem: it can catch one wheel for the rest of that single scroll. Rare; OpenTable loads long before a user scrolls over it.
-   - Fix: none needed unless QA sees it.
-   - If we skip it: at most one small stall on a late embed.
-3. Page default in scripts/iframe-scroll.mjs is /dining/garden-terrace, while the issue names /dining/dining-gardenterrace. Pass --page when running it for evidence.
+2. **Restore can overwrite a value set by someone else mid-scroll** (same function)
+   - What this is: On stop, each iframe gets back the value saved at scroll start.
+   - Problem: If other code changed that iframe's inline pointer-events during the scroll, it is lost. Nothing in the repo does this today.
+   - If we skip it: No effect now.
 
-What I checked: all of src/utils/lenisRootClass.ts and lenisGsap.ts changes, the four new tests (each names the mutation that turns it red and covers pause/restore, late iframe, no repeat writes, the Lenis 'native' velocity-0 case), and the header of the check script. The 'native' guard is a sound fix for a real Lenis 1.3.4 quirk and is tested. Restoring each iframe's own inline value is correct.
+3. **The 'native with zero velocity' rule is covered by a fake, not real Lenis** (isReallyScrolling, tests/factory/iframe-scroll.test.mjs)
+   - What this is: A workaround for Lenis 1.3.4 getting stuck in 'native'.
+   - Problem: A Lenis upgrade could change this behavior and the unit tests would stay green. The headless script (scripts/iframe-scroll.mjs) would catch it, but only if someone runs it.
+   - Fix: Re-run the script after any Lenis bump.
 
+Nice to have: none.
+
+Lean: -0 lines needed. The 141-line script is a dev check, not shipped code.
 Verdict: Ship.
-Lean: -0 lines possible.
-Not checked: I did not run the headless script against staging or the full test suite.
+Not checked: I did not run the headless script or the tests; I read the code and the PR's recorded evidence.

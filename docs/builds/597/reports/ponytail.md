@@ -1,5 +1,6 @@
-Ponytail read PR 618 once, report only. Verdict: ship.
-No must-fix or should-fix findings.
-Two tiny nice-to-haves (an iframe injected mid-scroll is paused from the next scroll; a default page path differs from the issue's) need no action.
-The review is posted on the PR and saved in docs/builds/597/ponytail.md.
-Nothing extra for Stephen at merge.
+Ponytail reviewed PR 618 (C4 iframe scroll fix): verdict ship.
+No must-fix findings. Three minor notes, none blocking:
+- An iframe injected mid-scroll is covered from the next scroll on.
+- Restore on stop overwrites any inline pointer-events set by other code mid-scroll (nothing does this today).
+- The Lenis 1.3.4 workaround is only tested against a fake; re-run scripts/iframe-scroll.mjs after any Lenis upgrade.
+Full text: docs/builds/597/ponytail.md, posted on the PR.
