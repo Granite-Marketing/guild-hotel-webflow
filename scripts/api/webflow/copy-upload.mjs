@@ -13,6 +13,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { readJson } from './lib/catalogue-helpers.mjs'
+import { roomFieldValue } from './lib/room-size.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const CONTENT = path.join(ROOT, 'docs/specs/guild-content')
@@ -39,6 +40,12 @@ export function batchOf(row) {
 export function richTextHtml(row) {
   if (row.target?.format === 'list') return `<ul>${row.newText.split('\n').map((line) => `<li>${escapeHtml(line.trim())}</li>`).join('')}</ul>`
   return row.newText.split(/\n{2,}/).map((paragraph) => `<p>${escapeHtml(paragraph.trim())}</p>`).join('')
+}
+
+// The value written to a CMS field. Room sizes go through roomFieldValue so a room never shows two sizes (#577).
+export function cmsFieldValue(row, field) {
+  const value = field.type === 'RichText' ? richTextHtml(row) : row.newText
+  return row.cmsItem?.collection === 'rooms' ? roomFieldValue(field.slug, value) : value
 }
 
 // New html for a page text node: keep the outer tag and its attributes, replace the content.
@@ -159,7 +166,7 @@ async function cmsBatch(batch, rows, apply, fieldPlan) {
     if (!item) { entries.push(logEntry(batch, row, { item: row.cmsItem.name, field: fieldLabel, newText: row.newText, result: 'skipped', note: 'CMS item not found' })); continue }
     if (!field) { entries.push(logEntry(batch, row, { item: item.fieldData.name, field: fieldLabel, newText: row.newText, result: apply ? 'skipped' : 'would write', note: apply ? 'field not found' : 'field is created first' })); continue }
     if (!TEXT_FIELD_TYPES.has(field.type)) throw new Error(`refusing to write ${field.type} field ${field.slug} (row ${row.id}): only text fields are written`)
-    const value = field.type === 'RichText' ? richTextHtml(row) : row.newText
+    const value = cmsFieldValue(row, field)
     const liveValue = item.fieldData[field.slug]
     const liveText = field.type === 'RichText' ? stripTags(liveValue) : liveValue
     const verdict = collapse(liveText) === collapse(field.type === 'RichText' ? stripTags(value) : value) ? 'already' : 'write'

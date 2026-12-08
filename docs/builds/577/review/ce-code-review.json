@@ -1,0 +1,6 @@
+{"status":"degraded","reason":"skill not invoked (session budget); lead reviewed the diff inline and ran node --test tests/factory/room-size.test.mjs (7/7 pass)","artifact_path":"docs/builds/577/review.md","actionable_findings":[
+{"id":"1","severity":"P2","file":"scripts/api/webflow/fix-room-sizes.mjs:51","title":"--apply publishes items straight to every domain, unlike the repo's other CMS scripts","suggested_fix":"drop the items/publish call (items stay staged, as seed-rooms-quiz.mjs does) or gate it behind a separate --publish flag","autofix_class":"gated_auto"},
+{"id":"2","severity":"P2","file":"scripts/api/webflow/lib/room-size.mjs:20","title":"hasTwoRoomSizes only catches exactly two |-joined sizes","suggested_fix":"flag any text with more than one sqft figure (count SQFT matches globally) so three sizes, or two joined by a newline or ' / ', are caught by --check","autofix_class":"gated_auto"},
+{"id":"3","severity":"P3","file":"scripts/api/webflow/lib/room-size.mjs:31","title":"range assumes the first size is the smaller","suggested_fix":"sort the two numbers before building the range","autofix_class":"safe_auto"},
+{"id":"4","severity":"P3","file":"scripts/api/webflow/fix-room-sizes.mjs:40","title":"items list reads one page of 100 with no pagination","suggested_fix":"loop on offset until pagination.total is reached","autofix_class":"safe_auto"}
+]}

@@ -1,0 +1,5 @@
+[
+{"kind":"assumption","title":"Two-size rooms show one range","detail":"Rooms with two sizes now show one range such as 180-206sqft / 16-19sqm, on the card and the room page, for 10 rooms.","why":"It shows every figure once in the style of the rooms that were already right, and wraps to two lines on the card.","question":"Is a range right for these rooms, or should each show only one size (say the smaller)?","path":"scripts/api/webflow/lib/room-size.mjs","line":26},
+{"kind":"assumption","title":"Apprentice King ADA left as is","detail":"It keeps 250 sq. ft. | 23 sq. meters, which is one size in two units, and still wraps to five lines on the card at 1440.","why":"It is not a doubled size and the ticket says nothing else changes.","question":"Rewrite it as 250sqft / 23sqm like the others?","path":"scripts/api/webflow/lib/room-size.mjs","line":19},
+{"kind":"leftover","title":"Clean-up reads first 100 rooms","detail":"The clean-up script reads only the first 100 rooms. The site has 14, so it has no effect today.","why":"","question":"","severity":"P3","path":"scripts/api/webflow/fix-room-sizes.mjs","line":42}
+]
