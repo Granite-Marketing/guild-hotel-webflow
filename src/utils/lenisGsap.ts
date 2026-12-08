@@ -22,7 +22,10 @@
  *
  * The `<html>` class keeps only `lenis` and `lenis-stopped`: Lenis' own
  * `lenis-scrolling` and `lenis-smooth` toggles restyled the whole page at
- * every scroll start and stop (N37, `$utils/lenisRootClass`).
+ * every scroll start and stop (N37, `$utils/lenisRootClass`). Iframes still
+ * stop catching the wheel while the page scrolls: the same module sets
+ * `pointer-events: none` inline on every iframe at each scroll start and
+ * restores it at the stop (C4), so new embeds need nothing extra.
  */
 
 import type { SmoothScrollEngine } from '$utils/smoothScroll'
@@ -69,7 +72,7 @@ export const lenisGsap = (
   scrollTrigger: ScrollTriggerStatic,
 ): void => {
   instance = new Lenis({ wrapper: window, content: document.body })
-  // N37: no whole-page restyle at every scroll start and stop (see lenisRootClass).
+  // N37: no whole-page restyle at every scroll start and stop; C4: iframes pause pointer events while scrolling (see lenisRootClass).
   quietLenisRootClass(instance, document.documentElement)
 
   gsapInstance.registerPlugin(scrollTrigger)
