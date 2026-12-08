@@ -53,3 +53,13 @@ Each item: Stephen's words verbatim, then the reading, then what is still open.
 - **Stephen:** "The client was unable to create the animation for this on the homepage, so we actually need to replace it with the neighbourhood, like the map. The only thing is the filter collection. The office locations are going to probably be different, so we are going to have some kind of way of showcasing certain items on certain maps."
 - **Reading:** the home page section that was meant to animate is replaced by the neighbourhood map component (as on the neighbourhood page). Map places need a way to say which map they show on, so the home map shows its own set.
 - **Open:** how places are chosen per map (likely the same "Show on" pattern as P2); which places the home map shows.
+
+## Build results (8 Dec, spec #626)
+
+All five tickets are live on staging and checked; details in each ticket's closing comment.
+
+- Gotcha: Webflow collection lists have no manual (drag) order. Sorts are a field, created/published/updated date, or random. Retail and Neighbourhood sliders sort by Created On, oldest first; a Sort Order field is the fix if editors need to reorder (waiting on Stephen).
+- Gotcha: CMS bindings and conditional visibility cannot be written through the MCP ("Element is not inside a CMS context", even on template pages). Do them in the Designer UI. Filter props, prop values and removing elements work through the MCP.
+- Gotcha: a component instance cannot take conditional visibility directly. Add a boolean Show Section prop bound to the root's visibility, then make the prop conditional on the instance.
+- Gotcha: Webflow refuses (409) to delete a CMS field still bound anywhere, which makes a safe check that every binding was moved before deleting.
+- Open for Stephen: Offers collection deletion (with its Slider option and Title as text switch); Meeting Venues Show On switches to the Show on pattern; Dinings Show switches; a topic for each package.
