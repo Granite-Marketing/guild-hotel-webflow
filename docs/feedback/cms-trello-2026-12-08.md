@@ -73,3 +73,8 @@ Extra items (Stephen, 8 Dec: "Yes, add them"):
 - **Alt text:** the 79 CMS images without alt now have one. /meetings and the home page show no image without alt. Other visible images without alt: one hero asset on /wellness-experiences/wellness-events and one on /packages/fly-in-unwind (static images on the templates), and two image slots on /wellness-experiences/wellness-events bound to empty fields.
 - **View Floorplan:** new Rooms file field "Description - Floorplan"; the link is bound to it and hides when no file is set. No room has a file, so the link is hidden on every room page. No URLs were invented.
 - **Typo fixed:** a press item's publication read as an article title; now "Architectural Digest".
+
+### Follow-up after the independent check (8 Dec)
+
+- **C8, all collections:** the site has 25 collections, not 26. The first sweep left 62 fields without help text in 15 of them (section fields such as Hero, Intro, Card, Pop-up, Body). All 62 now have plain help text saying where the field shows on the page. API audit after: 262 fields (Name and Slug aside), none without help text, none with developer words or em dashes.
+- **C7, Burgundy seen live:** done before the check, without a site publish. Garden Terrace was set to Burgundy through the live item update, which re-renders that page. The published page used the Burgundy Dining hero (rgb 74, 18, 23) with readable text and button at 390 and 1440. It was then restored to Olive and checked the same way.
