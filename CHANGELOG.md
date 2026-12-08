@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.60
+
+### Patch Changes
+
+- On /happenings, an empty Featured or Daily list now hides its section and tab from the site stylesheet instead of a style embed, so the Webflow Designer shows both sections again.
+
 ## 1.3.59
 
 ### Patch Changes
