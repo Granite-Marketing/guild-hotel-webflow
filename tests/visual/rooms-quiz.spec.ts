@@ -222,13 +222,6 @@ test('Q7: "Room block" and "Two or more rooms" alternates add no card', async ({
   await expect(groupLine(page)).toBeVisible()
 })
 
-test('the live slug "elevator-proximity" still resolves as best value until the CMS rename', async ({ page }) => {
-  await load(page)
-  await option(page, 'best-value').evaluate((link) => link.setAttribute('data-rooms-quiz-option', 'elevator-proximity'))
-  await answer(page, ['two-guests', 'business-trip', 'elevator-proximity'])
-  expect(await shownRooms(page)).toEqual(['cozy-king', 'guild-double'])
-})
-
 test('after step 3 the step 3 panel stays visible with its pick pressed', async ({ page }) => {
   await load(page)
   await answer(page, ['two-guests', 'couples-getaway', 'quiet'])

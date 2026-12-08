@@ -15,8 +15,6 @@ export interface RoomsQuizPick {
   box?: string
 }
 
-// The Quiz Options item "Elevator proximity" becomes "Best value" (spec Q3); until that CMS rename lands the old slug answers the same.
-const PRIORITY_ALIASES: Record<string, string> = { 'elevator-proximity': 'best-value' }
 
 const RESULTS: Record<string, RoomsQuizPick[]> = {
   'just-me|couples-getaway|spaciousness': [{ room: 'guild-city-level-loft' }, { room: 'guild-corner-loft-suite' }],
@@ -122,4 +120,4 @@ const RESULTS: Record<string, RoomsQuizPick[]> = {
 }
 
 export const roomsQuizPicks = (guests: string, stay: string, priority: string): RoomsQuizPick[] =>
-  RESULTS[`${guests}|${stay}|${PRIORITY_ALIASES[priority] ?? priority}`] ?? []
+  RESULTS[`${guests}|${stay}|${priority}`] ?? []
