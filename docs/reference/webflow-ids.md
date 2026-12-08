@@ -921,3 +921,13 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 - Not a Button (deliberately): Hero Fullbleed Centered button (its empty `data-booking-link` sends it to the booking section, and the hero variants style the button), dining "book now" (CMS `data-booking-link`), form submits, rooms quiz toggles, `is-link` text links, venue modal item buttons, template pages.
 - Deleted 3 Dec: the empty `Button Blank` component and the stray slider combos `Home Press 51`, `Tan 51`, `Blue 51` (no page used them).
 - Variant styles on `is-chamfer` resolve to another class of that name (`.split-image-text-light_media.is-start-1.is-chamfer`): never write Button variant styles by that name.
+
+## CMS round 8 Dec (tickets #599, #600, #601)
+
+- 🎨 Artists `6b1809349ec99832cad5223e` (slug `artists`). Art Collection "Pop-up - Artist" `2b676f45c53ebcb32d925a058c771674` (Reference to Artists); "Settings - Category" `c5f18e1c77a4b9059f7482c551d64fc1`. Settings - Type and the old self reference are deleted.
+- 🖼️ Individual Page Media `6b00441f4488d60a1aa27565` (was Media, slug `media`).
+- Dinings: Settings - Page Colour `077299153af1ebe690650bf12ebabb52`, options Navy `ff50ddda79b375a682e44ce91720134f`, Olive `071d1d1dd1c93a5e15798ec7c9dfb8d2`, Burgundy `c0b3306d11817156a7097ef2e72e905a`. Group Dining: Heading `f64a029791af73fed54cf52630963d91`, Text `5d56629fcf0963528e794e34ab13d31f`, Image 1 `0b38b6b3ece6bd55149efd226a111f89`, Image 2 `c690ac8cd684258cfe9c348ff9b0a28f`, Image 3 `cef0dbc787592fa54893377083378892`, Enquire Link `77a6f33f4bc700bf7eee74dc4aa1bd0c`.
+- Dinings template: Burgundy hero list `76f801ec-c16d-595c-5bbd-575b7de67196` (Split instance `76f801ec-c16d-595c-5bbd-575b7de6719d`, variant Burgundy Dining `199e04ae-bf31-53f9-fb46-aee3003bd3eb`).
+- Gallery instances wrapped in a conditional Div (Gallery - Media is set): Dinings `42e6505b…`, Wellness Experiences `03a384a8…`, Rooms `eb313bbd…` (wrapper ids not recorded).
+- Rooms: Description - Floorplan `b150b0b37a4bfb424b89be93430f4325` (File); View Floorplan link `69ec8908-accd-8089-82fd-c3a0d22dfb5c` shows when it is set.
+- D17 conditional CTA footers (`article-body_footer`, CTA - Button Link is set): Packages `1fb30681-b515-d309-6fed-66c94fed07fa`, Happenings `019c90a0-8ab1-4d03-59d3-05ab8d7cadd9`, Blog Posts `11a5206b-2efd-f7b0-0e16-3ce579703099`, Wellness Events `e33a3ba4-3097-09ec-c167-61c51ac72958`.
