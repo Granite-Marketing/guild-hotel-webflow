@@ -127,7 +127,7 @@ export const roomsQuiz = () => {
     }
     next.classList.add(ENTERING_CLASS)
     next.inert = false
-    focusHeading()
+    // Focus waits for the fade: autoAlpha starts the panel at visibility:hidden, which drops focus.
     gsap.fromTo(
       next,
       { autoAlpha: 0, zIndex: 1 },
@@ -139,6 +139,7 @@ export const roomsQuiz = () => {
           swapStep(step)
           next.classList.remove(ENTERING_CLASS)
           gsap.set(next, { clearProps: 'opacity,visibility,zIndex' })
+          focusHeading()
         },
       },
     )
