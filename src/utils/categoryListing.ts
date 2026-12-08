@@ -15,7 +15,8 @@
  *   [data-category-tabs]                            the tab bar, either:
  *     .w-dyn-item a[data-category-tab="{slug}"]     a categories Collection List in the
  *                                                   component's Tabs slot (preferred); tabs
- *                                                   for categories with no items are removed
+ *                                                   for categories with no items are removed;
+ *                                                   with none left the bar gets `hidden` (D18)
  *     a[href^="#"]                                  or one template tab, cloned per category
  *
  * Items are sorted by category order, keeping the list's own order inside a
@@ -89,6 +90,8 @@ export const buildCategoryListings = (selectors: CategoryListingSelectors) => {
         return true
       })
       kept.forEach((tab, index) => tab.classList.toggle('is-active', index === 0))
+      // D18: no category has items, so hide the bar rather than leave an empty burgundy pill.
+      tabBar.hidden = !kept.length
       return
     }
 
@@ -105,6 +108,7 @@ export const buildCategoryListings = (selectors: CategoryListingSelectors) => {
     })
     tabBar.querySelectorAll('a[href^="#"]').forEach((tab) => tab.remove())
     tabBar.prepend(...tabs)
+    tabBar.hidden = !tabs.length
   })
 }
 

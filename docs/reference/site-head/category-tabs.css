@@ -1,0 +1,4 @@
+/* D18: categoryListing hides the tab bar (hidden attribute) when no item has a category; the bar's own display:flex would otherwise win. */
+[data-category-tabs][hidden] {
+  display: none;
+}
