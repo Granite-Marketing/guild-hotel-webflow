@@ -1,0 +1,5 @@
+/* D13 /happenings: a Featured or Daily list with no items hides its section and its sub-nav tab (Webflow renders .w-dyn-empty only when a list is empty).
+   Lives here, not in an embed: the Designer always renders the empty state, so an embed hid both sections in the Designer. */
+#featured:has(.w-dyn-empty),#daily:has(.w-dyn-empty),
+body:has(#featured .w-dyn-empty) .section_tab-pills-intro a[href="#featured"],
+body:has(#daily .w-dyn-empty) .section_tab-pills-intro a[href="#daily"]{display:none}
