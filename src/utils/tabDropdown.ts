@@ -102,8 +102,9 @@ export const tabDropdown = () => {
   document.head.append(style)
 
   bars.forEach((bar, barIndex) => {
-    // Tabs rendered by a Collection List sit one level down in `.w-dyn-item`; document order keeps the static All tab first.
-    const tabs = [...bar.querySelectorAll<HTMLAnchorElement>(':scope > a, :scope .w-dyn-item > a')]
+    // Tabs rendered by a Collection List sit one level down in `.w-dyn-item`, and links placed in a component slot sit in
+    // the plain div Webflow wraps slots in (/happenings); document order keeps the static All tab first.
+    const tabs = [...bar.querySelectorAll<HTMLAnchorElement>(':scope > a, :scope .w-dyn-item > a, :scope > div:not([class]) > a')]
     if (!tabs.length) return
 
     const panel = document.createElement('div')
