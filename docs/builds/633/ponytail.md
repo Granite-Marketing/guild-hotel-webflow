@@ -1,6 +1,6 @@
 verdict: ship
 
-What this change does: The /rooms quiz no longer matches rooms by CMS tags. A 100-row table in `src/utils/roomsQuizResults.ts` (guests|stay|priority) lists the cards to show, main room first, then the alternate. Cards are found by their /rooms/{slug} link, moved into table order, and get a count box ("2x Rooms", "High floor"). The 5+ line shows only for 5+ guests. Rooftop of the change: Rooms template booking button is added to stickyCta (Q8).
+What this change does: The /rooms quiz no longer matches rooms by CMS tags. A 100-row table in `src/utils/roomsQuizResults.ts` (guests|stay|priority) lists the cards to show, main room first, then the alternate. Cards are found by their /rooms/{slug} link, moved into table order, and get a count box ("2x Rooms", "High floor"). The 5+ line shows only for 5+ guests. It also adds the Rooms template booking button to stickyCta (Q8).
 
 Must fix: none found.
 
