@@ -18,6 +18,10 @@
       .rooms-collection-quiz_image.is-swap { opacity: 0; visibility: hidden; }
       .button.is-fill { display: block; padding: 16px; border: 1px solid #333; }
       .button.is-active { background: #6d1f2b; color: #fff; }
+      .rooms-collection-room-grid_list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .rooms-collection-room-grid_item.is-wide { grid-column: span 2; }
+      .rooms-collection-room-grid_card { position: relative; display: block; height: 200px; background: #eee; }
+      .rooms-collection-room-grid_count { position: absolute; top: 0; right: 0; padding: 8px; background: #6d1f2b; color: #fff; }
       .spacer { height: 1200px; }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
@@ -33,6 +37,7 @@
               <div role="listitem" class="rooms-collection-quiz_option w-dyn-item"><a href="#" role="button" aria-pressed="false" data-rooms-quiz-option="just-me" data-hover-swap-trigger="just-me" class="button is-chamfer is-outline-light is-fill">Just me</a></div>
               <div role="listitem" class="rooms-collection-quiz_option w-dyn-item"><a href="#" role="button" aria-pressed="false" data-rooms-quiz-option="two-guests" data-hover-swap-trigger="two-guests" class="button is-chamfer is-outline-light is-fill">Two guests</a></div>
               <div role="listitem" class="rooms-collection-quiz_option w-dyn-item"><a href="#" role="button" aria-pressed="false" data-rooms-quiz-option="5-plus-guests" data-hover-swap-trigger="5-plus-guests" class="button is-chamfer is-outline-light is-fill">5+ guests</a></div>
+              <div role="listitem" class="rooms-collection-quiz_option w-dyn-item"><a href="#" role="button" aria-pressed="false" data-rooms-quiz-option="3-4-guests" data-hover-swap-trigger="3-4-guests" class="button is-chamfer is-outline-light is-fill">3-4 guests</a></div>
             </div></div>
             <footer class="rooms-collection-quiz_footer"><a href="#" data-modal-open="all-rooms" class="rooms-collection-quiz_link">see all the rooms</a></footer>
           </div>
@@ -52,6 +57,7 @@
               <div role="listitem" class="rooms-collection-quiz_option w-dyn-item"><a href="#" role="button" aria-pressed="false" data-rooms-quiz-option="couples-getaway" data-hover-swap-trigger="couples-getaway" class="button is-chamfer is-outline-light is-fill">Couples getaway</a></div>
               <div role="listitem" class="rooms-collection-quiz_option w-dyn-item"><a href="#" role="button" aria-pressed="false" data-rooms-quiz-option="business-trip" data-hover-swap-trigger="business-trip" class="button is-chamfer is-outline-light is-fill">Business trip</a></div>
               <div role="listitem" class="rooms-collection-quiz_option w-dyn-item"><a href="#" role="button" aria-pressed="false" data-rooms-quiz-option="celebration" data-hover-swap-trigger="celebration" class="button is-chamfer is-outline-light is-fill">Celebration</a></div>
+              <div role="listitem" class="rooms-collection-quiz_option w-dyn-item"><a href="#" role="button" aria-pressed="false" data-rooms-quiz-option="family-and-friends" data-hover-swap-trigger="family-and-friends" class="button is-chamfer is-outline-light is-fill">Family &amp; friends</a></div>
             </div></div>
             <footer class="rooms-collection-quiz_footer"><a href="#rooms-quiz" data-rooms-quiz-back="true" class="rooms-collection-quiz_link">back</a><a href="#" data-modal-open="all-rooms" class="rooms-collection-quiz_link">see all the rooms</a></footer>
           </div>
@@ -71,6 +77,8 @@
               <div role="listitem" class="rooms-collection-quiz_option w-dyn-item"><a href="#" role="button" aria-pressed="false" data-rooms-quiz-option="quiet" data-hover-swap-trigger="quiet" class="button is-chamfer is-outline-light is-fill">Quiet</a></div>
               <div role="listitem" class="rooms-collection-quiz_option w-dyn-item"><a href="#" role="button" aria-pressed="false" data-rooms-quiz-option="courtyard-view" data-hover-swap-trigger="courtyard-view" class="button is-chamfer is-outline-light is-fill">Courtyard view</a></div>
               <div role="listitem" class="rooms-collection-quiz_option w-dyn-item"><a href="#" role="button" aria-pressed="false" data-rooms-quiz-option="street-view" data-hover-swap-trigger="street-view" class="button is-chamfer is-outline-light is-fill">Street view</a></div>
+              <div role="listitem" class="rooms-collection-quiz_option w-dyn-item"><a href="#" role="button" aria-pressed="false" data-rooms-quiz-option="best-value" data-hover-swap-trigger="best-value" class="button is-chamfer is-outline-light is-fill">Best value</a></div>
+              <div role="listitem" class="rooms-collection-quiz_option w-dyn-item"><a href="#" role="button" aria-pressed="false" data-rooms-quiz-option="spaciousness" data-hover-swap-trigger="spaciousness" class="button is-chamfer is-outline-light is-fill">Spaciousness</a></div>
             </div></div>
             <footer class="rooms-collection-quiz_footer"><a href="#rooms-quiz" data-rooms-quiz-back="true" class="rooms-collection-quiz_link">back</a><a href="#" data-modal-open="all-rooms" class="rooms-collection-quiz_link">see all the rooms</a></footer>
           </div>
@@ -87,34 +95,52 @@
           <p data-rooms-quiz-empty="true" class="rooms-collection-recommendations_text hide">We could not find a room for those answers.</p>
           <p data-rooms-quiz-loading="true" role="status" class="rooms-collection-recommendations_text hide">Finding your rooms...</p>
         </header>
-        <footer><a href="#rooms-quiz" data-rooms-quiz-restart="true">back to the quiz</a><a href="#" data-modal-open="all-rooms">see all rooms</a></footer>
+        <footer><a href="#rooms-quiz" data-rooms-quiz-restart="true">back to the quiz</a><p data-rooms-quiz-group="true" class="rooms-collection-recommendations_text is-hidden">Travelling as a larger group? <a href="https://www.marriott.com/meetings/erfp-schedule-meeting.mi?marshaCode=santx">Request a room block.</a></p><a href="#" data-modal-open="all-rooms">see all rooms</a></footer>
       </section>
 
-      <!-- Room cards as CMS Nest leaves them: each nest target holds the injected Quiz Options items. Room D's nest never filled. -->
+      <!-- Room cards in CMS sort order, with the four accessible rooms the client's table leaves out. The CMS Nest targets stay (left in place on the site) but stay empty: results no longer read them. -->
       <section data-rooms-quiz-results="true" class="section_rooms-collection-room-grid hide">
         <div fs-cmsnest-element="list" class="w-dyn-list"><div role="list" class="rooms-collection-room-grid_list w-dyn-items">
-          <div role="listitem" class="w-dyn-item" data-room="a"><a href="/rooms/a" class="rooms-collection-room-grid_card">Room A</a>
-            <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide">
-              <div class="w-dyn-item"><a href="/quiz-options/two-guests" data-rooms-quiz-tag="two-guests"></a></div>
-              <div class="w-dyn-item"><a href="/quiz-options/couples-getaway" data-rooms-quiz-tag="couples-getaway"></a></div>
-              <div class="w-dyn-item"><a href="/quiz-options/business-trip" data-rooms-quiz-tag="business-trip"></a></div>
-              <div class="w-dyn-item"><a href="/quiz-options/quiet" data-rooms-quiz-tag="quiet"></a></div>
-            </div>
+          <div role="listitem" class="rooms-collection-room-grid_item w-dyn-item"><a href="/rooms/cozy-queen" class="rooms-collection-room-grid_card">Cozy Queen<span data-rooms-quiz-count="true" class="rooms-collection-room-grid_count is-hidden"></span></a>
+            <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide"></div>
           </div>
-          <div role="listitem" class="w-dyn-item" data-room="b"><a href="/rooms/b" class="rooms-collection-room-grid_card">Room B</a>
-            <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide">
-              <div class="w-dyn-item"><a href="/quiz-options/two-guests" data-rooms-quiz-tag="two-guests"></a></div>
-              <div class="w-dyn-item"><a href="/quiz-options/couples-getaway" data-rooms-quiz-tag="couples-getaway"></a></div>
-              <div class="w-dyn-item"><a href="/quiz-options/quiet" data-rooms-quiz-tag="quiet"></a></div>
-            </div>
+          <div role="listitem" class="rooms-collection-room-grid_item w-dyn-item"><a href="/rooms/cozy-king" class="rooms-collection-room-grid_card">Cozy King<span data-rooms-quiz-count="true" class="rooms-collection-room-grid_count is-hidden"></span></a>
+            <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide"></div>
           </div>
-          <div role="listitem" class="w-dyn-item" data-room="c"><a href="/rooms/c" class="rooms-collection-room-grid_card">Room C</a>
-            <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide">
-              <div class="w-dyn-item"><a href="/quiz-options/5-plus-guests" data-rooms-quiz-tag="5-plus-guests"></a></div>
-              <div class="w-dyn-item"><a href="/quiz-options/business-trip" data-rooms-quiz-tag="business-trip"></a></div>
-            </div>
+          <div role="listitem" class="rooms-collection-room-grid_item w-dyn-item"><a href="/rooms/cozy-courtyard-queen" class="rooms-collection-room-grid_card">Cozy Courtyard Queen<span data-rooms-quiz-count="true" class="rooms-collection-room-grid_count is-hidden"></span></a>
+            <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide"></div>
           </div>
-          <div role="listitem" class="w-dyn-item" data-room="d"><a href="/rooms/d" class="rooms-collection-room-grid_card">Room D</a>
+          <div role="listitem" class="rooms-collection-room-grid_item w-dyn-item"><a href="/rooms/cozy-courtyard-king" class="rooms-collection-room-grid_card">Cozy Courtyard King<span data-rooms-quiz-count="true" class="rooms-collection-room-grid_count is-hidden"></span></a>
+            <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide"></div>
+          </div>
+          <div role="listitem" class="rooms-collection-room-grid_item w-dyn-item"><a href="/rooms/city-level-below-ground" class="rooms-collection-room-grid_card">City Level Below Ground<span data-rooms-quiz-count="true" class="rooms-collection-room-grid_count is-hidden"></span></a>
+            <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide"></div>
+          </div>
+          <div role="listitem" class="rooms-collection-room-grid_item w-dyn-item"><a href="/rooms/guild-city-level-loft" class="rooms-collection-room-grid_card">Guild City Level Loft<span data-rooms-quiz-count="true" class="rooms-collection-room-grid_count is-hidden"></span></a>
+            <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide"></div>
+          </div>
+          <div role="listitem" class="rooms-collection-room-grid_item w-dyn-item"><a href="/rooms/guild-loft-suite" class="rooms-collection-room-grid_card">Guild Loft Suite<span data-rooms-quiz-count="true" class="rooms-collection-room-grid_count is-hidden"></span></a>
+            <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide"></div>
+          </div>
+          <div role="listitem" class="rooms-collection-room-grid_item w-dyn-item"><a href="/rooms/guild-corner-loft-suite" class="rooms-collection-room-grid_card">Guild Corner Loft Suite<span data-rooms-quiz-count="true" class="rooms-collection-room-grid_count is-hidden"></span></a>
+            <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide"></div>
+          </div>
+          <div role="listitem" class="rooms-collection-room-grid_item w-dyn-item"><a href="/rooms/guild-double" class="rooms-collection-room-grid_card">Guild Double<span data-rooms-quiz-count="true" class="rooms-collection-room-grid_count is-hidden"></span></a>
+            <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide"></div>
+          </div>
+          <div role="listitem" class="rooms-collection-room-grid_item w-dyn-item"><a href="/rooms/two-bedroom-loft-suite" class="rooms-collection-room-grid_card">Two Bedroom Loft Suite<span data-rooms-quiz-count="true" class="rooms-collection-room-grid_count is-hidden"></span></a>
+            <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide"></div>
+          </div>
+          <div role="listitem" class="rooms-collection-room-grid_item w-dyn-item"><a href="/rooms/society-king" class="rooms-collection-room-grid_card">Society King<span data-rooms-quiz-count="true" class="rooms-collection-room-grid_count is-hidden"></span></a>
+            <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide"></div>
+          </div>
+          <div role="listitem" class="rooms-collection-room-grid_item w-dyn-item"><a href="/rooms/artisan-king" class="rooms-collection-room-grid_card">Artisan King<span data-rooms-quiz-count="true" class="rooms-collection-room-grid_count is-hidden"></span></a>
+            <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide"></div>
+          </div>
+          <div role="listitem" class="rooms-collection-room-grid_item w-dyn-item"><a href="/rooms/apprentice-queen-ada" class="rooms-collection-room-grid_card">Apprentice Queen ADA<span data-rooms-quiz-count="true" class="rooms-collection-room-grid_count is-hidden"></span></a>
+            <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide"></div>
+          </div>
+          <div role="listitem" class="rooms-collection-room-grid_item w-dyn-item"><a href="/rooms/apprentice-king-ada" class="rooms-collection-room-grid_card">Apprentice King ADA<span data-rooms-quiz-count="true" class="rooms-collection-room-grid_count is-hidden"></span></a>
             <div fs-cmsnest-element="nest-target" fs-cmsnest-collection="room-quiz-options" data-rooms-quiz-tags="" class="hide"></div>
           </div>
         </div></div>

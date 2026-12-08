@@ -1,0 +1,208 @@
+{
+ "status": "complete",
+ "verdict": "Ready with fixes",
+ "scope": {
+  "base": "55aef6d7f84acd496a48447f5043a83e5c714448",
+  "branch": "build/633-spec-rooms-quiz-results-from-the-client-",
+  "head_sha": "6a38a7bdad5c91ef794df5b4175eb58c9f5183dd",
+  "pr_url": null,
+  "files_changed": 8
+ },
+ "intent": "Intent: Issue #633 / ticket #634. The /rooms quiz stops matching CMS room tags (and stops waiting for Finsweet CMS Nest) and instead shows, after step 3, exactly the client's main room then its alternate from a hard-coded 100-row table keyed guests|stay|priority by Quiz Options slug (client data: docs/specs/rooms-quiz-lookup/lookup-data.json). Cards are identified by the /rooms/{slug} link they carry; a per-card corner box [data-rooms-quiz-count] shows \"2x Rooms\"/\"3x Rooms\"/\"High floor\"; a [data-rooms-quiz-group] line shows only for the 5+ guest answer; Back to the quiz clears answers, boxes and the 5+ line; odd card count makes the last card full width. Accessible rooms never show. Also (spec Q8) the existing stickyCta module is extended to the Rooms CMS template. Tests in tests/visual/rooms-quiz*.spec.ts and fixture are updated. Done-when criteria are in docs/builds/633/issue.md under \"### Done-when\" (read only that file of docs/builds/633; do NOT read anything else under docs/builds/ or docs/plans/).",
+ "intent_confidence": "explicit",
+ "reviewers": [
+  "correctness",
+  "project-standards",
+  "testing",
+  "maintainability",
+  "adversarial",
+  "julik-frontend-races",
+  "learnings-researcher"
+ ],
+ "findings": [
+  {
+   "#": 1,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "file": "tests/visual/rooms-quiz-table.spec.ts",
+   "first_evidence": "tests/visual/rooms-quiz-table.spec.ts:41 -- expect(picks[0].room).toBe(result.room_id)",
+   "independent_reviewers": [
+    "testing"
+   ],
+   "line": 41,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "testing"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Derive expected picks from result.alternate in the test: names map to ids via table.rooms; 'X with a high-floor request' -> X with box 'High floor'; 'Two X(s)' -> X with box '2x Rooms'; 'X plus Y' -> both; 'Room block'/'Two or more rooms'/'' -> none. Assert picks.map(room) and each box equal that expectation.",
+   "title": "100-row unit check never compares alternates or pick count to client JSON",
+   "why_it_matters": "The check reads the client JSON but only asserts the main room and its count. A wrong or swapped alternate, a missing alternate, a wrong High floor/2x box on the second card, or a dropped 'plus' card passes, as long as the room is one of ten known and unique. The hand-copied RESULTS table is therefore only proven against itself for the second card, which is the half of each result the spec most cares about (Q7). I diffed alternates against the JSON offline and the table is currently right, so this is a missing guard, not a live bug.",
+   "evidence": [
+    "tests/visual/rooms-quiz-table.spec.ts:41 -- expect(picks[0].room).toBe(result.room_id)",
+    "tests/visual/rooms-quiz-table.spec.ts:44-45 -- for (const pick of picks) expect(knownRooms.has(pick.room)).toBe(true); expect(new Set(...).size).toBe(picks.length)"
+   ],
+   "validation_status": "confirmed",
+   "validation_reason": "tests/visual/rooms-quiz-table.spec.ts:41-45 asserts only picks[0].room, its box, known-room membership and uniqueness, never alternates, pick count or second-card boxes, so a wrong alternate passes; the test exists in the diff, and incidence was not measured (the author reports the table is currently correct)."
+  },
+  {
+   "#": 2,
+   "autofix_class": "manual",
+   "confidence": 75,
+   "file": "docs/reference/where-used.md",
+   "first_evidence": "docs/reference/where-used.md:133 -- | `data-rooms-quiz-tag` | roomsQuiz | /rooms |",
+   "independent_reviewers": [
+    "project-standards"
+   ],
+   "line": 133,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": false,
+   "reviewers": [
+    "project-standards",
+    "maintainability"
+   ],
+   "severity": "P3",
+   "suggested_fix": "Run `pnpm where-used` and commit docs/reference/where-used.md and where-used.json.",
+   "title": "where-used index not regenerated after attribute changes",
+   "why_it_matters": "The repo rule requires `pnpm where-used` before changing shared data attributes. The change adds data-rooms-quiz-group and data-rooms-quiz-count and removes the roomsQuiz read of data-rooms-quiz-tag, but the generated index still lists -tag as read by roomsQuiz and omits the two new attributes. Later shared-change planning would read a wrong map.",
+   "evidence": [
+    "docs/reference/where-used.md:133 -- | `data-rooms-quiz-tag` | roomsQuiz | /rooms |",
+    "CLAUDE.md -- run `pnpm where-used` and look it up in `docs/reference/where-used.md`",
+    "git diff: roomsQuiz.ts removes `[data-rooms-quiz-tag]` read; where-used.md has no data-rooms-quiz-group/-count rows"
+   ]
+  }
+ ],
+ "actionable_findings": [
+  {
+   "#": 1,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "file": "tests/visual/rooms-quiz-table.spec.ts",
+   "first_evidence": "tests/visual/rooms-quiz-table.spec.ts:41 -- expect(picks[0].room).toBe(result.room_id)",
+   "independent_reviewers": [
+    "testing"
+   ],
+   "line": 41,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "testing"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Derive expected picks from result.alternate in the test: names map to ids via table.rooms; 'X with a high-floor request' -> X with box 'High floor'; 'Two X(s)' -> X with box '2x Rooms'; 'X plus Y' -> both; 'Room block'/'Two or more rooms'/'' -> none. Assert picks.map(room) and each box equal that expectation.",
+   "title": "100-row unit check never compares alternates or pick count to client JSON",
+   "why_it_matters": "The check reads the client JSON but only asserts the main room and its count. A wrong or swapped alternate, a missing alternate, a wrong High floor/2x box on the second card, or a dropped 'plus' card passes, as long as the room is one of ten known and unique. The hand-copied RESULTS table is therefore only proven against itself for the second card, which is the half of each result the spec most cares about (Q7). I diffed alternates against the JSON offline and the table is currently right, so this is a missing guard, not a live bug.",
+   "evidence": [
+    "tests/visual/rooms-quiz-table.spec.ts:41 -- expect(picks[0].room).toBe(result.room_id)",
+    "tests/visual/rooms-quiz-table.spec.ts:44-45 -- for (const pick of picks) expect(knownRooms.has(pick.room)).toBe(true); expect(new Set(...).size).toBe(picks.length)"
+   ],
+   "validation_status": "confirmed",
+   "validation_reason": "tests/visual/rooms-quiz-table.spec.ts:41-45 asserts only picks[0].room, its box, known-room membership and uniqueness, never alternates, pick count or second-card boxes, so a wrong alternate passes; the test exists in the diff, and incidence was not measured (the author reports the table is currently correct)."
+  },
+  {
+   "#": 2,
+   "autofix_class": "manual",
+   "confidence": 75,
+   "file": "docs/reference/where-used.md",
+   "first_evidence": "docs/reference/where-used.md:133 -- | `data-rooms-quiz-tag` | roomsQuiz | /rooms |",
+   "independent_reviewers": [
+    "project-standards"
+   ],
+   "line": 133,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": false,
+   "reviewers": [
+    "project-standards",
+    "maintainability"
+   ],
+   "severity": "P3",
+   "suggested_fix": "Run `pnpm where-used` and commit docs/reference/where-used.md and where-used.json.",
+   "title": "where-used index not regenerated after attribute changes",
+   "why_it_matters": "The repo rule requires `pnpm where-used` before changing shared data attributes. The change adds data-rooms-quiz-group and data-rooms-quiz-count and removes the roomsQuiz read of data-rooms-quiz-tag, but the generated index still lists -tag as read by roomsQuiz and omits the two new attributes. Later shared-change planning would read a wrong map.",
+   "evidence": [
+    "docs/reference/where-used.md:133 -- | `data-rooms-quiz-tag` | roomsQuiz | /rooms |",
+    "CLAUDE.md -- run `pnpm where-used` and look it up in `docs/reference/where-used.md`",
+    "git diff: roomsQuiz.ts removes `[data-rooms-quiz-tag]` read; where-used.md has no data-rooms-quiz-group/-count rows"
+   ]
+  }
+ ],
+ "triage_groups": [],
+ "pre_existing_findings": [],
+ "requirements_completeness": null,
+ "learnings": [
+  {
+   "type": "known_pattern",
+   "title": "Learnings review",
+   "citation": "docs/solutions/",
+   "note": "Learnings review (docs/solutions). No past learning is directly contradicted by the diff; no packs.\n1. integration-issues/finsweet-cms-nest-v1-two-modes-collection-page-links.md: honoured; diff identifies cards by their /rooms/{slug} link and stops waiting on Nest. Live check should confirm every card's first /rooms/ link is the real collection-page link (not '#').\n2. ui-bugs/step-crossfade-flashes-page-behind.md: honoured; hideResults still calls ScrollTrigger.refresh(true). Regression trap: restart landing at 390 and 1440 after clearPicks at init and reorder.\n3. integration-issues/webflow-js"
+  }
+ ],
+ "agent_native_gaps": [],
+ "deployment_notes": [],
+ "residual_risks": [
+  "Not run: Playwright specs; table verified by script only",
+  "Real Webflow card markup not inspected live: cardRoom takes the first a[href*='/rooms/'] in each card, correct for the fixture and cached slugs in webflow-ids.md",
+  "Reordering cards with append() may restart any card video/autoplay media; not checked",
+  "Did not read test files (tests/visual) in detail; no em dashes found in added lines of the whole diff.",
+  "Unit check maps JSON labels to slugs with its own optionSlug helper; it does not confirm those slugs exist as Quiz Options in the fixture/CMS, so a slug typo in both table and JSON-derived key is not caught except by the few Playwright samples.",
+  "Playwright samples cover Q1 at 390/1440 only for one combination; other rows are covered by the unit check only at the data level, not rendering.",
+  "The 100-row table in roomsQuizResults.ts duplicates docs/specs/rooms-quiz-lookup/lookup-data.json; rooms-quiz-table.spec.ts is the only guard against drift (not fully read).",
+  "Sticky CTA on the Rooms template matches the first `.button` inside `.section_hero-fullbleed-centered` for page 6adf8f78...; I could not see what that button links to today (Marriott URL is a Designer step after release). If the hero's first button is not the booking button, or the link is still the hero default, the release ships a docked button pointing at the wrong place. Release and Designer step are not ordered.",
+  "The sticky end selector list includes `.section_card-carousel-header-left`; the Rooms template has a Card Carousel, so the button likely hides at that section rather than at the booking CTA. Unverified against the live DOM.",
+  "cardRoom reads only the first `a[href*=\"/rooms/\"]` in a card. The fixture cards have a single link; a live card with an earlier link to a different /rooms/ slug (or a nested CMS Nest-injected link) would map to the wrong room. Absolute hrefs, trailing slashes and locale prefixes are handled by pathname + filter(Boolean).pop(). Live DOM not checked.",
+  "Table room slugs are assumed equal to live Rooms CMS slugs (spec says so); a draft or renamed room silently drops its card (flatMap returns []), leaving a main-only or empty result with no signal.",
+  "elevator-proximity -> best-value alias is applied; if the CMS rename also changes the option's data-rooms-quiz-option on the live page before the release, both slugs resolve, so the rename order is safe.",
+  "Cards are captured once at init and Nest is no longer awaited. This is safe only because Finsweet CMS Nest fills each item's nest-target and does not replace or reorder the outer .w-dyn-item nodes. The old code also captured cards at init and read them after Nest, which supports this, but it was not verified against the Nest source. Reordering with parentElement.append moves live nodes, so listeners and Nest's references to them survive.",
+  "Not verified live: the Nest-injected .w-dyn-list is display:none (rooms-quiz-crossfade.css), so Nest completing after ScrollTrigger.refresh(true) should not change layout. No browser run was done.",
+  "Stale-results-after-Back and the restart scrollEnd listener that can linger when no scroll happens are pre-existing and unchanged by this diff.",
+  "Demoted from P2 (adversarial, single reviewer, conditional on a future CMS rename): unknown quiz option slug at src/utils/roomsQuizResults.ts:125 yields an empty results grid with no message; suggested fix: show the empty line or keep step 3 when picks is empty, or check live Quiz Options slugs against the table."
+ ],
+ "testing_gaps": [
+  "'Two or more rooms' alternate (5+ rows) has no rendering assertion; only 'Room block' (5+|couples-getaway|spaciousness) is exercised, and the 5+ line assertion there does not check no-second-card for the other label.",
+  "Accessible-room test (Q2) is a mutation-guarded sample of two rows, not all 100; the unit check's known-rooms set covers the rest.",
+  "Back-clears test checks box text and 5+ line after one 5+ result; it does not check that card is-wide/is-hidden state resets, so a stale full-width class on a later result could go unnoticed.",
+  "rooms-quiz-table.spec.ts checks only the main room and its box per row; alternate rooms and alternate boxes (High floor, 2x, plus rows) are not compared with the client's table, only checked to be known rooms."
+ ],
+ "coverage": {
+  "depth": "full",
+  "peer": {
+   "selected": true,
+   "target": null,
+   "route": null,
+   "preference_source": null,
+   "outcome": "in-process-fallback",
+   "artifact": null,
+   "coverage": "Adversarial lens ran in-process (Sonnet); the cross-model peer was not started because the build pipeline restricts review helpers to Sonnet and keeps client code on this machine."
+  },
+  "sentences": [
+   "Adversarial lens ran in-process (Sonnet); the cross-model peer was not started because the build pipeline restricts review helpers to Sonnet and keeps client code on this machine.",
+   "Project standards: no CODING_STANDARDS.md; root CLAUDE.md used as the instruction-file fallback.",
+   "Untracked build artefacts (.claude/build/, docs/builds/633/) excluded from scope.",
+   "No plan used: the reviewer is barred from docs/plans; requirements are checked separately against the issue's Done-when.",
+   "Playwright specs were not run by reviewers; live Webflow DOM not inspected.",
+   "Stage 5 mode-aware demotions: 1 (adversarial P2 moved to residual risks); 1 semantic duplicate merged (where-used).",
+   "No review policy; no settled decisions (no plan); triage groups skipped (two unrelated findings)."
+  ],
+  "validator": "One batch, 2 selected: 2 confirmed, 0 rejected, 0 unresolved, 0 malformed, 0 failed, 0 shortcut-skipped; no protected-subject reclassification",
+  "suppressed_by_confidence": {},
+  "mode_aware_demotions": 1,
+  "first_evidence_backfilled": 0,
+  "failed_reviewers": [],
+  "compound_packs": {
+   "roots": [],
+   "warnings": [],
+   "errors": []
+  }
+ },
+ "peer": {
+  "outcome": "in-process-fallback",
+  "coverage": "Adversarial lens ran in-process (Sonnet); the cross-model peer was not started because the build pipeline restricts review helpers to Sonnet and keeps client code on this machine."
+ },
+ "artifact_path": "/tmp/compound-engineering-501/ce-code-review/20261208-170055-be1fa56c",
+ "run_id": "20261208-170055-be1fa56c"
+}
