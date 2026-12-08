@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.59
+
+### Patch Changes
+
+- FAQ sections with no questions tagged for their page are now hidden by the site stylesheet instead of a style embed inside each section. The embed hid every FAQ section in the Webflow Designer, because the Designer always renders a list's empty state.
+
 ## 1.3.58
 
 ### Patch Changes
