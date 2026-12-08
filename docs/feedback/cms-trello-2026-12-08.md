@@ -55,3 +55,21 @@ Each item: Stephen's words verbatim, then the reading.
 
 - **Stephen:** "Omar mentioned he was having issues inside of the dinings when he was adding the multi-reference fields for the gallery media. He said that it wasn't saving correctly, but that's an issue with Webflow. I'm going to tell him to take it up with Webflow if it keeps on happening, but I just want you to be aware of it so we can track it and check it off."
 - **Reading:** tracked only, no build. Check off once Omar confirms it no longer happens (or Webflow answers).
+
+## Outcome (build of 8 Dec, tickets #599, #600, #601)
+
+All live on staging, published once on 8 Dec. Checks ran headless at 1440, 991, 800, 650 and 390.
+
+- **C1, C2 (#599):** Artists have their own collection (🎨 Artists, 8 items, same slugs). Art Collection has no Settings - Type; Settings - Category is its only filter field. /arts: all 11 artworks open, "by ..." opens the right artist in place, Back returns, no console errors, at 390 and 1440. Settings - Category is empty on every artwork today (no filter uses it yet).
+- **C3 (#601):** collection renamed "🖼️ Individual Page Media" (singular "🖼️ Individual Page Media Item"; slug stays `media`). Galleries still show their media on Zuma, Lobby Bar, Mindful Dining, Cozy King and Guild Double.
+- **C5 (#600):** group dining block fields added and prefilled on all 5 venues, heading single line, text multi line. Proof: Zuma's heading changed in the CMS showed only on Zuma, then restored. Enquire goes to `#booking` (Zuma: its OpenTable link).
+- **C6 (#601):** "No items found." hidden on every list (Dinings 2, Rooms 4, Wellness 1). Gallery sections hide when Gallery - Media is empty: each Gallery instance on the Dinings, Rooms and Wellness Experiences templates is wrapped in a Div with the rule "Gallery - Media is set". Crawl of 306 URLs after publish: no page shows an empty list. Garden Terrace, Pool Lounge and Wellness Events now render no gallery.
+- **C7 (#600):** Page Colour offers Navy, Olive and Burgundy. A third hero list (filter Page Colour = Burgundy) uses the Split variant "Burgundy Dining". Proof: Garden Terrace set to Burgundy showed a burgundy hero (rgb 74, 18, 23) with readable text and button at 390 and 1440, then restored to Olive.
+- **C8 (#601):** both Show On switches have the agreed help text. 21 help texts with developer words rewritten, 37 unclear fields given plain help text.
+
+Extra items (Stephen, 8 Dec: "Yes, add them"):
+
+- **D17:** the floating CTA on Packages, Happenings, Blog Posts and Wellness Events templates shows only when "CTA - Button Link is set". Proof: Fly In and Unwind with text and no link showed no button, then link restored.
+- **Alt text:** the 79 CMS images without alt now have one. /meetings and the home page show no image without alt. Other visible images without alt: one hero asset on /wellness-experiences/wellness-events and one on /packages/fly-in-unwind (static images on the templates), and two image slots on /wellness-experiences/wellness-events bound to empty fields.
+- **View Floorplan:** new Rooms file field "Description - Floorplan"; the link is bound to it and hides when no file is set. No room has a file, so the link is hidden on every room page. No URLs were invented.
+- **Typo fixed:** a press item's publication read as an article title; now "Architectural Digest".
