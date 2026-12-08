@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.57
+
+### Patch Changes
+
+- Scrolling past an embedded booking widget no longer stalls: iframes let the wheel through while the page scrolls (#598, #605).
+
 ## 1.3.56
 
 ### Patch Changes
