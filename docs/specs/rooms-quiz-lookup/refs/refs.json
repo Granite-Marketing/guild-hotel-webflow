@@ -1,0 +1,6 @@
+{"refs": [
+  {"id": "Q5", "image": "q5-loom-neighbourhood-corner-box.webp", "role": "target", "page": "/neighborhood", "width": 1440, "note": "Omar's Loom (8 Dec): the dark red corner box top right of the card. On quiz room cards the same box holds the room count, e.g. '2x Rooms'. Judge the box's look and place only; ignore the photo and the arrow."},
+  {"id": "Q5", "image": "q5-client-table-2x-rooms.png", "role": "sketch", "page": "/rooms", "width": 1440, "note": "Client table: '2 x' results are where the room count box shows. Data, not a look."},
+  {"id": "Q6", "image": "q6-loom-recommendations-intro.webp", "role": "sketch", "page": "/rooms", "width": 1440, "note": "Omar's Loom: the 5+ line and room block link go in this intro, between 'Back to the quiz' and 'See all rooms'. Intent, not pixels."},
+  {"id": "Q6", "image": "q6-client-rule-5plus.png", "role": "sketch", "page": "/rooms", "width": 1440, "note": "Client rule 2: on every 5+ result, link to the room block request."}
+]}
