@@ -5,3 +5,8 @@ status: complete
 - Docs: docs/solutions/integration-issues/iframe-scroll-jitter-lenis-2026-12-08.md.
 - Assumptions: rows 1 and 2 in docs/builds/597/ASSUMPTIONS.md.
 - Designer items (C1 to C3, C5 to C8) have no ticket in this build's ticket list; only #598 was built.
+
+## Fix round 1
+
+- Gate feedback: the diff touched the protected dist/index.js. Reverted it to the base version (commit 69254fe); the source fix, tests and docs stay. Rebuilding and releasing the bundle is follow-up #605 (https://github.com/Granite-Marketing/guild-hotel-webflow/issues/605).
+- Re-run after the revert: preflight green, pnpm check green, pnpm test:factory 209 pass, em dash scan 0 hits.
