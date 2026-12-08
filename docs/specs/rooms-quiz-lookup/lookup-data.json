@@ -1,0 +1,924 @@
+{
+  "hotel": "The Guild Hotel",
+  "prepared": "2026-12-02",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Who's checking in?",
+      "options": [
+        "Just me",
+        "Two guests",
+        "3-4 guests",
+        "5+ guests"
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "What type of stay are you planning?",
+      "options": [
+        "Couples Getaway",
+        "Business Trip",
+        "Family & Friends",
+        "Celebration",
+        "Extended Stay"
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "What matters most to you?",
+      "options": [
+        "Spaciousness",
+        "Best Value",
+        "Courtyard View",
+        "Street View",
+        "Quiet"
+      ]
+    }
+  ],
+  "key_format": "Q1 option|Q2 option|Q3 option",
+  "room_block_url": "https://www.marriott.com/meetings/erfp-schedule-meeting.mi?marshaCode=santx",
+  "rooms": [
+    {
+      "id": "cozy-queen",
+      "name": "Cozy Queen",
+      "beds": "1 Queen",
+      "max_guests": 2,
+      "view": "Not stated",
+      "url": "https://theguildhotel.com/room/cozy-queen/"
+    },
+    {
+      "id": "cozy-courtyard-queen",
+      "name": "Cozy Courtyard Queen",
+      "beds": "1 Queen",
+      "max_guests": 2,
+      "view": "Courtyard",
+      "url": "https://theguildhotel.com/room/cozy-courtyard-queen/"
+    },
+    {
+      "id": "cozy-king",
+      "name": "Cozy King",
+      "beds": "1 King",
+      "max_guests": 2,
+      "view": "Not stated",
+      "url": "https://theguildhotel.com/room/cozy-king/"
+    },
+    {
+      "id": "cozy-courtyard-king",
+      "name": "Cozy Courtyard King",
+      "beds": "1 King",
+      "max_guests": 2,
+      "view": "Courtyard",
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/"
+    },
+    {
+      "id": "city-level-below-ground",
+      "name": "City Level Below Ground",
+      "beds": "1 King",
+      "max_guests": 2,
+      "view": "None",
+      "url": "https://theguildhotel.com/room/city-level-below-ground/"
+    },
+    {
+      "id": "guild-city-level-loft",
+      "name": "Guild City Level Loft",
+      "beds": "1 King",
+      "max_guests": 2,
+      "view": "Street",
+      "url": "https://theguildhotel.com/room/guild-city-level-loft/"
+    },
+    {
+      "id": "guild-double",
+      "name": "Guild Double",
+      "beds": "2 Queens",
+      "max_guests": 4,
+      "view": "Not stated",
+      "url": "https://theguildhotel.com/room/guild-double-7/"
+    },
+    {
+      "id": "guild-loft-suite",
+      "name": "Guild Loft Suite",
+      "beds": "1 King + sofa bed",
+      "max_guests": 4,
+      "view": "Street",
+      "url": "https://theguildhotel.com/room/guild-loft-suite-6/"
+    },
+    {
+      "id": "guild-corner-loft-suite",
+      "name": "Guild Corner Loft Suite",
+      "beds": "1 King + sofa bed",
+      "max_guests": 4,
+      "view": "City",
+      "url": "https://theguildhotel.com/room/guild-corner-loft-suite-6/"
+    },
+    {
+      "id": "two-bedroom-loft-suite",
+      "name": "Two Bedroom Loft Suite",
+      "beds": "1 King + 1 Queen",
+      "max_guests": 5,
+      "view": "Terrace",
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/"
+    }
+  ],
+  "results": {
+    "Just me|Couples Getaway|Spaciousness": {
+      "room_id": "guild-city-level-loft",
+      "room": "Guild City Level Loft",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-city-level-loft/",
+      "alternate": "Guild Corner Loft Suite",
+      "note": ""
+    },
+    "Just me|Couples Getaway|Best Value": {
+      "room_id": "cozy-king",
+      "room": "Cozy King",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-king/",
+      "alternate": "Cozy Queen",
+      "note": ""
+    },
+    "Just me|Couples Getaway|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "Cozy Courtyard Queen",
+      "note": ""
+    },
+    "Just me|Couples Getaway|Street View": {
+      "room_id": "guild-city-level-loft",
+      "room": "Guild City Level Loft",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-city-level-loft/",
+      "alternate": "Guild Loft Suite",
+      "note": ""
+    },
+    "Just me|Couples Getaway|Quiet": {
+      "room_id": "city-level-below-ground",
+      "room": "City Level Below Ground",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/city-level-below-ground/",
+      "alternate": "Cozy King with a high-floor request",
+      "note": ""
+    },
+    "Just me|Business Trip|Spaciousness": {
+      "room_id": "city-level-below-ground",
+      "room": "City Level Below Ground",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/city-level-below-ground/",
+      "alternate": "Guild City Level Loft",
+      "note": ""
+    },
+    "Just me|Business Trip|Best Value": {
+      "room_id": "cozy-queen",
+      "room": "Cozy Queen",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-queen/",
+      "alternate": "Cozy King",
+      "note": ""
+    },
+    "Just me|Business Trip|Courtyard View": {
+      "room_id": "cozy-courtyard-queen",
+      "room": "Cozy Courtyard Queen",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-queen/",
+      "alternate": "Cozy Courtyard King",
+      "note": ""
+    },
+    "Just me|Business Trip|Street View": {
+      "room_id": "guild-city-level-loft",
+      "room": "Guild City Level Loft",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-city-level-loft/",
+      "alternate": "Guild Loft Suite",
+      "note": ""
+    },
+    "Just me|Business Trip|Quiet": {
+      "room_id": "city-level-below-ground",
+      "room": "City Level Below Ground",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/city-level-below-ground/",
+      "alternate": "Cozy King with a high-floor request",
+      "note": ""
+    },
+    "Just me|Family & Friends|Spaciousness": {
+      "room_id": "guild-city-level-loft",
+      "room": "Guild City Level Loft",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-city-level-loft/",
+      "alternate": "City Level Below Ground",
+      "note": ""
+    },
+    "Just me|Family & Friends|Best Value": {
+      "room_id": "cozy-queen",
+      "room": "Cozy Queen",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-queen/",
+      "alternate": "Cozy King",
+      "note": ""
+    },
+    "Just me|Family & Friends|Courtyard View": {
+      "room_id": "cozy-courtyard-queen",
+      "room": "Cozy Courtyard Queen",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-queen/",
+      "alternate": "Cozy Courtyard King",
+      "note": ""
+    },
+    "Just me|Family & Friends|Street View": {
+      "room_id": "guild-city-level-loft",
+      "room": "Guild City Level Loft",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-city-level-loft/",
+      "alternate": "Guild Loft Suite",
+      "note": ""
+    },
+    "Just me|Family & Friends|Quiet": {
+      "room_id": "city-level-below-ground",
+      "room": "City Level Below Ground",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/city-level-below-ground/",
+      "alternate": "Cozy Queen with a high-floor request",
+      "note": ""
+    },
+    "Just me|Celebration|Spaciousness": {
+      "room_id": "guild-corner-loft-suite",
+      "room": "Guild Corner Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-corner-loft-suite-6/",
+      "alternate": "Guild Loft Suite",
+      "note": ""
+    },
+    "Just me|Celebration|Best Value": {
+      "room_id": "cozy-queen",
+      "room": "Cozy Queen",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-queen/",
+      "alternate": "Cozy King",
+      "note": ""
+    },
+    "Just me|Celebration|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "Cozy Courtyard Queen",
+      "note": ""
+    },
+    "Just me|Celebration|Street View": {
+      "room_id": "guild-loft-suite",
+      "room": "Guild Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-loft-suite-6/",
+      "alternate": "Guild Corner Loft Suite",
+      "note": ""
+    },
+    "Just me|Celebration|Quiet": {
+      "room_id": "city-level-below-ground",
+      "room": "City Level Below Ground",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/city-level-below-ground/",
+      "alternate": "Guild Corner Loft Suite with a high-floor request",
+      "note": ""
+    },
+    "Just me|Extended Stay|Spaciousness": {
+      "room_id": "guild-loft-suite",
+      "room": "Guild Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-loft-suite-6/",
+      "alternate": "Guild Corner Loft Suite",
+      "note": ""
+    },
+    "Just me|Extended Stay|Best Value": {
+      "room_id": "cozy-king",
+      "room": "Cozy King",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-king/",
+      "alternate": "City Level Below Ground",
+      "note": ""
+    },
+    "Just me|Extended Stay|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "Cozy Courtyard Queen",
+      "note": ""
+    },
+    "Just me|Extended Stay|Street View": {
+      "room_id": "guild-loft-suite",
+      "room": "Guild Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-loft-suite-6/",
+      "alternate": "Guild City Level Loft",
+      "note": ""
+    },
+    "Just me|Extended Stay|Quiet": {
+      "room_id": "city-level-below-ground",
+      "room": "City Level Below Ground",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/city-level-below-ground/",
+      "alternate": "Cozy King with a high-floor request",
+      "note": ""
+    },
+    "Two guests|Couples Getaway|Spaciousness": {
+      "room_id": "guild-corner-loft-suite",
+      "room": "Guild Corner Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-corner-loft-suite-6/",
+      "alternate": "Guild Loft Suite",
+      "note": ""
+    },
+    "Two guests|Couples Getaway|Best Value": {
+      "room_id": "cozy-king",
+      "room": "Cozy King",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-king/",
+      "alternate": "Cozy Courtyard King",
+      "note": ""
+    },
+    "Two guests|Couples Getaway|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "",
+      "note": ""
+    },
+    "Two guests|Couples Getaway|Street View": {
+      "room_id": "guild-city-level-loft",
+      "room": "Guild City Level Loft",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-city-level-loft/",
+      "alternate": "Guild Loft Suite",
+      "note": ""
+    },
+    "Two guests|Couples Getaway|Quiet": {
+      "room_id": "city-level-below-ground",
+      "room": "City Level Below Ground",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/city-level-below-ground/",
+      "alternate": "Cozy King with a high-floor request",
+      "note": ""
+    },
+    "Two guests|Business Trip|Spaciousness": {
+      "room_id": "guild-loft-suite",
+      "room": "Guild Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-loft-suite-6/",
+      "alternate": "City Level Below Ground",
+      "note": ""
+    },
+    "Two guests|Business Trip|Best Value": {
+      "room_id": "cozy-king",
+      "room": "Cozy King",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-king/",
+      "alternate": "Guild Double",
+      "note": ""
+    },
+    "Two guests|Business Trip|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "",
+      "note": ""
+    },
+    "Two guests|Business Trip|Street View": {
+      "room_id": "guild-city-level-loft",
+      "room": "Guild City Level Loft",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-city-level-loft/",
+      "alternate": "Guild Loft Suite",
+      "note": ""
+    },
+    "Two guests|Business Trip|Quiet": {
+      "room_id": "city-level-below-ground",
+      "room": "City Level Below Ground",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/city-level-below-ground/",
+      "alternate": "Cozy King with a high-floor request",
+      "note": ""
+    },
+    "Two guests|Family & Friends|Spaciousness": {
+      "room_id": "guild-loft-suite",
+      "room": "Guild Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-loft-suite-6/",
+      "alternate": "Guild Double",
+      "note": ""
+    },
+    "Two guests|Family & Friends|Best Value": {
+      "room_id": "guild-double",
+      "room": "Guild Double",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-double-7/",
+      "alternate": "Cozy King",
+      "note": ""
+    },
+    "Two guests|Family & Friends|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "Two Cozy Courtyard Queens",
+      "note": ""
+    },
+    "Two guests|Family & Friends|Street View": {
+      "room_id": "guild-loft-suite",
+      "room": "Guild Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-loft-suite-6/",
+      "alternate": "Guild City Level Loft",
+      "note": ""
+    },
+    "Two guests|Family & Friends|Quiet": {
+      "room_id": "guild-double",
+      "room": "Guild Double",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-double-7/",
+      "alternate": "City Level Below Ground",
+      "note": ""
+    },
+    "Two guests|Celebration|Spaciousness": {
+      "room_id": "guild-corner-loft-suite",
+      "room": "Guild Corner Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-corner-loft-suite-6/",
+      "alternate": "Two Bedroom Loft Suite",
+      "note": ""
+    },
+    "Two guests|Celebration|Best Value": {
+      "room_id": "cozy-king",
+      "room": "Cozy King",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-king/",
+      "alternate": "Guild City Level Loft",
+      "note": ""
+    },
+    "Two guests|Celebration|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "",
+      "note": ""
+    },
+    "Two guests|Celebration|Street View": {
+      "room_id": "guild-loft-suite",
+      "room": "Guild Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-loft-suite-6/",
+      "alternate": "Guild Corner Loft Suite",
+      "note": ""
+    },
+    "Two guests|Celebration|Quiet": {
+      "room_id": "city-level-below-ground",
+      "room": "City Level Below Ground",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/city-level-below-ground/",
+      "alternate": "Guild Corner Loft Suite with a high-floor request",
+      "note": ""
+    },
+    "Two guests|Extended Stay|Spaciousness": {
+      "room_id": "guild-corner-loft-suite",
+      "room": "Guild Corner Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-corner-loft-suite-6/",
+      "alternate": "Guild Loft Suite",
+      "note": ""
+    },
+    "Two guests|Extended Stay|Best Value": {
+      "room_id": "cozy-king",
+      "room": "Cozy King",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-king/",
+      "alternate": "City Level Below Ground",
+      "note": ""
+    },
+    "Two guests|Extended Stay|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "",
+      "note": ""
+    },
+    "Two guests|Extended Stay|Street View": {
+      "room_id": "guild-loft-suite",
+      "room": "Guild Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-loft-suite-6/",
+      "alternate": "Guild City Level Loft",
+      "note": ""
+    },
+    "Two guests|Extended Stay|Quiet": {
+      "room_id": "city-level-below-ground",
+      "room": "City Level Below Ground",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/city-level-below-ground/",
+      "alternate": "Guild Loft Suite with a high-floor request",
+      "note": ""
+    },
+    "3-4 guests|Couples Getaway|Spaciousness": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Guild Corner Loft Suite",
+      "note": ""
+    },
+    "3-4 guests|Couples Getaway|Best Value": {
+      "room_id": "guild-double",
+      "room": "Guild Double",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-double-7/",
+      "alternate": "Two Cozy Kings",
+      "note": ""
+    },
+    "3-4 guests|Couples Getaway|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 2,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "",
+      "note": "Show as 2 rooms of this type; each sleeps 2."
+    },
+    "3-4 guests|Couples Getaway|Street View": {
+      "room_id": "guild-city-level-loft",
+      "room": "Guild City Level Loft",
+      "rooms_to_book": 2,
+      "url": "https://theguildhotel.com/room/guild-city-level-loft/",
+      "alternate": "Guild Loft Suite",
+      "note": "Show as 2 rooms of this type; each sleeps 2."
+    },
+    "3-4 guests|Couples Getaway|Quiet": {
+      "room_id": "city-level-below-ground",
+      "room": "City Level Below Ground",
+      "rooms_to_book": 2,
+      "url": "https://theguildhotel.com/room/city-level-below-ground/",
+      "alternate": "Guild Double",
+      "note": "Show as 2 rooms of this type; each sleeps 2."
+    },
+    "3-4 guests|Business Trip|Spaciousness": {
+      "room_id": "guild-corner-loft-suite",
+      "room": "Guild Corner Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-corner-loft-suite-6/",
+      "alternate": "Two Bedroom Loft Suite",
+      "note": ""
+    },
+    "3-4 guests|Business Trip|Best Value": {
+      "room_id": "guild-double",
+      "room": "Guild Double",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-double-7/",
+      "alternate": "",
+      "note": ""
+    },
+    "3-4 guests|Business Trip|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 2,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "Guild Double",
+      "note": "Show as 2 rooms of this type; each sleeps 2."
+    },
+    "3-4 guests|Business Trip|Street View": {
+      "room_id": "guild-loft-suite",
+      "room": "Guild Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-loft-suite-6/",
+      "alternate": "",
+      "note": ""
+    },
+    "3-4 guests|Business Trip|Quiet": {
+      "room_id": "guild-double",
+      "room": "Guild Double",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-double-7/",
+      "alternate": "",
+      "note": ""
+    },
+    "3-4 guests|Family & Friends|Spaciousness": {
+      "room_id": "guild-corner-loft-suite",
+      "room": "Guild Corner Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-corner-loft-suite-6/",
+      "alternate": "Two Bedroom Loft Suite",
+      "note": ""
+    },
+    "3-4 guests|Family & Friends|Best Value": {
+      "room_id": "guild-double",
+      "room": "Guild Double",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-double-7/",
+      "alternate": "",
+      "note": ""
+    },
+    "3-4 guests|Family & Friends|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 2,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "Guild Double",
+      "note": "Show as 2 rooms of this type; each sleeps 2."
+    },
+    "3-4 guests|Family & Friends|Street View": {
+      "room_id": "guild-loft-suite",
+      "room": "Guild Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-loft-suite-6/",
+      "alternate": "",
+      "note": ""
+    },
+    "3-4 guests|Family & Friends|Quiet": {
+      "room_id": "guild-double",
+      "room": "Guild Double",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-double-7/",
+      "alternate": "",
+      "note": ""
+    },
+    "3-4 guests|Celebration|Spaciousness": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Guild Corner Loft Suite",
+      "note": ""
+    },
+    "3-4 guests|Celebration|Best Value": {
+      "room_id": "guild-double",
+      "room": "Guild Double",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-double-7/",
+      "alternate": "Guild Loft Suite",
+      "note": ""
+    },
+    "3-4 guests|Celebration|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 2,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "Guild Corner Loft Suite",
+      "note": "Show as 2 rooms of this type; each sleeps 2."
+    },
+    "3-4 guests|Celebration|Street View": {
+      "room_id": "guild-loft-suite",
+      "room": "Guild Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-loft-suite-6/",
+      "alternate": "Guild Corner Loft Suite",
+      "note": ""
+    },
+    "3-4 guests|Celebration|Quiet": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Guild Double",
+      "note": ""
+    },
+    "3-4 guests|Extended Stay|Spaciousness": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Guild Corner Loft Suite",
+      "note": ""
+    },
+    "3-4 guests|Extended Stay|Best Value": {
+      "room_id": "guild-double",
+      "room": "Guild Double",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-double-7/",
+      "alternate": "Guild Loft Suite",
+      "note": ""
+    },
+    "3-4 guests|Extended Stay|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 2,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "Guild Loft Suite",
+      "note": "Show as 2 rooms of this type; each sleeps 2."
+    },
+    "3-4 guests|Extended Stay|Street View": {
+      "room_id": "guild-loft-suite",
+      "room": "Guild Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-loft-suite-6/",
+      "alternate": "",
+      "note": ""
+    },
+    "3-4 guests|Extended Stay|Quiet": {
+      "room_id": "guild-double",
+      "room": "Guild Double",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/guild-double-7/",
+      "alternate": "Guild Corner Loft Suite with a high-floor request",
+      "note": ""
+    },
+    "5+ guests|Couples Getaway|Spaciousness": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Two or more rooms",
+      "note": "Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+    },
+    "5+ guests|Couples Getaway|Best Value": {
+      "room_id": "guild-double",
+      "room": "Guild Double",
+      "rooms_to_book": 2,
+      "url": "https://theguildhotel.com/room/guild-double-7/",
+      "alternate": "Two Bedroom Loft Suite",
+      "note": "Show as 2 rooms of this type; each sleeps 4. Covers up to 8 guests. For larger groups, show the room block link."
+    },
+    "5+ guests|Couples Getaway|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 3,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "Two Bedroom Loft Suite",
+      "note": "Show as 3 rooms of this type; each sleeps 2. Covers up to 6 guests. For larger groups, show the room block link."
+    },
+    "5+ guests|Couples Getaway|Street View": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Guild Loft Suite plus Guild City Level Loft",
+      "note": "Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+    },
+    "5+ guests|Couples Getaway|Quiet": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Two or more rooms",
+      "note": "Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+    },
+    "5+ guests|Business Trip|Spaciousness": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Room block",
+      "note": "Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+    },
+    "5+ guests|Business Trip|Best Value": {
+      "room_id": "guild-double",
+      "room": "Guild Double",
+      "rooms_to_book": 2,
+      "url": "https://theguildhotel.com/room/guild-double-7/",
+      "alternate": "Room block",
+      "note": "Show as 2 rooms of this type; each sleeps 4. Covers up to 8 guests. For larger groups, show the room block link."
+    },
+    "5+ guests|Business Trip|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 3,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "Two Bedroom Loft Suite",
+      "note": "Show as 3 rooms of this type; each sleeps 2. Covers up to 6 guests. For larger groups, show the room block link."
+    },
+    "5+ guests|Business Trip|Street View": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Guild Loft Suite plus Guild City Level Loft",
+      "note": "Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+    },
+    "5+ guests|Business Trip|Quiet": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Room block",
+      "note": "Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+    },
+    "5+ guests|Family & Friends|Spaciousness": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Two or more rooms",
+      "note": "Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+    },
+    "5+ guests|Family & Friends|Best Value": {
+      "room_id": "guild-double",
+      "room": "Guild Double",
+      "rooms_to_book": 2,
+      "url": "https://theguildhotel.com/room/guild-double-7/",
+      "alternate": "Two Bedroom Loft Suite",
+      "note": "Show as 2 rooms of this type; each sleeps 4. Covers up to 8 guests. For larger groups, show the room block link."
+    },
+    "5+ guests|Family & Friends|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 3,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "Two Bedroom Loft Suite",
+      "note": "Show as 3 rooms of this type; each sleeps 2. Covers up to 6 guests. For larger groups, show the room block link."
+    },
+    "5+ guests|Family & Friends|Street View": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Guild Loft Suite plus Guild City Level Loft",
+      "note": "Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+    },
+    "5+ guests|Family & Friends|Quiet": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Two or more rooms",
+      "note": "Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+    },
+    "5+ guests|Celebration|Spaciousness": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Two or more rooms",
+      "note": "Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+    },
+    "5+ guests|Celebration|Best Value": {
+      "room_id": "guild-double",
+      "room": "Guild Double",
+      "rooms_to_book": 2,
+      "url": "https://theguildhotel.com/room/guild-double-7/",
+      "alternate": "Two Bedroom Loft Suite",
+      "note": "Show as 2 rooms of this type; each sleeps 4. Covers up to 8 guests. For larger groups, show the room block link."
+    },
+    "5+ guests|Celebration|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 3,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "Two Bedroom Loft Suite",
+      "note": "Show as 3 rooms of this type; each sleeps 2. Covers up to 6 guests. For larger groups, show the room block link."
+    },
+    "5+ guests|Celebration|Street View": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Guild Loft Suite plus Guild City Level Loft",
+      "note": "Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+    },
+    "5+ guests|Celebration|Quiet": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Two or more rooms",
+      "note": "Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+    },
+    "5+ guests|Extended Stay|Spaciousness": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Two or more rooms",
+      "note": "Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+    },
+    "5+ guests|Extended Stay|Best Value": {
+      "room_id": "guild-double",
+      "room": "Guild Double",
+      "rooms_to_book": 2,
+      "url": "https://theguildhotel.com/room/guild-double-7/",
+      "alternate": "Two Bedroom Loft Suite",
+      "note": "Show as 2 rooms of this type; each sleeps 4. Covers up to 8 guests. For larger groups, show the room block link."
+    },
+    "5+ guests|Extended Stay|Courtyard View": {
+      "room_id": "cozy-courtyard-king",
+      "room": "Cozy Courtyard King",
+      "rooms_to_book": 3,
+      "url": "https://theguildhotel.com/room/cozy-courtyard-king/",
+      "alternate": "Two Bedroom Loft Suite",
+      "note": "Show as 3 rooms of this type; each sleeps 2. Covers up to 6 guests. For larger groups, show the room block link."
+    },
+    "5+ guests|Extended Stay|Street View": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Guild Loft Suite plus Guild City Level Loft",
+      "note": "Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+    },
+    "5+ guests|Extended Stay|Quiet": {
+      "room_id": "two-bedroom-loft-suite",
+      "room": "Two Bedroom Loft Suite",
+      "rooms_to_book": 1,
+      "url": "https://theguildhotel.com/room/two-bedroom-loft-suite/",
+      "alternate": "Two or more rooms",
+      "note": "Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+    }
+  }
+}

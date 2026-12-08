@@ -1,0 +1,101 @@
+Q1 Who's checking in,Q2 Type of stay,Q3 What matters most,Result room,Rooms to book,Room page URL,Alternate,Display note
+Just me,Couples Getaway,Spaciousness,Guild City Level Loft,1,https://theguildhotel.com/room/guild-city-level-loft/,Guild Corner Loft Suite,
+Just me,Couples Getaway,Best Value,Cozy King,1,https://theguildhotel.com/room/cozy-king/,Cozy Queen,
+Just me,Couples Getaway,Courtyard View,Cozy Courtyard King,1,https://theguildhotel.com/room/cozy-courtyard-king/,Cozy Courtyard Queen,
+Just me,Couples Getaway,Street View,Guild City Level Loft,1,https://theguildhotel.com/room/guild-city-level-loft/,Guild Loft Suite,
+Just me,Couples Getaway,Quiet,City Level Below Ground,1,https://theguildhotel.com/room/city-level-below-ground/,Cozy King with a high-floor request,
+Just me,Business Trip,Spaciousness,City Level Below Ground,1,https://theguildhotel.com/room/city-level-below-ground/,Guild City Level Loft,
+Just me,Business Trip,Best Value,Cozy Queen,1,https://theguildhotel.com/room/cozy-queen/,Cozy King,
+Just me,Business Trip,Courtyard View,Cozy Courtyard Queen,1,https://theguildhotel.com/room/cozy-courtyard-queen/,Cozy Courtyard King,
+Just me,Business Trip,Street View,Guild City Level Loft,1,https://theguildhotel.com/room/guild-city-level-loft/,Guild Loft Suite,
+Just me,Business Trip,Quiet,City Level Below Ground,1,https://theguildhotel.com/room/city-level-below-ground/,Cozy King with a high-floor request,
+Just me,Family & Friends,Spaciousness,Guild City Level Loft,1,https://theguildhotel.com/room/guild-city-level-loft/,City Level Below Ground,
+Just me,Family & Friends,Best Value,Cozy Queen,1,https://theguildhotel.com/room/cozy-queen/,Cozy King,
+Just me,Family & Friends,Courtyard View,Cozy Courtyard Queen,1,https://theguildhotel.com/room/cozy-courtyard-queen/,Cozy Courtyard King,
+Just me,Family & Friends,Street View,Guild City Level Loft,1,https://theguildhotel.com/room/guild-city-level-loft/,Guild Loft Suite,
+Just me,Family & Friends,Quiet,City Level Below Ground,1,https://theguildhotel.com/room/city-level-below-ground/,Cozy Queen with a high-floor request,
+Just me,Celebration,Spaciousness,Guild Corner Loft Suite,1,https://theguildhotel.com/room/guild-corner-loft-suite-6/,Guild Loft Suite,
+Just me,Celebration,Best Value,Cozy Queen,1,https://theguildhotel.com/room/cozy-queen/,Cozy King,
+Just me,Celebration,Courtyard View,Cozy Courtyard King,1,https://theguildhotel.com/room/cozy-courtyard-king/,Cozy Courtyard Queen,
+Just me,Celebration,Street View,Guild Loft Suite,1,https://theguildhotel.com/room/guild-loft-suite-6/,Guild Corner Loft Suite,
+Just me,Celebration,Quiet,City Level Below Ground,1,https://theguildhotel.com/room/city-level-below-ground/,Guild Corner Loft Suite with a high-floor request,
+Just me,Extended Stay,Spaciousness,Guild Loft Suite,1,https://theguildhotel.com/room/guild-loft-suite-6/,Guild Corner Loft Suite,
+Just me,Extended Stay,Best Value,Cozy King,1,https://theguildhotel.com/room/cozy-king/,City Level Below Ground,
+Just me,Extended Stay,Courtyard View,Cozy Courtyard King,1,https://theguildhotel.com/room/cozy-courtyard-king/,Cozy Courtyard Queen,
+Just me,Extended Stay,Street View,Guild Loft Suite,1,https://theguildhotel.com/room/guild-loft-suite-6/,Guild City Level Loft,
+Just me,Extended Stay,Quiet,City Level Below Ground,1,https://theguildhotel.com/room/city-level-below-ground/,Cozy King with a high-floor request,
+Two guests,Couples Getaway,Spaciousness,Guild Corner Loft Suite,1,https://theguildhotel.com/room/guild-corner-loft-suite-6/,Guild Loft Suite,
+Two guests,Couples Getaway,Best Value,Cozy King,1,https://theguildhotel.com/room/cozy-king/,Cozy Courtyard King,
+Two guests,Couples Getaway,Courtyard View,Cozy Courtyard King,1,https://theguildhotel.com/room/cozy-courtyard-king/,,
+Two guests,Couples Getaway,Street View,Guild City Level Loft,1,https://theguildhotel.com/room/guild-city-level-loft/,Guild Loft Suite,
+Two guests,Couples Getaway,Quiet,City Level Below Ground,1,https://theguildhotel.com/room/city-level-below-ground/,Cozy King with a high-floor request,
+Two guests,Business Trip,Spaciousness,Guild Loft Suite,1,https://theguildhotel.com/room/guild-loft-suite-6/,City Level Below Ground,
+Two guests,Business Trip,Best Value,Cozy King,1,https://theguildhotel.com/room/cozy-king/,Guild Double,
+Two guests,Business Trip,Courtyard View,Cozy Courtyard King,1,https://theguildhotel.com/room/cozy-courtyard-king/,,
+Two guests,Business Trip,Street View,Guild City Level Loft,1,https://theguildhotel.com/room/guild-city-level-loft/,Guild Loft Suite,
+Two guests,Business Trip,Quiet,City Level Below Ground,1,https://theguildhotel.com/room/city-level-below-ground/,Cozy King with a high-floor request,
+Two guests,Family & Friends,Spaciousness,Guild Loft Suite,1,https://theguildhotel.com/room/guild-loft-suite-6/,Guild Double,
+Two guests,Family & Friends,Best Value,Guild Double,1,https://theguildhotel.com/room/guild-double-7/,Cozy King,
+Two guests,Family & Friends,Courtyard View,Cozy Courtyard King,1,https://theguildhotel.com/room/cozy-courtyard-king/,Two Cozy Courtyard Queens,
+Two guests,Family & Friends,Street View,Guild Loft Suite,1,https://theguildhotel.com/room/guild-loft-suite-6/,Guild City Level Loft,
+Two guests,Family & Friends,Quiet,Guild Double,1,https://theguildhotel.com/room/guild-double-7/,City Level Below Ground,
+Two guests,Celebration,Spaciousness,Guild Corner Loft Suite,1,https://theguildhotel.com/room/guild-corner-loft-suite-6/,Two Bedroom Loft Suite,
+Two guests,Celebration,Best Value,Cozy King,1,https://theguildhotel.com/room/cozy-king/,Guild City Level Loft,
+Two guests,Celebration,Courtyard View,Cozy Courtyard King,1,https://theguildhotel.com/room/cozy-courtyard-king/,,
+Two guests,Celebration,Street View,Guild Loft Suite,1,https://theguildhotel.com/room/guild-loft-suite-6/,Guild Corner Loft Suite,
+Two guests,Celebration,Quiet,City Level Below Ground,1,https://theguildhotel.com/room/city-level-below-ground/,Guild Corner Loft Suite with a high-floor request,
+Two guests,Extended Stay,Spaciousness,Guild Corner Loft Suite,1,https://theguildhotel.com/room/guild-corner-loft-suite-6/,Guild Loft Suite,
+Two guests,Extended Stay,Best Value,Cozy King,1,https://theguildhotel.com/room/cozy-king/,City Level Below Ground,
+Two guests,Extended Stay,Courtyard View,Cozy Courtyard King,1,https://theguildhotel.com/room/cozy-courtyard-king/,,
+Two guests,Extended Stay,Street View,Guild Loft Suite,1,https://theguildhotel.com/room/guild-loft-suite-6/,Guild City Level Loft,
+Two guests,Extended Stay,Quiet,City Level Below Ground,1,https://theguildhotel.com/room/city-level-below-ground/,Guild Loft Suite with a high-floor request,
+3-4 guests,Couples Getaway,Spaciousness,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Guild Corner Loft Suite,
+3-4 guests,Couples Getaway,Best Value,Guild Double,1,https://theguildhotel.com/room/guild-double-7/,Two Cozy Kings,
+3-4 guests,Couples Getaway,Courtyard View,Cozy Courtyard King,2,https://theguildhotel.com/room/cozy-courtyard-king/,,Show as 2 rooms of this type; each sleeps 2.
+3-4 guests,Couples Getaway,Street View,Guild City Level Loft,2,https://theguildhotel.com/room/guild-city-level-loft/,Guild Loft Suite,Show as 2 rooms of this type; each sleeps 2.
+3-4 guests,Couples Getaway,Quiet,City Level Below Ground,2,https://theguildhotel.com/room/city-level-below-ground/,Guild Double,Show as 2 rooms of this type; each sleeps 2.
+3-4 guests,Business Trip,Spaciousness,Guild Corner Loft Suite,1,https://theguildhotel.com/room/guild-corner-loft-suite-6/,Two Bedroom Loft Suite,
+3-4 guests,Business Trip,Best Value,Guild Double,1,https://theguildhotel.com/room/guild-double-7/,,
+3-4 guests,Business Trip,Courtyard View,Cozy Courtyard King,2,https://theguildhotel.com/room/cozy-courtyard-king/,Guild Double,Show as 2 rooms of this type; each sleeps 2.
+3-4 guests,Business Trip,Street View,Guild Loft Suite,1,https://theguildhotel.com/room/guild-loft-suite-6/,,
+3-4 guests,Business Trip,Quiet,Guild Double,1,https://theguildhotel.com/room/guild-double-7/,,
+3-4 guests,Family & Friends,Spaciousness,Guild Corner Loft Suite,1,https://theguildhotel.com/room/guild-corner-loft-suite-6/,Two Bedroom Loft Suite,
+3-4 guests,Family & Friends,Best Value,Guild Double,1,https://theguildhotel.com/room/guild-double-7/,,
+3-4 guests,Family & Friends,Courtyard View,Cozy Courtyard King,2,https://theguildhotel.com/room/cozy-courtyard-king/,Guild Double,Show as 2 rooms of this type; each sleeps 2.
+3-4 guests,Family & Friends,Street View,Guild Loft Suite,1,https://theguildhotel.com/room/guild-loft-suite-6/,,
+3-4 guests,Family & Friends,Quiet,Guild Double,1,https://theguildhotel.com/room/guild-double-7/,,
+3-4 guests,Celebration,Spaciousness,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Guild Corner Loft Suite,
+3-4 guests,Celebration,Best Value,Guild Double,1,https://theguildhotel.com/room/guild-double-7/,Guild Loft Suite,
+3-4 guests,Celebration,Courtyard View,Cozy Courtyard King,2,https://theguildhotel.com/room/cozy-courtyard-king/,Guild Corner Loft Suite,Show as 2 rooms of this type; each sleeps 2.
+3-4 guests,Celebration,Street View,Guild Loft Suite,1,https://theguildhotel.com/room/guild-loft-suite-6/,Guild Corner Loft Suite,
+3-4 guests,Celebration,Quiet,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Guild Double,
+3-4 guests,Extended Stay,Spaciousness,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Guild Corner Loft Suite,
+3-4 guests,Extended Stay,Best Value,Guild Double,1,https://theguildhotel.com/room/guild-double-7/,Guild Loft Suite,
+3-4 guests,Extended Stay,Courtyard View,Cozy Courtyard King,2,https://theguildhotel.com/room/cozy-courtyard-king/,Guild Loft Suite,Show as 2 rooms of this type; each sleeps 2.
+3-4 guests,Extended Stay,Street View,Guild Loft Suite,1,https://theguildhotel.com/room/guild-loft-suite-6/,,
+3-4 guests,Extended Stay,Quiet,Guild Double,1,https://theguildhotel.com/room/guild-double-7/,Guild Corner Loft Suite with a high-floor request,
+5+ guests,Couples Getaway,Spaciousness,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Two or more rooms,"Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+5+ guests,Couples Getaway,Best Value,Guild Double,2,https://theguildhotel.com/room/guild-double-7/,Two Bedroom Loft Suite,"Show as 2 rooms of this type; each sleeps 4. Covers up to 8 guests. For larger groups, show the room block link."
+5+ guests,Couples Getaway,Courtyard View,Cozy Courtyard King,3,https://theguildhotel.com/room/cozy-courtyard-king/,Two Bedroom Loft Suite,"Show as 3 rooms of this type; each sleeps 2. Covers up to 6 guests. For larger groups, show the room block link."
+5+ guests,Couples Getaway,Street View,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Guild Loft Suite plus Guild City Level Loft,"Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+5+ guests,Couples Getaway,Quiet,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Two or more rooms,"Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+5+ guests,Business Trip,Spaciousness,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Room block,"Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+5+ guests,Business Trip,Best Value,Guild Double,2,https://theguildhotel.com/room/guild-double-7/,Room block,"Show as 2 rooms of this type; each sleeps 4. Covers up to 8 guests. For larger groups, show the room block link."
+5+ guests,Business Trip,Courtyard View,Cozy Courtyard King,3,https://theguildhotel.com/room/cozy-courtyard-king/,Two Bedroom Loft Suite,"Show as 3 rooms of this type; each sleeps 2. Covers up to 6 guests. For larger groups, show the room block link."
+5+ guests,Business Trip,Street View,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Guild Loft Suite plus Guild City Level Loft,"Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+5+ guests,Business Trip,Quiet,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Room block,"Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+5+ guests,Family & Friends,Spaciousness,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Two or more rooms,"Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+5+ guests,Family & Friends,Best Value,Guild Double,2,https://theguildhotel.com/room/guild-double-7/,Two Bedroom Loft Suite,"Show as 2 rooms of this type; each sleeps 4. Covers up to 8 guests. For larger groups, show the room block link."
+5+ guests,Family & Friends,Courtyard View,Cozy Courtyard King,3,https://theguildhotel.com/room/cozy-courtyard-king/,Two Bedroom Loft Suite,"Show as 3 rooms of this type; each sleeps 2. Covers up to 6 guests. For larger groups, show the room block link."
+5+ guests,Family & Friends,Street View,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Guild Loft Suite plus Guild City Level Loft,"Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+5+ guests,Family & Friends,Quiet,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Two or more rooms,"Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+5+ guests,Celebration,Spaciousness,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Two or more rooms,"Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+5+ guests,Celebration,Best Value,Guild Double,2,https://theguildhotel.com/room/guild-double-7/,Two Bedroom Loft Suite,"Show as 2 rooms of this type; each sleeps 4. Covers up to 8 guests. For larger groups, show the room block link."
+5+ guests,Celebration,Courtyard View,Cozy Courtyard King,3,https://theguildhotel.com/room/cozy-courtyard-king/,Two Bedroom Loft Suite,"Show as 3 rooms of this type; each sleeps 2. Covers up to 6 guests. For larger groups, show the room block link."
+5+ guests,Celebration,Street View,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Guild Loft Suite plus Guild City Level Loft,"Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+5+ guests,Celebration,Quiet,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Two or more rooms,"Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+5+ guests,Extended Stay,Spaciousness,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Two or more rooms,"Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+5+ guests,Extended Stay,Best Value,Guild Double,2,https://theguildhotel.com/room/guild-double-7/,Two Bedroom Loft Suite,"Show as 2 rooms of this type; each sleeps 4. Covers up to 8 guests. For larger groups, show the room block link."
+5+ guests,Extended Stay,Courtyard View,Cozy Courtyard King,3,https://theguildhotel.com/room/cozy-courtyard-king/,Two Bedroom Loft Suite,"Show as 3 rooms of this type; each sleeps 2. Covers up to 6 guests. For larger groups, show the room block link."
+5+ guests,Extended Stay,Street View,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Guild Loft Suite plus Guild City Level Loft,"Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
+5+ guests,Extended Stay,Quiet,Two Bedroom Loft Suite,1,https://theguildhotel.com/room/two-bedroom-loft-suite/,Two or more rooms,"Sleeps 5 at most. For 6 or more guests, show the alternate and the room block link."
