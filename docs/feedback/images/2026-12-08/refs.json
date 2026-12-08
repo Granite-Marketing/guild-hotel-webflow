@@ -14,7 +14,8 @@
    "role": "bug",
    "page": "/arts",
    "width": 1792,
-   "note": "CMS screenshot (Art Collection), shown as context; judge on the CMS through the API and on this page. Context: Pop-up - Artist says 'Pick a Art Piece...' because artists and artworks share one collection. Question only, nothing to build until Stephen decides."
+   "note": "CMS screenshot (Art Collection), shown as context; judge on the CMS through the API and on this page. Context: Pop-up - Artist says 'Pick a Art Piece...' because artists and artworks share one collection. Question only, nothing to build until Stephen decides.",
+   "superseded": "2026-12-08: Stephen: \"Yes, build it\" (artists move to their own collection)"
   },
   {
    "id": "C3",
