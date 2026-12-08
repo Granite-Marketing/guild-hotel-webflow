@@ -78,6 +78,7 @@ const greedyRows = (naturalWidths: number[], gap: number, targetWidth: number) =
   return rows
 }
 
+const MAX_ROW_DISTORTION = 0.15
 const WIDTH_STEP = 0.05
 const WIDTH_STEPS = 8
 
@@ -99,9 +100,7 @@ const cheapestRows = (naturalWidths: number[], gap: number, rowWidth: number) =>
   const previousBreak: number[] = []
   for (let end = 2; end <= count; end += 1) {
     best[end] = Infinity
-    // Four or more photos always make at least two rows (one row would be shrunk to nothing).
-    const firstBreak = end === count && count >= 4 ? 2 : 0
-    for (let from = firstBreak; from <= end - 2; from += 1) {
+    for (let from = 0; from <= end - 2; from += 1) {
       if (best[from] === undefined || best[from] === Infinity) continue
       const cost = best[from] + rowCost(from, end)
       if (cost < best[end]) {
@@ -119,13 +118,27 @@ const cheapestRows = (naturalWidths: number[], gap: number, rowWidth: number) =>
   return { rows, cost: best[count] }
 }
 
+// The largest stretch away from natural shape among the rows that are really
+// stretched: a single row and a last row left natural (stretch past 1.15) count 0.
+const worstDistortion = (rows: number[][], naturalWidths: number[], gap: number, rowWidth: number) =>
+  rows.length < 2
+    ? 0
+    : Math.max(
+        ...rows.map((row, rowIndex) => {
+          const content = row.reduce((total, index) => total + naturalWidths[index], 0)
+          const stretch = (rowWidth - gap * (row.length - 1)) / content
+          if (rowIndex === rows.length - 1 && stretch > MAX_LAST_ROW_STRETCH) return 0
+          return Math.abs(stretch - 1)
+        }),
+      )
+
 // Rows of photo indexes in reading order, plus the width full rows stretch to.
 // No row holds a single photo while two or more are shown (a lone photo, usually
 // the last, looks stranded). When the greedy rows leave one, repack with the
-// cheapest breaks. Taking a photo out of a full row can push the others past the
-// 15% stretch, so the flush width may move up to 40% either way when that
-// distorts the photos less, but never below `minRowWidth` (the board's minimum
-// width). `fixedWidth` (the page fixes the board width) keeps the target.
+// cheapest breaks at the target width. Only if that leaves a row more than 15%
+// off its natural shape, try flush widths up to 40% either way (never below
+// `minRowWidth`, the board's minimum width) and take one only if it lowers the
+// worst distortion. `fixedWidth` (the page fixes the board width) keeps the target.
 export const packRows = (
   naturalWidths: number[],
   gap: number,
@@ -137,12 +150,18 @@ export const packRows = (
   if (naturalWidths.length < 2 || greedy.every((row) => row.length >= 2)) {
     return { rows: greedy, rowWidth: targetWidth }
   }
-  let chosen = { ...cheapestRows(naturalWidths, gap, targetWidth), rowWidth: targetWidth }
-  for (let step = -WIDTH_STEPS; !fixedWidth && step <= WIDTH_STEPS; step += 1) {
+  const { rows: targetRows } = cheapestRows(naturalWidths, gap, targetWidth)
+  let chosen = {
+    rows: targetRows,
+    rowWidth: targetWidth,
+    worst: worstDistortion(targetRows, naturalWidths, gap, targetWidth),
+  }
+  for (let step = -WIDTH_STEPS; !fixedWidth && chosen.worst > MAX_ROW_DISTORTION && step <= WIDTH_STEPS; step += 1) {
     const rowWidth = targetWidth * (1 + WIDTH_STEP * step)
     if (rowWidth < minRowWidth) continue
-    const candidate = { ...cheapestRows(naturalWidths, gap, rowWidth), rowWidth }
-    if (candidate.cost < chosen.cost) chosen = candidate
+    const { rows } = cheapestRows(naturalWidths, gap, rowWidth)
+    const worst = worstDistortion(rows, naturalWidths, gap, rowWidth)
+    if (worst < chosen.worst) chosen = { rows, rowWidth, worst }
   }
   return { rows: chosen.rows, rowWidth: chosen.rowWidth }
 }

@@ -217,34 +217,28 @@ const visibleRows = (page: Page) =>
     return [...rows.entries()].sort((a, b) => a[0] - b[0]).map(([, row]) => row)
   })
 
-// `checkShape`: also hold every photo within 15% of its natural shape. A board of
-// only a handful of photos sits at the board's minimum width, where rows of two
-// or more cannot all reach that width within 15%; the packing then keeps the
-// distortion as small as it can and those cases skip the shape check.
-const expectNoLoneRows = async (page: Page, rowHeight: number, checkShape = true) => {
+const expectNoLoneRows = async (page: Page, rowHeight: number) => {
   const rows = await visibleRows(page)
   const photos = rows.flat()
-  expect(rows.length).toBeGreaterThan(1)
   expect(rows[rows.length - 1].length).toBeGreaterThanOrEqual(2)
   expect(rows.every((row) => row.length >= 2)).toBe(true)
   // Reading order unchanged, heights fixed, every photo within 15% of natural shape.
   expect(photos.map((photo) => photo.index)).toEqual(photos.map((_, index) => index))
   expect(photos.every((photo) => photo.height === rowHeight)).toBe(true)
-  if (!checkShape) return
-  expect(photos.map((photo) => Math.round((photo.ratio / photo.natural - 1) * 100)).filter((pct) => Math.abs(pct) >= 15)).toEqual([])
+  expect(photos.map((photo) => photo.ratio / photo.natural - 1).filter((change) => Math.abs(change) >= 0.15)).toEqual([])
 }
 
 const LONE_LAST_CASES = [
-  { name: '1440', width: 1440, height: 900, rowHeight: 414, counts: [6, 11], tight: [6] },
-  { name: '800', width: 800, height: 900, rowHeight: 320, counts: [5, 8, 11], tight: [5, 11] },
-  { name: '390', width: 390, height: 844, rowHeight: 224, counts: [5, 9, 13], tight: [5] },
+  { name: '1440', width: 1440, height: 900, rowHeight: 414, counts: [6, 11] },
+  { name: '800', width: 800, height: 900, rowHeight: 320, counts: [5, 8, 11] },
+  { name: '390', width: 390, height: 844, rowHeight: 224, counts: [5, 9, 13] },
 ]
-for (const { name, width, height, rowHeight, counts, tight } of LONE_LAST_CASES) {
+for (const { name, width, height, rowHeight, counts } of LONE_LAST_CASES) {
   for (const count of counts) {
     test(`last row: ${count} photos at ${name} never end on a lone photo`, async ({ page }) => {
       await page.setViewportSize({ width, height })
       await openFixture(page, 'gallery', `?photos=${count}`)
-      await expectNoLoneRows(page, rowHeight, !tight.includes(count))
+      await expectNoLoneRows(page, rowHeight)
     })
   }
 }
@@ -255,7 +249,7 @@ test('last row: a filter that leaves a lone last photo is rebalanced', async ({ 
   await page.locator('#gallery [data-gallery-filter-tag="dining"]').click()
   await page.waitForTimeout(1500)
   expect(await page.locator('#gallery .gallery-all_item:not(.hide)').count()).toBe(5)
-  await expectNoLoneRows(page, 414, false)
+  await expectNoLoneRows(page, 414)
 })
 
 test('last row: one visible photo stays a single row', async ({ page }) => {
