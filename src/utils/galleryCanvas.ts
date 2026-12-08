@@ -58,6 +58,114 @@ const imageAspect = (item: HTMLElement) => {
   return width && height ? width / height : FALLBACK_ASPECT
 }
 
+const MAX_LAST_ROW_STRETCH = 1.15
+
+// Greedy brick rows: close a row where it lands nearest the target width.
+const greedyRows = (naturalWidths: number[], gap: number, targetWidth: number) => {
+  const rows: number[][] = [[]]
+  let rowWidth = 0
+  naturalWidths.forEach((width, index) => {
+    const currentRow = rows[rows.length - 1]
+    const withItem = rowWidth + (currentRow.length ? gap : 0) + width
+    if (currentRow.length && withItem - targetWidth > targetWidth - rowWidth) {
+      rows.push([index])
+      rowWidth = width
+    } else {
+      currentRow.push(index)
+      rowWidth = withItem
+    }
+  })
+  return rows
+}
+
+const MAX_ROW_DISTORTION = 0.15
+const WIDTH_STEP = 0.05
+const WIDTH_STEPS = 8
+
+// Cheapest rows of two or more photos for one flush row width: a row costs the
+// squared log of how far it must stretch to reach that width, so every row stays
+// as close to its natural shape as the constraint allows. The last row is never
+// charged for more than the largest stretch it would still take (it then keeps
+// its natural width and is centred).
+const cheapestRows = (naturalWidths: number[], gap: number, rowWidth: number) => {
+  const count = naturalWidths.length
+  const rowCost = (from: number, to: number) => {
+    const content = naturalWidths.slice(from, to).reduce((total, width) => total + width, 0)
+    const stretch = (rowWidth - gap * (to - from - 1)) / content
+    return Math.log(to === count ? Math.min(stretch, MAX_LAST_ROW_STRETCH) : stretch) ** 2
+  }
+
+  // best[end]: cheapest cost of packing photos [0, end) into rows of 2 or more.
+  const best: number[] = [0]
+  const previousBreak: number[] = []
+  for (let end = 2; end <= count; end += 1) {
+    best[end] = Infinity
+    for (let from = 0; from <= end - 2; from += 1) {
+      if (best[from] === undefined || best[from] === Infinity) continue
+      const cost = best[from] + rowCost(from, end)
+      if (cost < best[end]) {
+        best[end] = cost
+        previousBreak[end] = from
+      }
+    }
+  }
+
+  const rows: number[][] = []
+  for (let end = count; end > 0; end = previousBreak[end]) {
+    const from = previousBreak[end]
+    rows.unshift(Array.from({ length: end - from }, (_, offset) => from + offset))
+  }
+  return { rows, cost: best[count] }
+}
+
+// The largest stretch away from natural shape among the rows that are really
+// stretched: a single row and a last row left natural (stretch past 1.15) count 0.
+const worstDistortion = (rows: number[][], naturalWidths: number[], gap: number, rowWidth: number) =>
+  rows.length < 2
+    ? 0
+    : Math.max(
+        ...rows.map((row, rowIndex) => {
+          const content = row.reduce((total, index) => total + naturalWidths[index], 0)
+          const stretch = (rowWidth - gap * (row.length - 1)) / content
+          if (rowIndex === rows.length - 1 && stretch > MAX_LAST_ROW_STRETCH) return 0
+          return Math.abs(stretch - 1)
+        }),
+      )
+
+// Rows of photo indexes in reading order, plus the width full rows stretch to.
+// No row holds a single photo while two or more are shown (a lone photo, usually
+// the last, looks stranded). When the greedy rows leave one, repack with the
+// cheapest breaks at the target width. Only if that leaves a row more than 15%
+// off its natural shape, try flush widths up to 40% either way (never below
+// `minRowWidth`, the board's minimum width) and take one only if it lowers the
+// worst distortion. `fixedWidth` (the page fixes the board width) keeps the target.
+export const packRows = (
+  naturalWidths: number[],
+  gap: number,
+  targetWidth: number,
+  minRowWidth: number,
+  fixedWidth: boolean,
+) => {
+  const greedy = greedyRows(naturalWidths, gap, targetWidth)
+  if (naturalWidths.length < 2 || greedy.every((row) => row.length >= 2)) {
+    return { rows: greedy, rowWidth: targetWidth }
+  }
+  const { rows: targetRows } = cheapestRows(naturalWidths, gap, targetWidth)
+  let chosen = {
+    rows: targetRows,
+    rowWidth: targetWidth,
+    worst: worstDistortion(targetRows, naturalWidths, gap, targetWidth),
+  }
+  for (let step = -WIDTH_STEPS; !fixedWidth && chosen.worst > MAX_ROW_DISTORTION && step <= WIDTH_STEPS; step += 1) {
+    const rowWidth = targetWidth * (1 + WIDTH_STEP * step)
+    if (rowWidth < minRowWidth) continue
+    const { rows } = cheapestRows(naturalWidths, gap, rowWidth)
+    const worst = worstDistortion(rows, naturalWidths, gap, rowWidth)
+    if (worst < chosen.worst) chosen = { rows, rowWidth, worst }
+  }
+  return { rows: chosen.rows, rowWidth: chosen.rowWidth }
+}
+
 type Camera = { x: number; y: number; scale: number }
 type Bounds = { minX: number; maxX: number; minY: number; maxY: number }
 
@@ -115,21 +223,17 @@ export const galleryCanvas = () => {
       // Pack natural widths into rows, closing a row where it lands nearest the
       // target width, then stretch each full row flush (object-fit crops the
       // few percent) so both edges line up like the Figma rows.
-      const rows: number[][] = [[]]
-      let rowWidth = 0
-      naturalWidths.forEach((width, index) => {
-        const currentRow = rows[rows.length - 1]
-        const withItem = rowWidth + (currentRow.length ? gap : 0) + width
-        if (currentRow.length && withItem - targetWidth > targetWidth - rowWidth) {
-          rows.push([index])
-          rowWidth = width
-        } else {
-          currentRow.push(index)
-          rowWidth = withItem
-        }
-      })
+      const { rows, rowWidth: flushWidth } = packRows(
+        naturalWidths,
+        gap,
+        targetWidth,
+        windowWidth * minWidthRatio,
+        fixedRatio > 0,
+      )
 
-      const fullRowWidth = rows.length > 1 ? targetWidth : rowWidth
+      const singleRowWidth =
+        naturalWidths.reduce((total, width) => total + width, 0) + gap * Math.max(naturalWidths.length - 1, 0)
+      const fullRowWidth = rows.length > 1 ? flushWidth : singleRowWidth
       const slots: Array<{ left: number; top: number; width: number; height: number }> = []
       rows.forEach((row, rowIndex) => {
         const contentWidth = row.reduce((total, index) => total + naturalWidths[index], 0)
