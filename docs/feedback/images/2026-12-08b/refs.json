@@ -28,9 +28,9 @@
    "id": "P4a",
    "image": "p4-retail-slider.webp",
    "role": "bug",
-   "page": "/retail",
+   "page": "/",
    "width": 1440,
-   "note": "Retail slider. Slides come from a new Retail collection; the DISCOVER MORE button stays hidden until Omar confirms which retail items become pages. Ignore the Loom frame and placeholder copy."
+   "note": "Retail slider on the home page. Slides come from a new Retail collection; the DISCOVER MORE button stays hidden until Omar confirms which retail items become pages. Ignore the Loom frame and placeholder copy."
   },
   {
    "id": "P4b",
@@ -39,6 +39,22 @@
    "page": "/neighborhood",
    "width": 1440,
    "note": "Arts & culture slider on the neighbourhood page. Slides come from a new Neighbourhood collection with no button at all. Ignore the Loom frame and placeholder copy."
+  },
+  {
+   "id": "M1",
+   "image": "m1-neighbourhood-map-section-1440.png",
+   "role": "target",
+   "page": "/",
+   "width": 1440,
+   "note": "The interactive map section as it works on /neighborhood today (map with numbered markers beside the place list). The home page map section should work the same way, showing only the places chosen for the home page."
+  },
+  {
+   "id": "M1",
+   "image": "m1-neighbourhood-map-section-390.png",
+   "role": "target",
+   "page": "/",
+   "width": 390,
+   "note": "The interactive map section as it works on /neighborhood today (map with numbered markers beside the place list). The home page map section should work the same way, showing only the places chosen for the home page."
   }
  ]
 }
