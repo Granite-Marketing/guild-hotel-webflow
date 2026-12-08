@@ -1,13 +1,93 @@
-{"refs": [
-  {"id": "C1", "image": "c1-cms-art-type-and-category.png", "role": "bug", "page": "cms:Art Collection", "width": 1710, "note": "Context: Art Collection item shows both Settings - Type and Settings - Category. Judged by the item's words, not pixels."},
-  {"id": "C2", "image": "c2-cms-art-pick-art-piece.png", "role": "bug", "page": "cms:Art Collection", "width": 1792, "note": "Context: Pop-up - Artist says 'Pick a Art Piece...' because artists and artworks share one collection. Question only, nothing to build until Stephen decides."},
-  {"id": "C3", "image": "c3-cms-media-collection.webp", "role": "bug", "page": "cms:Media", "width": 2000, "note": "The collection named 'Media' in the CMS sidebar must be renamed 'Individual Page Media'."},
-  {"id": "C4", "image": "c4-dining-reservation-widget.webp", "role": "bug", "page": "/dining/dining-gardenterrace", "width": 1440, "check": "motion", "note": "Scrolling past the Make a Reservation embed (an iframe) jitters. Judge from timed frames while the wheel scroll passes over the widget; the scroll must stay smooth. Ignore the widget's own look."},
-  {"id": "C5", "image": "c5-dining-group-trio-images.webp", "role": "target", "page": "/dining/dining-gardenterrace", "width": 1440, "note": "Group dining & events three images. With no CMS value set the block must look like this (today's images). Ignore the browser chrome and the webcam bubble."},
-  {"id": "C5", "image": "c5-dining-group-trio-text.webp", "role": "target", "page": "/dining/dining-gardenterrace", "width": 1440, "note": "Group dining & events heading, text and ENQUIRE link. With no CMS text set it must show today's text. Ignore the 'No items found' box (that is C6)."},
-  {"id": "C5", "image": "c5-cms-group-dining-heading-field.png", "role": "bug", "page": "cms:Dinings", "width": 1310, "note": "Group Dining - Heading is multi-line and its help text is developer jargon ('Bind to: Image Trio Text heading ...'). Must be single-line with no jargon help text."},
-  {"id": "C6", "image": "c6-dining-no-items-found.webp", "role": "bug", "page": "/dining/dining-gardenterrace", "width": 1440, "note": "'No items found.' box shows on the live page. It must be gone: empty CMS lists and empty fields hide their element."},
-  {"id": "C7", "image": "c7-cms-dining-page-colour.png", "role": "bug", "page": "cms:Dinings", "width": 1316, "note": "Settings - Page Colour is a dropdown (Navy, Olive). Keep the dropdown; add Burgundy."},
-  {"id": "C8", "image": "c8-cms-venue-show-on-switches.webp", "role": "bug", "page": "cms:Meeting Venues", "width": 2000, "note": "Settings - Show On Meetings and Show On Legal & Corporate have no help text. Each needs a plain description of what it does."},
-  {"id": "C9", "image": "c9-cms-venue-popup-features.webp", "role": "bug", "page": "cms:Meeting Venues", "width": 2000, "note": "Context only: Pop-up - Features is a multi-reference. Waiting on Omar; not built in this round."}
-]}
+{
+ "refs": [
+  {
+   "id": "C1",
+   "image": "c1-cms-art-type-and-category.png",
+   "role": "bug",
+   "page": "/arts",
+   "width": 1710,
+   "note": "CMS screenshot (Art Collection), shown as context; judge on the CMS through the API and on this page. Context: Art Collection item shows both Settings - Type and Settings - Category. Judged by the item's words, not pixels."
+  },
+  {
+   "id": "C2",
+   "image": "c2-cms-art-pick-art-piece.png",
+   "role": "bug",
+   "page": "/arts",
+   "width": 1792,
+   "note": "CMS screenshot (Art Collection), shown as context; judge on the CMS through the API and on this page. Context: Pop-up - Artist says 'Pick a Art Piece...' because artists and artworks share one collection. Question only, nothing to build until Stephen decides."
+  },
+  {
+   "id": "C3",
+   "image": "c3-cms-media-collection.webp",
+   "role": "bug",
+   "page": "/dining/dining-gardenterrace",
+   "width": 2000,
+   "note": "CMS screenshot (Media), shown as context; judge on the CMS through the API and on this page. The collection named 'Media' in the CMS sidebar must be renamed 'Individual Page Media'."
+  },
+  {
+   "id": "C4",
+   "image": "c4-dining-reservation-widget.webp",
+   "role": "bug",
+   "page": "/dining/dining-gardenterrace",
+   "width": 1440,
+   "check": "motion",
+   "note": "Scrolling past the Make a Reservation embed (an iframe) jitters. Judge from timed frames while the wheel scroll passes over the widget; the scroll must stay smooth. Ignore the widget's own look."
+  },
+  {
+   "id": "C5",
+   "image": "c5-dining-group-trio-images.webp",
+   "role": "target",
+   "page": "/dining/dining-gardenterrace",
+   "width": 1440,
+   "note": "Group dining & events three images. With no CMS value set the block must look like this (today's images). Ignore the browser chrome and the webcam bubble."
+  },
+  {
+   "id": "C5",
+   "image": "c5-dining-group-trio-text.webp",
+   "role": "target",
+   "page": "/dining/dining-gardenterrace",
+   "width": 1440,
+   "note": "Group dining & events heading, text and ENQUIRE link. With no CMS text set it must show today's text. Ignore the 'No items found' box (that is C6)."
+  },
+  {
+   "id": "C5",
+   "image": "c5-cms-group-dining-heading-field.png",
+   "role": "bug",
+   "page": "/dining/dining-gardenterrace",
+   "width": 1310,
+   "note": "CMS screenshot (Dinings), shown as context; judge on the CMS through the API and on this page. Group Dining - Heading is multi-line and its help text is developer jargon ('Bind to: Image Trio Text heading ...'). Must be single-line with no jargon help text."
+  },
+  {
+   "id": "C6",
+   "image": "c6-dining-no-items-found.webp",
+   "role": "bug",
+   "page": "/dining/dining-gardenterrace",
+   "width": 1440,
+   "note": "'No items found.' box shows on the live page. It must be gone: empty CMS lists and empty fields hide their element."
+  },
+  {
+   "id": "C7",
+   "image": "c7-cms-dining-page-colour.png",
+   "role": "bug",
+   "page": "/dining/dining-gardenterrace",
+   "width": 1316,
+   "note": "CMS screenshot (Dinings), shown as context; judge on the CMS through the API and on this page. Settings - Page Colour is a dropdown (Navy, Olive). Keep the dropdown; add Burgundy."
+  },
+  {
+   "id": "C8",
+   "image": "c8-cms-venue-show-on-switches.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 2000,
+   "note": "CMS screenshot (Meeting Venues), shown as context; judge on the CMS through the API and on this page. Settings - Show On Meetings and Show On Legal & Corporate have no help text. Each needs a plain description of what it does."
+  },
+  {
+   "id": "C9",
+   "image": "c9-cms-venue-popup-features.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 2000,
+   "note": "CMS screenshot (Meeting Venues), shown as context; judge on the CMS through the API and on this page. Context only: Pop-up - Features is a multi-reference. Waiting on Omar; not built in this round."
+  }
+ ]
+}
