@@ -1,0 +1,6 @@
+/* Packages intro without its tab bar (8 Dec 2026): the bar used to provide the gap between the intro text and the
+   first card. With no bar, give the list the same breathing room as Blog (about 100px on phones, 144px on desktop). */
+.section_tab-pills-intro:not(:has(.tab-pills-intro_stage))+.section_article-card-staggered>.padding-section-small{padding-top:4.5rem}
+@media (min-width:768px){
+ .section_tab-pills-intro:not(:has(.tab-pills-intro_stage))+.section_article-card-staggered>.padding-section-small{padding-top:9rem}
+}
