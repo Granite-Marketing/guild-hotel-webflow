@@ -3,15 +3,12 @@ import * as esbuild from 'esbuild'
 
 /**
  * F26 rooms quiz: one step at a time, click to answer and advance, back
- * keeps answers, and step 3 reveals the rooms linked to all three answers,
- * else the closest matches (guests plus one other answer), else an empty
- * message.
+ * keeps answers, and step 3 reveals the client's main room for the three
+ * answers, then its alternate (#634), with a count box on cards that need
+ * more than one room and the room block line for 5+ guests.
  *
- * Fixture rooms (nested options already in place, as CMS Nest leaves them):
- *   A: two-guests, couples-getaway, business-trip, quiet
- *   B: two-guests, couples-getaway, quiet
- *   C: 5-plus-guests, business-trip
- *   D: nest never filled
+ * Fixture rooms: the ten rooms of the client's table in CMS sort order, plus
+ * the four accessible rooms the table leaves out. CMS Nest never fills.
  *
  * Serves the repo root with esbuild. GSAP loads from a CDN, so this needs
  * network.
@@ -19,6 +16,7 @@ import * as esbuild from 'esbuild'
 
 const FIXTURE_PATH = '/tests/visual/fixtures/rooms-quiz.html'
 const FADE_SETTLE_MS = 700
+const ACCESSIBLE_ROOMS = ['society-king', 'artisan-king', 'apprentice-queen-ada', 'apprentice-king-ada']
 
 let context: esbuild.BuildContext
 let origin = ''
@@ -39,28 +37,43 @@ test.afterAll(async () => {
   await context.dispose()
 })
 
-const load = async (page: Page, query = '') => {
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto(`${origin}${FIXTURE_PATH}${query}`, { waitUntil: 'networkidle' })
+const load = async (page: Page, width = 1440) => {
+  await page.setViewportSize({ width, height: 900 })
+  await page.goto(`${origin}${FIXTURE_PATH}`, { waitUntil: 'networkidle' })
 }
 
 const panel = (page: Page, step: number) => page.locator(`[data-rooms-quiz-step="${step}"]`)
 const option = (page: Page, slug: string) => page.locator(`[data-rooms-quiz-option="${slug}"]`)
-const room = (page: Page, id: string) => page.locator(`[data-room="${id}"]`)
+const card = (page: Page, slug: string) => page.locator(`.w-dyn-item:has(> a[href="/rooms/${slug}"])`)
+const countBox = (page: Page, slug: string) => card(page, slug).locator('[data-rooms-quiz-count]')
 const results = (page: Page) => page.locator('[data-rooms-quiz-results]')
 const closest = (page: Page) => page.locator('[data-rooms-quiz-closest]')
 const empty = (page: Page) => page.locator('[data-rooms-quiz-empty]')
 const loading = (page: Page) => page.locator('[data-rooms-quiz-loading]')
+const groupLine = (page: Page) => page.locator('[data-rooms-quiz-group]')
+const restart = (page: Page) => page.locator('[data-rooms-quiz-restart]')
 
 const answer = async (page: Page, slugs: string[]) => {
   for (const slug of slugs) await option(page, slug).click()
 }
 
-const expectRooms = async (page: Page, visible: string[]) => {
-  for (const id of ['a', 'b', 'c', 'd']) {
-    if (visible.includes(id)) await expect(room(page, id)).toBeVisible()
-    else await expect(room(page, id)).toBeHidden()
-  }
+// The rooms of the visible cards, in the order they show.
+const shownRooms = async (page: Page) => {
+  await expect(results(page).first()).toBeVisible()
+  return page
+    .locator('[fs-cmsnest-element="list"] .w-dyn-item:not(.is-hidden) > a[href^="/rooms/"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')?.replace('/rooms/', '')))
+}
+
+for (const width of [390, 1440]) {
+  test(`Q1 at ${width}: two guests, business trip, best value shows Cozy King then Guild Double only`, async ({ page }) => {
+    await load(page, width)
+    await answer(page, ['two-guests', 'business-trip', 'best-value'])
+    expect(await shownRooms(page)).toEqual(['cozy-king', 'guild-double'])
+    await expect(card(page, 'cozy-king')).toBeVisible()
+    await expect(card(page, 'guild-double')).toBeVisible()
+    await expect(page.locator('.w-dyn-item.is-wide')).toHaveCount(0)
+  })
 }
 
 test('load shows step 1 only, with steps 2 and 3 and the results hidden', async ({ page }) => {
@@ -108,46 +121,112 @@ test('Enter on a focused option advances the step', async ({ page }) => {
   await expect(option(page, 'just-me')).toHaveAttribute('aria-pressed', 'true')
 })
 
-test('AE1: exact matches show those rooms and no closest line', async ({ page }) => {
+test('Q1: a row with no alternate shows its main room alone, full width', async ({ page }) => {
   await load(page)
-  await answer(page, ['two-guests', 'couples-getaway', 'quiet'])
-  await expect(results(page).first()).toBeVisible()
-  await expectRooms(page, ['a', 'b'])
-  await expect(closest(page)).toBeHidden()
-  await expect(empty(page)).toBeHidden()
+  await answer(page, ['3-4-guests', 'business-trip', 'best-value'])
+  expect(await shownRooms(page)).toEqual(['guild-double'])
+  await expect(card(page, 'guild-double')).toHaveClass(/is-wide/)
 })
 
-test('AE2: with no exact match, guests plus one other answer shows under the closest line', async ({ page }) => {
+test('Q1: the main room shows before its alternate even when the CMS sorts it later', async ({ page }) => {
   await load(page)
-  await answer(page, ['5-plus-guests', 'business-trip', 'courtyard-view'])
-  await expectRooms(page, ['c'])
-  await expect(closest(page)).toBeVisible()
-  await expect(empty(page)).toBeHidden()
+  await answer(page, ['3-4-guests', 'couples-getaway', 'best-value'])
+  expect(await shownRooms(page)).toEqual(['guild-double', 'cozy-king'])
 })
 
-test('an odd number of matches widens the last card, an even number widens none', async ({ page }) => {
-  await load(page)
-  await answer(page, ['5-plus-guests', 'business-trip', 'courtyard-view'])
-  await expect(room(page, 'c')).toHaveClass(/is-wide/)
-  await page.locator('[data-rooms-quiz-restart]').click()
-  await answer(page, ['two-guests', 'couples-getaway', 'quiet'])
-  await expect(page.locator('[data-room].is-wide')).toHaveCount(0)
-})
-
-test('with neither an exact nor a closest match the empty message shows and no cards', async ({ page }) => {
+test('Q1: results show at once without CMS Nest, and the closest, empty and loading lines never show', async ({ page }) => {
   await load(page)
   await answer(page, ['just-me', 'celebration', 'street-view'])
-  await expectRooms(page, [])
-  await expect(empty(page)).toBeVisible()
+  expect((await shownRooms(page)).length).toBeGreaterThan(0)
   await expect(closest(page)).toBeHidden()
-  await expect(page.locator('[data-rooms-quiz-restart]')).toBeVisible()
+  await expect(empty(page)).toBeHidden()
+  await expect(loading(page)).toBeHidden()
 })
 
-test('a card whose nest never filled is never shown', async ({ page }) => {
+// MUTATION: adding { room: 'society-king' } to the two-guests|business-trip|best-value row in roomsQuizResults.ts turns this red.
+test('Q2: the accessible rooms never show', async ({ page }) => {
   await load(page)
-  await answer(page, ['two-guests', 'business-trip', 'quiet'])
-  await expectRooms(page, ['a'])
-  await expect(room(page, 'd')).toBeHidden()
+  for (const picks of [
+    ['two-guests', 'business-trip', 'best-value'],
+    ['5-plus-guests', 'family-and-friends', 'courtyard-view'],
+  ]) {
+    await answer(page, picks)
+    const shown = await shownRooms(page)
+    expect(shown.length).toBeGreaterThan(0)
+    for (const slug of ACCESSIBLE_ROOMS) {
+      expect(shown).not.toContain(slug)
+      await expect(card(page, slug)).toBeHidden()
+    }
+    await restart(page).click()
+  }
+})
+
+test('Q5: a 2x main room shows "2x Rooms" and its single alternate shows no box', async ({ page }) => {
+  await load(page)
+  await answer(page, ['3-4-guests', 'couples-getaway', 'street-view'])
+  expect(await shownRooms(page)).toEqual(['guild-city-level-loft', 'guild-loft-suite'])
+  await expect(countBox(page, 'guild-city-level-loft')).toBeVisible()
+  await expect(countBox(page, 'guild-city-level-loft')).toHaveText('2x Rooms')
+  await expect(countBox(page, 'guild-loft-suite')).toBeHidden()
+})
+
+test('Q5: a 3x main room shows "3x Rooms"', async ({ page }) => {
+  await load(page)
+  await answer(page, ['5-plus-guests', 'family-and-friends', 'courtyard-view'])
+  expect((await shownRooms(page))[0]).toBe('cozy-courtyard-king')
+  await expect(countBox(page, 'cozy-courtyard-king')).toBeVisible()
+  await expect(countBox(page, 'cozy-courtyard-king')).toHaveText('3x Rooms')
+})
+
+test('Q6: the room block line shows for 5+ guests only', async ({ page }) => {
+  await load(page)
+  await answer(page, ['5-plus-guests', 'business-trip', 'quiet'])
+  await expect(groupLine(page)).toBeVisible()
+  await restart(page).click()
+  await expect(groupLine(page)).toBeHidden()
+  for (const guests of ['just-me', 'two-guests', '3-4-guests']) {
+    await answer(page, [guests, 'business-trip', 'quiet'])
+    await expect(results(page).first()).toBeVisible()
+    await expect(groupLine(page)).toBeHidden()
+    await restart(page).click()
+  }
+})
+
+test('Q7: a high-floor alternate shows its room with "High floor"', async ({ page }) => {
+  await load(page)
+  await answer(page, ['two-guests', 'couples-getaway', 'quiet'])
+  expect(await shownRooms(page)).toEqual(['city-level-below-ground', 'cozy-king'])
+  await expect(countBox(page, 'cozy-king')).toHaveText('High floor')
+  await expect(countBox(page, 'cozy-king')).toBeVisible()
+  await expect(countBox(page, 'city-level-below-ground')).toBeHidden()
+})
+
+test('Q7: "Two Cozy Kings" shows the Cozy King card with "2x Rooms"', async ({ page }) => {
+  await load(page)
+  await answer(page, ['3-4-guests', 'couples-getaway', 'best-value'])
+  await expect(countBox(page, 'cozy-king')).toHaveText('2x Rooms')
+  await expect(countBox(page, 'cozy-king')).toBeVisible()
+})
+
+test('Q7: a "plus" alternate shows both rooms', async ({ page }) => {
+  await load(page)
+  await answer(page, ['5-plus-guests', 'couples-getaway', 'street-view'])
+  expect(await shownRooms(page)).toEqual(['two-bedroom-loft-suite', 'guild-loft-suite', 'guild-city-level-loft'])
+  await expect(card(page, 'guild-city-level-loft')).toHaveClass(/is-wide/)
+})
+
+test('Q7: "Room block" and "Two or more rooms" alternates add no card', async ({ page }) => {
+  await load(page)
+  await answer(page, ['5-plus-guests', 'couples-getaway', 'spaciousness'])
+  expect(await shownRooms(page)).toEqual(['two-bedroom-loft-suite'])
+  await expect(groupLine(page)).toBeVisible()
+})
+
+test('the live slug "elevator-proximity" still resolves as best value until the CMS rename', async ({ page }) => {
+  await load(page)
+  await option(page, 'best-value').evaluate((link) => link.setAttribute('data-rooms-quiz-option', 'elevator-proximity'))
+  await answer(page, ['two-guests', 'business-trip', 'elevator-proximity'])
+  expect(await shownRooms(page)).toEqual(['cozy-king', 'guild-double'])
 })
 
 test('after step 3 the step 3 panel stays visible with its pick pressed', async ({ page }) => {
@@ -171,25 +250,19 @@ test('AE3: back on step 3 shows step 2 with its answer pressed, and a new pick r
   await expect(panel(page, 3)).toBeVisible()
 })
 
-test('AE3: back to the quiz from the results clears answers, hides results and shows step 1', async ({ page }) => {
+test('AE3: back to the quiz from the results clears answers, hides results, count boxes and the 5+ line, and shows step 1', async ({ page }) => {
   await load(page)
-  await answer(page, ['two-guests', 'couples-getaway', 'quiet'])
-  await page.locator('[data-rooms-quiz-restart]').click()
+  await answer(page, ['5-plus-guests', 'family-and-friends', 'courtyard-view'])
+  await expect(groupLine(page)).toBeVisible()
+  await restart(page).click()
   await expect(panel(page, 1)).toBeVisible()
+  await expect(groupLine(page)).toHaveClass(/is-hidden/)
+  await expect(page.locator('[data-rooms-quiz-count]:not(.is-hidden)')).toHaveCount(0)
+  await expect(countBox(page, 'cozy-courtyard-king')).toHaveText('')
   await expect(panel(page, 3)).toBeHidden()
   for (const section of await results(page).all()) await expect(section).toBeHidden()
   await expect(page.locator('[data-rooms-quiz-option][aria-pressed="true"]')).toHaveCount(0)
   await expect(page.locator('[data-rooms-quiz-option].is-active')).toHaveCount(0)
-})
-
-test('with the CMS Nest callback withheld, step 3 shows loading, then the empty message after the timeout', async ({ page }) => {
-  await load(page, '?nest=hold&timeout=1500')
-  await answer(page, ['two-guests', 'couples-getaway', 'quiet'])
-  await expect(loading(page)).toBeVisible()
-  await expect(empty(page)).toBeHidden()
-  await expect(empty(page)).toBeVisible({ timeout: 4000 })
-  await expect(loading(page)).toBeHidden()
-  await expect(page.locator('[data-rooms-quiz-restart]')).toBeVisible()
 })
 
 test('back after a hovered pick shows the previous step resting photo', async ({ page }) => {

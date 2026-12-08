@@ -1018,8 +1018,10 @@ menu background to that page's photo. Built in the Site Nav component
 ### roomsQuiz
 
 Feedback F26: the /rooms quiz shows one step at a time; clicking an option
-records it and advances, and after step 3 the results show the rooms linked
-to all three answers. Plan: `docs/plans/2026-10-27-001-feat-rooms-quiz-plan.md`.
+records it and advances, and after step 3 the results show the client's
+main room for the three answers, then its alternate, from the table in
+`src/utils/roomsQuizResults.ts` (#634; client files in
+`docs/specs/rooms-quiz-lookup/`). Plan: `docs/plans/2026-10-27-001-feat-rooms-quiz-plan.md`.
 Ids: `docs/reference/webflow-ids.md` "F26 Rooms quiz CMS".
 
 | Attribute | On | Value |
@@ -1029,11 +1031,11 @@ Ids: `docs/reference/webflow-ids.md` "F26 Rooms quiz CMS".
 | `data-rooms-quiz-option` | each option link (Quiz Options list) | option slug |
 | `data-rooms-quiz-back` | back link on steps 2 and 3 | `true` |
 | `data-rooms-quiz-results` | the recommendations and room grid sections | `true`; hidden by an `is-hidden` combo |
-| `data-rooms-quiz-closest` / `-empty` / `-loading` | result lines | `true`; each hidden by an `is-hidden` combo |
+| `data-rooms-quiz-group` | the room block line in the recommendations intro, between "back to the quiz" and "see all rooms" | `true`; hidden by `is-hidden`, shown only for the `5-plus-guests` answer. Its link URL is set in the Designer |
+| `data-rooms-quiz-count` | one corner box inside each room card | `true`; hidden by `is-hidden`; the quiz writes the card's box text ("2x Rooms", "3x Rooms", "High floor") and shows it only on cards that have one |
+| `data-rooms-quiz-closest` / `-empty` / `-loading` | old result lines | `true`; kept hidden, results no longer produce them |
 | `data-rooms-quiz-restart` | "back to the quiz" on the results | `true` |
-| `fs-cmsnest-element="list"` | the room grid collection list | each of its items is a card; CMS Nest replaces the item's nest target with the room's options list |
-| `data-rooms-quiz-tag` | each Quiz Options item CMS Nest injects | option slug |
-| `data-rooms-quiz-timeout` | root, optional | ms to wait for CMS Nest (default 8000) |
+| `fs-cmsnest-element="list"` | the room grid collection list | each of its items is a card, identified by the room page its link points to (`/rooms/{slug}`) |
 | `data-scroll-flush` | the quiz section and the recommendations section | `true`; `smoothScroll.scrollTo` lands them at the viewport top instead of below the transparent fixed nav |
 | `data-header-theme` | the quiz section | `white`: navTheme keeps the cream nav over the burgundy panel and photo (the section itself is transparent, so it would read as light) |
 
@@ -1055,24 +1057,19 @@ Ids: `docs/reference/webflow-ids.md` "F26 Rooms quiz CMS".
   call `preventDefault()` (the links carry `href="#"` or `#rooms-quiz`).
 - After step 3 the quiz stays on step 3; the results show, scroll into view
   through the engine's `scrollTo`, then `ScrollTrigger.refresh(true)`.
-- Matching: a card matches when its nest holds all three answers; otherwise
-  cards holding the guest answer and at least one other show under the
-  closest line; otherwise the empty line shows. Non-matching cards get `is-hidden`.
-  With an odd number of matches the last card item gets `is-wide`
-  (`.rooms-collection-room-grid_item.is-wide` spans both columns at 16:9;
-  the card fills it through `height: 100%`).
-- CMS Nest dependency: Finsweet CMS Nest v1 (fetch mode) in the /rooms head
-  code. Each card's first link is its room page; CMS Nest fetches it, reads
-  the hidden Quiz options list on the Rooms Template (bound to the room's
-  multi-reference field, items linking to their collection page) and injects
-  the matching items from the hidden Quiz Options source list on /rooms.
-  Matching is by collection-page href, so every list item must link to its
-  collection page, never `#`
-  (`docs/solutions/integration-issues/finsweet-cms-nest-v1-two-modes-collection-page-links.md`).
-  CMS Nest caches fetched pages until the next publish, so tag edits show
-  after a republish.
-- If CMS Nest has not reported when step 3 is answered, the loading line
-  shows until it does or the timeout passes; unfilled cards never match.
+- Results: the table lists, per answer set (`guests|stay|priority` by
+  option slug), the cards in order: main room, then alternate. Shown cards
+  move to the end of the list in that order so the main room leads; the
+  rest get `is-hidden`. With an odd number of cards the last card item gets
+  `is-wide` (`.rooms-collection-room-grid_item.is-wide` spans both columns
+  at 16:9; the card fills it through `height: 100%`). Text-only alternates:
+  "Two X" shows X with "2x Rooms", "X with a high-floor request" shows X
+  with "High floor", "X plus Y" shows both, "Room block" and "Two or more
+  rooms" add no card (the 5+ line covers them). The four accessible rooms
+  are not in the client's table, so they never show. The old slug
+  `elevator-proximity` answers as `best-value` until the CMS rename.
+- CMS Nest (v1, /rooms head code) and the room Quiz options tags are left in
+  place but no longer read: results show at once on step 3.
 - The all-rooms dialog's "back to the quiz" (`#rooms-quiz`) is handled by
   `modals()`; the quiz keeps its state, so the visitor returns to their step.
 
@@ -1392,9 +1389,10 @@ Feedback F10. `stickyCta(selector)` docks a button at the bottom centre of
 the viewport once its own spot rises to the dock line, keeping its parent's
 height so nothing jumps, and fades it out while
 `.section_cta-booking-newsletter` or `.section_footer-links` is on screen.
-Default selector `[data-sticky-cta]`; the Guild Dinings template passes a
-selector scoped to its page id because the button lives in the shared Hero
-component. Re-docks after every ScrollTrigger refresh.
+Default selector `[data-sticky-cta]`; the Dinings, Wellness Experiences and
+Rooms templates pass one selector scoped to their page ids because the button
+lives in the shared Hero component (Rooms: booking to Marriott, spec #633 Q8;
+its link is set in the Designer). Re-docks after every ScrollTrigger refresh.
 
 M21 and M22 (2026-11-17): `stickyCta(selector, endSelector, { dockFromLoad })`.
 The docked state is the `data-sticky-cta-docked` attribute plus the `is-stuck`
