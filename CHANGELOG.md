@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.58
+
+### Patch Changes
+
+- fe24338: Phone tab menu also picks up tabs placed in a component slot, so /happenings Featured and Daily become a tappable menu instead of a bar where "daily" hangs below the pill.
+
 ## 1.3.57
 
 ### Patch Changes
