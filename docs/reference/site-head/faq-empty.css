@@ -1,0 +1,3 @@
+/* #638 FAQ: a page with no FAQs tagged hides its whole FAQ section (heading included), not just the "No items found." box.
+   Lives here, not in an embed: the Designer always renders the empty state, so an embed hid every FAQ section in the Designer. */
+.section_faq-accordion:has(.w-dyn-empty){display:none}
