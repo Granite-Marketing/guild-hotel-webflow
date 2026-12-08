@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.61
+
+### Patch Changes
+
+- Rooms quiz: results now come from the client's own table. After the third answer the quiz shows the client's main room first and its alternate second; cards that need more than one room show a corner box ("2x Rooms", "3x Rooms", "High floor"), and 5+ guests see a room block line and link. The accessible rooms stay out of the quiz until the client decides. Room pages get the sticky booking button the dining pages have, linking to the hotel's Marriott page (spec #633).
+
 ## 1.3.60
 
 ### Patch Changes
