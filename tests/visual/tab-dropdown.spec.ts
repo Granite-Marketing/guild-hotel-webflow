@@ -176,3 +176,9 @@ test.describe('reduced motion', () => {
     await expect(page.locator('[data-tab-dropdown]')).not.toHaveClass(/is-open/)
   })
 })
+
+test('tabs Webflow wraps in a slot div still become the phone menu', async ({ page }) => {
+  await page.goto(`${origin}/tests/visual/fixtures/tab-dropdown-slot.html`, { waitUntil: 'networkidle' })
+  await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false')
+  await expect(links(page)).toHaveCount(2)
+})
