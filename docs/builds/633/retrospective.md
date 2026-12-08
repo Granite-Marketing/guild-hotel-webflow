@@ -13,7 +13,7 @@ supervisor: on   runs: 0   skipped: 0   unusable: 0   notes: 0   routine: 0   as
 - Two P3s survived both rounds (stale where-used index, silent drop of an unmatched room); filed as #652.
 
 ## Lessons
-- scope: everywhere | promote-to: drop | (CLAUDE.md is protected and at its size limit, so no line lands; the where-used drift is already filed as #652) Removing or renaming a `data-*` attribute read by a module left docs/reference/where-used.md listing the old attributes (review round 1 and 2, finding #2); the repo rule says run `pnpm where-used` before planning but nothing makes the build regenerate it after.
+- scope: this-repo | promote-to: drop | (CLAUDE.md is protected and at its size limit, so no line lands; the where-used drift is already filed as #652) Removing or renaming a `data-*` attribute read by a module left docs/reference/where-used.md listing the old attributes (review round 1 and 2, finding #2); the repo rule says run `pnpm where-used` before planning but nothing makes the build regenerate it after.
 - scope: everywhere | promote-to: skill | When a Done-when line says every row of a client table must resolve, the spec-build validator and the builder should assert the full expected row (main, alternate, boxes) against the source JSON, not just non-empty; round 1 P2 cost a fix round (review.md round 1 finding #1).
 - scope: everywhere | promote-to: skill | The visual stage captured live staging, not the branch, so quiz result states were never judged visually (visual-review.md); for features gated behind a deploy, the visual stage should serve the built branch locally or skip with an explicit "not judged" line earlier, to save its $0.40 and the PR-stage caveat.
 
