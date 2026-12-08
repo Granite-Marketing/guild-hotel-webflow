@@ -1,8 +1,6 @@
-# Fix report, #597 round 1 (visual findings)
+# Fix, round 2
 
-- The one listed finding (visual P1 #1) said the screenshots could not prove the scroll fix: the booking widget never loaded in them and staging does not run this branch's code.
-- No code change needed. I re-ran the factory's own scroll check with this branch's code swapped into the staging page, and the old code for comparison, at desktop and phone width.
-- Result with the fix: every scroll reaches the page (92 of 92, was 78), no jumps (was 5 to 6 jumps of 60px), and the widget is clickable once scrolling stops. Detail: docs/builds/597/c4-iframe-scroll-evidence.md.
-- Nothing was published; the live bundle still needs its release (follow-up #605).
-- At merge: the ticket's page address /dining/dining-gardenterrace does not exist on staging; the check ran on /dining/garden-terrace (assumption 1).
-- Pushed back: the page-address P2 and the header-logo P3 were not in the list to apply; see review-response.md.
+- One finding to apply (review P2 #1): the C4 solutions note quoted numbers from an earlier test run that did not match the committed evidence file.
+- Fixed: the note's table now matches the evidence run exactly, and its summary says stalls over the booking widget fall from about a third of frames to 8 percent, against 5 to 6 percent elsewhere.
+- Documentation only; no code or UI change. Typecheck and preflight green.
+- Nothing new for Stephen at merge; ASSUMPTIONS row 1 (page slug) still stands.
