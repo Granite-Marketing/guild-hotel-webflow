@@ -25,21 +25,14 @@ export const modalImageSlider = () => {
   const figures = Array.from(document.querySelectorAll<HTMLElement>(FIGURE_SELECTOR))
   if (!figures.length) return
 
-  // shortcut: each modal has one venue photo today, so the other venues' photos stand in as
-  // extra slides; once real galleries exist, add the images inside each figure in Designer and
-  // delete this borrowing.
-  const venueImages = figures
-    .map((figure) => figure.querySelector<HTMLImageElement>('img'))
-    .filter((image): image is HTMLImageElement => Boolean(image))
-
   figures.forEach((figure) => {
-    const own = Array.from(figure.querySelectorAll<HTMLImageElement>('img'))
-    if (!own.length) return
-    const borrowed =
-      own.length > 1
-        ? []
-        : venueImages.filter((image) => image !== own[0]).map((image) => image.cloneNode(true) as HTMLImageElement)
-    const images = [...own, ...borrowed]
+    // Slides: Pop-up - Image, then the venue's own Pop-up - Gallery photos (a Collection List in the figure).
+    const images = Array.from(figure.querySelectorAll<HTMLImageElement>('img')).filter(
+      (image) => !image.closest('.w-dyn-empty'),
+    )
+    // One photo: a plain picture, no dots and no autoplay.
+    if (images.length < 2) return
+    figure.querySelectorAll('.w-dyn-list').forEach((list) => list.remove())
 
     const slider = document.createElement('div')
     slider.className = 'swiper overlay-detail-panel-modal_slider'
