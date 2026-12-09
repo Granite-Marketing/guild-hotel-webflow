@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.66
+
+### Patch Changes
+
+- Sticky Book on phones and tablets ([data-sticky-book], GM1) and the press excerpt script (PR1), spec #706.
+
 ## 1.3.65
 
 ### Patch Changes
