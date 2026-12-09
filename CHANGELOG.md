@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.65
+
+### Patch Changes
+
+- daf89eb: Venue pop-ups slide only their own photos (Pop-up - Image, then Pop-up - Gallery); a venue with one photo shows it alone, no dots or autoplay (MV1, #727).
+
 ## 1.3.64
 
 ### Patch Changes
