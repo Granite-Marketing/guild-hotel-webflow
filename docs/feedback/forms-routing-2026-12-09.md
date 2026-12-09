@@ -75,7 +75,7 @@ Each item gives Stephen's or Omar's words first, then the reading. "Live" means 
 ## F11. Forms not built this round
 
 - **Stephen:** "For something called influencer, we don't have an influencer form ... disregard this for now. I'll confirm with the clients." Event and Trial Team forms are replaced by PerfectVenue (F4).
-- **Stephen:** "this needs to be viewport height, and we need to be able to see email. If you go down here, we don't have the email ... I'll come back to that in a sec." He did not come back to it, so it is not clear which section this means. Parked; ask Stephen.
+- **Stephen (9 Dec, later):** "ignore that he's talking about main menu when open". Not built.
 - **Reading:** no Influencer, Event or Trial Team Webflow forms. The client's mailto lines for those three are not used on Guild.
 
 ## F12. Subject lines (Guild)
