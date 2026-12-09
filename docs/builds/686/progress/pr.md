@@ -1,4 +1,4 @@
-status: in progress
+status: done
 approach: summarise artefacts, commit, open PR
 - [x] read artefacts
 - [x] line-comments.json
