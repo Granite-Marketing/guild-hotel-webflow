@@ -997,3 +997,10 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 - /meetings (page `6ad66fd96684c3e22ea4d417`) modal instance `ed76bffa-830f-341f-6c58-b7ad76dcf64b`, gallery list `39a07467-2a57-d686-ba58-71e61bf1b384`, image `f6926844-b3c9-c447-8520-815bdcdeef32`.
 - Legal Corporates template modal instance `707f801f-f221-feec-8316-719db9f97197`, gallery list `3049852f-1d83-29ed-44b9-b48fdd706f90`, image `52538262-a4d3-4693-b30a-704fec6d6b3d`.
 - Webflow shows at most 5 items in a nested list (checked live 9 Dec: 6 gallery photos, 5 shown). The MCP cannot set a multi-image field as a list source; set it in the Designer.
+
+### #709 GM1, Sticky Book (9 Dec)
+- Component "Sticky Book" (Global) `d87a7fda-d6f6-d3d6-a506-9ba4ec9c47c8`: `sticky-book_component` > `sticky-book_button` `8735a3c9-ab87-9084-f82e-a71e3ec3b127` (`data-sticky-book`) > Button "Cream Wide", link `#book`. Display none at 992px and up.
+- One instance, home page only, last child of `main.main-wrapper`: `02ede46b-0fcc-136c-7d94-2445ab45f1ee`.
+
+### #716 PR1, press card sentences (9 Dec)
+- 36 Press items got an article sentence in `publication` (the card paragraph). Articles can carry invisible control characters (one had U+009D, which showed as a wide gap): check for them before applying a sheet.
