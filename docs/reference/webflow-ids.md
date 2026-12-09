@@ -1004,3 +1004,8 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 
 ### #716 PR1, press card sentences (9 Dec)
 - 36 Press items got an article sentence in `publication` (the card paragraph). Articles can carry invisible control characters (one had U+009D, which showed as a wide gap): check for them before applying a sheet.
+
+### #713 PR3, press card outlet name (9 Dec)
+- New Press field "Card - Outlet Name" `970355014226313b604b67ea4efa69a1` (PlainText, optional, slug `card---outlet-name`), filled on the 21 items with no logo.
+- /press fallback text `article-card-staggered_outlet` `f0485140-87f1-278c-cd7a-3335fe568588` is bound to it (was `publication`, "Card - Description") and shows only when Card - Logo is empty. An item with no logo needs an outlet name, or nothing shows over its photo.
+- Gotcha: `publication` used to hold the outlet name and fed two elements. Writing sentences into it (#716) printed them over the photo too. Before bulk-writing a CMS field, list every element bound to it and check them all live.
