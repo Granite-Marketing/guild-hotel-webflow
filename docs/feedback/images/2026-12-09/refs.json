@@ -1,0 +1,116 @@
+{
+ "refs": [
+  {
+   "id": "F1",
+   "image": "f0-trello-checklist.png",
+   "role": "sketch",
+   "page": "/dining",
+   "width": 1306,
+   "note": "Omar's Trello checklist (F1 F&B CTAs, F3 Happenings, F4 meetings, F7 routing). Words only, not pixels."
+  },
+  {
+   "id": "F3",
+   "image": "f2-designer-happenings-two-selected-lists.webp",
+   "role": "bug",
+   "page": "/happenings",
+   "width": 2000,
+   "note": "Designer: both Happenings lists set to Selected with hand-picked items. Must end as Dynamic lists filtered by the Featured/Daily dropdown; judge in the Designer/CMS, not pixels."
+  },
+  {
+   "id": "F3",
+   "image": "f2-happenings-selected-items.png",
+   "role": "bug",
+   "page": "/happenings",
+   "width": 476,
+   "note": "Close-up of the Selected items setting. Must be Dynamic after the build."
+  },
+  {
+   "id": "F5",
+   "image": "f1-footer-menu-dining-order.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 2000,
+   "note": "Footer before: Experience lists Dining and Services; Dining column in old order. Already fixed live (Overview, Zuma San Diego, Lobby Bar, Garden Terrace, Pool Lounge, Solana Coffee)."
+  },
+  {
+   "id": "F4",
+   "image": "f3-legal-book-your-space.webp",
+   "role": "bug",
+   "page": "/legal-corporate/legal",
+   "width": 2000,
+   "note": "Book your space must anchor to the PerfectVenue section that replaces the form."
+  },
+  {
+   "id": "F4",
+   "image": "f3-legal-request-for-proposal-form.webp",
+   "role": "bug",
+   "page": "/legal-corporate/legal",
+   "width": 2000,
+   "note": "Request for Proposal Webflow form must be gone, replaced by PerfectVenue; contact details on the left stay."
+  },
+  {
+   "id": "F8",
+   "image": "f6-contact-page-form.webp",
+   "role": "bug",
+   "page": "/contact",
+   "width": 2000,
+   "note": "Contact form today (organization, how can we assist you, special requirements). Must have the F7 and F8 fields."
+  },
+  {
+   "id": "F6",
+   "image": "f4-contact-page-emails.webp",
+   "role": "bug",
+   "page": "/contact",
+   "width": 2000,
+   "note": "Contact page addresses info@, sales@, billing@ must all read outreach@oramhotels.com."
+  },
+  {
+   "id": "F9",
+   "image": "f7-press-enquiries-form.webp",
+   "role": "bug",
+   "page": "/press",
+   "width": 2000,
+   "note": "Press form today, and press@ address on the left. Must have the F9 fields; address becomes outreach@oramhotels.com."
+  },
+  {
+   "id": "F7",
+   "image": "f5-email-how-every-form-works.png",
+   "role": "sketch",
+   "page": "/contact",
+   "width": 1308,
+   "note": "Client's rules for every form. Words only."
+  },
+  {
+   "id": "F8",
+   "image": "f5-email-rules-and-contact-fields.webp",
+   "role": "sketch",
+   "page": "/contact",
+   "width": 2000,
+   "note": "Client email: rules and contact form fields. Words only."
+  },
+  {
+   "id": "F9",
+   "image": "f7-f8-email-press-photoshoot-fields.webp",
+   "role": "sketch",
+   "page": "/press",
+   "width": 2000,
+   "note": "Client email: press and photoshoot fields. Words only."
+  },
+  {
+   "id": "F10",
+   "image": "f8-email-photoshoot-and-granger-subjects.webp",
+   "role": "sketch",
+   "page": "/guidelines",
+   "width": 2000,
+   "note": "Client email: photoshoot fields; Granger subjects are not this site. Words only."
+  },
+  {
+   "id": "F12",
+   "image": "f9-email-guild-subject-lines.webp",
+   "role": "sketch",
+   "page": "/contact",
+   "width": 2000,
+   "note": "Client email: Guild subject lines and mailto links. Words only."
+  }
+ ]
+}
