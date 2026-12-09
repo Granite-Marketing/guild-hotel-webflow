@@ -1,0 +1,2 @@
+## Round 1
+- P1 #1 (/press address not a link) answered with proof, no code change; alternatives: change the selector or add a /press special case; why: with this branch's bundle swapped in on live /press, the press address becomes a visible outreach mailto with "Guild Press Inquiry" at 390 and 1440; the capture ran the released bundle and probed the hidden menu link; landed: docs/builds/686/review-response.md, docs/builds/686/visual/press-probe.mjs
