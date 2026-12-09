@@ -105,3 +105,11 @@ ok 263 - the lightbox video uses the video poster when set, else the photo
 $ node --experimental-strip-types --test tests/factory/*.test.mjs
 [ELIFECYCLE] Command failed with exit code 1.
 ```
+
+## Attempt 1, mechanical, 2026-12-09 18:13, head f4ec6a0
+
+| Command | Exit | Count | Result |
+|---|---|---|---|
+| `node scripts/build-preflight.mjs packages && pnpm check` | 0 | - | pass |
+| `pnpm test:factory` | 0 | - | pass |
+| `pnpm build:check` | 0 | - | pass |
