@@ -201,13 +201,17 @@ test('arts: a drag released on a tile does not open it, a click does', async ({ 
 const visibleRows = (page: Page) =>
   page.evaluate(() => {
     const items = Array.from(document.querySelectorAll<HTMLElement>('#gallery .gallery-all_item:not(.hide)'))
-    const rows = new Map<number, Array<{ index: number; height: number; ratio: number; natural: number }>>()
+    const boardWidth = items[0]?.parentElement?.offsetWidth ?? 0
+    const rows = new Map<number, Array<{ index: number; left: number; right: number; height: number; ratio: number; natural: number }>>()
     items.forEach((item, index) => {
       const image = item.querySelector('img')!
       const top = Number(gsap.getProperty(item, 'top'))
+      const left = Number(gsap.getProperty(item, 'left'))
       const row = rows.get(top) ?? []
       row.push({
         index,
+        left,
+        right: boardWidth - left - item.offsetWidth,
         height: item.offsetHeight,
         ratio: item.offsetWidth / item.offsetHeight,
         natural: image.naturalWidth / image.naturalHeight,
@@ -222,10 +226,31 @@ const expectNoLoneRows = async (page: Page, rowHeight: number) => {
   const photos = rows.flat()
   expect(rows[rows.length - 1].length).toBeGreaterThanOrEqual(2)
   expect(rows.every((row) => row.length >= 2)).toBe(true)
-  // Reading order unchanged, heights fixed, every photo within 15% of natural shape.
   expect(photos.map((photo) => photo.index)).toEqual(photos.map((_, index) => index))
   expect(photos.every((photo) => photo.height === rowHeight)).toBe(true)
-  expect(photos.map((photo) => photo.ratio / photo.natural - 1).filter((change) => Math.abs(change) >= 0.15)).toEqual([])
+  await expectNaturalCentredRows(page)
+}
+
+// Stephen, 9 Dec: rows are never stretched to a shared width (stretching crops
+// photos); every photo keeps its natural shape and each row sits centred.
+const expectNaturalCentredRows = async (page: Page) => {
+  const rows = await visibleRows(page)
+  const photos = rows.flat()
+  expect(photos.map((photo) => photo.ratio / photo.natural - 1).filter((change) => Math.abs(change) >= 0.02)).toEqual([])
+  const offCentre = rows.map((row) => Math.abs(row[0].left - row[row.length - 1].right)).filter((gap) => gap > 2)
+  expect(offCentre).toEqual([])
+}
+
+for (const { name, width, height } of [
+  { name: '1440', width: 1440, height: 900 },
+  { name: '800', width: 800, height: 900 },
+  { name: '390', width: 390, height: 844 },
+]) {
+  test(`rows: 24 photos at ${name} keep their natural shape, each row centred`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await openFixture(page)
+    await expectNaturalCentredRows(page)
+  })
 }
 
 const LONE_LAST_CASES = [
