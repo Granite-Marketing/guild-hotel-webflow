@@ -1,0 +1,785 @@
+{
+ "status": "complete",
+ "verdict": "Ready with fixes",
+ "verdict_reason": "Two confirmed P1s (#1 no network timeouts, #2 partial apply failure loses the written list and never publishes on rerun) cap the verdict. Unresolved gate #7 (apply can overwrite a short Omar line) needs a live-data check before apply is trusted. Fix order: #1, #10, #2, then #7 check, then sentence-selection group (#4, #5, #16, #6, #11, #14), #12, #9.",
+ "scope": {
+  "base": "5fc6fde1c17ae92ca5c20dbef82289aede9bb7a0",
+  "branch": "build/706-spec-trello-round-9-dec-dn1-gm1-rc2-bl1-",
+  "head_sha": "5bdf9f1e2d1a8cea65d0d5db36fd1f003a6a00cf",
+  "pr_url": null,
+  "files_changed": 14
+ },
+ "intent": "Spec #706: (1) #707 Sticky Book component reusing stickyCta, phone-only dock after the hero, hidden over booking CTA and footer. (2) #708 local press-excerpts script that proposes first Guild/Zuma/artist sentences into a CSV review sheet; default run changes no CMS; --apply writes approved rows only, --publish opt-in.",
+ "intent_confidence": "explicit",
+ "reviewers": [
+  "correctness",
+  "project-standards",
+  "testing",
+  "maintainability",
+  "reliability",
+  "adversarial",
+  "learnings-researcher"
+ ],
+ "findings": [
+  {
+   "#": 1,
+   "autofix_class": "gated_auto",
+   "confidence": 100,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "scripts/api/webflow/press-excerpts.mjs:156 -- const direct = await fetchImpl(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GuildPressExcerpts/1.0)', Accept: 'text/html' }, redirect: 'follow' })",
+   "independent_reviewers": [
+    "reliability"
+   ],
+   "line": 156,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "reliability"
+   ],
+   "severity": "P1",
+   "suggested_fix": "Pass signal: AbortSignal.timeout(20000) on the direct fetch (covering text() by keeping the signal live), 60000 on the Zyte POSTs and 30000 on Webflow call(); the existing catch blocks already convert the abort into an error row. Assumption: Node 18+ with AbortSignal.timeout.",
+   "title": "No timeout on article, Zyte or Webflow fetches; one hung URL stalls the run",
+   "why_it_matters": "A single article server that accepts the connection and never answers (or stalls mid-body in direct.text()) leaves the review run hanging forever, because every fetch is awaited sequentially with no AbortSignal. Since the sheet is only written after the loop, the operator who Ctrl-C's after N items loses all N rows. Press links are third-party outlets, so slow or tarpit servers are expected. Adding signal: AbortSignal.timeout(...) to the direct, Zyte (longer, browserHtml is slow) and Webflow calls turns a hang into the existing per-item 'Fetch failed' row.",
+   "evidence": [
+    "scripts/api/webflow/press-excerpts.mjs:156 -- const direct = await fetchImpl(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GuildPressExcerpts/1.0)', Accept: 'text/html' }, redirect: 'follow' })",
+    "scripts/api/webflow/press-excerpts.mjs:136 -- const zyteResponse = await fetchImpl('https://api.zyte.com/v1/extract', { method: 'POST', headers: ..., body: ... })",
+    "scripts/api/webflow/press-excerpts.mjs:234 -- const apiResponse = await fetchImpl(`https://api.webflow.com/v2${path}`, { method, headers: ..., body: ... })"
+   ],
+   "validation_status": "confirmed",
+   "validation_reason": "Lines 136, 156, 234 pass no signal/timeout to fetchImpl; Node 22 undici defaults bound a stall to roughly 5 minutes per request rather than forever, so the hang is overstated but a stuck URL still stalls the sequential run (incidence not measured)."
+  },
+  {
+   "#": 2,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "scripts/api/webflow/press-excerpts.mjs:222 -- await client.updateItem(row.item_id, { [PARAGRAPH_FIELD]: sentence })",
+   "independent_reviewers": [
+    "reliability"
+   ],
+   "line": 222,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "reliability"
+   ],
+   "severity": "P1",
+   "suggested_fix": "Catch per-row updateItem errors inside applySheet, record them in a failed list (id plus message), continue or stop deliberately, and always return/print written and failed. Print the written ids before rethrowing. Let --publish publish whenever the run wrote anything or a flag like --publish-only is given, and skip publish (with an explicit message) when any row failed.",
+   "title": "Partial apply failure: written rows not reported and never published on rerun",
+   "why_it_matters": "If PATCH number k throws (Webflow 5xx, network drop, 429 after 5 attempts), applySheet rejects, so the written list is lost and main prints only the single error message: the operator does not learn which k-1 items were already updated, and publish is skipped (correct) so those edits sit as unpublished drafts. Rerunning with --publish then skips the already-written rows as 'paragraph is already a sentence' and, if nothing new is written, `publish && written.length` is false, so the earlier edits are never published by the script. The result is half-applied CMS state with no report and no path to publish it short of the Webflow UI.",
+   "evidence": [
+    "scripts/api/webflow/press-excerpts.mjs:222 -- await client.updateItem(row.item_id, { [PARAGRAPH_FIELD]: sentence })",
+    "scripts/api/webflow/press-excerpts.mjs:226 -- if (publish && written.length) await client.publish()",
+    "scripts/api/webflow/press-excerpts.mjs:290 -- main(process.argv.slice(2)).catch((error) => { console.error(error.message); process.exit(1) })"
+   ],
+   "validation_status": "confirmed",
+   "validation_reason": "applySheet (lines 222-226) awaits updateItem with no per-row catch, so a mid-run throw loses the written list; main only prints error.message (line 290), and a rerun skips written rows as already sentences so publish && written.length is false; not exercised against a live failure."
+  },
+  {
+   "#": 4,
+   "autofix_class": "manual",
+   "confidence": 100,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "press-excerpts.mjs:105 -- const boundary = /[.!?]+[\"\u201d\u2019')\\]]*(\\s+)(?=[\"\u201c\u2018(]?[A-Z0-9])/g",
+   "independent_reviewers": [
+    "adversarial"
+   ],
+   "line": 105,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "adversarial"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Add month abbreviations (Jan Feb Mar Apr Jun Jul Aug Sep Sept Oct Nov Dec), 'approx', 'etc' and 'est' to ABBREVIATIONS, and stop treating a digit as a sentence start when the previous token is an abbreviation or month. Also reject a proposal shorter than about 4 words, and add a fixture with 'Dec. 5'.",
+   "title": "Sentence splitter cuts at 'Dec. 5' and proposes a fragment",
+   "why_it_matters": "The sheet can propose half a sentence for the card. Month abbreviations and similar dotted words are not in ABBREVIATIONS, and the boundary lookahead accepts a digit, so 'The Guild Hotel opened on Dec. 5 after...' is cut after 'Dec.'. The fragment ends in a period, passes the terminal-punctuation filter and is offered as 'First sentence'. It is a substring of the article, so the word-for-word test cannot catch it, and it reads as a broken sentence if approved at a glance.",
+   "evidence": [
+    "press-excerpts.mjs:105 -- const boundary = /[.!?]+[\"\u201d\u2019')\\]]*(\\s+)(?=[\"\u201c\u2018(]?[A-Z0-9])/g",
+    "Ran proposeSentence('The Guild Hotel opened on Dec. 5 after a long renovation, and it is lovely.') -> {\"sentence\":\"The Guild Hotel opened on Dec.\"}",
+    "Ran proposeSentence('Zuma opened in Jan. 2026 downtown. Next.') -> {\"sentence\":\"Zuma opened in Jan.\"}"
+   ],
+   "validation_status": "confirmed",
+   "validation_reason": "Ran proposeSentence on 'The Guild Hotel opened on Dec. 5 after...' and it returned the fragment 'The Guild Hotel opened on Dec.' since month abbreviations are absent from ABBREVIATIONS; real-article incidence not measured."
+  },
+  {
+   "#": 5,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "scripts/api/webflow/press-excerpts.mjs:105 -- const NAMES_GUILD_CASED = /\\bThe Guild\\b|\\bGuild Hotel\\b|\\bZuma\\b/",
+   "independent_reviewers": [
+    "correctness"
+   ],
+   "line": 105,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "correctness"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Match /\\b[Tt]he Guild\\b/ (or /\\bthe Guild\\b/i with a word-boundary check on the following word), change the artist branch to `artist(?:'s|s'?)? residenc(?:y|ies)`, and delete the unused NAMES_GUILD so one regex set is the source of truth. Add a test for each phrase.",
+   "title": "Subject regex misses 'the Guild' and \"artist's residency\", so first sentence can be skipped",
+   "why_it_matters": "NAMES_GUILD_CASED is case-sensitive and needs 'The Guild' with a capital T, so a mid-sentence 'dinner at the Guild' does not match. The artist pattern `artist(?:s'?)? residenc` matches \"artists' residency\" but not \"artist's residency\". The script then proposes a later sentence although an earlier one names the subject, which breaks the 'first sentence that names the Guild' rule. The wider NAMES_GUILD constant on line 104 is defined but never used and disagrees with namesSubject.",
+   "evidence": [
+    "scripts/api/webflow/press-excerpts.mjs:105 -- const NAMES_GUILD_CASED = /\\bThe Guild\\b|\\bGuild Hotel\\b|\\bZuma\\b/",
+    "scripts/api/webflow/press-excerpts.mjs:107 -- /\\bartist[- ]in[- ]residence\\b|\\bartist(?:s'?)? residenc(?:y|ies)\\b|\\bartists? programme?\\b/i",
+    "Ran proposeSentence('An artist\\'s residency runs at the hotel.') and ('Dinner at the Guild was great.'): both returned no sentence"
+   ]
+  },
+  {
+   "#": 6,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "scripts/api/webflow/press-excerpts.mjs:118 -- .filter((sentence) => /[.!?][\"\u201d\u2019')]*$/.test(sentence) && namesSubject(sentence))",
+   "independent_reviewers": [
+    "correctness"
+   ],
+   "line": 118,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "correctness"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Drop h1-h6 (and ideally figcaption/li link lists) before extraction in articleTextFrom, e.g. add h1|h2|h3|h4|h5|h6 to the stripped element list, or mark those lines so proposeSentence ignores them.",
+   "title": "Headings and captions ending in ? or ! count as sentences",
+   "why_it_matters": "articleTextFrom turns h1-h6, li and blockquote into the same one-per-line blocks as paragraphs, and proposeSentence only requires terminal punctuation. A headline like \"Is The Guild LA's best new hotel?\" inside the article body (not wrapped in a <header>, which is stripped) is proposed as the 'first sentence naming The Guild', ahead of the real body sentence. Ran proposeSentence on that input and it returned the headline.",
+   "evidence": [
+    "scripts/api/webflow/press-excerpts.mjs:118 -- .filter((sentence) => /[.!?][\"\u201d\u2019')]*$/.test(sentence) && namesSubject(sentence))",
+    "scripts/api/webflow/press-excerpts.mjs:78 -- .replace(/<\\/(?:p|div|h[1-6]|li|blockquote|section|tr|ul|ol)>|<br\\s*\\/?>/gi, '\\n')"
+   ]
+  },
+  {
+   "#": 7,
+   "autofix_class": "advisory",
+   "confidence": 75,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "press-excerpts.mjs:193 -- else if (live.fieldData['external-url'] !== row.link) skipped.push({ id: row.item_id, reason: 'link changed since the sheet was made' })",
+   "independent_reviewers": [
+    "adversarial"
+   ],
+   "line": 193,
+   "owner": "human",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "adversarial"
+   ],
+   "severity": "P2",
+   "suggested_fix": "In applySheet, also require the normalised live paragraph (collapse whitespace, trim) to equal the normalised row.outlet, else skip with 'paragraph changed since the sheet was made'. Optionally tighten isEligibleItem by also requiring the paragraph to equal the item's publisher or name where that is known.",
+   "title": "Apply only re-checks 'short, no full stop': a short Omar line is overwritten",
+   "why_it_matters": "The 'Omar's sentences are never touched' guarantee rests on isEligibleItem, which treats any paragraph of four words or fewer with no final . ! ? as an outlet name. A short blurb Omar wrote without a full stop (e.g. 'Best new hotel opening') counts as eligible and gets listed. At apply time the live paragraph is never compared with the outlet recorded in the sheet. If Omar edits a card between sheet and apply and the new text is still short and unpunctuated, an approved row overwrites it. Only the link is compared.",
+   "evidence": [
+    "press-excerpts.mjs:193 -- else if (live.fieldData['external-url'] !== row.link) skipped.push({ id: row.item_id, reason: 'link changed since the sheet was made' })",
+    "press-excerpts.mjs:33 -- return wordCount(paragraph) <= OUTLET_MAX_WORDS && !/[.!?][\"\u201d\u2019')]*$/.test(paragraph)",
+    "Ran isEligibleItem({fieldData:{publication:'Best new hotel opening'}}) -> true"
+   ],
+   "validation_status": "unresolved",
+   "validation_reason": "Code confirms apply (lines 219-220) re-checks only isEligibleItem and the link, not the outlet text, but overwrite needs Omar to edit a card to another short unpunctuated paragraph between sheet and apply (or write one originally); that incidence is unmeasured and no refuting evidence found. Evidence needed: a check that an existing short unpunctuated card paragraph from Omar is overwritten at apply time, or a live-data count of such cards.",
+   "protected_subject": "data-loss"
+  },
+  {
+   "#": 9,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "scripts/api/webflow/press-excerpts.mjs:260 -- async function main(args) {",
+   "independent_reviewers": [
+    "testing"
+   ],
+   "line": 260,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "testing"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Extract the default-run body into an exported runReview({ client, fetchImpl, zyteKey, outPath }) and test it with the existing fakeClient and a stub fetch. Assert client.log.updates is [] and client.log.publishes is 0, and that the CSV was written. Also test that parsing --publish without --apply is rejected.",
+   "title": "No test proves the default run writes nothing to the CMS",
+   "why_it_matters": "The headline Done-when line is 'run with no flags, it changes nothing in the CMS'. The list-fetch-write-sheet flow and the flag guards live in main(), which is not exported and has no test. The apply tests use a recording fake client, but nothing drives the default path with one. A later edit that calls updateItem or publish in the default loop, or that lets --publish run without --apply, would pass all 16 tests.",
+   "evidence": [
+    "scripts/api/webflow/press-excerpts.mjs:260 -- async function main(args) {",
+    "scripts/api/webflow/press-excerpts.mjs:266 -- if (publish && !applyPath) throw new Error('--publish only works with --apply <sheet.csv>')",
+    "tests/scripts/press-excerpts.test.mjs:7 -- imports list has no main or run function"
+   ]
+  },
+  {
+   "#": 10,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "scripts/api/webflow/press-excerpts.mjs:285 -- writeFileSync(outPath, toCsv(rows))",
+   "independent_reviewers": [
+    "reliability"
+   ],
+   "line": 285,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "reliability"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Create the file with the header before the loop, appendFileSync(outPath, row-line) after each item, and wrap the loop in try/finally that reports how many rows were saved. Optionally skip item_ids already in an existing sheet on rerun.",
+   "title": "Review sheet written only after the whole loop; interruption loses every row",
+   "why_it_matters": "Rows accumulate in memory and the CSV is written once after all articles are fetched. Any abort mid-list (Ctrl-C, a hang as above, an unexpected throw out of reviewRowFor, laptop sleep killing the process) discards all completed rows, and a rerun refetches every article, re-spending Zyte credits. Writing the sheet incrementally (append each row after it is produced, header first) or in a finally block keeps partial work and lets a rerun skip item_ids already present.",
+   "evidence": [
+    "scripts/api/webflow/press-excerpts.mjs:285 -- writeFileSync(outPath, toCsv(rows))",
+    "scripts/api/webflow/press-excerpts.mjs:280 -- rows.push(reviewRowFor(item, fetched))"
+   ]
+  },
+  {
+   "#": 11,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "scripts/api/webflow/press-excerpts.mjs:55 -- return NAMED_ENTITIES[name.toLowerCase()] ?? match",
+   "independent_reviewers": [
+    "correctness"
+   ],
+   "line": 55,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "correctness"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Extend NAMED_ENTITIES (oacute, aacute, iacute, uacute, bull, middot, laquo, raquo, reg, trade, euro, pound, deg) and, in proposeSentence, if the chosen sentence still matches /&[a-z]+;/i, put a note in the reason (or skip it) so the sheet row is flagged.",
+   "title": "Unlisted HTML entities pass through raw into the proposed sentence",
+   "why_it_matters": "An article containing an entity outside the 20-odd in NAMED_ENTITIES (&oacute;, &bull;, &iacute;, &laquo;, &trade;) yields a proposed sentence with the literal text '&oacute;' in it. The reviewer sees it in the sheet, but if they approve without spotting it the card paragraph gets the raw entity. Decoding with a fuller table, or listing the row with a reason when '&name;' remains, prevents it.",
+   "evidence": [
+    "scripts/api/webflow/press-excerpts.mjs:55 -- return NAMED_ENTITIES[name.toLowerCase()] ?? match",
+    "Ran articleTextFrom('<body><p>Caf&oacute; at Zuma &bull; open.</p></body>') -> 'Caf&oacute; at Zuma &bull; open.'"
+   ]
+  },
+  {
+   "#": 12,
+   "autofix_class": "manual",
+   "confidence": 75,
+   "file": "src/utils/stickyCta.ts",
+   "first_evidence": "stickyCta.ts:62-65 -- if (options.phoneOnly && window.matchMedia('(min-width: 992px)').matches) { gsap.set(button, { autoAlpha: 0 }); return }",
+   "independent_reviewers": [
+    "adversarial"
+   ],
+   "line": 62,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "adversarial"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Wire the trigger always for phoneOnly and gate on a live check. Use a gsap.matchMedia('(max-width: 991px)') context, or check window.matchMedia('(min-width: 992px)').matches inside showIfDue and force autoAlpha 0 when it is true, and re-run on the mql change event. Add a Playwright test that loads at 800 and calls setViewportSize to 1100, then the reverse.",
+   "title": "Sticky Book never re-evaluates on tablet rotation across 992px",
+   "why_it_matters": "The 992px check runs once at load and nothing listens for a resize. Loaded in iPad portrait (768 or 820) and rotated to landscape (1024 or more), the ScrollTrigger stays wired. The button still docks and shows at 992px and wider, which the spec forbids. Loaded in landscape and rotated to portrait, the early return has already set autoAlpha 0 and wired nothing, so the button never appears below 992px until a reload. The tests only load fresh at 1440 and 992, so they never see this.",
+   "evidence": [
+    "stickyCta.ts:62-65 -- if (options.phoneOnly && window.matchMedia('(min-width: 992px)').matches) { gsap.set(button, { autoAlpha: 0 }); return }",
+    "stickyCta.ts:74 -- const isDesktop = !options.phoneOnly && window.matchMedia('(min-width: 768px)').matches (width read once into a closure; no resize or matchMedia listener anywhere in the file)",
+    "tests/visual/sticky-book.spec.ts:120-123 -- widths 1440 and 992 are set before loadFixture; no resize-after-load case"
+   ],
+   "validation_status": "confirmed",
+   "validation_reason": "stickyCta.ts lines 62-65 check the 992px matchMedia once at load, with no resize or matchMedia listener anywhere in the file, so rotation across 992px is never re-evaluated; real-device incidence not measured."
+  },
+  {
+   "#": 14,
+   "autofix_class": "gated_auto",
+   "confidence": 100,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "press-excerpts.mjs:56 -- if (decimal) return String.fromCodePoint(Number(decimal))",
+   "independent_reviewers": [
+    "adversarial"
+   ],
+   "line": 56,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "adversarial"
+   ],
+   "severity": "P3",
+   "suggested_fix": "Guard the two fromCodePoint branches (return the match unchanged when the code point is above 0x10FFFF or a surrogate). Also wrap reviewRowFor in the main loop in try/catch that lists the item with the error message as its reason.",
+   "title": "One malformed numeric entity in an article aborts the whole run",
+   "why_it_matters": "A page containing an out-of-range numeric entity such as '&#99999999;' makes String.fromCodePoint throw a RangeError. Nothing in the per-item loop catches it, and the sheet is written only after the loop, so the run dies and every article already fetched is lost. With Zyte that can mean re-paying for dozens of fetches. It would be one dead row if the error were caught.",
+   "evidence": [
+    "press-excerpts.mjs:56 -- if (decimal) return String.fromCodePoint(Number(decimal))",
+    "Ran articleTextFrom('<p>The Guild &#99999999; ok.</p>') -> throws 'Invalid code point 99999999'",
+    "press-excerpts.mjs main loop: rows.push(reviewRowFor(item, fetched)) has no try/catch; writeFileSync(outPath, toCsv(rows)) runs only after the loop"
+   ],
+   "validation_status": "confirmed",
+   "validation_reason": "Ran articleTextFrom('<p>The Guild &#99999999; ok.</p>') and it threw 'Invalid code point 99999999'; the main loop has no try/catch around reviewRowFor, so the run dies before the sheet is written; real-article incidence not measured."
+  },
+  {
+   "#": 16,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "scripts/api/webflow/press-excerpts.mjs:96 -- if (/^[^.!?]*\\.$/.test(sentence.split(/\\s/).at(-1)) && ABBREVIATIONS.test(sentence.slice(0, -1))) continue",
+   "independent_reviewers": [
+    "correctness"
+   ],
+   "line": 96,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "correctness"
+   ],
+   "severity": "P3",
+   "suggested_fix": "Drop the token test and apply ABBREVIATIONS to sentence.slice(0, -1) alone, or relax the token regex to /^(?:[A-Za-z]\\.)*[A-Za-z]+\\.$/.",
+   "title": "Abbreviation guard never fires for dotted abbreviations (U.S., a.m., p.m.)",
+   "why_it_matters": "The guard requires the last token to match /^[^.!?]*\\.$/, which cannot match 'U.S.' or 'p.m.' because they contain inner periods, so the U\\.S, U\\.K, a\\.m, p\\.m entries in ABBREVIATIONS are dead. 'Zuma opened in the U.S. Critics loved it.' is split after 'U.S.' and the truncated 'Zuma opened in the U.S.' is proposed as a whole sentence. The sheet is human-reviewed, so the cost is a wrong proposal, not a bad write.",
+   "evidence": [
+    "scripts/api/webflow/press-excerpts.mjs:96 -- if (/^[^.!?]*\\.$/.test(sentence.split(/\\s/).at(-1)) && ABBREVIATIONS.test(sentence.slice(0, -1))) continue",
+    "Ran splitSentences('It opened in the U.S. The Guild is a hotel in LA.') -> ['It opened in the U.S.', 'The Guild is a hotel in LA.']"
+   ]
+  }
+ ],
+ "actionable_findings": [
+  {
+   "#": 1,
+   "autofix_class": "gated_auto",
+   "confidence": 100,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "scripts/api/webflow/press-excerpts.mjs:156 -- const direct = await fetchImpl(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GuildPressExcerpts/1.0)', Accept: 'text/html' }, redirect: 'follow' })",
+   "independent_reviewers": [
+    "reliability"
+   ],
+   "line": 156,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "reliability"
+   ],
+   "severity": "P1",
+   "suggested_fix": "Pass signal: AbortSignal.timeout(20000) on the direct fetch (covering text() by keeping the signal live), 60000 on the Zyte POSTs and 30000 on Webflow call(); the existing catch blocks already convert the abort into an error row. Assumption: Node 18+ with AbortSignal.timeout.",
+   "title": "No timeout on article, Zyte or Webflow fetches; one hung URL stalls the run",
+   "why_it_matters": "A single article server that accepts the connection and never answers (or stalls mid-body in direct.text()) leaves the review run hanging forever, because every fetch is awaited sequentially with no AbortSignal. Since the sheet is only written after the loop, the operator who Ctrl-C's after N items loses all N rows. Press links are third-party outlets, so slow or tarpit servers are expected. Adding signal: AbortSignal.timeout(...) to the direct, Zyte (longer, browserHtml is slow) and Webflow calls turns a hang into the existing per-item 'Fetch failed' row.",
+   "evidence": [
+    "scripts/api/webflow/press-excerpts.mjs:156 -- const direct = await fetchImpl(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GuildPressExcerpts/1.0)', Accept: 'text/html' }, redirect: 'follow' })",
+    "scripts/api/webflow/press-excerpts.mjs:136 -- const zyteResponse = await fetchImpl('https://api.zyte.com/v1/extract', { method: 'POST', headers: ..., body: ... })",
+    "scripts/api/webflow/press-excerpts.mjs:234 -- const apiResponse = await fetchImpl(`https://api.webflow.com/v2${path}`, { method, headers: ..., body: ... })"
+   ],
+   "validation_status": "confirmed",
+   "validation_reason": "Lines 136, 156, 234 pass no signal/timeout to fetchImpl; Node 22 undici defaults bound a stall to roughly 5 minutes per request rather than forever, so the hang is overstated but a stuck URL still stalls the sequential run (incidence not measured)."
+  },
+  {
+   "#": 2,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "scripts/api/webflow/press-excerpts.mjs:222 -- await client.updateItem(row.item_id, { [PARAGRAPH_FIELD]: sentence })",
+   "independent_reviewers": [
+    "reliability"
+   ],
+   "line": 222,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "reliability"
+   ],
+   "severity": "P1",
+   "suggested_fix": "Catch per-row updateItem errors inside applySheet, record them in a failed list (id plus message), continue or stop deliberately, and always return/print written and failed. Print the written ids before rethrowing. Let --publish publish whenever the run wrote anything or a flag like --publish-only is given, and skip publish (with an explicit message) when any row failed.",
+   "title": "Partial apply failure: written rows not reported and never published on rerun",
+   "why_it_matters": "If PATCH number k throws (Webflow 5xx, network drop, 429 after 5 attempts), applySheet rejects, so the written list is lost and main prints only the single error message: the operator does not learn which k-1 items were already updated, and publish is skipped (correct) so those edits sit as unpublished drafts. Rerunning with --publish then skips the already-written rows as 'paragraph is already a sentence' and, if nothing new is written, `publish && written.length` is false, so the earlier edits are never published by the script. The result is half-applied CMS state with no report and no path to publish it short of the Webflow UI.",
+   "evidence": [
+    "scripts/api/webflow/press-excerpts.mjs:222 -- await client.updateItem(row.item_id, { [PARAGRAPH_FIELD]: sentence })",
+    "scripts/api/webflow/press-excerpts.mjs:226 -- if (publish && written.length) await client.publish()",
+    "scripts/api/webflow/press-excerpts.mjs:290 -- main(process.argv.slice(2)).catch((error) => { console.error(error.message); process.exit(1) })"
+   ],
+   "validation_status": "confirmed",
+   "validation_reason": "applySheet (lines 222-226) awaits updateItem with no per-row catch, so a mid-run throw loses the written list; main only prints error.message (line 290), and a rerun skips written rows as already sentences so publish && written.length is false; not exercised against a live failure."
+  },
+  {
+   "#": 4,
+   "autofix_class": "manual",
+   "confidence": 100,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "press-excerpts.mjs:105 -- const boundary = /[.!?]+[\"\u201d\u2019')\\]]*(\\s+)(?=[\"\u201c\u2018(]?[A-Z0-9])/g",
+   "independent_reviewers": [
+    "adversarial"
+   ],
+   "line": 105,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "adversarial"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Add month abbreviations (Jan Feb Mar Apr Jun Jul Aug Sep Sept Oct Nov Dec), 'approx', 'etc' and 'est' to ABBREVIATIONS, and stop treating a digit as a sentence start when the previous token is an abbreviation or month. Also reject a proposal shorter than about 4 words, and add a fixture with 'Dec. 5'.",
+   "title": "Sentence splitter cuts at 'Dec. 5' and proposes a fragment",
+   "why_it_matters": "The sheet can propose half a sentence for the card. Month abbreviations and similar dotted words are not in ABBREVIATIONS, and the boundary lookahead accepts a digit, so 'The Guild Hotel opened on Dec. 5 after...' is cut after 'Dec.'. The fragment ends in a period, passes the terminal-punctuation filter and is offered as 'First sentence'. It is a substring of the article, so the word-for-word test cannot catch it, and it reads as a broken sentence if approved at a glance.",
+   "evidence": [
+    "press-excerpts.mjs:105 -- const boundary = /[.!?]+[\"\u201d\u2019')\\]]*(\\s+)(?=[\"\u201c\u2018(]?[A-Z0-9])/g",
+    "Ran proposeSentence('The Guild Hotel opened on Dec. 5 after a long renovation, and it is lovely.') -> {\"sentence\":\"The Guild Hotel opened on Dec.\"}",
+    "Ran proposeSentence('Zuma opened in Jan. 2026 downtown. Next.') -> {\"sentence\":\"Zuma opened in Jan.\"}"
+   ],
+   "validation_status": "confirmed",
+   "validation_reason": "Ran proposeSentence on 'The Guild Hotel opened on Dec. 5 after...' and it returned the fragment 'The Guild Hotel opened on Dec.' since month abbreviations are absent from ABBREVIATIONS; real-article incidence not measured."
+  },
+  {
+   "#": 5,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "scripts/api/webflow/press-excerpts.mjs:105 -- const NAMES_GUILD_CASED = /\\bThe Guild\\b|\\bGuild Hotel\\b|\\bZuma\\b/",
+   "independent_reviewers": [
+    "correctness"
+   ],
+   "line": 105,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "correctness"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Match /\\b[Tt]he Guild\\b/ (or /\\bthe Guild\\b/i with a word-boundary check on the following word), change the artist branch to `artist(?:'s|s'?)? residenc(?:y|ies)`, and delete the unused NAMES_GUILD so one regex set is the source of truth. Add a test for each phrase.",
+   "title": "Subject regex misses 'the Guild' and \"artist's residency\", so first sentence can be skipped",
+   "why_it_matters": "NAMES_GUILD_CASED is case-sensitive and needs 'The Guild' with a capital T, so a mid-sentence 'dinner at the Guild' does not match. The artist pattern `artist(?:s'?)? residenc` matches \"artists' residency\" but not \"artist's residency\". The script then proposes a later sentence although an earlier one names the subject, which breaks the 'first sentence that names the Guild' rule. The wider NAMES_GUILD constant on line 104 is defined but never used and disagrees with namesSubject.",
+   "evidence": [
+    "scripts/api/webflow/press-excerpts.mjs:105 -- const NAMES_GUILD_CASED = /\\bThe Guild\\b|\\bGuild Hotel\\b|\\bZuma\\b/",
+    "scripts/api/webflow/press-excerpts.mjs:107 -- /\\bartist[- ]in[- ]residence\\b|\\bartist(?:s'?)? residenc(?:y|ies)\\b|\\bartists? programme?\\b/i",
+    "Ran proposeSentence('An artist\\'s residency runs at the hotel.') and ('Dinner at the Guild was great.'): both returned no sentence"
+   ]
+  },
+  {
+   "#": 6,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "scripts/api/webflow/press-excerpts.mjs:118 -- .filter((sentence) => /[.!?][\"\u201d\u2019')]*$/.test(sentence) && namesSubject(sentence))",
+   "independent_reviewers": [
+    "correctness"
+   ],
+   "line": 118,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "correctness"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Drop h1-h6 (and ideally figcaption/li link lists) before extraction in articleTextFrom, e.g. add h1|h2|h3|h4|h5|h6 to the stripped element list, or mark those lines so proposeSentence ignores them.",
+   "title": "Headings and captions ending in ? or ! count as sentences",
+   "why_it_matters": "articleTextFrom turns h1-h6, li and blockquote into the same one-per-line blocks as paragraphs, and proposeSentence only requires terminal punctuation. A headline like \"Is The Guild LA's best new hotel?\" inside the article body (not wrapped in a <header>, which is stripped) is proposed as the 'first sentence naming The Guild', ahead of the real body sentence. Ran proposeSentence on that input and it returned the headline.",
+   "evidence": [
+    "scripts/api/webflow/press-excerpts.mjs:118 -- .filter((sentence) => /[.!?][\"\u201d\u2019')]*$/.test(sentence) && namesSubject(sentence))",
+    "scripts/api/webflow/press-excerpts.mjs:78 -- .replace(/<\\/(?:p|div|h[1-6]|li|blockquote|section|tr|ul|ol)>|<br\\s*\\/?>/gi, '\\n')"
+   ]
+  },
+  {
+   "#": 9,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "scripts/api/webflow/press-excerpts.mjs:260 -- async function main(args) {",
+   "independent_reviewers": [
+    "testing"
+   ],
+   "line": 260,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "testing"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Extract the default-run body into an exported runReview({ client, fetchImpl, zyteKey, outPath }) and test it with the existing fakeClient and a stub fetch. Assert client.log.updates is [] and client.log.publishes is 0, and that the CSV was written. Also test that parsing --publish without --apply is rejected.",
+   "title": "No test proves the default run writes nothing to the CMS",
+   "why_it_matters": "The headline Done-when line is 'run with no flags, it changes nothing in the CMS'. The list-fetch-write-sheet flow and the flag guards live in main(), which is not exported and has no test. The apply tests use a recording fake client, but nothing drives the default path with one. A later edit that calls updateItem or publish in the default loop, or that lets --publish run without --apply, would pass all 16 tests.",
+   "evidence": [
+    "scripts/api/webflow/press-excerpts.mjs:260 -- async function main(args) {",
+    "scripts/api/webflow/press-excerpts.mjs:266 -- if (publish && !applyPath) throw new Error('--publish only works with --apply <sheet.csv>')",
+    "tests/scripts/press-excerpts.test.mjs:7 -- imports list has no main or run function"
+   ]
+  },
+  {
+   "#": 10,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "scripts/api/webflow/press-excerpts.mjs:285 -- writeFileSync(outPath, toCsv(rows))",
+   "independent_reviewers": [
+    "reliability"
+   ],
+   "line": 285,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "reliability"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Create the file with the header before the loop, appendFileSync(outPath, row-line) after each item, and wrap the loop in try/finally that reports how many rows were saved. Optionally skip item_ids already in an existing sheet on rerun.",
+   "title": "Review sheet written only after the whole loop; interruption loses every row",
+   "why_it_matters": "Rows accumulate in memory and the CSV is written once after all articles are fetched. Any abort mid-list (Ctrl-C, a hang as above, an unexpected throw out of reviewRowFor, laptop sleep killing the process) discards all completed rows, and a rerun refetches every article, re-spending Zyte credits. Writing the sheet incrementally (append each row after it is produced, header first) or in a finally block keeps partial work and lets a rerun skip item_ids already present.",
+   "evidence": [
+    "scripts/api/webflow/press-excerpts.mjs:285 -- writeFileSync(outPath, toCsv(rows))",
+    "scripts/api/webflow/press-excerpts.mjs:280 -- rows.push(reviewRowFor(item, fetched))"
+   ]
+  },
+  {
+   "#": 11,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "scripts/api/webflow/press-excerpts.mjs:55 -- return NAMED_ENTITIES[name.toLowerCase()] ?? match",
+   "independent_reviewers": [
+    "correctness"
+   ],
+   "line": 55,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "correctness"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Extend NAMED_ENTITIES (oacute, aacute, iacute, uacute, bull, middot, laquo, raquo, reg, trade, euro, pound, deg) and, in proposeSentence, if the chosen sentence still matches /&[a-z]+;/i, put a note in the reason (or skip it) so the sheet row is flagged.",
+   "title": "Unlisted HTML entities pass through raw into the proposed sentence",
+   "why_it_matters": "An article containing an entity outside the 20-odd in NAMED_ENTITIES (&oacute;, &bull;, &iacute;, &laquo;, &trade;) yields a proposed sentence with the literal text '&oacute;' in it. The reviewer sees it in the sheet, but if they approve without spotting it the card paragraph gets the raw entity. Decoding with a fuller table, or listing the row with a reason when '&name;' remains, prevents it.",
+   "evidence": [
+    "scripts/api/webflow/press-excerpts.mjs:55 -- return NAMED_ENTITIES[name.toLowerCase()] ?? match",
+    "Ran articleTextFrom('<body><p>Caf&oacute; at Zuma &bull; open.</p></body>') -> 'Caf&oacute; at Zuma &bull; open.'"
+   ]
+  },
+  {
+   "#": 12,
+   "autofix_class": "manual",
+   "confidence": 75,
+   "file": "src/utils/stickyCta.ts",
+   "first_evidence": "stickyCta.ts:62-65 -- if (options.phoneOnly && window.matchMedia('(min-width: 992px)').matches) { gsap.set(button, { autoAlpha: 0 }); return }",
+   "independent_reviewers": [
+    "adversarial"
+   ],
+   "line": 62,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "adversarial"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Wire the trigger always for phoneOnly and gate on a live check. Use a gsap.matchMedia('(max-width: 991px)') context, or check window.matchMedia('(min-width: 992px)').matches inside showIfDue and force autoAlpha 0 when it is true, and re-run on the mql change event. Add a Playwright test that loads at 800 and calls setViewportSize to 1100, then the reverse.",
+   "title": "Sticky Book never re-evaluates on tablet rotation across 992px",
+   "why_it_matters": "The 992px check runs once at load and nothing listens for a resize. Loaded in iPad portrait (768 or 820) and rotated to landscape (1024 or more), the ScrollTrigger stays wired. The button still docks and shows at 992px and wider, which the spec forbids. Loaded in landscape and rotated to portrait, the early return has already set autoAlpha 0 and wired nothing, so the button never appears below 992px until a reload. The tests only load fresh at 1440 and 992, so they never see this.",
+   "evidence": [
+    "stickyCta.ts:62-65 -- if (options.phoneOnly && window.matchMedia('(min-width: 992px)').matches) { gsap.set(button, { autoAlpha: 0 }); return }",
+    "stickyCta.ts:74 -- const isDesktop = !options.phoneOnly && window.matchMedia('(min-width: 768px)').matches (width read once into a closure; no resize or matchMedia listener anywhere in the file)",
+    "tests/visual/sticky-book.spec.ts:120-123 -- widths 1440 and 992 are set before loadFixture; no resize-after-load case"
+   ],
+   "validation_status": "confirmed",
+   "validation_reason": "stickyCta.ts lines 62-65 check the 992px matchMedia once at load, with no resize or matchMedia listener anywhere in the file, so rotation across 992px is never re-evaluated; real-device incidence not measured."
+  },
+  {
+   "#": 14,
+   "autofix_class": "gated_auto",
+   "confidence": 100,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "press-excerpts.mjs:56 -- if (decimal) return String.fromCodePoint(Number(decimal))",
+   "independent_reviewers": [
+    "adversarial"
+   ],
+   "line": 56,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "adversarial"
+   ],
+   "severity": "P3",
+   "suggested_fix": "Guard the two fromCodePoint branches (return the match unchanged when the code point is above 0x10FFFF or a surrogate). Also wrap reviewRowFor in the main loop in try/catch that lists the item with the error message as its reason.",
+   "title": "One malformed numeric entity in an article aborts the whole run",
+   "why_it_matters": "A page containing an out-of-range numeric entity such as '&#99999999;' makes String.fromCodePoint throw a RangeError. Nothing in the per-item loop catches it, and the sheet is written only after the loop, so the run dies and every article already fetched is lost. With Zyte that can mean re-paying for dozens of fetches. It would be one dead row if the error were caught.",
+   "evidence": [
+    "press-excerpts.mjs:56 -- if (decimal) return String.fromCodePoint(Number(decimal))",
+    "Ran articleTextFrom('<p>The Guild &#99999999; ok.</p>') -> throws 'Invalid code point 99999999'",
+    "press-excerpts.mjs main loop: rows.push(reviewRowFor(item, fetched)) has no try/catch; writeFileSync(outPath, toCsv(rows)) runs only after the loop"
+   ],
+   "validation_status": "confirmed",
+   "validation_reason": "Ran articleTextFrom('<p>The Guild &#99999999; ok.</p>') and it threw 'Invalid code point 99999999'; the main loop has no try/catch around reviewRowFor, so the run dies before the sheet is written; real-article incidence not measured."
+  },
+  {
+   "#": 16,
+   "autofix_class": "gated_auto",
+   "confidence": 75,
+   "file": "scripts/api/webflow/press-excerpts.mjs",
+   "first_evidence": "scripts/api/webflow/press-excerpts.mjs:96 -- if (/^[^.!?]*\\.$/.test(sentence.split(/\\s/).at(-1)) && ABBREVIATIONS.test(sentence.slice(0, -1))) continue",
+   "independent_reviewers": [
+    "correctness"
+   ],
+   "line": 96,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "correctness"
+   ],
+   "severity": "P3",
+   "suggested_fix": "Drop the token test and apply ABBREVIATIONS to sentence.slice(0, -1) alone, or relax the token regex to /^(?:[A-Za-z]\\.)*[A-Za-z]+\\.$/.",
+   "title": "Abbreviation guard never fires for dotted abbreviations (U.S., a.m., p.m.)",
+   "why_it_matters": "The guard requires the last token to match /^[^.!?]*\\.$/, which cannot match 'U.S.' or 'p.m.' because they contain inner periods, so the U\\.S, U\\.K, a\\.m, p\\.m entries in ABBREVIATIONS are dead. 'Zuma opened in the U.S. Critics loved it.' is split after 'U.S.' and the truncated 'Zuma opened in the U.S.' is proposed as a whole sentence. The sheet is human-reviewed, so the cost is a wrong proposal, not a bad write.",
+   "evidence": [
+    "scripts/api/webflow/press-excerpts.mjs:96 -- if (/^[^.!?]*\\.$/.test(sentence.split(/\\s/).at(-1)) && ABBREVIATIONS.test(sentence.slice(0, -1))) continue",
+    "Ran splitSentences('It opened in the U.S. The Guild is a hotel in LA.') -> ['It opened in the U.S.', 'The Guild is a hotel in LA.']"
+   ]
+  }
+ ],
+ "triage_groups": [
+  {
+   "title": "Hung or failing network calls in the excerpt script",
+   "findings": [
+    1,
+    2,
+    10
+   ],
+   "context": "Run-level robustness of press-excerpts.mjs: timeouts, partial apply, interrupted sheet write.",
+   "preferred_resolution": "Add timeouts first (#1), then write rows incrementally (#10) and make apply report and resume (#2).",
+   "why": "All three leave the operator with lost or half-applied work after a stall or crash."
+  },
+  {
+   "title": "Sentence selection accuracy",
+   "findings": [
+    4,
+    5,
+    6,
+    11,
+    14,
+    16
+   ],
+   "context": "Splitter, subject regex and entity decoding choose the proposed sentence.",
+   "preferred_resolution": "Fix the splitter and subject regex together (#4, #5, #16, #6), then entity decoding (#11, #14).",
+   "why": "Shared sentence-picking code; wrong picks reach the review sheet."
+  },
+  {
+   "title": "Apply safety on Omar's sentences",
+   "findings": [
+    7
+   ],
+   "context": "Apply guard for existing card text.",
+   "preferred_resolution": "Re-check emptiness or outlet-only against the live value at apply time.",
+   "why": "Omar's existing sentences must never be touched."
+  }
+ ],
+ "pre_existing_findings": [],
+ "requirements_completeness": null,
+ "learnings": [
+  {
+   "type": "known_pattern",
+   "title": "GSAP module conventions honored",
+   "citation": "docs/solutions/conventions/gsap-module-conventions.md",
+   "note": "stickyCta uses autoAlpha and class toggles as required."
+  },
+  {
+   "type": "known_pattern",
+   "title": "Sticky docks via ScrollTrigger, not CSS sticky",
+   "citation": "docs/solutions/conventions/sticky-inside-component-instance.md",
+   "note": "Sticky Book follows the ScrollTrigger dock pattern."
+  },
+  {
+   "type": "known_pattern",
+   "title": "Mobile ScrollTrigger premature animations",
+   "citation": "docs/solutions/integration-issues/scrolltrigger-mobile-premature-animations.md",
+   "note": "phoneShowAfter is re-read on refresh; hero images still need data-eager."
+  },
+  {
+   "type": "known_pattern",
+   "title": "Data API writes are staged until publish",
+   "citation": "docs/solutions/integration-issues/webflow-data-api-primary-locale-page-content.md",
+   "note": "Apply step publishes only with --publish, consistent with this."
+  },
+  {
+   "type": "known_pattern",
+   "title": "CMS PATCH should send only the text field",
+   "citation": "docs/solutions/integration-issues/webflow-cms-image-alt-reimport-srcset-loss.md",
+   "note": "The script honors this, but has no one-item probe before the bulk PATCH and no pacing between PATCHes."
+  },
+  {
+   "type": "known_pattern",
+   "title": "A 202 publish can silently not publish",
+   "citation": "docs/solutions/integration-issues/webflow-unlink-truncates-url-values.md",
+   "note": "The script prints 'published to staging' on the boolean only; verify live."
+  }
+ ],
+ "agent_native_gaps": [],
+ "deployment_notes": [],
+ "residual_risks": [
+  "src/utils/stickyCta.ts: phoneOnly is decided once at load (matchMedia at 992px, same as the existing isDesktop check). A tablet rotated from portrait (<992) to landscape (>=992) after load keeps the docked Book button, and the reverse never shows it. The brief says it never shows at 992px and wider; no resize/matchMedia change listener exists.",
+  "press-excerpts.mjs fetchArticle: a 200 response with a JS-only shell (no article text, no challenge marker) is returned ok and never retried through Zyte browserHtml, and is then labelled 'Dead link: no article text' although the page is live. Other statuses (500, 502, 504, 401, 999) are labelled 'Dead link' and not retried through Zyte. Matches the stated block list (403/429/503/challenge) but mislabels transient or rendered pages.",
+  "press-excerpts.mjs decodeEntities: String.fromCodePoint throws RangeError on an out-of-range numeric entity (e.g. &#99999999;). reviewRowFor calls articleTextFrom outside any try/catch, so one hostile page would abort the whole default run.",
+  "Webflow v2 PATCH /items/{id} for apply does not send isDraft/isArchived (press-reconcile sends isDraft:false); not verified whether staged updates to already-published items need the publish step only. Not checked against the live API.",
+  "scopeOf uses html.toLowerCase().lastIndexOf to find the end tag and then slices the original string; characters whose lowercase has a different length (e.g. U+0130) would shift the slice end by a few characters. Negligible in practice.",
+  "docs/reference/where-used.md has no data-sticky-book row yet (the file is generated by pnpm where-used from the staging crawl, and the component is not on any page yet). Regenerate it once a page carries the component, per the CLAUDE.md shared-change rule.",
+  "stickyCta phoneOnly reads matchMedia('(min-width: 992px)') once at init, so a viewport resized across 992px is not re-evaluated. CLAUDE.md sets the 992 boundary but states no resize rule, so this is not a standards finding; left to the correctness reviewer.",
+  "Playwright specs were not run (instructed not to), so the new sticky-book spec and the unchanged sticky-cta specs against the modified stickyCta.ts were judged by reading only. tests/visual/sticky-cta*.spec.ts are not in the diff, so they are unchanged.",
+  "Footer-hide is not asserted separately: the spec scrolls to the booking CTA only. It is covered in practice because the CTA precedes the footer and the hide ends at max, but a footer-only page layout is untested.",
+  "The sticky-book spec depends on GSAP from jsDelivr and fixed waitForTimeout sleeps; an offline or slow run fails or flakes, including the console-error test, which only watches page load.",
+  "Exports with no consumer outside their file (STICKY_BOOK_SELECTOR, MAX_WORDS, SHEET_COLUMNS, DEFAULT_SHEET_PATH): grep-only check, trivial surface, not reported as a finding.",
+  "Direct fetch treats any non-404/410/403/429/503 error status (for example 500, 502, 504) as 'Dead link: HTTP n', so transient outlet outages are listed as dead links in the review sheet; reviewer must know to retry.",
+  "No cap on response body size from third-party articles (direct.text() reads it all); not confirmed as a practical issue.",
+  "Review sheet is written as UTF-8 without a BOM. If the sheet is opened and re-saved in desktop Excel, curly quotes and dashes can turn into mojibake, and --apply then writes the mangled text to the CMS. apply does not check that the sentence is still a proposal. Suggest a BOM on write and a skip for rows containing U+FFFD or '\u00e2\u20ac'.",
+  "fetchArticle and zyteFetch always decode as UTF-8 (direct.text(), Buffer.toString('utf8')). A page served in windows-1252 or ISO-8859-1 yields U+FFFD in the proposed sentence, which breaks 'word for word'. Not exercised by the fixtures.",
+  "scopeOf takes the first <article> to the last </article>. A page with several <article> cards (related stories) puts teaser sentences about the Guild inside scope, so the proposal may come from a related-story teaser rather than the linked piece. Human approval is the only guard.",
+  "Webflow site publish (--publish) publishes every staged change on the site (Designer edits, other CMS drafts), not just the rows written. Say so in the --publish usage text or confirm the staging site has nothing else pending.",
+  "applySheet throws on the first failed PATCH after earlier rows were written. The written list is lost, and a re-run reports those rows as 'already a sentence'. Safe but opaque.",
+  "Sticky Book at 992px and wider only sets autoAlpha 0 (visibility hidden), so the button box keeps its layout space unless Webflow CSS positions or hides it. At under 992px the parent gets display:contents, which would also drop that parent's own box if it is a layout wrapper rather than a dedicated component wrapper. Neither case is covered by the fixture, where the component has its own wrapper. Check the real component's parent on staging at 1440 and 390.",
+  "scripts/api/webflow/press-excerpts.mjs:104 Unused NAMES_GUILD constant; subject regex duplicated in namesSubject -- NAMES_GUILD is declared and never read (namesSubject is the only matcher used by proposeSentence). A maintainer who adds a new subject phrase to NAMES_GUILD, the first regex they find, changes nothing, so the proposer silently keeps skipping sentences. The artist-programme alternation also lives in two slightly different copies (artist programme/program vs artists? programme?). Delete NAMES_GUILD and keep one definition.",
+  "scripts/api/webflow/press-excerpts.mjs:232 Third copy of Webflow client, SITE_ID and 429 retry loop -- createWebflowClient re-implements the fetch wrapper with the same 15000*attempt 429 backoff that press-reconcile.mjs already has, and SITE_ID is now hardcoded in three sibling press scripts (press-excerpts, press-reconcile, press-wording). A change to the retry policy, API version or site ID must be made in three places and the copies will drift. press-excerpts already imports PRESS_COLLECTION_ID and sheetRowsFrom from press-reconcile, so a shared module is the natural home."
+ ],
+ "testing_gaps": [
+  "No test for stickyCta phoneOnly across a width change (rotation/resize), or that existing callers' phoneShowAfter number path is unchanged after the function-valued change (existing sticky-cta spec reportedly covers the latter; not run).",
+  "No tests in press-excerpts.test.mjs for headings ending in ?, dotted abbreviations, 'the Guild' lowercase or \"artist's residency\", or unlisted named entities.",
+  "applySheet approval parsing is tested only with 'yes' and '' ; a mutation that treats any non-empty approved value ('no', 'false') as approved survives. Add an approved 'no' row to the apply test.",
+  "The abbreviation guard in splitSentences is not proven by the proposeSentence test: the abbreviations in guild-article.html sit in a non-matching sentence, so the result is identical with or without the guard (manual probe shows the guard does work).",
+  "The word-for-word test is solid for the guild-article fixture (equality plus substring of the normalised text), but the matched sentence there contains no entity, curly quote or collapsed whitespace, so the decode and normalise path is only checked through the separate articleTextFrom test.",
+  "No test covers applySheet when updateItem throws on the Nth row (what is reported, publish skipped, rerun behaviour).",
+  "No test for fetch timeout/abort behaviour or for the Webflow 429 retry path in createWebflowClient.",
+  "No sticky Book test resizes the viewport after load (rotation across 992px in either direction).",
+  "No press-excerpts fixture has a dotted month abbreviation before a digit, a numeric entity above 0x10FFFF, or an applySheet case where the live paragraph changed to another short phrase since the sheet.",
+  "tests/scripts/press-excerpts.test.mjs:117 Dead and blocked items never tested as sheet rows -- Done-when says a dead link and a missing Zyte key are listed with their reason instead of filled or crashing. The fetch tests assert only fetchArticle's return value. The one reviewReasonFor test (empty-shell) goes through the status 'ok' path. The branch that turns a dead or blocked fetch into a sheet row has no test. If it dropped the reason, or returned an empty row so the item vanished from the sheet, every test would still pass.",
+  "scripts/api/webflow/press-excerpts.mjs:133 Zyte retry failure and fallback branches untested -- Only the happy Zyte path (first mode returns the article) is tested. Untested: Zyte returning a non-OK status, both modes returning a challenge or empty page (listed as dead), the browserHtml second attempt, and a thrown fetch error. These are the paths a real paid Zyte run hits for stubborn sites, and they decide whether an item is listed with a reason or silently lost.",
+  "tests/visual/sticky-book.spec.ts:119 Sticky Book never tested between 768 and 991px -- The implementation makes the button show on every width under 992px (phoneOnly clears the 768px desktop branch), and the repo checks 991/800/650 for desktop-first changes. The spec checks only 390 (shown) and 1440 and 992 (absent). A regression in the 768-991 range, such as the button never docking on tablets or docking at the desktop gap, would pass."
+ ],
+ "coverage": {
+  "depth": "full",
+  "validator": "One batch of 12 selected findings (0 shortcut-skipped, no cross-model peer): 11 confirmed, 0 rejected, 1 unresolved (#7), 0 malformed, 0 failed. Verdicts landed inside the bound. #7 is protected-subject data-loss and stays as an unresolved verification gate, out of actionable_findings. Confirmed with unmeasured incidence: #1, #2, #4, #11, #12, #14.",
+  "suppressed_by_confidence": {
+   "50": 3
+  },
+  "first_evidence_backfilled": 0,
+  "notes": [
+   "Standards: root CLAUDE.md used as instruction-file fallback (no CODING_STANDARDS.md).",
+   "Untracked pipeline artefacts .claude/build/ and docs/builds/706/ excluded.",
+   "No plan used: the build forbids reading docs/plans; intent from issue #706 Done-when.",
+   "Playwright specs not run by reviewers; node --test press-excerpts: 16/16 pass.",
+   "Cross-model peer not run: this automated build sends no client code to outside providers and runs every agent on sonnet; the adversarial lens ran in-process.",
+   "No review policy in effect. No settled-decision conflicts. Learnings researcher: no contradicted learnings; notes: no one-item probe or pacing before bulk PATCH, and 202 publish reported on boolean only.",
+   "Demoted before validation: 3 testing-only P2/P3 gaps moved to testing_gaps; 2 maintainability items moved to residual_risks; 3 low-confidence helper-suppressed candidates discarded; 1 suppressed by confidence."
+  ],
+  "plan": "No plan discovered; settlement suppression not evaluated.",
+  "protected_subject_reclassifications": [],
+  "failed_reviewers": [],
+  "not_assessed": [
+   "agent_native_gaps",
+   "deployment_notes"
+  ]
+ },
+ "artifact_path": "/tmp/compound-engineering-1000/ce-code-review/20261209-174921-6aa96a96",
+ "run_id": "20261209-174921-6aa96a96",
+ "peer": {
+  "outcome": "not-run",
+  "coverage": "Cross-model peer not run: this automated build sends no client code to outside providers and runs every agent on sonnet; the adversarial lens ran in-process."
+ }
+}

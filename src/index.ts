@@ -65,7 +65,7 @@ import { scriptReveal } from '$utils/scriptReveal'
 import { mediaVideo } from '$utils/mediaVideo'
 import { smoothScroll } from '$utils/smoothScroll'
 import { staggerCards } from '$utils/staggerCards'
-import { stickyCta } from '$utils/stickyCta'
+import { stickyBook, stickyCta } from '$utils/stickyCta'
 import { scriptTiltSpace } from '$utils/scriptTiltSpace'
 import { stickyTabs } from '$utils/stickyTabs'
 import { swiperSliders } from '$utils/swiperSliders'
@@ -217,6 +217,8 @@ window.Webflow.push(() => {
   )
   // Story "Learn more" floats over the copy (Figma mobile; F80 desktop too).
   stickyCta('.section_article-body .article-body_footer .button')
+  // Sticky Book component (GM1): any page carrying [data-sticky-book] gets it, phones and tablets only.
+  stickyBook()
   // Pins created after the reveals (History's landmark pin) push everything below them down; recalculate in page order so lower reveals fire on time.
   ScrollTrigger.sort()
   ScrollTrigger.refresh()

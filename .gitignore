@@ -42,3 +42,6 @@ dist/fixtures/
 # Fixture bundles built by the Playwright specs and preview:fixtures
 tests/visual/fixtures/*.js
 figma/mobile/.live/
+
+# Press excerpt review sheets (local, from press-excerpts.mjs)
+.press-excerpts/
