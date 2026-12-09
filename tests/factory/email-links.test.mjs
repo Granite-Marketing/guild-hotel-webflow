@@ -102,19 +102,19 @@ test('UTMs still fill when session storage is blocked', () => {
   assert.deepEqual(visitUtms('?utm_source=google', blocked), { utm_source: 'google', utm_medium: '', utm_campaign: '' })
 })
 
-const TEMPLATE = "Thanks, [First name]. We'll reply within one business day."
+const TEMPLATE = "Thanks, [First name]. We'll reply within two business days."
 
 test('the thank-you text shows the typed first name', () => {
-  assert.equal(thanksText(TEMPLATE, '  Ana '), "Thanks, Ana. We'll reply within one business day.")
+  assert.equal(thanksText(TEMPLATE, '  Ana '), "Thanks, Ana. We'll reply within two business days.")
 })
 
 test('the thank-you text reads "Thanks." when the first name is empty', () => {
-  assert.equal(thanksText(TEMPLATE, ''), "Thanks. We'll reply within one business day.")
-  assert.equal(thanksText(TEMPLATE, '   '), "Thanks. We'll reply within one business day.")
+  assert.equal(thanksText(TEMPLATE, ''), "Thanks. We'll reply within two business days.")
+  assert.equal(thanksText(TEMPLATE, '   '), "Thanks. We'll reply within two business days.")
 })
 
 test("Webflow's default success text is replaced with the client's sentence", () => {
-  assert.equal(thanksText('Thank you! Your submission has been received!', 'Ana'), "Thanks, Ana. We'll reply within one business day.")
+  assert.equal(thanksText('Thank you! Your submission has been received!', 'Ana'), "Thanks, Ana. We'll reply within two business days.")
 })
 
 test('only mailto links get their address text rewritten; other links keep their label', () => {
