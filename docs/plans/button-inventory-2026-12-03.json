@@ -1,0 +1,1562 @@
+[
+ {
+  "where": "CTA Booking Newsletter",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-text-burgundy",
+   "is-wide",
+   "is-small"
+  ],
+  "text": "book now",
+  "link": null,
+  "attributes": {
+   "data-reveal": "fade-only"
+  },
+  "children": [
+   "String"
+  ],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "CTA Booking Newsletter",
+  "kind": "component",
+  "elementId": null,
+  "type": "FormButton",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-text-burgundy",
+   "is-small"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Hero Fullbleed Centered",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-wide",
+   "hero-fullbleed-centered_button"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [
+   "Block.text-style-button.hero-fullbleed-centered_button-text"
+  ],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Map Feature",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-dark",
+   "is-outline"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Split image text light",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-link",
+   "text-style-caps-caption-16"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-reveal": "fade-only",
+   "data-reveal-delay": "0.2"
+  },
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Venue Card Fullbleed Tall",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-outline"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-reveal": "fade-only",
+   "data-reveal-delay": "0.2"
+  },
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Venue Card Fullbleed Left",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-outline"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Venue Card Fullbleed Left",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-outline"
+  ],
+  "text": "discover more",
+  "link": "page:meetings",
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Venue Card Fullbleed Left",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-outline"
+  ],
+  "text": "discover more",
+  "link": "page:meetings",
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Site Nav",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer"
+  ],
+  "text": "book",
+  "link": null,
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Overlay Detail Panel Modal",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-dark"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Corporate & Services",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-text-burgundy"
+  ],
+  "text": "corporate & legal packages",
+  "link": null,
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Key Features",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-dark"
+  ],
+  "text": "book your space",
+  "link": null,
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Offers Slider",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-text-burgundy",
+   "Home Press 51"
+  ],
+  "text": "discover more",
+  "link": null,
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": null,
+  "note": "stray auto-named combo class"
+ },
+ {
+  "where": "Arts & Culture Slider",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-text-burgundy",
+   "Tan 51"
+  ],
+  "text": "discover more",
+  "link": null,
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": null,
+  "note": "stray auto-named combo class"
+ },
+ {
+  "where": "Retail Slider",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-text-burgundy",
+   "Blue 51"
+  ],
+  "text": "discover more",
+  "link": null,
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": null,
+  "note": "stray auto-named combo class"
+ },
+ {
+  "where": "Form Photoshoot Request",
+  "kind": "component",
+  "elementId": null,
+  "type": "FormButton",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-dark"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-reveal": "fade-only"
+  },
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Form Request for Proposal",
+  "kind": "component",
+  "elementId": null,
+  "type": "FormButton",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-dark"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-reveal": "fade-only"
+  },
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Form Legal Corporate Proposal",
+  "kind": "component",
+  "elementId": null,
+  "type": "FormButton",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-dark"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-reveal": "fade-only"
+  },
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Form Press Enquiries",
+  "kind": "component",
+  "elementId": null,
+  "type": "FormButton",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-dark"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-reveal": "fade-only"
+  },
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Venue Detail Modal",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-dark"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-modal-close": "true"
+  },
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Place Detail Modal",
+  "kind": "component",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-dark"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "Overlay Detail Panel Modal",
+  "kind": "component-itembutton",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "overlay-detail-panel-modal_item-button"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-line-mask": ""
+  },
+  "children": [],
+  "parent": null,
+  "note": "button-named, no .button class"
+ },
+ {
+  "where": "Overlay Detail Panel Modal",
+  "kind": "component-itembutton",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "overlay-detail-panel-modal_item-button"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-line-mask": ""
+  },
+  "children": [],
+  "parent": null,
+  "note": "button-named, no .button class"
+ },
+ {
+  "where": "Overlay Detail Panel Modal",
+  "kind": "component-itembutton",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "overlay-detail-panel-modal_item-button"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-line-mask": ""
+  },
+  "children": [],
+  "parent": null,
+  "note": "button-named, no .button class"
+ },
+ {
+  "where": "Overlay Detail Panel Modal",
+  "kind": "component-itembutton",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "overlay-detail-panel-modal_item-button"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-line-mask": ""
+  },
+  "children": [],
+  "parent": null,
+  "note": "button-named, no .button class"
+ },
+ {
+  "where": "Overlay Detail Panel Modal",
+  "kind": "component-itembutton",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "overlay-detail-panel-modal_item-button"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-line-mask": ""
+  },
+  "children": [],
+  "parent": null,
+  "note": "button-named, no .button class"
+ },
+ {
+  "where": "Overlay Detail Panel Modal",
+  "kind": "component-itembutton",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "overlay-detail-panel-modal_item-button"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-line-mask": ""
+  },
+  "children": [],
+  "parent": null,
+  "note": "button-named, no .button class"
+ },
+ {
+  "where": "Booking Menu",
+  "kind": "component-itembutton",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "overlay-detail-panel-modal_item-button"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-line-mask": ""
+  },
+  "children": [],
+  "parent": null,
+  "note": "button-named, no .button class"
+ },
+ {
+  "where": "Booking Menu Panel",
+  "kind": "component-itembutton",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "overlay-detail-panel-modal_item-button"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-line-mask": ""
+  },
+  "children": [],
+  "parent": null,
+  "note": "button-named, no .button class"
+ },
+ {
+  "where": "Booking Menu Panel",
+  "kind": "component-itembutton",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "overlay-detail-panel-modal_item-button"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-line-mask": ""
+  },
+  "children": [],
+  "parent": null,
+  "note": "button-named, no .button class"
+ },
+ {
+  "where": "Booking Menu Panel",
+  "kind": "component-itembutton",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "overlay-detail-panel-modal_item-button"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-line-mask": ""
+  },
+  "children": [],
+  "parent": null,
+  "note": "button-named, no .button class"
+ },
+ {
+  "where": "Booking Menu Panel",
+  "kind": "component-itembutton",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "overlay-detail-panel-modal_item-button"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-line-mask": ""
+  },
+  "children": [],
+  "parent": null,
+  "note": "button-named, no .button class"
+ },
+ {
+  "where": "home",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer"
+  ],
+  "text": "discover more",
+  "link": null,
+  "attributes": {
+   "data-cms-link-path": "dining"
+  },
+  "children": [
+   "String"
+  ],
+  "parent": "venue-card-fullbleed_footer",
+  "note": null
+ },
+ {
+  "where": "home",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-dark",
+   "is-outline",
+   "is-dark-mobile"
+  ],
+  "text": "discover more",
+  "link": "page:arts",
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": "home-art-stories_footer",
+  "note": null
+ },
+ {
+  "where": "401",
+  "kind": "page",
+  "elementId": null,
+  "type": "FormButton",
+  "styleNames": [
+   "button"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": "utility_form",
+  "note": null
+ },
+ {
+  "where": "dining",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-outline"
+  ],
+  "text": "discover more",
+  "link": null,
+  "attributes": {
+   "data-night-text": "",
+   "data-night-href": "",
+   "data-cms-link-path": "dining"
+  },
+  "children": [
+   "String"
+  ],
+  "parent": "venue-card-fullbleed_footer.is-pair",
+  "note": null
+ },
+ {
+  "where": "dining",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer"
+  ],
+  "text": "book now",
+  "link": "url:/dining",
+  "attributes": {
+   "data-cms-link-path": "dining"
+  },
+  "children": [
+   "String"
+  ],
+  "parent": "venue-card-fullbleed_footer.is-pair",
+  "note": null
+ },
+ {
+  "where": "rooms",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-outline",
+   "is-fill"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "role": "button",
+   "aria-pressed": "false"
+  },
+  "children": [],
+  "parent": "rooms-collection-quiz_option (DynamoItem)",
+  "note": null
+ },
+ {
+  "where": "rooms",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-outline",
+   "is-fill"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "role": "button",
+   "aria-pressed": "false"
+  },
+  "children": [],
+  "parent": "rooms-collection-quiz_option (DynamoItem)",
+  "note": null
+ },
+ {
+  "where": "rooms",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-outline",
+   "is-fill"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "role": "button",
+   "aria-pressed": "false"
+  },
+  "children": [],
+  "parent": "rooms-collection-quiz_option (DynamoItem)",
+  "note": null
+ },
+ {
+  "where": "rooms",
+  "kind": "page",
+  "elementId": null,
+  "type": "Paragraph",
+  "styleNames": [
+   "button",
+   "is-chamfer"
+  ],
+  "text": "view more",
+  "link": null,
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": "footer (unstyled)",
+  "note": "Paragraph used as button"
+ },
+ {
+  "where": "rooms",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer"
+  ],
+  "text": "view more",
+  "link": "page:rooms",
+  "attributes": {
+   "data-cms-link-path": "rooms"
+  },
+  "children": [
+   "String"
+  ],
+  "parent": "room-list-hover-preview_preview-footer",
+  "note": null
+ },
+ {
+  "where": "room-detail-static",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-link",
+   "text-style-caps-caption-16"
+  ],
+  "text": "view floorplan",
+  "link": null,
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": "rooms-individual-description_footer",
+  "note": null
+ },
+ {
+  "where": "wellness",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer"
+  ],
+  "text": "discover more",
+  "link": null,
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": "venue-card-fullbleed_footer",
+  "note": null
+ },
+ {
+  "where": "contact",
+  "kind": "page",
+  "elementId": null,
+  "type": "FormButton",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-dark"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": "form-contact-fields_footer",
+  "note": null
+ },
+ {
+  "where": "contact",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-wide"
+  ],
+  "text": "read our faqs",
+  "link": null,
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": "cta-script-centered-dark_footer",
+  "note": null
+ },
+ {
+  "where": "meetings",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer"
+  ],
+  "text": "discover more",
+  "link": null,
+  "attributes": {
+   "aria-haspopup": "dialog",
+   "aria-expanded": "false"
+  },
+  "children": [
+   "String"
+  ],
+  "parent": "venue-card-fullbleed_footer",
+  "note": null
+ },
+ {
+  "where": "meetings",
+  "kind": "page-itembutton",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "overlay-detail-panel-modal_item-button"
+  ],
+  "text": "reserve",
+  "link": null,
+  "attributes": {
+   "data-line-mask": ""
+  },
+  "children": [
+   "String"
+  ],
+  "parent": "overlay-detail-panel-modal_item-content",
+  "note": null
+ },
+ {
+  "where": "detail_blog",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-burgundy"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": "article-body_footer",
+  "note": "no text/link visible in query: likely CMS-bound"
+ },
+ {
+  "where": "detail_wellness-events",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-burgundy"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": "article-body_footer",
+  "note": "no text/link visible in query: likely CMS-bound"
+ },
+ {
+  "where": "detail_packages",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-burgundy"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": "article-body_footer",
+  "note": "no text/link visible in query: likely CMS-bound"
+ },
+ {
+  "where": "detail_happenings",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-burgundy"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": "article-body_footer",
+  "note": "no text/link visible in query: likely CMS-bound"
+ },
+ {
+  "where": "detail_rooms",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-link",
+   "text-style-caps-caption-16"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {
+   "data-reveal": "fade-only",
+   "data-reveal-delay": "0.2"
+  },
+  "children": [],
+  "parent": "rooms-individual-description_footer",
+  "note": null
+ },
+ {
+  "where": "detail_legal-corporate",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer",
+   "is-dark"
+  ],
+  "text": "book your space",
+  "link": "page:contact",
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": "split-sticky-text-stacked-images_footer",
+  "note": null
+ },
+ {
+  "where": "detail_legal-corporate",
+  "kind": "page",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-chamfer"
+  ],
+  "text": "discover more",
+  "link": null,
+  "attributes": {
+   "aria-haspopup": "dialog",
+   "aria-expanded": "false"
+  },
+  "children": [
+   "String"
+  ],
+  "parent": "venue-card-fullbleed_footer",
+  "note": null
+ },
+ {
+  "where": "detail_legal-corporate",
+  "kind": "page-itembutton",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "overlay-detail-panel-modal_item-button"
+  ],
+  "text": "reserve",
+  "link": null,
+  "attributes": {
+   "data-line-mask": ""
+  },
+  "children": [
+   "String"
+  ],
+  "parent": "overlay-detail-panel-modal_item-content",
+  "note": null
+ },
+ {
+  "where": "starter-components",
+  "kind": "template",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-secondary",
+   "is-small"
+  ],
+  "text": "Button",
+  "link": null,
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": "navbar_menu-buttons",
+  "note": null
+ },
+ {
+  "where": "starter-components",
+  "kind": "template",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-small"
+  ],
+  "text": "Button",
+  "link": null,
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": "navbar_menu-buttons",
+  "note": null
+ },
+ {
+  "where": "starter-components",
+  "kind": "template",
+  "elementId": null,
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-secondary"
+  ],
+  "text": "Contact",
+  "link": null,
+  "attributes": {},
+  "children": [
+   "String"
+  ],
+  "parent": "button-group.is-center",
+  "note": null
+ },
+ {
+  "where": "starter-components",
+  "kind": "template",
+  "elementId": null,
+  "type": "FormButton",
+  "styleNames": [
+   "button"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": "contact_form",
+  "note": null
+ },
+ {
+  "where": "starter-components",
+  "kind": "template",
+  "elementId": null,
+  "type": "FormButton",
+  "styleNames": [
+   "button",
+   "is-secondary",
+   "is-small"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": "footer_form",
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "1e087382-223e-ce15-1556-0dc3ac677d63",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-secondary",
+   "is-small",
+   "is-icon"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc8620d",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-secondary",
+   "is-small",
+   "is-icon"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc863e2",
+  "type": "Link",
+  "styleNames": [
+   "button"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc863eb",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-small"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc863f4",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-secondary"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc863ff",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-secondary",
+   "is-small"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc86408",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-link"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc86443",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-link",
+   "is-alternate"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc86416",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-alternate"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc86421",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-alternate",
+   "is-small"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc8642c",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-secondary",
+   "is-alternate"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc86439",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-secondary",
+   "is-small",
+   "is-alternate"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc86450",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-icon"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc8645d",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-small",
+   "is-icon"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc8646a",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-secondary",
+   "is-icon"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc86479",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-secondary",
+   "is-small",
+   "is-icon"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc86486",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-link",
+   "is-icon"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "3266fde1-3acf-73c3-0dbd-a11049606f1e",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-icon",
+   "is-alternate"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "3266fde1-3acf-73c3-0dbd-a11049606f2b",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-small",
+   "is-icon",
+   "is-alternate"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "3266fde1-3acf-73c3-0dbd-a11049606f38",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-secondary",
+   "is-icon",
+   "is-alternate"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "3266fde1-3acf-73c3-0dbd-a11049606f47",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-secondary",
+   "is-small",
+   "is-icon",
+   "is-alternate"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "3266fde1-3acf-73c3-0dbd-a11049606f54",
+  "type": "Link",
+  "styleNames": [
+   "button",
+   "is-link",
+   "is-icon",
+   "is-alternate"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "336be75c-ab2b-838b-5642-972b6cc864c8",
+  "type": "FormButton",
+  "styleNames": [
+   "button"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ },
+ {
+  "where": "style-guide",
+  "kind": "template",
+  "elementId": "4992825b-ed2c-cb01-ffba-02b107e5583c",
+  "type": "FormButton",
+  "styleNames": [
+   "button",
+   "is-alternate"
+  ],
+  "text": null,
+  "link": null,
+  "attributes": {},
+  "children": [],
+  "parent": null,
+  "note": null
+ }
+]
