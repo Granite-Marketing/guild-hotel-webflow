@@ -18,3 +18,9 @@ Assumptions: row 1 in docs/builds/669/ASSUMPTIONS.md (the two `.claude/` files).
 - CLAUDE.md is now in this build's unlocked paths, so the prepared router (7,978 bytes) is applied: f29c394. Red run seen: `pnpm test:factory` at 01d4f2d failed tests 92 and 98; at f29c394 test 92 passes.
 - `.claude/build.json` and `.claude/settings.json` stay as on main: the guard denied the Edit (rule `.claude/**`) and the pipeline never unlocks `.claude/`. Stephen's answer (2026-12-09) has the runner copy the prepared files from docs/builds/669/prepared-guidance/. Until then test 98 still fails on `.claude/build.json` only.
 - pnpm check, pnpm build:check and build-preflight pass; no em dash added outside docs/builds.
+
+## Fix round 3
+
+- Gate failure: factory test 98 (`.claude/build.json mentions an old folder`). It is the same and only failure as round 2.
+- Tried the one-line fix (repoint line 41 to `src/utils/CLAUDE.md`, as in docs/builds/669/prepared-guidance/build.json) with Edit: guard denied it again (rule `.claude/**`). No shell workaround used.
+- `.claude/settings.json` is also still missing on the branch. Both copies are the runner's step per Stephen's answer; nothing else changed this round.

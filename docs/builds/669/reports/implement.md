@@ -1,7 +1,7 @@
-# Implement report, fix round 2
+# Implement report, fix round 3
 
-The trimmed main notes file (under 8,000 bytes, with the new "Where things live" section) is back on the branch now that your unlock covers it.
-Everything else from the five tickets stays: old folders gone, 74-row clean-up table, service notes, area notes, decision records, the hook and its tests.
-The two settings files under `.claude/` are still as on main: the build lock never opens that folder, so, as you answered, the runner copies the prepared versions in.
-Until that copy happens, one factory check fails (the build settings still name the old lessons folder) and the service notes hook is off.
-Typecheck, build check and preflight pass; 262 of 263 factory tests pass.
+The only failing check is still the build settings file naming the old lessons folder.
+Fixing it is a one-line change inside `.claude/`, which the build lock refused again this round.
+Your answer said the runner copies the two prepared settings files in outside the lock; that copy has not happened yet, so this stage cannot turn the check green itself.
+Everything else is done and passing: 262 of 263 factory tests, typecheck, build check, preflight.
+At merge: copy `docs/builds/669/prepared-guidance/build.json` and `settings.json` into `.claude/`, then rerun `pnpm test:factory` (ASSUMPTIONS row 1, follow-up #682).
