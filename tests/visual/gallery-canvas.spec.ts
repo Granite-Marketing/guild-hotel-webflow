@@ -35,7 +35,7 @@ test.beforeAll(async () => {
   })
 })
 
-const openFixture = async (page: Page, sectionId = 'gallery') => {
+const openFixture = async (page: Page, sectionId = 'gallery', query = '') => {
   await page.route(`${FIXTURE_ORIGIN}/**`, (route) => {
     const path = new URL(route.request().url()).pathname
     route.fulfill({
@@ -43,7 +43,7 @@ const openFixture = async (page: Page, sectionId = 'gallery') => {
       contentType: CONTENT_TYPES[extname(path)] ?? 'application/octet-stream',
     })
   })
-  await page.goto(`${FIXTURE_ORIGIN}/gallery-canvas.html`, { waitUntil: 'networkidle' })
+  await page.goto(`${FIXTURE_ORIGIN}/gallery-canvas.html${query}`, { waitUntil: 'networkidle' })
   await page.evaluate((id) => document.getElementById(id)?.scrollIntoView(), sectionId)
   return page.locator(`#${sectionId}`)
 }
@@ -195,6 +195,92 @@ test('arts: a drag released on a tile does not open it, a click does', async ({ 
   await settle(page)
   await tile.click()
   await expect(page.locator('#art-1')).toHaveClass(/is-open/)
+})
+
+// Rows of the visible photos: those sharing a top, in reading order.
+const visibleRows = (page: Page) =>
+  page.evaluate(() => {
+    const items = Array.from(document.querySelectorAll<HTMLElement>('#gallery .gallery-all_item:not(.hide)'))
+    const boardWidth = items[0]?.parentElement?.offsetWidth ?? 0
+    const rows = new Map<number, Array<{ index: number; left: number; right: number; height: number; ratio: number; natural: number }>>()
+    items.forEach((item, index) => {
+      const image = item.querySelector('img')!
+      const top = Number(gsap.getProperty(item, 'top'))
+      const left = Number(gsap.getProperty(item, 'left'))
+      const row = rows.get(top) ?? []
+      row.push({
+        index,
+        left,
+        right: boardWidth - left - item.offsetWidth,
+        height: item.offsetHeight,
+        ratio: item.offsetWidth / item.offsetHeight,
+        natural: image.naturalWidth / image.naturalHeight,
+      })
+      rows.set(top, row)
+    })
+    return [...rows.entries()].sort((a, b) => a[0] - b[0]).map(([, row]) => row)
+  })
+
+const expectNoLoneRows = async (page: Page, rowHeight: number) => {
+  const rows = await visibleRows(page)
+  const photos = rows.flat()
+  expect(rows[rows.length - 1].length).toBeGreaterThanOrEqual(2)
+  expect(rows.every((row) => row.length >= 2)).toBe(true)
+  expect(photos.map((photo) => photo.index)).toEqual(photos.map((_, index) => index))
+  expect(photos.every((photo) => photo.height === rowHeight)).toBe(true)
+  await expectNaturalCentredRows(page)
+}
+
+// Stephen, 9 Dec: rows are never stretched to a shared width (stretching crops
+// photos); every photo keeps its natural shape and each row sits centred.
+const expectNaturalCentredRows = async (page: Page) => {
+  const rows = await visibleRows(page)
+  const photos = rows.flat()
+  expect(photos.map((photo) => photo.ratio / photo.natural - 1).filter((change) => Math.abs(change) >= 0.02)).toEqual([])
+  const offCentre = rows.map((row) => Math.abs(row[0].left - row[row.length - 1].right)).filter((gap) => gap > 2)
+  expect(offCentre).toEqual([])
+}
+
+for (const { name, width, height } of [
+  { name: '1440', width: 1440, height: 900 },
+  { name: '800', width: 800, height: 900 },
+  { name: '390', width: 390, height: 844 },
+]) {
+  test(`rows: 24 photos at ${name} keep their natural shape, each row centred`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await openFixture(page)
+    await expectNaturalCentredRows(page)
+  })
+}
+
+const LONE_LAST_CASES = [
+  { name: '1440', width: 1440, height: 900, rowHeight: 414, counts: [6, 11] },
+  { name: '800', width: 800, height: 900, rowHeight: 320, counts: [5, 8, 11] },
+  { name: '390', width: 390, height: 844, rowHeight: 224, counts: [5, 9, 13] },
+]
+for (const { name, width, height, rowHeight, counts } of LONE_LAST_CASES) {
+  for (const count of counts) {
+    test(`last row: ${count} photos at ${name} never end on a lone photo`, async ({ page }) => {
+      await page.setViewportSize({ width, height })
+      await openFixture(page, 'gallery', `?photos=${count}`)
+      await expectNoLoneRows(page, rowHeight)
+    })
+  }
+}
+
+test('last row: a filter that leaves a lone last photo is rebalanced', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await openFixture(page)
+  await page.locator('#gallery [data-gallery-filter-tag="dining"]').click()
+  await page.waitForTimeout(1500)
+  expect(await page.locator('#gallery .gallery-all_item:not(.hide)').count()).toBe(5)
+  await expectNoLoneRows(page, 414)
+})
+
+test('last row: one visible photo stays a single row', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await openFixture(page, 'gallery', '?photos=1')
+  expect((await visibleRows(page)).map((row) => row.length)).toEqual([1])
 })
 
 test.describe('touch', () => {

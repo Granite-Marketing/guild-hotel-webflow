@@ -27,7 +27,9 @@ const GALLERY_CATEGORIES = ['design', 'wellness', 'dining', 'rooms', 'guests']
 const ARTS_CATEGORIES = ['painting', 'photography', 'sculpture']
 
 const galleryGrid = document.querySelector('[data-photos="gallery"]')
-for (let index = 0; index < 24; index += 1) {
+// `?photos=N` shows N gallery photos instead of 24 (same shapes, same order).
+const photoCount = Number(new URLSearchParams(location.search).get('photos')) || 24
+for (let index = 0; index < photoCount; index += 1) {
   const figure = document.createElement('figure')
   figure.className = 'gallery-all_item'
   figure.setAttribute('data-gallery-filter-item', GALLERY_CATEGORIES[index % GALLERY_CATEGORIES.length])

@@ -21,8 +21,8 @@
  * a swipe scrolls the page. Tapping the window or the enter pill adds
  * `is-entered`: the window fills the screen, page scroll stops and a finger
  * drags the board; Exit or Escape returns to the page. Rows are brick rows of
- * a fixed height with each photo at its natural aspect ratio; photos are never
- * repeated.
+ * a fixed height with each photo at its natural aspect ratio, centred, never
+ * stretched; photos are never repeated.
  */
 
 import { smoothScroll } from '$utils/smoothScroll'
@@ -56,6 +56,34 @@ const imageAspect = (item: HTMLElement) => {
   const width = Number(image.getAttribute('width'))
   const height = Number(image.getAttribute('height'))
   return width && height ? width / height : FALLBACK_ASPECT
+}
+
+// Brick rows of photo indexes in reading order: close a row where it lands
+// nearest the target width. No row holds a single photo while two or more are
+// shown (a lone photo looks stranded): it takes the previous row's last photo
+// when that row keeps two, else joins its neighbour. Rows are not stretched, so
+// a row may end up wider or narrower than the others.
+const packRows = (naturalWidths: number[], gap: number, targetWidth: number) => {
+  const rows: number[][] = [[]]
+  let rowWidth = 0
+  naturalWidths.forEach((width, index) => {
+    const currentRow = rows[rows.length - 1]
+    const withItem = rowWidth + (currentRow.length ? gap : 0) + width
+    if (currentRow.length && withItem - targetWidth > targetWidth - rowWidth) {
+      rows.push([index])
+      rowWidth = width
+    } else {
+      currentRow.push(index)
+      rowWidth = withItem
+    }
+  })
+  for (let index = rows.length - 1; index >= 0 && rows.length > 1; index -= 1) {
+    if (rows[index].length !== 1) continue
+    if (index > 0 && rows[index - 1].length >= 3) rows[index].unshift(rows[index - 1].pop()!)
+    else if (index > 0) rows[index - 1].push(...rows.splice(index, 1)[0])
+    else rows[1].unshift(...rows.splice(0, 1)[0])
+  }
+  return rows
 }
 
 type Camera = { x: number; y: number; scale: number }
@@ -112,37 +140,21 @@ export const galleryCanvas = () => {
         ? windowWidth * fixedRatio
         : Math.max(windowWidth * minWidthRatio, Math.sqrt(totalArea * (windowWidth / windowHeight)))
 
-      // Pack natural widths into rows, closing a row where it lands nearest the
-      // target width, then stretch each full row flush (object-fit crops the
-      // few percent) so both edges line up like the Figma rows.
-      const rows: number[][] = [[]]
-      let rowWidth = 0
-      naturalWidths.forEach((width, index) => {
-        const currentRow = rows[rows.length - 1]
-        const withItem = rowWidth + (currentRow.length ? gap : 0) + width
-        if (currentRow.length && withItem - targetWidth > targetWidth - rowWidth) {
-          rows.push([index])
-          rowWidth = width
-        } else {
-          currentRow.push(index)
-          rowWidth = withItem
-        }
-      })
-
-      const fullRowWidth = rows.length > 1 ? targetWidth : rowWidth
+      // Every photo keeps its natural width (Stephen, 9 Dec: stretching rows to
+      // one shared width cropped photos); each row is centred on the board.
+      const rows = packRows(naturalWidths, gap, targetWidth)
+      const rowWidths = rows.map(
+        (row) => row.reduce((total, index) => total + naturalWidths[index], 0) + gap * (row.length - 1),
+      )
+      const widestRow = Math.max(0, ...rowWidths)
+      const fullRowWidth = rows.length > 1 ? Math.max(targetWidth, widestRow) : widestRow
       const slots: Array<{ left: number; top: number; width: number; height: number }> = []
       rows.forEach((row, rowIndex) => {
-        const contentWidth = row.reduce((total, index) => total + naturalWidths[index], 0)
-        const gaps = gap * (row.length - 1)
-        const isLastRow = rowIndex === rows.length - 1
-        // The last row keeps natural widths unless stretching it is a small change.
-        const stretch = (fullRowWidth - gaps) / contentWidth
-        const rowScale = isLastRow && rows.length > 1 && stretch > 1.15 ? 1 : stretch
-        let left = isLastRow && rowScale === 1 ? (fullRowWidth - contentWidth - gaps) / 2 : 0
+        let left = (fullRowWidth - rowWidths[rowIndex]) / 2
         row.forEach((index) => {
-          const width = Math.round(naturalWidths[index] * rowScale)
+          const width = Math.round(naturalWidths[index])
           slots[index] = { left: Math.round(left), top: rowIndex * (rowHeight + gap), width, height: rowHeight }
-          left += width + gap
+          left += naturalWidths[index] + gap
         })
       })
 
