@@ -54,3 +54,10 @@ The F34 head block `<style data-button-hover>` is gone. Every chamfer button now
 ## Site head: story template mobile (audit D)
 
 `<style data-story-mobile>` in Site Settings head, source `docs/reference/site-head/story-mobile.css`. Below 768px it hides the hero topic eyebrow on the story template and sizes the Small `image-inset-single` and Compact `split-image-text-light` variants to the Figma mobile mosaic. Variant classes cannot be styled through the Data API, so they live here.
+
+## Designer-visible CSS
+
+- Custom CSS the Designer must show goes in an HTML embed (`<style data-...>`) turned into a component and placed on every page that needs it. Head or bundle CSS is only for styles the Designer never needs (states of JS-built elements).
+- Keep the readable source in `docs/reference/site-head/<name>.css`, paste the minified version after every change (`npx esbuild <file> --minify`), and note the component name in the file header. Site-wide layout CSS is the `<style data-layout-styles>` embed in Global Styles: after a change run `pnpm build` and paste `dist/layout-styles.css` into it.
+- Scope rules that only make sense after a script ran to a class the module adds (`.is-canvas`, `is-staggered`), so the Designer keeps the plain layout. Behaviour a script adds needs a Designer stand-in.
+- Before editing a site-head file, `grep <file> src/site.css src/layout-styles.css`: an unimported file reaches the site only by rewriting its head block, so a release alone shows no change.

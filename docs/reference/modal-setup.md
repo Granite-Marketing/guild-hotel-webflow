@@ -379,3 +379,7 @@ still uses it.
 <div role="dialog" id="inline-tooltip" data-modal-no-overlay ...>
 ```
 
+
+## Rules from fixed bugs
+
+- **A modal with its own scroll needs CSS as well as the scroll lock:** `max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain`. Without them a `column-count` body clips with no scrollbar. Put the scroll on the modal, not on the columned text (columns plus a height flow into more columns). Use `dvh`, not `vh`, which overshoots when the mobile URL bar collapses.

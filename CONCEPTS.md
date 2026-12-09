@@ -41,6 +41,13 @@ The Gallery and Arts photo grids shown as a full-screen window onto a larger boa
 The smaller photo galleries on venue and template pages are not gallery canvases.
 *Avoid: draggable gallery, infinite gallery*
 
+### Scroll engine
+
+The one piece of code that moves the page smoothly and can pause it: Lenis by default, GSAP ScrollSmoother when a project opts in. Modules never talk to either directly; they call the `smoothScroll` facade (`stop()`, `start()`, scroll position), so swapping engines is a one-line change.
+
+See `docs/adr/0001-lenis-default-scroll-engine.md` for why Lenis is the default.
+*Avoid: smooth scroller, scroll library*
+
 ## Navigation
 
 ### Bottom menu

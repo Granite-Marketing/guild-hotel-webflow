@@ -1497,3 +1497,7 @@ a thin wrapper over the same code.
 - Items keep the list's own order inside a category, so nth-child
   alternation runs unbroken. Without the bundle every heading shows.
 - Order: before tabDropdown and the scroll engine.
+
+### backgroundVideo choice of platform
+
+Recommend Vimeo (`background=1` has no chrome at any point) and tell the client to paste an unlisted Vimeo URL. YouTube flashes its tap controls on init and on every loop; the poster hides only the first. For zero compromise use a self-hosted MP4 in a `<video>` with `poster`. Interactive video is a different tool (Plyr).

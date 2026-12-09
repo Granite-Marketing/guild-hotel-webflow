@@ -180,3 +180,7 @@ and ScrollTrigger applies viewport-correct positioning per frame).
 `[data-stick-viewport]` reparents the element to be a sibling of
 `#smooth-wrapper` so native `position: fixed` works again. Different
 mechanisms, different use cases — don't conflate.
+
+## Sticky inside a component instance
+
+`position: sticky` holds only within its parent. An element nested several wrappers deep in a component instance, whose direct parent is as tall as the element, holds for zero distance, and the Designer cannot lift it out. Use a ScrollTrigger pin with `pinSpacing: false` and an absolute `end` function (see `src/utils/stickyTabs.ts`).
