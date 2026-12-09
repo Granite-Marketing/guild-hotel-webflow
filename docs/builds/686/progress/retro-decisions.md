@@ -1,0 +1,2 @@
+- CLAUDE.md is protected and over 200 lines, so the repo lesson is a suggested edit that swaps out duplicate line 32; alternatives: drop it (earlier attempt); why: a removable duplicate exists; landed: PR 704 body
+- Queue entry holds exactly 3 bullets, one per everywhere lesson; alternatives: 2 (failed gate); why: gate counts lessons; landed: consolidation-queue.md
