@@ -1,6 +1,7 @@
-# Retro stage, build 686
-
-- Retrospective written: docs/builds/686/retrospective.md. Cost $18.47 (review $7.05, implement $3.58, visual $1.42).
-- Top lessons: (1) a wiring test the Done-when asks for needs the DOM step extracted, or it ships as a residual; (2) the fix stage should apply every auto-fixable finding, not just the blocking one; (3) sitewide module changes must update the reference docs.
-- Lessons 1 and 2 are queued for Stephen's consolidation. Lesson 3 (update reference rows when a module goes sitewide) is dropped: CLAUDE.md is over its size limit and protected.
-- Nothing new needed at merge beyond the four assumptions already listed.
+Retrospective written: docs/builds/686/retrospective.md. Cost $19.22; 2 review rounds, 1 follow-up (#703).
+Three lessons for the pipeline are queued for your approval:
+1. A Done-when test on form wiring needs the wiring made testable, or the review P2 ships as a residual.
+2. The fix stage should apply every cheap auto-fixable finding, not only the blocking one.
+3. A third of the spend ($6.74) had no stage label in the action log.
+One repo lesson: CLAUDE.md is protected, so a suggested edit (merge two duplicate "shared" lines, add the docs-update rule) is in the PR 704 description.
+Nothing for you to do at merge beyond the four assumptions already listed.
