@@ -1404,6 +1404,8 @@ before any scroll on a phone whose hero is taller than the screen. The Dinings
 call ends at `.section_card-carousel-header-left` ("Other dining options"),
 else the booking CTA or footer. Fixture: `tests/visual/fixtures/sticky-cta.html`.
 
+Sticky Book (GM1, 2026-12-09): `stickyBook()` in `stickyCta.ts` runs `stickyCta('[data-sticky-book]', undefined, { phoneShowAfter, phoneOnly: true })`. Any element carrying `data-sticky-book` (the Sticky Book component, link `#book`) is hidden at the top, docks bottom centre once the page has scrolled the height of its first `main section` (the hero; one screen when there is none), hides over the booking CTA and footer, returns on scroll up, and below 992px only: at 992px and wider it is never shown. No page id list. `phoneShowAfter` may be a function (re-read on refresh). Test: `npx playwright test tests/visual/sticky-book.spec.ts`.
+
 ### dayNight (spec #338, ticket #339)
 
 The Day and Night content switch. It owns the mode, saves it in a cookie and swaps the content of tagged elements. Content only: colours, theme and layout never change by mode (DN1). Source: `src/utils/dayNight.ts`. Runs **first** in `Webflow.push`, before `eagerImages` and every module that splits text or measures layout.
