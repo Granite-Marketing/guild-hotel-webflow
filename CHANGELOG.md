@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.63
+
+### Patch Changes
+
+- Forms and email routing (9 Dec): every email address on the site points to outreach@oramhotels.com with the page's subject; the Contact, Press and Photoshoot forms fill the page URL and campaign tags (kept 90 days in a cookie, newest tagged link wins) and thank the visitor by first name; dining Book now and Happenings Featured and Daily lists.
+
 ## 1.3.62
 
 ### Patch Changes
