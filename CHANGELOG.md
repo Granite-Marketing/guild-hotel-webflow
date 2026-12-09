@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.62
+
+### Patch Changes
+
+- Arts and gallery photo boards: the last row always holds at least two photos, and rows are no longer stretched to one shared width, so photos keep their full shape (no cropping) and each row is centred.
+
 ## 1.3.61
 
 ### Patch Changes
