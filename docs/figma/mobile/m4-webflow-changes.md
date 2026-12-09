@@ -1,6 +1,6 @@
 # M4 sliders and carousels: Webflow style changes
 
-Applied and published to staging on 2026-11-03. Workstream M4 of `docs/plans/2026-11-03-001-feat-mobile-figma-parity-plan.md`. Every change is on the mobile landscape breakpoint (767px and below, cascades to portrait) of an existing class, so desktop and tablet do not change. No new classes, no DOM changes, no runtime code changes. Values come from `figma/mobile/nodes.json.gz` (press frame `25:3216`, dining-zuma frame `27:5985`).
+Applied and published to staging on 2026-11-03. Workstream M4 of `figma/mobile/`. Every change is on the mobile landscape breakpoint (767px and below, cascades to portrait) of an existing class, so desktop and tablet do not change. No new classes, no DOM changes, no runtime code changes. Values come from `figma/mobile/nodes.json.gz` (press frame `25:3216`, dining-zuma frame `27:5985`).
 
 ## section_offers-slider-split
 

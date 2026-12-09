@@ -50,4 +50,4 @@ Specs and categories other than cozy courtyard queen are stand-ins (follow-up). 
 - No props or variants: one static instance, so the content lives in the definition.
 - The Figma shows the site nav over the dialog; the dialog covers it and has its own "close" link.
 - No guests and size icons (text only, as on the Q033 room cards).
-- `_item` sets no `display` so `galleryFilter`'s `hide` wins (see the Q007 gotchas in `docs/solutions/integration-issues/webflow-data-api-builders-without-designer.md`).
+- `_item` sets no `display` so `galleryFilter`'s `hide` wins (see the Q007 gotchas in `docs/services/webflow.md`).

@@ -1,7 +1,7 @@
 /**
  * Gallery canvas: the /gallery and /arts photo grids become a 100vh window
  * onto a larger board of photos that the visitor drags and zooms (CONCEPTS.md
- * "Gallery canvas"). Plan: docs/plans/2026-11-10-001-feat-gallery-canvas-plan.md
+ * "Gallery canvas"). Rules: docs/reference/runtime-modules.md
  *
  * DOM contract (see docs/reference/runtime-modules.md):
  *   - Root:     `[data-gallery-canvas]` on the section (also `[data-gallery-filter]`)

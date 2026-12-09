@@ -23,4 +23,4 @@ Lenis drift is handled in code instead of by changing engine: the engine-neutral
 - If the same fixed or sticky elements are needed under ScrollSmoother on several components, a `[data-stick-viewport]` utility that reparents them into `#smooth-wrapper` was sketched but not built; restructuring the Designer template is the alternative.
 - Rules for working inside either engine: `src/utils/CLAUDE.md`.
 
-Source: docs/solutions/integration-issues/scrollsmoother-vs-lenis-cache-divergence.md
+Source: the lesson scrollsmoother-vs-lenis-cache-divergence.md (removed in the December 2026 clean-up, kept in git history)

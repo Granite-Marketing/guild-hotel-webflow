@@ -1,7 +1,7 @@
 /* Gallery canvas (/gallery and /arts): the grid becomes a 100vh window onto a
    draggable, zoomable board. src/utils/galleryCanvas.ts sets each photo's
    position and size and the board's transform. Scoped to [data-gallery-canvas]
-   so venue galleries keep their grid. Plan: docs/plans/2026-11-10-001-feat-gallery-canvas-plan.md
+   so venue galleries keep their grid. Plan: src/utils/galleryCanvas.ts
    Shipped as the "Gallery Canvas Styles" component (an HTML embed on /gallery
    and /arts) so the Designer shows it; paste the minified file there after
    every change (npx esbuild <this file> --minify). */

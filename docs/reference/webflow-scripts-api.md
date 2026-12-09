@@ -6,7 +6,7 @@ How Webflow's custom-code surfaces behave, for anyone tempted to manage scripts 
 
 - **Bundle:** one `<script src="https://cdn.jsdelivr.net/gh/<org>/<repo>@vX.Y.Z/dist/index.js">` in **Site Settings > Custom Code > Footer**, after the CDN tags (GSAP, ScrollTrigger, SplitText, Swiper, Lenis).
 - **CDN tags and small inline config:** pasted directly into the site head or footer slot.
-- **Data too large for a slot** (e.g. JSON-LD for a listing page): imported into the bundle and injected at runtime. See [json-ld-listing-schema-from-bundle.md](../solutions/design-patterns/json-ld-listing-schema-from-bundle.md).
+- **Data too large for a slot** (e.g. JSON-LD for a listing page): imported into the bundle and injected at runtime. See [Data API script notes](../../scripts/api/webflow/CLAUDE.md).
 
 ## Custom code slot limit: 10,000 characters
 
@@ -16,7 +16,7 @@ Page-level custom-code slots (page head, page before-body) hold at most **10,000
 
 jsDelivr serves a new git tag as soon as it resolves, but Webflow keeps serving the version named in the footer `<script src>`. The live site updates only when you edit that URL and publish.
 
-1. Tag and push (`pnpm changeset version` does not tag; see [bundle-migration-and-release-gotchas.md](../solutions/workflow-issues/bundle-migration-and-release-gotchas.md)).
+1. Tag and push (`pnpm changeset version` does not tag; see [jsDelivr service notes](../services/jsdelivr.md)).
 2. Confirm jsDelivr has the tag before touching Webflow:
 
    ```bash
@@ -61,7 +61,7 @@ Measured in a spike on a test site. Relevant if a project registers scripts thro
 ## Related
 
 - [webflow-ids.md](webflow-ids.md): cache page and script ids; verify them before any `upsert_page_script`
-- [webflow-id-caching-strategy.md](../solutions/integration-issues/webflow-id-caching-strategy.md)
+- [Webflow service notes](../services/webflow.md)
 - [runtime-modules.md](runtime-modules.md): what the bundle runs, in order
 
 ## Large JSON-LD for a listing page

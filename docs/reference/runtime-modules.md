@@ -117,7 +117,7 @@ the single export line in that file (see the checklist below).
   on every ScrollTrigger `refresh` event (F18). Webflow sets
   `html { height: 100% }`, so the default content element (html) never
   resizes and Lenis' limit goes stale, leaving the footer out of reach. See
-  `docs/solutions/integration-issues/lenis-stale-limit-html-height-100.md`.
+  `docs/services/gsap-lenis.md`.
 - The legacy `lenis` export (`lenis.raw`, `lenis.stop()`, `lenis.start()`)
   stays for projects that import it directly; new code uses `smoothScroll`.
 - Native `position: sticky` and `position: fixed` work.
@@ -823,7 +823,7 @@ Category filter for a gallery grid, driven by the sticky subnav tag pill
 
 ### galleryCanvas
 
-/gallery and /arts photo grids as a 100vh drag and zoom board ("Gallery canvas" in CONCEPTS.md; plan `docs/plans/2026-11-10-001-feat-gallery-canvas-plan.md`).
+/gallery and /arts photo grids as a 100vh drag and zoom board ("Gallery canvas" in CONCEPTS.md; plan `src/utils/galleryCanvas.ts`).
 
 - Root `[data-gallery-canvas]` on the `[data-gallery-filter]` section. The items' common parent is the board (`.gallery-all_grid`), its parent the window (`.gallery-all_scroller`); layout CSS in `docs/reference/site-head/gallery-canvas.css` (bundled into `site.css`), scoped to the attribute so venue galleries keep their grid.
 - Controls: `[data-gallery-canvas-zoom="out|reset|in"]` links (out and in drawn as circled minus and plus, `aria-disabled` at the ends; the reset link reads "zoom" and resets to Normal, its aria-label names the level).
@@ -1021,7 +1021,7 @@ Feedback F26: the /rooms quiz shows one step at a time; clicking an option
 records it and advances, and after step 3 the results show the client's
 main room for the three answers, then its alternate, from the table in
 `src/utils/roomsQuizResults.ts` (#634; client files in
-`docs/specs/rooms-quiz-lookup/`). Plan: `docs/plans/2026-10-27-001-feat-rooms-quiz-plan.md`.
+`docs/specs/rooms-quiz-lookup/`). Plan: `src/utils/roomsQuiz.ts`.
 Ids: `docs/reference/webflow-ids.md` "F26 Rooms quiz CMS".
 
 | Attribute | On | Value |
@@ -1134,7 +1134,7 @@ Collapse gallery (component `gallery-row-dark-titled`, `history/06`):
 - One GSAP property per element (F20): `clipPath` is tweened only on the
   figure and `x`/`y` only on the items, so a scrub reverse cannot restore a
   stale pre-state. Reverse returns to `inset(0px)`. See
-  `docs/solutions/integration-issues/gsap-fromto-startat-shared-property-scrub-reverse.md`
+  `docs/services/gsap-lenis.md`
   and `history-landmark-one-element-clip-scale-lockstep.md`.
 - The page section after the pin (`gallery-mosaic-captioned` on History):
   its first figure is hidden on History because the pinned image plus
@@ -1207,7 +1207,7 @@ area. The mask is recomputed each frame only while something can move
 and for 3.5s after, then the loop stops: idle pages do no work. Areas whose
 document band (cached on each refresh) is more than a viewport from the bar
 are skipped; anything pinned, sticky or fixed is always read live
-(`docs/solutions/integration-issues/lenis-main-thread-jitter-2026-11-27.md`).
+(`src/utils/CLAUDE.md`).
 
 - Light and dark come from each `section`'s background colour (transparent
   sections inherit the nearest opaque ancestor's). Figures and videos at
@@ -1266,7 +1266,7 @@ the mask finishing and the copy starting, caused by the scrub tail plus the old
 0.3s settle. The pin is
 `1 + 1.2 * (items - 1) + 0.5` steps long. `lineMaskReveal` `play()` and
 `reverse()` are idempotent. See
-`docs/solutions/integration-issues/scroll-driven-reveal-window-too-narrow.md`.
+`src/utils/CLAUDE.md`.
 
 The 🛏️ Rooms Template (F41) reuses the same structure with the `img` bound to the
 CMS image field `card-and-hero-image`, so each room expands its own photo. No
@@ -1300,7 +1300,7 @@ microtask, before paint); element-only containers still build at once.
 Why: every split measures layout, and `autoSplit` re-splits on each font load
 (the Google map's Roboto included), so splitting every block at load froze
 the page for seconds. See
-`docs/solutions/integration-issues/page-load-scroll-freeze-2026-11-16.md`.
+`src/utils/CLAUDE.md`.
 
 ### mediaTabs
 
@@ -1433,6 +1433,18 @@ An element can carry several (a button: `data-night-text` and `data-night-href`)
 **SplitText.** On a night load the swap happens before anything splits. On a later switch, `src/utils/splitRegistry.ts` re-splits the element through the instance's own `split()`: SplitText restores its stored markup, the registry's `onRevert` hook writes the new text, and SplitText splits that. Nothing reverts an autoSplit instance by hand, later autoSplit re-splits (resize, font load) keep the new text, lines never duplicate, and the hero reveal replays (scroll-driven reveals keep their scroll state). Any module that splits text a visitor may switch must create its instance with `trackSplit(element, { ...SplitText options })`; `heroTextReveal`, `lineMaskReveal` and `scriptReveal` already do. `scrollTextReveal` and `swiperSliders` do not yet; do not put night attributes on their text.
 
 Test: `tests/visual/day-night.spec.ts` (two fixture pages, at 390 and 1440).
+
+## Module pattern and delivery detail
+
+- Each feature is `src/utils/<name>.ts` with one named export that returns early when its selector is absent (the only guard needed). `src/index.ts` calls every module once inside `window.Webflow.push(() => {...})`, which fires after DOMContentLoaded and Webflow.js init, so every CDN global (`gsap`, `ScrollTrigger`, `Lenis`, `SplitText`, `Swiper`) is ambient and resolved. No polling loaders, dedup guards, readyState checks or layout-invalidation helpers; cross-module calls are TypeScript imports, never helpers on `window`.
+- Use full descriptive identifiers (`listWrapper`, not `l`); minification compresses.
+- SplitText: `new SplitText(el, { autoSplit: true, onSplit: (self) => <animation> })`. Never call `.revert()` by hand with `autoSplit`; never use `mask: 'lines'` (set `overflow: hidden` on `self.lines`); the option is `type` with plural values (`'lines,words'`).
+- GSAP: `autoAlpha` not `opacity: 0`; toggle only the non-default class; target `.footer`, never the `footer` tag; prefer `yPercent` over CSS `translate` on one element. Rules also in `src/utils/CLAUDE.md`, checked by `tests/factory/gsap-module-rules.test.mjs`.
+- Visibility is an `is-active` style class, never inline `display: none` from JS.
+- `ScrollTrigger.refresh()` never runs from a scroll handler, `gsap.ticker` callback or `lenis.on('scroll')` (scroll lock). For a deliberate content-size change (CMS filter, accordion) call `ScrollTrigger.refresh(true)` inline.
+- Lenis is the default smooth scroll (`src/utils/lenisGsap.ts`, `docs/adr/0001-lenis-default-scroll-engine.md`); ScrollSmoother is the opt-in swap (`src/utils/gsapSmoothScroll.ts`, checklist above).
+- Late layout shifts: `eagerImages()` runs first in `Webflow.push` and promotes `[data-eager]` lazy images to eager. Put `data-eager` on images above or inside animated sections. Eliminating the shift beats any refresh hook.
+- Deploy: bump a changeset, run `changeset version`, tag, push. The CDN URL is `https://cdn.jsdelivr.net/gh/Granite-Marketing/<repo>@vX.Y.Z/dist/index.js`. A pushed tag changes nothing live until the Webflow footer URL is edited; curl the jsDelivr URL for the new tag first. Changesets does not create the tag. Script API limits: `docs/reference/webflow-scripts-api.md`.
 
 ## Not ported (project-specific)
 

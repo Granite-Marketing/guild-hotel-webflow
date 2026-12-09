@@ -10,7 +10,7 @@ Session setup, before anything else: in your worktree root run `ln -sf ~/guild-h
 
 1. `docs/figma/build-plans/Q0xx/plan.json` and `plan.md`: what to build. The plan wins over the generated brief where they differ.
 2. `docs/figma/briefs/Q0xx-*.md`: the instances and reference crops. Ignore its "Target" page; you build on your build page.
-3. `docs/solutions/integration-issues/webflow-data-api-builders-without-designer.md`: the X01 findings and gotchas.
+3. `docs/services/webflow.md`: the X01 findings and gotchas.
 4. `docs/reference/webflow-ids.md`: your build page id (`build-<component>`, created by K02).
 
 ## Rules

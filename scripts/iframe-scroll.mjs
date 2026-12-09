@@ -1,5 +1,5 @@
 // Headless check that wheel-scrolling past an embedded iframe stays smooth (C4, 8 Dec;
-// docs/solutions/integration-issues/iframe-scroll-jitter-lenis-2026-12-08.md).
+// src/utils/lenisRootClass.ts).
 // Parks the pointer where the page's first iframe (OpenTable's booking widget on the dining pages) will pass under it,
 // wheel-scrolls in trackpad-like flicks (the scroll-shake pattern), and reports, from timed frames:
 //   wheelsOverIframe / wheelsReachedPage: wheel events sent while the pointer was over the iframe, and how many of

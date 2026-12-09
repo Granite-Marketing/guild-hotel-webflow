@@ -22,7 +22,7 @@ Last updated: 2026-10-19.
 | Work list | `docs/figma/build-queue.md` (order and dependencies) |
 | Ledger | `docs/figma/queue-status.json` (status of every entry; the source of truth for progress) |
 | Components | `docs/figma/components.md` (45 components, variants, merges) |
-| Plan | `docs/plans/2026-10-19-001-feat-figma-snapshot-cache-plan.md` |
+| Plan | `docs/adr/0002-figma-snapshot-committed-offline.md` |
 
 ## 2. Hard rules
 
