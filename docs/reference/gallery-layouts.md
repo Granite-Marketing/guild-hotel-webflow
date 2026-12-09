@@ -80,7 +80,7 @@ Put the CSS in a component (an HTML Embed, e.g. `Custom Layout`) placed on the t
 }
 ```
 
-`max-height: calc(100vh - 2rem)` keeps any single image within one screen. Items with an empty Settings value are hidden, so unused slots never render as blank boxes. Attribute values are case-sensitive: keep option values lowercase and match them exactly (see [css-attribute-selector-case-sensitivity-data-alignment.md](../solutions/ui-bugs/css-attribute-selector-case-sensitivity-data-alignment.md)).
+`max-height: calc(100vh - 2rem)` keeps any single image within one screen. Items with an empty Settings value are hidden, so unused slots never render as blank boxes. Attribute values are case-sensitive: keep option values lowercase and match them exactly (CSS attribute selectors are case-sensitive and the markup carries the option label; if the case cannot be controlled, use the `i` flag, `[data-alignment='right' i]`).
 
 ## Webflow Template Wiring
 

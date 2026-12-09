@@ -136,3 +136,10 @@ Rules that follow:
 - Under 200 characters. Normal punctuation, no trailing full stop, no credits.
 - Never open with "Image of", "Photo of", "Picture of".
 - Name the entity when there is one; invent nothing when there is not.
+
+## CMS image facts that shape sizing
+
+- Webflow never emits `width` or `height` on CMS-bound images, whichever binding is used, so switching to the native binding fixes no layout shift. Reserve space with `aspect-ratio` on the wrapper, or per-item `Image Width` and `Image Height` fields promoted to real attributes in the bundle.
+- `srcset` exists only for Designer, Editor and asset-library uploads. Tell by filename: `<id>_name.jpg` has variants, `<newId>_<oldId>_name.jpeg` (API import) never does. If the pipeline imports through the API, size listing images accordingly: a dedicated Thumbnail field (`scripts/api/webflow/CLAUDE.md`).
+- Library alt through `PATCH /v2/assets/{id}` is safe; pace bulk PATCHes about 1.5s apart (429s otherwise).
+- Uploads over 4MB fail: resize only the long edge (about 2560px, JPEG quality 85 to 90) with `sharp` or `magick` into a sibling `-resized/` folder and keep originals. Webflow re-encodes to AVIF itself.

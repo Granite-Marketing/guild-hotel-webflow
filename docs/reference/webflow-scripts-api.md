@@ -63,3 +63,7 @@ Measured in a spike on a test site. Relevant if a project registers scripts thro
 - [webflow-ids.md](webflow-ids.md): cache page and script ids; verify them before any `upsert_page_script`
 - [webflow-id-caching-strategy.md](../solutions/integration-issues/webflow-id-caching-strategy.md)
 - [runtime-modules.md](runtime-modules.md): what the bundle runs, in order
+
+## Large JSON-LD for a listing page
+
+A listing page's JSON-LD (46 items came to 30,690 characters minified) fits no page slot (10,000 characters each). Generate it by script from the published CMS (`scripts/api/webflow/CLAUDE.md`), write the minified payload to `src/data/<page>-schema.json`, and inject it from a bundle module gated on `window.location.pathname` as a `script[type="application/ld+json"]` in `<head>` (`resolveJsonModule: true` in `tsconfig.json`; esbuild bundles the JSON). Googlebot indexes injected JSON-LD; confirm with the Rich Results Test. The schema is a snapshot: regenerate and release when items change. A linked static file is not reliably read, and a split across slots plus a CMS embed breaks on one stray comma. Small per-item schemas fit a slot or a bound Embed.

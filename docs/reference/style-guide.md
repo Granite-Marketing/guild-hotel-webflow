@@ -280,3 +280,9 @@ The Guild Hotel tokens come from the committed Figma snapshot, not from the defa
 - **Overrides:** entries with `override: true` have no clean Relume equivalent; `reasons` says why and what combo class or new variable to use.
 - **Fonts:** `fontsRequiringUpload` lists the families that must be uploaded to Webflow by hand before the token sync.
 - **Not yet verified:** `verifiedAgainstLive` is `false`. The token-sync build entry checks the proposed names against the live Webflow variables and classes and needs approval before any write.
+
+## Rules from fixed bugs
+
+- **Sackers Gothic small caps sit about 2.4px low** in the line box at 16 to 18px, so symmetric vertical padding renders text low, most visibly inside chamfers. Chamfer buttons (37px tall): `padding: 0.375rem 1.5rem 0.6875rem`, on every component-local copy too. Links in a bar: `padding-bottom: 0.25rem` plus a transparent `border-bottom`, the active state setting `border-bottom-color: currentColor`. Scale the offset for badges and larger sizes: measure, do not guess. Lining digits stand about 2px high; leave them. Measure with a `Range` line box against canvas `measureText()` ink extents; top and bottom gaps within 1px.
+- **A sitewide text-size change is a query, not one class edit.** Body size lives on every component `_text` class plus `text-size-medium` and `text-size-large`. Find them with `data_style_tool` `query_styles` (property and value, with breakpoints), drop headings, quotes and eyebrows, change the base breakpoint only, publish to staging, then measure the computed `font-size` of every non-empty `main p` on several page types and group by size. A straggler's parent shows the missed utility. `style-inventory.md` records build-time values and can lag.
+- **Attribute selectors on Webflow option values are case-sensitive** and the markup carries the label (`Right`, not `right`): write `[data-alignment='right' i]`, or keep option values lowercase.

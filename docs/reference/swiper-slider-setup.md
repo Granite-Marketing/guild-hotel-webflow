@@ -374,3 +374,13 @@ slide. Missing any of the three classes is a no-op — the slider still works,
 the SplitText reveal just doesn't fire. This is intentional: the SplitText
 path is opt-in by class contract, so projects that don't want the reveal
 don't need to delete code.
+
+## Sliders inside CMS Nest content
+
+CMS Nest injects markup after `swiperSliders()` ran, so injected `.swiper` elements stay unstyled and stack. Re-run the init from `window.fsAttributes.push(['cmsnest', () => init()])`, with the full original options, and:
+
+- skip elements that already have `el.swiper` (the re-run covers the whole page);
+- resolve pagination and navigation relative to each slider (`el.querySelector('.swiper-pagination')`), never a global selector;
+- set `observer: true, observeParents: true` so a slider built inside a hidden modal re-measures when it opens.
+
+Register the callback once, in the bundle or inline code, not both.
