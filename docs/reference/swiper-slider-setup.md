@@ -384,3 +384,10 @@ CMS Nest injects markup after `swiperSliders()` ran, so injected `.swiper` eleme
 - set `observer: true, observeParents: true` so a slider built inside a hidden modal re-measures when it opens.
 
 Register the callback once, in the bundle or inline code, not both.
+
+## Rules from fixed bugs
+
+- **Swiper-typed sliders need `.x_slider.swiper`, `.x_slides.swiper-wrapper` and `.x_slide.swiper-slide` as empty combos**, with all layout on the family class.
+- **Swiper's CSS loads after Webflow's**, so set the fixed card width and `height: auto` on the combo `.x_slide.swiper-slide`, not on the family class.
+- **`.swiper` carries auto side margins** that break `align-items: stretch` in a flex column: add `margin: 0`.
+- **With `slidesPerView: 'auto'` and a CSS `margin-right` gap, keep `spaceBetween: 0`**; both together double the gap.

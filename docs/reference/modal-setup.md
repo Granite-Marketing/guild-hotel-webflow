@@ -383,3 +383,4 @@ still uses it.
 ## Rules from fixed bugs
 
 - **A modal with its own scroll needs CSS as well as the scroll lock:** `max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain`. Without them a `column-count` body clips with no scrollbar. Put the scroll on the modal, not on the columned text (columns plus a height flow into more columns). Use `dvh`, not `vh`, which overshoots when the mobile URL bar collapses.
+- **Dialog show and hide use no `display` toggle.** All positioning sits on the dialog base class; `is-open` flips only opacity, transform and pointer-events, so the transition runs both ways. Under ScrollSmoother the dialog stays outside `#smooth-content` (see above), and a CMS dialog is never nested in its trigger's Collection Item: use two lists on the same collection, paired by id. Put `overflow-y: auto` on the dialog body and defer focus until the open transition ends, or the browser scrolls to a half-faded dialog.
