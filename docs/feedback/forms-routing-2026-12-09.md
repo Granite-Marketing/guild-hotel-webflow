@@ -52,7 +52,7 @@ Each item gives Stephen's or Omar's words first, then the reading. "Live" means 
 - **Reading:** applies to the three kept forms only: Contact (`Contact Request`), Press (`Press Enquiry`) and Photoshoot (`Photoshoot Request`, /guidelines). The footer newsletter form is separate and unchanged. Each form gets:
   - Send to outreach@oramhotels.com, the subject from F12 and Reply-To `{{Email}}`, set in each form's Webflow notification settings (Designer).
   - Field names written as plain labels ("First name", not `first-name`), because Webflow's notification email prints each field as "Name: value", one per line.
-  - Hidden inputs for page URL, utm_source, utm_medium and utm_campaign, filled by the site script from the page address (UTMs kept for the visit, so they survive moving between pages).
+  - Hidden inputs for page URL, utm_source, utm_medium and utm_campaign, filled by the site script from the page address (UTMs kept like RacketPro: a 90-day first-party cookie, saved on any page, and the newest campaign-tagged link replaces older tags; Stephen, 9 Dec, PR #704).
   - The marketing checkbox (unchecked, optional) and the privacy checkbox with its link to /privacy-policy.
   - The success message "Thanks, [First name]. We'll reply within two business days.", with the first name filled in by the site script and "Thanks." as the fallback.
   - No wording about rates or availability on or around the form.

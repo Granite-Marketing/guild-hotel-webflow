@@ -30,6 +30,7 @@ const KEPT_FORM_NAMES = new Set([
 ])
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign'] as const
 const UTM_STORAGE_KEY = 'guild-visit-utms'
+const UTM_COOKIE_MAX_AGE = 90 * 24 * 60 * 60 // 90 days, as RacketPro
 const PAGE_URL_FIELD = 'Page URL'
 const FIRST_NAME_TOKEN = /\[first name\]/i
 const DEFAULT_THANKS = "Thanks, [First name]. We'll reply within two business days."
@@ -67,7 +68,7 @@ export const isMailtoHref = (href: string) => /^mailto:/i.test(href)
 
 export const isKeptForm = (formName: string) => KEPT_FORM_NAMES.has(formName)
 
-/** UTMs of the visit's landing URL: a URL carrying any utm_ value is a landing and replaces the stored set. */
+/** UTMs of the newest tagged landing (as RacketPro): a URL carrying any utm_ value replaces the stored set; untagged pages read it back. */
 export const visitUtms = (search: string, storage: StorageLike): Utms => {
   const params = new URLSearchParams(search)
   const fromUrl = Object.fromEntries(UTM_KEYS.map((key) => [key, params.get(key) ?? ''])) as Utms
@@ -146,19 +147,25 @@ const firstNameValue = (form: HTMLFormElement) =>
     FIRST_NAME_FIELD.test(input.dataset.name || input.name),
   )?.value ?? ''
 
+/** A first-party cookie kept 90 days site-wide, read and written through the Storage shape visitUtms uses. */
+export const utmCookieStorage = (doc: Pick<Document, 'cookie'>): StorageLike => ({
+  getItem: (key) => {
+    const entry = doc.cookie.split('; ').find((pair) => pair.startsWith(`${key}=`))
+    return entry ? decodeURIComponent(entry.slice(key.length + 1)) : null
+  },
+  setItem: (key, value) => {
+    doc.cookie = `${key}=${encodeURIComponent(value)}; path=/; max-age=${UTM_COOKIE_MAX_AGE}; SameSite=Lax`
+  },
+})
+
 const keptForms = () => {
+  // Runs on every page, so a tagged landing on a page without a form is still kept for the form page later.
+  const utms = visitUtms(window.location.search, utmCookieStorage(document))
+
   const forms = [...document.querySelectorAll<HTMLFormElement>('form')].filter((form) =>
     isKeptForm(form.dataset.name ?? ''),
   )
   if (!forms.length) return
-
-  let storage: StorageLike = { getItem: () => null, setItem: () => undefined }
-  try {
-    storage = window.sessionStorage
-  } catch {
-    // Reading sessionStorage itself throws when storage is blocked; this page's UTMs still fill.
-  }
-  const utms = visitUtms(window.location.search, storage)
 
   forms.forEach((form) => {
     setField(form, PAGE_URL_FIELD, window.location.href)

@@ -8,6 +8,7 @@ import {
   outreachHref,
   pageSubject,
   thanksText,
+  utmCookieStorage,
   visitUtms,
 } from '../../src/utils/emailLinks.ts'
 
@@ -79,7 +80,7 @@ test('UTMs from the landing URL are kept and still fill on a later page of the v
   const storage = memoryStorage()
   const landing = visitUtms('?utm_source=google&utm_medium=cpc&utm_campaign=winter', storage)
   assert.deepEqual(landing, { utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'winter' })
-  // MUTATION: reading only the current URL (no session storage) turns this red.
+  // MUTATION: reading only the current URL (nothing stored) turns this red.
   assert.deepEqual(visitUtms('', storage), landing)
   assert.deepEqual(visitUtms('?ref=menu', storage), landing)
 })
@@ -88,13 +89,45 @@ test('UTMs are empty when the visit had none', () => {
   assert.deepEqual(visitUtms('', memoryStorage()), { utm_source: '', utm_medium: '', utm_campaign: '' })
 })
 
-test('a new landing with UTMs replaces the stored ones; missing keys are empty', () => {
+test('a newer tagged landing replaces the stored UTMs; missing keys are empty (as RacketPro)', () => {
   const storage = memoryStorage()
   visitUtms('?utm_source=google&utm_medium=cpc&utm_campaign=winter', storage)
   assert.deepEqual(visitUtms('?utm_source=newsletter', storage), { utm_source: 'newsletter', utm_medium: '', utm_campaign: '' })
+  assert.deepEqual(visitUtms('', storage), { utm_source: 'newsletter', utm_medium: '', utm_campaign: '' })
 })
 
-test('UTMs still fill when session storage is blocked', () => {
+// Stephen, 9 Dec (PR #704): keep UTMs like RacketPro, in a 90-day first-party cookie.
+const fakeDocument = () => {
+  const jar = new Map()
+  const writes = []
+  return {
+    writes,
+    get cookie() { return [...jar].map(([k, v]) => `${k}=${v}`).join('; ') },
+    set cookie(line) {
+      writes.push(line)
+      const [pair] = line.split(';')
+      const i = pair.indexOf('=')
+      jar.set(pair.slice(0, i).trim(), pair.slice(i + 1))
+    },
+  }
+}
+
+test('UTMs are kept in a 90-day, site-wide cookie that later visits read back', () => {
+  const doc = fakeDocument()
+  const landing = visitUtms('?utm_source=meta&utm_medium=paid_social&utm_campaign=spring', utmCookieStorage(doc))
+  assert.match(doc.writes[0], /; path=\/; max-age=7776000; SameSite=Lax$/)
+  // A later visit (new page load, no tags) still reads the stored campaign.
+  assert.deepEqual(visitUtms('', utmCookieStorage(doc)), landing)
+})
+
+test('the cookie reader ignores other cookies and survives odd characters', () => {
+  const doc = fakeDocument()
+  doc.cookie = 'other=1; path=/'
+  visitUtms('?utm_source=a%3Bb&utm_campaign=x%3Dy', utmCookieStorage(doc))
+  assert.deepEqual(visitUtms('', utmCookieStorage(doc)), { utm_source: 'a;b', utm_medium: '', utm_campaign: 'x=y' })
+})
+
+test('UTMs still fill when cookies are blocked', () => {
   const blocked = {
     getItem: () => { throw new Error('blocked') },
     setItem: () => { throw new Error('blocked') },
