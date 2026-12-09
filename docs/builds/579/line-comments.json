@@ -1,0 +1,91 @@
+[
+ {
+  "kind": "assumption",
+  "title": "New links filed into five tabs",
+  "detail": "Each new link is filed into one of the five current tabs.",
+  "why": "You chose to keep the five tabs and check each choice.",
+  "question": "Is each link in the right tab?",
+  "path": "scripts/api/webflow/press-reconcile.mjs",
+  "line": 42
+ },
+ {
+  "kind": "assumption",
+  "title": "Stand-in photos on new cards",
+  "detail": "New cards use one of eight existing hotel photos.",
+  "why": "Without a photo the cream logo cannot be seen.",
+  "question": "Send real images, or keep stand-ins?",
+  "path": "scripts/api/webflow/press-reconcile.mjs",
+  "line": 214
+ },
+ {
+  "kind": "assumption",
+  "title": "Publication line is the outlet name",
+  "detail": "The sheet's internal notes are not shown on the site.",
+  "why": "They are summaries, not client copy.",
+  "question": "Fine as is?",
+  "path": "scripts/api/webflow/press-reconcile.mjs",
+  "line": 230
+ },
+ {
+  "kind": "assumption",
+  "title": "Repeats, held and dead links",
+  "detail": "Repeated rows keep the first; contradicting and dead links are not added.",
+  "why": "The sheet contradicts itself on them.",
+  "question": "Keep or drop the held links, and send live links for dead ones?",
+  "path": "scripts/api/webflow/press-reconcile.mjs",
+  "line": 293
+ },
+ {
+  "kind": "assumption",
+  "title": "Luxury Travel Diary logo match",
+  "detail": "The luxurytraveldaily file is used for Luxury Travel Diary.",
+  "why": "Same outlet, spelling differs.",
+  "question": "Is that the right logo?",
+  "path": "scripts/api/webflow/press-reconcile.mjs",
+  "line": 42
+ },
+ {
+  "kind": "assumption",
+  "title": "San Diego logo not placed",
+  "detail": "press-logo-sandiego is left unplaced.",
+  "why": "It could be two different outlets.",
+  "question": "Which outlet is it for?",
+  "path": "scripts/api/webflow/press-reconcile.mjs",
+  "line": 119
+ },
+ {
+  "kind": "assumption",
+  "title": "Ten outlets have no logo",
+  "detail": "Old logos folder is unreachable from the build machine.",
+  "why": "No route to Stephen's Mac.",
+  "question": "Send the 10 SVGs, or leave text only?",
+  "path": "scripts/api/webflow/press-reconcile.mjs",
+  "line": 119
+ },
+ {
+  "kind": "assumption",
+  "title": "Items not in the sheet kept",
+  "detail": "Seven existing items not in the sheet stay.",
+  "why": "Sheet does not say to remove them.",
+  "question": "Keep or remove them?",
+  "path": "scripts/api/webflow/press-reconcile.mjs",
+  "line": 119
+ },
+ {
+  "kind": "assumption",
+  "title": "Test site only",
+  "detail": "Changes are published to webflow.io only.",
+  "why": "Stephen checks before merge.",
+  "question": "Publish to the live domain after merge?",
+  "path": "scripts/api/webflow/press-reconcile.mjs",
+  "line": 119
+ },
+ {
+  "kind": "leftover",
+  "title": "Press items read without paging",
+  "detail": "Items are read 100 at a time with no paging, so a collection over 100 could be duplicated on apply.",
+  "severity": "P3",
+  "path": "scripts/api/webflow/press-reconcile.mjs",
+  "line": 322
+ }
+]
