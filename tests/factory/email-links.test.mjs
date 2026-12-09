@@ -7,6 +7,7 @@ import {
   isMailtoHref,
   outreachHref,
   pageSubject,
+  thanksScrollTarget,
   thanksText,
   utmCookieStorage,
   visitUtms,
@@ -157,4 +158,14 @@ test('only mailto links get their address text rewritten; other links keep their
   for (const href of ['https://www.instagram.com/press@theguildhotel.com', '/contact?to=mailto:x@y.com', '', '#']) {
     assert.equal(isMailtoHref(href), false, href)
   }
+})
+
+// Stephen 9 Dec: after sending, the form collapses and the thank-you landed above the screen.
+test('the thank-you is scrolled to the middle of the space below the nav', () => {
+  // Message 679px above the viewport, 75px tall, 900px viewport, 100px nav: centred in the 800px below the nav.
+  assert.equal(thanksScrollTarget({ top: -679, height: 75 }, 6120, 900, 100), 6120 - 679 - (100 + (800 - 75) / 2))
+})
+
+test('the thank-you scroll never goes above the top of the page', () => {
+  assert.equal(thanksScrollTarget({ top: 50, height: 75 }, 0, 900, 100), 0)
 })

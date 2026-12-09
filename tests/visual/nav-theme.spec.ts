@@ -173,3 +173,20 @@ test('a full-width photo inset by its clip-path keeps the nav dark beside the cl
     { left: 930, hidden: false },
   ])
 })
+
+test('a figure that holds a map is not a photo, so the logo stays dark over the map (Stephen, 9 Dec)', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 600 })
+  await page.setContent(
+    page_(`<figure style="left:400px;background:#d9d9d9"><div class="contact_map" style="height:100%"><iframe style="width:100%;height:100%;border:0"></iframe></div></figure>`),
+  )
+  await page.addScriptTag({ content: await bundle() })
+  // Whole bar over a light section: one full-width column where the dark clone shows.
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const style = getComputedStyle(document.querySelector<HTMLElement>('body > [inert]')!)
+        return style.maskPosition.split(', ').length
+      }),
+    )
+    .toBe(1)
+})

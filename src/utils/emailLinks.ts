@@ -147,6 +147,22 @@ const firstNameValue = (form: HTMLFormElement) =>
     FIRST_NAME_FIELD.test(input.dataset.name || input.name),
   )?.value ?? ''
 
+/**
+ * Where to scroll once the form collapses into its thank-you (Stephen 9 Dec: the message landed off screen):
+ * the message centred in the space below the fixed nav, never above the page top.
+ */
+export const thanksScrollTarget = (
+  message: { top: number; height: number },
+  scrollY: number,
+  viewportHeight: number,
+  navHeight: number,
+) => Math.max(0, scrollY + message.top - (navHeight + (viewportHeight - navHeight - message.height) / 2))
+
+const fixedNavHeight = () => {
+  const bar = document.querySelector<HTMLElement>('[data-nav="header"] .site-nav_bar')
+  return bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0
+}
+
 /** A first-party cookie kept 90 days site-wide, read and written through the Storage shape visitUtms uses. */
 export const utmCookieStorage = (doc: Pick<Document, 'cookie'>): StorageLike => ({
   getItem: (key) => {
@@ -179,6 +195,13 @@ const keptForms = () => {
     form.addEventListener('submit', () => {
       textElement.textContent = thanksText(successText, firstNameValue(form))
     })
+    // Webflow shows the message by setting its inline display once the send succeeds.
+    new MutationObserver(() => {
+      if (getComputedStyle(doneMessage).display === 'none') return
+      const { top, height } = doneMessage.getBoundingClientRect()
+      const target = thanksScrollTarget({ top, height }, window.scrollY, window.innerHeight, fixedNavHeight())
+      window.scrollTo({ top: target, behavior: 'instant' })
+    }).observe(doneMessage, { attributes: true, attributeFilter: ['style'] })
   })
 }
 
