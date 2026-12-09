@@ -111,6 +111,14 @@
    "page": "/contact",
    "width": 2000,
    "note": "Client email: Guild subject lines and mailto links. Words only."
+  },
+  {
+   "id": "F12",
+   "image": "f12-email-guild-subject-lines-crop.png",
+   "role": "sketch",
+   "page": "/contact",
+   "width": 510,
+   "note": "Crop of the client's Guild subject lines and mailto links. Words only."
   }
  ]
 }
