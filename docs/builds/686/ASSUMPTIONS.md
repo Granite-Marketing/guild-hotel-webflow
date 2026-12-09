@@ -1,0 +1,10 @@
+# Assumptions (hold the merge)
+
+Product values the build chose so it could keep going. Stephen answers each question at merge time; a wrong guess is a follow-up, not a rerun. A row that needs a human to do something outside the repo (a Notion property, a Railway variable, a token scope, an n8n credential) starts its Assumption cell with `⚠️ ACTION:` and names the check that proves it (`check: <command>`); the pr gate lists those first on the PR and pushes them to Stephen. Prose (README, CLAUDE.md) never carries a hand step; the implement gate rejects it.
+
+| # | Assumption | Why | Question for Stephen at merge |
+|---|---|---|---|
+| 1 | The script also changes the visible address text to outreach@oramhotels.com (in links and plain text), not only the link target. | You said every address on the site must read outreach; until the Designer text changes, a link reading press@ but sending to outreach would confuse visitors. | OK that the script rewrites the shown address on every page, including the menu's booking address? |
+| 2 | When a kept form's success text has no [First name] in it (Webflow's default today), the script shows the client's sentence "Thanks, [First name]. We'll reply within one business day." | The Designer text is still Webflow's default on staging; this makes all three forms match the client's wording now. Designer wording with [First name] wins once set. | OK that the script supplies the sentence until the Designer sets it? |
+| 3 | A page reached with any utm_ value in its address counts as a new landing and replaces the UTMs kept for the visit. | A second ad click in the same tab is a new source. | OK, or should the first landing of the session always win? |
+| 4 | Kept forms are found by their Webflow names: today's (Contact Request, Press Enquiry, Photoshoot Request) and the subject names the Designer renames them to. | The legal page form and the newsletter must not get the helpers. | Will the forms be renamed to exactly the three subject lines? |
