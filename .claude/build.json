@@ -38,7 +38,7 @@
     "src/**": [
       "CLAUDE.md",
       "docs/reference/runtime-modules.md",
-      "src/utils/CLAUDE.md"
+      "docs/solutions/conventions/gsap-module-conventions.md"
     ],
     "docs/reference/site-head/button-system.css": [
       "docs/reference/button-system.md"
