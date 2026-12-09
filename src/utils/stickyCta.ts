@@ -42,7 +42,9 @@ const DOCK_STYLES: Array<[string, string]> = [
 ]
 export interface StickyCtaOptions {
   /** Phones only: hide the button until this many px of scroll, then show it docked (hero buttons whose own spot the screen edge crops). */
-  phoneShowAfter?: number
+  phoneShowAfter?: number | (() => number)
+  /** Phones and tablets only (under 992px, CLAUDE.md breakpoints): at 992px and wider the button never shows. Implies the phoneShowAfter behaviour at every width below that. */
+  phoneOnly?: boolean
 }
 
 export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTOR, options: StickyCtaOptions = {}) => {
@@ -56,6 +58,11 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
   // The fixed button only stacks inside its ancestors' layers (the hero
   // component is z-index 2), so later sections with z-indexed images covered
   // it. Lift the outermost z-indexed ancestor while docked.
+  // phoneOnly: wide screens never show the button, so nothing below is wired.
+  if (options.phoneOnly && window.matchMedia('(min-width: 992px)').matches) {
+    gsap.set(button, { autoAlpha: 0 })
+    return
+  }
   let layer: HTMLElement | null = null
   for (let el = holder; el && el !== document.body; el = el.parentElement as HTMLElement) {
     if (getComputedStyle(el).zIndex !== 'auto') layer = el
@@ -64,7 +71,7 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
   // Docked distance from the viewport bottom. When the button starts in the
   // first screen, it docks exactly where it sits, so it never jumps.
   let dockGap = DOCK_GAP
-  const isDesktop = window.matchMedia('(min-width: 768px)').matches
+  const isDesktop = !options.phoneOnly && window.matchMedia('(min-width: 768px)').matches
   let settled = false
   const phoneDelayed = !isDesktop && options.phoneShowAfter !== undefined
   const bottomGap = () => (isDesktop && settled ? DESKTOP_GAP : dockGap)
@@ -77,6 +84,8 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
     dockGap = phoneDelayed ? DOCK_GAP : gapAtTop > 0 ? Math.max(0, gapAtTop - 1) : isDesktop ? DESKTOP_GAP : DOCK_GAP
   }
 
+  const resolveShowAfter = () =>
+    typeof options.phoneShowAfter === 'function' ? options.phoneShowAfter() : options.phoneShowAfter
   const holdSpace = () => {
     holder.style.minHeight = ''
     holder.style.minHeight = `${button.offsetHeight}px`
@@ -130,7 +139,7 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
     trigger: holder,
     start: () => {
       measureDock()
-      return phoneDelayed ? options.phoneShowAfter : `bottom bottom-=${dockGap}`
+      return phoneDelayed ? resolveShowAfter() : `bottom bottom-=${dockGap}`
     },
     end: 'max',
     onRefreshInit: () => setStuck(false),
@@ -174,3 +183,17 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
     },
   })
 }
+
+/**
+ * Sticky Book component (GM1): any element carrying `data-sticky-book` is
+ * hidden at the top on phones, docks bottom centre once the page has scrolled
+ * the hero's height, hides over the booking CTA and footer, and never shows
+ * at 992px and wider. No page list: a page gets the behaviour by carrying the
+ * component. Scroll distance (a taste item): the height of the page's first
+ * section (the hero), so the hero's own Book button has left the screen; a
+ * screen height when the page has no section.
+ */
+export const STICKY_BOOK_SELECTOR = '[data-sticky-book]'
+const heroHeight = () => document.querySelector<HTMLElement>('main section')?.offsetHeight || window.innerHeight
+
+export const stickyBook = () => stickyCta(STICKY_BOOK_SELECTOR, undefined, { phoneShowAfter: heroHeight, phoneOnly: true })
