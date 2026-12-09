@@ -1,6 +1,6 @@
 # M6 Collection selectors and listings (mobile)
 
-Workstream M6 of `docs/plans/2026-11-03-001-feat-mobile-figma-parity-plan.md`. Figma values come from `figma/mobile/nodes.json.gz` (press 693:11864, dining selector open 685:11254, meetings 695:11573, gallery 27:7100, intro 27:4064, cards 969:2121, dining details 27:6061). Desktop (992px and up) and tablet are untouched: every Designer change below is on the 767px (small) or 479px (tiny) breakpoint.
+Workstream M6 of `figma/mobile/`. Figma values come from `figma/mobile/nodes.json.gz` (press 693:11864, dining selector open 685:11254, meetings 695:11573, gallery 27:7100, intro 27:4064, cards 969:2121, dining details 27:6061). Desktop (992px and up) and tablet are untouched: every Designer change below is on the 767px (small) or 479px (tiny) breakpoint.
 
 ## Code (bundle, no Designer change)
 

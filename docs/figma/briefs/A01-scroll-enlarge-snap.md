@@ -15,7 +15,7 @@ The initial smaller image enlarges on scroll until it becomes full width; then, 
 - Animation notes: `figma/animations/home.md`, `figma/animations/dining-collection.md`, `figma/animations/meetings-collection.md`, `figma/animations/wellness-collection.md`
 - Reference sections (by page and section number; folders are `figma/pages/<page>/sections/NN-*`): `home/05`, `dining-collection/03`, `meetings-collection/02`, `wellness-collection/02`. View each `section.webp`; read the matching `spec.json` for geometry.
 - Component catalogue: `docs/figma/components.md` (the class family this module attaches to).
-- Conventions: `CLAUDE.md` Custom Code Delivery, `docs/reference/runtime-modules.md`, `docs/solutions/conventions/gsap-module-conventions.md`, `docs/reference/swiper-slider-setup.md` (SplitText rules).
+- Conventions: `CLAUDE.md` Custom Code Delivery, `docs/reference/runtime-modules.md`, `src/utils/CLAUDE.md`, `docs/reference/swiper-slider-setup.md` (SplitText rules).
 
 ## Build
 

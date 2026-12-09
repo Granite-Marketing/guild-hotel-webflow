@@ -1,6 +1,6 @@
 # M7 build plan: feature, form and image sections on mobile
 
-Workstream M7 of `docs/plans/2026-11-03-001-feat-mobile-figma-parity-plan.md`. Status: approved by Stephen and built on 2026-11-03; see Result for deviations.
+Workstream M7 of `figma/mobile/`. Status: approved by Stephen and built on 2026-11-03; see Result for deviations.
 
 Every change below is a style write at the Webflow **small** breakpoint (767px and below), unless marked **tiny** (479px and below). Nothing is written at main, large or medium, so desktop at 1440 cannot change. No script changes: `map.ts` only needs `[data-map]` to keep a non-zero, `position: relative; overflow: hidden` box, and `modals.ts` needs nothing new.
 

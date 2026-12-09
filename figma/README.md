@@ -2,7 +2,7 @@
 
 A committed, offline copy of the GUILD-WEB-NEW Figma file. Build sessions read
 design data from here instead of calling Figma. Plan:
-`docs/plans/2026-10-19-001-feat-figma-snapshot-cache-plan.md`.
+`docs/adr/0002-figma-snapshot-committed-offline.md`.
 
 ## What is here
 

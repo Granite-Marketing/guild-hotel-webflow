@@ -35,7 +35,7 @@ All headings use `color` from the `color-neutral-900` variable.
 
 ### Text Styles
 
-Relume template baseline. Each project overrides these; The Guild Hotel's live values are in `style-inventory.md`, and body paragraph size is also set on each component class (see `docs/solutions/conventions/sitewide-body-text-size-lives-on-component-classes.md`).
+Relume template baseline. Each project overrides these; The Guild Hotel's live values are in `style-inventory.md`, and body paragraph size is also set on each component class (a sitewide type change queries every class first, then measures; see the sitewide body text size rule below).
 
 | Class | `main` | `medium` | `small` | `tiny` | weight | line-height |
 |---|---|---|---|---|---|---|
@@ -286,3 +286,23 @@ The Guild Hotel tokens come from the committed Figma snapshot, not from the defa
 - **Sackers Gothic small caps sit about 2.4px low** in the line box at 16 to 18px, so symmetric vertical padding renders text low, most visibly inside chamfers. Chamfer buttons (37px tall): `padding: 0.375rem 1.5rem 0.6875rem`, on every component-local copy too. Links in a bar: `padding-bottom: 0.25rem` plus a transparent `border-bottom`, the active state setting `border-bottom-color: currentColor`. Scale the offset for badges and larger sizes: measure, do not guess. Lining digits stand about 2px high; leave them. Measure with a `Range` line box against canvas `measureText()` ink extents; top and bottom gaps within 1px.
 - **A sitewide text-size change is a query, not one class edit.** Body size lives on every component `_text` class plus `text-size-medium` and `text-size-large`. Find them with `data_style_tool` `query_styles` (property and value, with breakpoints), drop headings, quotes and eyebrows, change the base breakpoint only, publish to staging, then measure the computed `font-size` of every non-empty `main p` on several page types and group by size. A straggler's parent shows the missed utility. `style-inventory.md` records build-time values and can lag.
 - **Attribute selectors on Webflow option values are case-sensitive** and the markup carries the label (`Right`, not `right`): write `[data-alignment='right' i]`, or keep option values lowercase.
+
+## Class naming and utility classes
+
+Client-First naming, adapted.
+
+- **Structure:** section wrapper `section_component-name`; elements `component-name_element` (underscore); modifiers with an `is-` prefix (`is-active`, `is-animated`, `is-link`). Variants are `is-` combo classes on one component (`card_component` + `is-large`), never separate components.
+- **Layout containers:** `container-large` (80rem), `container-medium` (64rem), `container-small` (48rem), `container-xl` (alias of `container-large`).
+- **Horizontal padding:** `padding-global`, a fixed 2rem left and right (not 5%), 1.25rem below 768px to match the mobile Figma gutter. It sits on the wrapper div inside a section.
+- **Vertical padding:** `padding-section-large` (7rem), `padding-section-medium` (5rem), `padding-section-small` (3rem), responsive (see `breakpoints.md`), as a combo class on the same element as `padding-global`.
+- **Typography:** `heading-style-h1` to `heading-style-h6`, `text-size-large`, `text-size-medium`, `text-size-regular`, `text-size-small`, `text-rich-text`. Weight: `text-weight-xbold`, `-bold`, `-semibold`, `-medium`, `-normal`, `-light`. Alignment: `text-align-left`, `-center`, `-right`.
+- **Buttons:** `button` plus combo modifiers `is-secondary`, `is-ghost`, `is-outline`, `is-link`, `is-text`, `is-small`, `is-icon`, `is-alternate`.
+- **Images:** `u-image` (photos), `u-logo` (logos, auto height). Do not add family `_image` or `_logo` classes with the same CSS.
+- **Responsive visibility:** `hide`, `hide-tablet`, `hide-mobile-landscape`, `hide-mobile-portrait`.
+
+## Design variables
+
+Managed with `variable_tool`. The Relume starter ships its own collections: update the existing variables to the Figma tokens instead of creating duplicates, and query `get_variable_collections` first, mapping Relume names to the project's before creating any.
+
+- Colors: `color-primary`, `color-secondary`, `color-accent`, `color-neutral-{900,700,500,300,100,0}`, `color-success`, `color-error`, `color-warning`, `color-info`.
+- Spacing: `spacing-{xxl,xl,lg,md,sm,xs,xxs}`. Default values and responsive scales are in the sections above.

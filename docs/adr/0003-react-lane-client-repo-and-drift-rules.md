@@ -23,4 +23,4 @@ Asking the Webflow MCP to rebuild detailed Figma sections from prose gave incons
 - Component placement on pages goes through the blueprint and MCP or by hand in the Designer; DevLink only imports the library.
 - Webflow's current official documentation outranks copied skill text when commands differ.
 
-Source: docs/plans/2026-07-16-001-feat-react-devlink-private-factory-plan.md
+Source: the plan 2026-07-16-001-feat-react-devlink-private-factory-plan.md (removed in the December 2026 clean-up, kept in git history)

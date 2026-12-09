@@ -369,3 +369,10 @@ the module reads `offsetHeight` from it to compute the open height.
 - **Legal or long copy uses native h2, p and ul, not RichText.** RichText child tags take tag styles that cannot be changed headlessly.
 - **The page shell (`page-wrapper`, `main-wrapper`) goes on every page**, as in Page Shell above.
 - **Query component internals with `scope_component_id`**; page-level queries cannot see inside an instance.
+
+## Semantic HTML and variants
+
+- `<section>` for page sections; `<article>` for component wrappers (not divs); `<figure>` for images; `<header>` for heading areas; `<footer>` for CTA areas. Every image sits in a figure or wrapper div, every heading in a header wrapper div, every CTA button in a footer wrapper div (see the wrapper rules above).
+- Keep a proper heading hierarchy (`h1`, `h2`, ...). Put `aria-label` with the full readable text on headings and text elements; GSAP SplitText splits words at runtime, so the build never creates split divs.
+- Variants use `is-` modifier classes on one component, not separate components.
+- Custom attributes the runtime reads: `data-animation-general` (section trigger), `data-animation-order` (sequence 0, 1, 2...), `mq="mob"` or `mq="desk"` (visibility), `button-function`, `button-function-arg1`, `button-function-arg2` (button behaviour), `data-eapps-font-size` and `data-eapps-line-height` (responsive scaling).

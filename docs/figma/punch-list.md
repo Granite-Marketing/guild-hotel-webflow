@@ -192,7 +192,7 @@ Page `6ad64060ae8eac6d7b7c4241`. Notes `docs/figma/build-plans/Q031/`.
 
 ### Rooms
 Page `6ad66fd5f8bf4846e809dbee`. Notes `docs/figma/build-plans/Q033/`.
-- [x] Quiz: one `section_rooms-collection-quiz` with three step panels, CMS-driven options and room matches, `roomsQuiz` module (F26, plan `docs/plans/2026-10-27-001-feat-rooms-quiz-plan.md`).
+- [x] Quiz: one `section_rooms-collection-quiz` with three step panels, CMS-driven options and room matches, `roomsQuiz` module (F26, plan `src/utils/roomsQuiz.ts`).
 - [ ] Room grid: hover reveal of the guests and size line and view-more pill (Figma card 4) by CSS or a small module; place the guests and size icons (`figma/vectors` frame-32x32 and group-270990163); cards 1 to 3 repeat card 4 values ("4 guests", "52 m²").
 - [ ] Quiz option text is 16px; Figma uses H5-CAPS 20px.
 - [ ] Card images carry `data-hover-scale="1.05"` and `imageHoverScale` is enabled; confirm hover works on staging after the overlay `pointer-events: none` fix (reported fixed by Q007).

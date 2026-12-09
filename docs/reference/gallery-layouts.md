@@ -10,7 +10,7 @@ Dynamic image gallery for a CMS template page (e.g. a project detail page). Each
 | Image N - Settings | Option | Width, aspect ratio and alignment in one value |
 | Image N - Order | Number (integer) | Display position, 1 shows first |
 
-Two fields per slot, not three: separate `Layout` and `Alignment` Option fields cost 12 extra fields and push a collection toward Webflow's 60-field limit. If a project still has the older three-field shape, merge it with the process in [webflow-cms-field-limit-migration.md](../solutions/workflow-issues/webflow-cms-field-limit-migration.md). Cache the field IDs in `webflow-ids.md`.
+Two fields per slot, not three: separate `Layout` and `Alignment` Option fields cost 12 extra fields and push a collection toward Webflow's 60-field limit. If a project still has the older three-field shape, merge it with the process in [Data API service notes](../services/webflow-data-api.md). Cache the field IDs in `webflow-ids.md`.
 
 ### Settings values (16)
 
@@ -99,4 +99,4 @@ The Webflow Data API cannot edit an existing Option field's option list. To add 
 2. Recreate the fields via API: unbind `data-layout` on the figures, delete the fields, recreate with the new option list, rebind, then refill from a fresh snapshot.
 3. Add CSS for any new token.
 
-Webflow refuses to delete a field that is still bound to an element (409 "currently being used in bindings"), so always unbind first. Never send image fields in the refill writes: an image-field write re-imports the file (see [webflow-cms-image-alt-reimport-srcset-loss.md](../solutions/integration-issues/webflow-cms-image-alt-reimport-srcset-loss.md)).
+Webflow refuses to delete a field that is still bound to an element (409 "currently being used in bindings"), so always unbind first. Never send image fields in the refill writes: an image-field write re-imports the file (see [Data API service notes](../services/webflow-data-api.md)).

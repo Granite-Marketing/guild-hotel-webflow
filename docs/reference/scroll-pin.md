@@ -4,7 +4,7 @@ Declarative ScrollTrigger pin utility for elements that previously relied on
 CSS `position: fixed` or `position: sticky`. Both CSS values break under
 ScrollSmoother because the transformed `#smooth-content` wrapper creates a
 new containing block — see
-[`scrollsmoother-position-fixed-sticky-replacement.md`](../solutions/integration-issues/scrollsmoother-position-fixed-sticky-replacement.md)
+[the GSAP and Lenis service notes](../services/gsap-lenis.md)
 for the architectural explanation.
 
 Module: `src/utils/scrollPin.ts`. Wired into `src/index.ts` after

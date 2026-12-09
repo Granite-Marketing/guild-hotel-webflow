@@ -305,7 +305,7 @@ const setupCollapseGallery = (root: HTMLElement) => {
     },
   })
 
-  // Each GSAP property is tweened once, on its own element (F20). See docs/solutions.
+  // Each GSAP property is tweened once, on its own element (F20). See src/utils/CLAUDE.md.
   timeline
     .to(
       items,

@@ -9,7 +9,7 @@ Session setup, before anything else: in your worktree root run `ln -sf ~/guild-h
 ## Read first
 
 1. `docs/figma/briefs/Q0xx-page-*.md`: the page order and which section is which component. Its "Build lane" and "Target: create page first" lines are out of date: the page exists (id in `docs/reference/webflow-ids.md`) and you build through the Data API, not the Designer.
-2. `docs/figma/HANDOVER-wave3.md` section 2 (rules) and `docs/solutions/integration-issues/webflow-data-api-builders-without-designer.md` (all gotchas).
+2. `docs/figma/HANDOVER-wave3.md` section 2 (rules) and `docs/services/webflow.md` (all gotchas).
 3. For each component on the page: `docs/figma/build-plans/Q0xx/plan.json` (props, `variantIds`, instances) and its id in `webflow-ids.md`.
 4. `docs/reference/runtime-modules.md` for the data attributes of the A01 to A05 animation modules, and `figma/animations/<page>.md`.
 

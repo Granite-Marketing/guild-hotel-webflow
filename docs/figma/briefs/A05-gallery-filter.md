@@ -15,7 +15,7 @@ Gallery layout with a category filter driven by sticky subnav tags; on Arts, cli
 - Animation notes: `figma/animations/gallery.md`, `figma/animations/arts.md`
 - Reference sections (by page and section number; folders are `figma/pages/<page>/sections/NN-*`): `gallery/02`, `arts/06`. View each `section.webp`; read the matching `spec.json` for geometry.
 - Component catalogue: `docs/figma/components.md` (the class family this module attaches to).
-- Conventions: `CLAUDE.md` Custom Code Delivery, `docs/reference/runtime-modules.md`, `docs/solutions/conventions/gsap-module-conventions.md`, `docs/reference/swiper-slider-setup.md` (SplitText rules).
+- Conventions: `CLAUDE.md` Custom Code Delivery, `docs/reference/runtime-modules.md`, `src/utils/CLAUDE.md`, `docs/reference/swiper-slider-setup.md` (SplitText rules).
 
 ## Build
 

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { quietLenisRootClass } from '../../src/utils/lenisRootClass.ts'
 
 // N37 (smooth scroll jitter): measured causes, see
-// docs/solutions/integration-issues/smooth-scroll-jitter-has-invalidation-2026-11-30.md
+// src/utils/CLAUDE.md
 
 const readSource = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8')
 /** CSS rules only: the comments explain the rule and may name the selector it replaced. */

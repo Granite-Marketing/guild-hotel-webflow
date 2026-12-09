@@ -22,4 +22,4 @@ The Figma MCP allows a handful of calls and the Figma REST quota on our plan can
 - A design change needs a supervised refresh (`--dry-run` first) and a re-slice; section boundaries come from heuristics, with a vision review pass and an overrides file for corrections.
 - The mobile design has its own snapshot in `figma/mobile/`, taken the same way.
 
-Source: docs/plans/2026-10-19-001-feat-figma-snapshot-cache-plan.md
+Source: the plan 2026-10-19-001-feat-figma-snapshot-cache-plan.md (removed in the December 2026 clean-up, kept in git history)

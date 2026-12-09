@@ -15,7 +15,7 @@ Section begins as 3 images, then animates into a stack of 1 (no rotation, always
 - Animation notes: `figma/animations/home.md`, `figma/animations/dining-zuma.md`, `figma/animations/dining-gardenterrace.md`
 - Reference sections (by page and section number; folders are `figma/pages/<page>/sections/NN-*`): `home/10`, `dining-zuma/07`, `dining-gardenterrace/06`, `dining-lobbybar/06`, `dining-poollounge/06`. View each `section.webp`; read the matching `spec.json` for geometry.
 - Component catalogue: `docs/figma/components.md` (the class family this module attaches to).
-- Conventions: `CLAUDE.md` Custom Code Delivery, `docs/reference/runtime-modules.md`, `docs/solutions/conventions/gsap-module-conventions.md`, `docs/reference/swiper-slider-setup.md` (SplitText rules).
+- Conventions: `CLAUDE.md` Custom Code Delivery, `docs/reference/runtime-modules.md`, `src/utils/CLAUDE.md`, `docs/reference/swiper-slider-setup.md` (SplitText rules).
 
 ## Build
 
