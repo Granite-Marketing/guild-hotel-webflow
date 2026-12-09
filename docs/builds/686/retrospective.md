@@ -14,7 +14,7 @@ supervisor: on   runs: 0   skipped: 0   unusable: 0   notes: 0   routine: 0   as
 ## Lessons
 - scope: everywhere | promote-to: skill | When Done-when names a test of wiring (hidden fields, excluded forms, text on submit), implement extracts the DOM step into an exported function that takes its inputs, so the test can exist; here the review's P2 "no test drives the form wiring" survived both rounds and shipped as residual #703 (review-round-1.md #2, review-round-2.md #2).
 - scope: everywhere | promote-to: skill | The fix stage applies every `gated_auto` finding, not only the blocking P2; two one-line fixes (`$&` in String.replace, data-name lookup) stayed open across both rounds and went to a follow-up (review-round-2.md #3, #4; followups.md).
-- scope: this-repo | landed: suggested CLAUDE.md | A module that goes from one page to sitewide needs its reference rows updated in the same change; docs/reference/webflow-ids.md:634 still calls emailLinks.ts the /press-only hook (review-round-1.md #5).
+- scope: everywhere | promote-to: drop | A module that goes from one page to sitewide needs its reference rows updated in the same change; docs/reference/webflow-ids.md:634 still calls emailLinks.ts the /press-only hook (review-round-1.md #5). Dropped as a CLAUDE.md line: CLAUDE.md is at 311 lines (limit 200) and no stale line can come out; the stale row is listed as a residual in the PR.
 
 ## What worked and should stay
 - Held-out validation in a real browser caught nothing missing and confirmed the new test file fails on old code.
