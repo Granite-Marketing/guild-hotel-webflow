@@ -1,0 +1,6 @@
+{"routes":[
+{"path":"/contact","focus":["a[href^='mailto:']"]},
+{"path":"/press","focus":["a[href^='mailto:']"]},
+{"path":"/guidelines","focus":["a[href^='mailto:']"]},
+{"path":"/legal-corporate/legal","focus":["a[href^='mailto:']"]}
+]}

@@ -1,0 +1,7 @@
+# Implement decisions
+- Build the single ticket #687 directly on the integration branch, no ticket worktree; alternatives: one implementer subagent in a nested worktree; why: one ticket, no frontier to parallelise, same tests and gates apply; landed: build branch commits
+- Keep src/utils/emailLinks.ts as the one module (links plus kept-form helpers), pure functions tested beside factory tests (no DOM library in the repo); alternatives: new file name, add jsdom; why: no new dependency, smallest diff; landed: src/utils/emailLinks.ts, tests/factory/email-links.test.mjs
+- Kept forms found by Webflow form name (today's names and the F12 subject names the Designer renames them to); alternatives: by page path; why: the legal page form is not kept and newsletter must be skipped; landed: src/utils/emailLinks.ts
+- UTMs: a page whose URL carries any utm_ param is a landing and overwrites the stored set; otherwise the stored set is used; alternatives: first page of session only; why: a new ad click in the same tab is a new landing; landed: visitUtms
+- Success text uses the form's own text when it holds [First name], else the client's sentence; alternatives: only replace the token; why: the Designer text is still Webflow's default on staging and the done-when needs the sentence; landed: thanksText (ASSUMPTIONS row)
+- Visible addresses in page text are also rewritten to outreach@oramhotels.com, not only hrefs; alternatives: href only, wait for Designer text; why: Stephen said every address must read outreach; landed: emailParts (ASSUMPTIONS row)
