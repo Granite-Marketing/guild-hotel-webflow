@@ -1,0 +1,34 @@
+diff --git a/.claude/build.json b/.claude/build.json
+index fd87b41..a9fcda8 100644
+--- a/.claude/build.json
++++ b/.claude/build.json
+@@ -38,7 +38,7 @@
+     "src/**": [
+       "CLAUDE.md",
+       "docs/reference/runtime-modules.md",
+-      "docs/solutions/conventions/gsap-module-conventions.md"
++      "src/utils/CLAUDE.md"
+     ],
+     "docs/reference/site-head/button-system.css": [
+       "docs/reference/button-system.md"
+diff --git a/.claude/settings.json b/.claude/settings.json
+new file mode 100644
+index 0000000..1f40227
+--- /dev/null
++++ b/.claude/settings.json
+@@ -0,0 +1,15 @@
++{
++  "hooks": {
++    "PreToolUse": [
++      {
++        "matcher": "*",
++        "hooks": [
++          {
++            "type": "command",
++            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/service-notes-hook.mjs\""
++          }
++        ]
++      }
++    ]
++  }
++}
