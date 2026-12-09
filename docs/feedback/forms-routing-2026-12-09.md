@@ -23,6 +23,7 @@ Each item gives Stephen's or Omar's words first, then the reading. "Live" means 
 - **Stephen:** "you've actually created two separate CMS collections using the selected option instead of the dynamic option. How exactly are we going to filter between these? ... it should just be one CMS collection ... If we make it dynamic, if they're using sort order numbers, that's going to be an absolute ballache to sort and organise."
 - **Reading (live):** both lists already read the one Happenings collection, but each is set to "Selected", so every item is hand-picked in the Designer. New happenings appear on neither list until someone adds them there, and the client cannot do that in the Editor.
 - **Decision (Stephen, 9 Dec, option 1):** add a Featured/Daily dropdown to Happenings and switch both lists to Dynamic, filtered by it. Featured sorts by date. Daily sorts by a sort-order number first, then by date, so items without a number fall back to date. The empty-list rule from D12 (hide the section and its sub-nav tab) stays.
+- **Stephen (9 Dec, later):** "all featured need to come first as well ... Yes, all the featured items are above the daily on the page." The Featured section and its tab sit above Daily.
 
 ## F4. Meetings, Legal and Corporate: PerfectVenue replaces the Request for Proposal form
 
@@ -40,7 +41,7 @@ Each item gives Stephen's or Omar's words first, then the reading. "Live" means 
 
 - **Stephen:** "Every single email on this website should be outreach@aroundhotels.com ... Every single email on the website needs to read outreach@aroundhotels, every single one." (The transcript's "aroundhotels" is outreach@oramhotels.com, per the client's email.)
 - **Client email:** "Use the subject for the form notification, and the mailto for any email link on that page."
-- **Reading (live):** visible addresses today include info@, sales@, billing@, booking@, press@ and legalteams@theguildhotel.com (contact, press, guidelines, legal and the shared booking/footer blocks). Build: every visible address and every mailto on the site becomes outreach@oramhotels.com. Each mailto carries its page's subject from F12 (the contact page uses "Guild Contact Email", press uses "Guild Press Inquiry", guidelines uses "Guild Photoshoot Inquiry"). Pages with no subject in the client's list keep a plain mailto.
+- **Reading (live):** visible addresses today include info@, sales@, billing@, booking@, press@ and legalteams@theguildhotel.com (contact, press, guidelines, legal and the shared booking/footer blocks). Build: every visible address and every mailto on the site becomes outreach@oramhotels.com. Each mailto carries its page's subject from F12 (the contact page uses "Guild Contact Email", press uses "Guild Press Inquiry", guidelines uses "Guild Photoshoot Inquiry"). Pages with no form of their own (footer, rooms, meetings and the rest) use the Contact subject, "Guild Contact Email", so every email carries a subject the client can route by.
 - **Stephen's open point (client):** loose emails get around the subject-line routing, since people can copy the address and type their own subject. Stephen will follow up with the client. The swap goes ahead, because his instruction is that every address changes.
 
 ## F7. Rules every kept Webflow form follows
