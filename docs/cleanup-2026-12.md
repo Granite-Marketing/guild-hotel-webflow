@@ -85,3 +85,10 @@ The destination is one of: a repo path that exists, `bin` (the reason names what
 
 | Old path | Destination | Reason |
 |---|---|---|
+| `docs/plans/2026-07-16-001-feat-react-devlink-private-factory-plan.md` | `docs/adr/0003-react-lane-client-repo-and-drift-rules.md` | Lane choice is already in docs/reference/hybrid-lane-routing.md; the client-repo, drift and promotion decisions become the record; scripts/factory/ is the shipped code. |
+| `docs/plans/2026-10-19-001-feat-figma-snapshot-cache-plan.md` | `docs/adr/0002-figma-snapshot-committed-offline.md` | figma/README.md records how to refresh; the why (quota, one full fetch, committed raw file, manual lanes) becomes the record. |
+| `docs/plans/2026-10-27-001-feat-rooms-quiz-plan.md` | bin | Shipped in src/utils/roomsQuiz.ts and src/utils/roomsQuizResults.ts; the module contract is in docs/reference/runtime-modules.md. |
+| `docs/plans/2026-11-03-001-feat-mobile-figma-parity-plan.md` | bin | Work shipped; the snapshot is figma/mobile/ and the per-page diffs are in docs/figma/mobile/compare/. |
+| `docs/plans/2026-11-10-001-feat-gallery-canvas-plan.md` | bin | Shipped in src/utils/galleryCanvas.ts; the rules are in docs/reference/runtime-modules.md and the term is in CONCEPTS.md. |
+| `docs/plans/button-component-plan.md` | bin | Shipped: Button component in docs/reference/webflow-ids.md, looks in src/utils/buttonHover.ts and src/utils/buttonComponentAttributes.ts, contract in docs/reference/button-system.md. |
+| `docs/plans/button-inventory-2026-12-03.json` | bin | Read-only audit snapshot of the old buttons; nothing reads it (only the plan and a prose mention in webflow-ids.md name it). |
