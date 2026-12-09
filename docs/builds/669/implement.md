@@ -24,3 +24,8 @@ Assumptions: row 1 in docs/builds/669/ASSUMPTIONS.md (the two `.claude/` files).
 - Gate failure: factory test 98 (`.claude/build.json mentions an old folder`). It is the same and only failure as round 2.
 - Tried the one-line fix (repoint line 41 to `src/utils/CLAUDE.md`, as in docs/builds/669/prepared-guidance/build.json) with Edit: guard denied it again (rule `.claude/**`). No shell workaround used.
 - `.claude/settings.json` is also still missing on the branch. Both copies are the runner's step per Stephen's answer; nothing else changed this round.
+
+## Round 4
+
+- The runner copied the two prepared `.claude/` files in de63a9d: `.claude/build.json` differs from main only in the repointed `src/**` dependency, and `.claude/settings.json` holds only the PreToolUse service notes hook. `.claude/settings.local.json` is not tracked.
+- `pnpm test:factory` 263/263 pass (test 98, red in rounds 2 and 3 on `.claude/build.json`, is now green). `pnpm check`, `pnpm build:check` and `node scripts/build-preflight.mjs packages` pass. No em dash added outside docs/builds.

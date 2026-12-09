@@ -1,7 +1,6 @@
-# Implement report, fix round 3
+# Implement report: #669
 
-The only failing check is still the build settings file naming the old lessons folder.
-Fixing it is a one-line change inside `.claude/`, which the build lock refused again this round.
-Your answer said the runner copies the two prepared settings files in outside the lock; that copy has not happened yet, so this stage cannot turn the check green itself.
-Everything else is done and passing: 262 of 263 factory tests, typecheck, build check, preflight.
-At merge: copy `docs/builds/669/prepared-guidance/build.json` and `settings.json` into `.claude/`, then rerun `pnpm test:factory` (ASSUMPTIONS row 1, follow-up #682).
+All five tickets are built and merged on the build branch, and every check passes (263 of 263 factory tests, typecheck, build check).
+The last missing piece, the two settings files, was copied in by the runner, so the service notes hook is now on and the old lessons folder is no longer named anywhere.
+The old lesson, plan and brainstorm folders are gone; each of their 74 files has a row in the clean-up table saying where it went.
+Nothing waits on Stephen for this stage; the assumption about the settings files is now resolved.

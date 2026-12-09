@@ -1,7 +1,7 @@
 # Spec: turn the old lesson and plan documents into notes, decision records and checks
 
 Issue: https://github.com/Granite-Marketing/guild-hotel-webflow/issues/669
-Snapshot: 2026-12-09 14:58
+Snapshot: 2026-12-09 18:11
 
 ### Intent
 
