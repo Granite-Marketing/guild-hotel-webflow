@@ -64,7 +64,7 @@ The `body` tag uses Text and Background, so pages default to #262118 on #F4EFDF.
 | Live variable | Value (uploaded family) | Figma name | Variable ID |
 |---|---|---|---|
 | Font Styles/Heading | Sackers Gothic (weight 900 only) | Sackers Heavy Gothic | `relume-variable--font-style-heading` |
-| Font Styles/Body | Gatchtest (400, 500) | Gatch Test | `relume-variable--font-style-body` |
+| Font Styles/Body | Gatch (400, 500; renamed from Gatchtest 9 Dec) | Gatch Test | `relume-variable--font-style-body` |
 | Font Styles/Accent | Morello Pen (400) | Morello | `variable-db8c18ba-009e-dc41-30fa-01389dfb9716` |
 
 Sackers Gothic is uploaded as weight 900 only, so every Sackers style sets `font-weight: 900`, even though Figma reports it as 400.
