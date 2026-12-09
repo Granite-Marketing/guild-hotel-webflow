@@ -990,3 +990,10 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 - Component "Image Trio Text Left" `46897c76-730a-1978-c362-54be3e026510`: new boolean prop "Show Section" `ef1070a2-9d00-0cf4-0c8a-5622b2511649` (default Visible) bound to the root section's visibility. Legal Corporates instance `8d6ed2de-4492-327f-2236-20b3f19afb0e` sets it to "Features - Heading is set".
 - Wrapper Divs with a CMS condition (plain Div, no class): Wellness Experiences around Image Trio Text `4150a378-d5fa-3f3c-525d-95145af74386`: `1bb36df7-4d3f-e538-2663-fe9370fd7c24` (Group - Heading); Dinings around Image Trio Text `58d5c5a8`: `d5be00a1-a3fc-c2cc-45b3-7bf37edfd354` (Group Dining - Heading); Legal Corporates around Map Feature Image Bg `bf57849a`: `caa4d210-9c8a-32e1-16a3-1bb8066850a4` (Map - Heading). Other wrappers on those templates are listed in #712.
 - Dinings info section `7b75f1cc-caa9-0b17-844e-273e78e72f7c`: shows when any of Info - Dress Code, Info - Hours, Info - Menu Link, Info - Venue Site Link, Intro - Caption is set. Hero Show Section on Wellness Experiences, Legal Corporates and the three Dinings heroes: Hero - Image or Hero - Heading is set.
+
+### #727 MV1, venue pop-up gallery (9 Dec)
+- Meeting Venues field "Pop-up - Gallery" `c35a6d3268fa83843bcea526c15c96d4` (MultiImage, slug `pop-up---gallery`).
+- Venue Detail Modal `bf7623e5-058f-ec80-12e2-20bb187eaf9c`: slot "Gallery" `635036f1-0283-2e8a-7df1-adffe487d0cf`, last child of the `is-venue` figure.
+- /meetings (page `6ad66fd96684c3e22ea4d417`) modal instance `ed76bffa-830f-341f-6c58-b7ad76dcf64b`, gallery list `39a07467-2a57-d686-ba58-71e61bf1b384`, image `f6926844-b3c9-c447-8520-815bdcdeef32`.
+- Legal Corporates template modal instance `707f801f-f221-feec-8316-719db9f97197`, gallery list `3049852f-1d83-29ed-44b9-b48fdd706f90`, image `52538262-a4d3-4693-b30a-704fec6d6b3d`.
+- Webflow shows at most 5 items in a nested list (checked live 9 Dec: 6 gallery photos, 5 shown). The MCP cannot set a multi-image field as a list source; set it in the Designer.
