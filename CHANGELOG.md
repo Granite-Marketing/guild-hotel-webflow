@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.64
+
+### Patch Changes
+
+- Forms now land on their thank-you: after sending, the message is scrolled to the middle of the screen below the nav instead of sitting above it. On /contact the map's figure no longer counts as a photo, so the logo stays dark over the light map.
+
 ## 1.3.63
 
 ### Patch Changes
