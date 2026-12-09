@@ -984,3 +984,9 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 - #714 Footer Links component `14efd120-8e4c-efe3-75b9-396e4792ed73`, legal link `295f1733-c346-c4b0-f994-7bd1bb433ed2`.
 - #711 `split-image-text-light_component` `02471be6-32fc-8496-a297-a5f39cfd231e`: grid columns written as twelve explicit `minmax(0px, 1fr)` tracks (see `docs/solutions/ui-bugs/designer-grid-repeat-collapses-columns.md`).
 - Gotcha: CMS conditional visibility cannot be set through the MCP (`set_visibility` with a cms binding fails "not inside a CMS context"). Set it in the Designer: Settings, the dot beside Visibility, Create conditional, field, is set / is not set.
+
+### #712 BL2, conditional visibility on CMS templates (9 Dec)
+- Full rule table per template lives in issue #712's body. Rules were set in the Designer UI (the MCP cannot write CMS conditions).
+- Component "Image Trio Text Left" `46897c76-730a-1978-c362-54be3e026510`: new boolean prop "Show Section" `ef1070a2-9d00-0cf4-0c8a-5622b2511649` (default Visible) bound to the root section's visibility. Legal Corporates instance `8d6ed2de-4492-327f-2236-20b3f19afb0e` sets it to "Features - Heading is set".
+- Wrapper Divs with a CMS condition (plain Div, no class): Wellness Experiences around Image Trio Text `4150a378-d5fa-3f3c-525d-95145af74386`: `1bb36df7-4d3f-e538-2663-fe9370fd7c24` (Group - Heading); Dinings around Image Trio Text `58d5c5a8`: `d5be00a1-a3fc-c2cc-45b3-7bf37edfd354` (Group Dining - Heading); Legal Corporates around Map Feature Image Bg `bf57849a`: `caa4d210-9c8a-32e1-16a3-1bb8066850a4` (Map - Heading). Other wrappers on those templates are listed in #712.
+- Dinings info section `7b75f1cc-caa9-0b17-844e-273e78e72f7c`: shows when any of Info - Dress Code, Info - Hours, Info - Menu Link, Info - Venue Site Link, Intro - Caption is set. Hero Show Section on Wellness Experiences, Legal Corporates and the three Dinings heroes: Hero - Image or Hero - Heading is set.
