@@ -43,7 +43,7 @@ Create clients through `pnpm create:client`; never fork this private factory as 
 
 ## Native pipeline overview
 
-This section describes the retained native Figma-to-Webflow lane. The React lane is defined by `.claude/skills/webflow-code-components/SKILL.md` and the generated client repository.
+This section describes the retained native Figma-to-Webflow lane. The React lane is defined by `~/.claude/skills/webflow-code-components/SKILL.md` and the generated client repository.
 
 ## Prerequisites
 
@@ -308,4 +308,4 @@ Default triage vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `rea
 
 ### Domain docs
 
-Single-context: `CONCEPTS.md` serves as the glossary, ADRs in `docs/adr/`. See `docs/agents/domain.md`.
+Single-context: `CONCEPTS.md` serves as the glossary. See `docs/agents/domain.md`.
