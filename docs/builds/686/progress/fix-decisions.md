@@ -1,2 +1,4 @@
 ## Round 1
 - P1 #1 (/press address not a link) answered with proof, no code change; alternatives: change the selector or add a /press special case; why: with this branch's bundle swapped in on live /press, the press address becomes a visible outreach mailto with "Guild Press Inquiry" at 390 and 1440; the capture ran the released bundle and probed the hidden menu link; landed: docs/builds/686/review-response.md, docs/builds/686/visual/press-probe.mjs
+## Round 2
+- P2 #1 applied: address text inside a link is rewritten only when the link is a mailto (shared `isMailtoHref`, same rule as the href rewrite); any other link keeps its text and is not wrapped in a nested link; alternatives: the literal `closest('a[href^="mailto:" i]')` swap, which would let a non-mailto link fall through to the wrap branch and nest an anchor; why: label and destination agree, no nested links; landed: src/utils/emailLinks.ts linkAddresses

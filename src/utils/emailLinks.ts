@@ -62,6 +62,9 @@ export const emailParts = (text: string, pathname: string): EmailPart[] | null =
   return parts
 }
 
+/** Same test as the a[href^="mailto:" i] rewrite below: only these links point at the outreach inbox. */
+export const isMailtoHref = (href: string) => /^mailto:/i.test(href)
+
 export const isKeptForm = (formName: string) => KEPT_FORM_NAMES.has(formName)
 
 /** UTMs of the visit's landing URL: a URL carrying any utm_ value is a landing and replaces the stored set. */
@@ -101,9 +104,11 @@ const linkAddresses = (pathname: string) => {
   textNodes.forEach((node) => {
     const parts = emailParts(node.data, pathname)
     if (!parts) return
-    // Inside an existing link only the visible address changes; its href is rewritten below.
-    if (node.parentElement?.closest('a')) {
-      node.data = parts.map((part) => part.text).join('')
+    // Inside a mailto link only the visible address changes (its href is rewritten below);
+    // inside any other link the text stays, so the label matches where the link goes.
+    const link = node.parentElement?.closest('a')
+    if (link) {
+      if (isMailtoHref(link.getAttribute('href') ?? '')) node.data = parts.map((part) => part.text).join('')
       return
     }
     const fragment = document.createDocumentFragment()

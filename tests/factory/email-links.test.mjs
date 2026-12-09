@@ -4,6 +4,7 @@ import {
   OUTREACH_ADDRESS,
   emailParts,
   isKeptForm,
+  isMailtoHref,
   outreachHref,
   pageSubject,
   thanksText,
@@ -114,4 +115,13 @@ test('the thank-you text reads "Thanks." when the first name is empty', () => {
 
 test("Webflow's default success text is replaced with the client's sentence", () => {
   assert.equal(thanksText('Thank you! Your submission has been received!', 'Ana'), "Thanks, Ana. We'll reply within one business day.")
+})
+
+test('only mailto links get their address text rewritten; other links keep their label', () => {
+  assert.equal(isMailtoHref('mailto:press@theguildhotel.com'), true)
+  assert.equal(isMailtoHref('MAILTO:press@theguildhotel.com'), true)
+  // MUTATION: treating every link as a mailto link turns these red.
+  for (const href of ['https://www.instagram.com/press@theguildhotel.com', '/contact?to=mailto:x@y.com', '', '#']) {
+    assert.equal(isMailtoHref(href), false, href)
+  }
 })

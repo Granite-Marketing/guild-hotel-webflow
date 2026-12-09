@@ -1,5 +1,6 @@
 status: done
-approach: prove on live /press, with this branch's bundle swapped in, whether the press address becomes an outreach mailto; fix code only if it does not
-- [x] fix gate feedback: P1 #1 /press address link: docs/builds/686/review-response.md
-- [x] preflight and check: pass (tsc, 232 tests)
+approach: round 2: rewrite address text only inside mailto links; leave other links' text alone; test the predicate
+- [x] fix gate feedback: P2 #1 in-link branch narrowed to mailto links: src/utils/emailLinks.ts
+- [x] adversarial test for non-mailto hrefs: tests/factory/email-links.test.mjs
+- [x] preflight and check: pass (tsc, 233 tests)
 - [x] report: docs/builds/686/reports/fix.md

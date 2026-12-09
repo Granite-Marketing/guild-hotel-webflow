@@ -1,7 +1,6 @@
-# Fix report (visual round 1)
+# Fix, round 2
 
-- The one finding: the press address on /press did not look like a link in the screenshots.
-- Cause: the screenshots were taken of the live site running the current released script, not this build. The address is there and this build already turns it into the outreach link.
-- Proof: I loaded the four live staging pages with this build's script swapped in, at phone and desktop width. /press shows outreach@oramhotels.com linking to the outreach inbox with subject "Guild Press Inquiry"; /contact, /guidelines and /legal show the same with their own subjects. No old address is left in page text.
-- No code changed. Typecheck and the 232 module tests pass.
-- At merge: nothing new; the four assumptions already on the build still stand.
+- Applied the one finding: an email address shown inside a link that goes somewhere other than email (for example a social link) is no longer relabelled as the outreach address, so what the link says matches where it goes.
+- Addresses inside email links and plain-text addresses still become the outreach address with the page subject, as before.
+- Added a test for the email-link check (web, relative, empty and "#" links stay untouched). Typecheck and all 233 factory tests pass.
+- Nothing new for Stephen at merge. How often such links occur on the live site was not measured.
