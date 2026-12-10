@@ -113,6 +113,11 @@ Pointing the field back at the old URL is another import. Importing from the
 asset library's hosted URL behaves the same. On one site this turned a page
 with about 1.5MB of variant images into 34MB of originals.
 
+To reuse an image that is already in a CMS field, write its fileId as a bare
+string (`"photo---image": "<fileId>"`): the file, its URL and its `srcset`
+variants are kept, and no alt is set. Asset library ids are refused this way
+(400 "Missing fields"). Proven on The Guild's Rooms, 2026-12-10.
+
 Rules that follow:
 
 - Alt lives on the image. Never add "Image Alt" PlainText fields; bind

@@ -1023,3 +1023,10 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 ### #755 MN1, open menu on one screen (10 Dec)
 - Site Nav `fc94d1a2-3399-4de0-e836-0233a6c86cdf`: menu styles embed `fc94d1a2-3399-4de0-e836-0233a6c86d13` is now `<style data-nav-menu>`, repo copy `docs/reference/site-head/nav-menu-scroll.css`. Sizes live on the `site-nav_menu-*` classes in `svh`.
 - Menu footer: address `fc94d1a2-3399-4de0-e836-0233a6c86d0d`, Instagram `cb3816d2-7127-34e1-2237-f0c467f74b06`, email `fc94d1a2-3399-4de0-e836-0233a6c86d11`. Phone, Facebook and TikTok links deleted; class `site-nav_menu-social` is left unused.
+
+### #756 RM2 and RM3, room photo fields (10 Dec)
+- Rooms collection `6adf8f780ea92c0983eddaac`, 43 fields. Renamed, slugs unchanged: "Photo - Image (Night)" `77f12fccda41916e838fed0f7b82d989` (`night---feature-image`), "Photo - Video (Night)" `ee34198bd3a330f597899917bcd2174c` (`night---feature-video`), "Photo - Text (Night)" `ac216030075509bb58ac61533d456d01` (`night---feature-text`).
+- Group "Full-width photo": Photo - Image `6102e1a4990448cb3bb092ebdea2c3dc` (`photo---image`), the three renamed fields, Photo - Caption, Photo - Video Link. Bound to the photo panel image `d53bf91f-dc04-932f-833e-c7c99246e31b`.
+- Group "Feature (above amenities)", split section `90d46d8d-eb1d-b9b0-a56b-2a524cb2d6bc`: Feature - Image `3478ad218c02a12d7631b183c7317219`, Second Image `984ff7191fa345efcaf551bcaf7d6628`, Image (Night) `97a36cac1c4d7cefecf80934d4bd9ff8`, Text (Night) `91e04376e3b17db7a581099e5e3843e0`, Video (Night) `b8f3f2a7fea58b4a7f4a16f6fd287390`, plus Feature - Text, which also feeds the lower section.
+- Group "Lower feature (below amenities)", split section `8bc48eb2-4325-ca87-3c8b-d72b497e1e16`: Lower Feature - Image `1677d7ce4f10b6849018adc1e4899f09`, Second Image `bb4e6a5ead670c8fb53147a4e156205d`.
+- The five day images are required: an empty bound image publishes blank.
