@@ -1,4 +1,4 @@
-// Headless whole-page shake check (docs/solutions/integration-issues/scroll-shake-mid-scroll-freezes-2026-12-03.md).
+// Headless whole-page shake check (src/utils/CLAUDE.md).
 // Under Lenis the page moves from JavaScript, so any frame the main thread misses makes the whole page jump.
 // Wheel-scrolls each page in trackpad-like flicks on a 10 Mbit/s connection (so the last images land mid-scroll,
 // as on a first visit) and reports, during the scroll: forced layout from bundle and page reads, the worst frame

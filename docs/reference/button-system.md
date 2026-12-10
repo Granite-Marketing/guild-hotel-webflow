@@ -89,3 +89,8 @@ button is-chamfer [colour] [is-outline] [size]
 - Home art stories link: `button is-chamfer is-dark is-outline is-dark-mobile` (filled below 768px).
 - Rooms quiz options (3 template links, one per step): `button is-chamfer is-outline is-fill`.
 - New combo styles: `.button.is-chamfer.is-dark.is-outline`, `...is-dark.is-outline.is-dark-mobile`, `.button.is-chamfer.is-outline.is-fill`. `is-outline` lost its SVG background.
+
+## Rules from fixed bugs
+
+- **Never animate a clip-path'd pseudo-element by transform** (its chamfer corners rise outside the outline). Keep the clipped box static and animate the fill's `background-size` inside it, as the system does.
+- **Animated link underlines go on an inline span around the text**, never on the link or button box (a background line follows padding and layout, not the glyphs). `underlineHover()` wraps the text in `span[data-underline]`; `box-decoration-break: clone` keeps wrapped lines underlined.

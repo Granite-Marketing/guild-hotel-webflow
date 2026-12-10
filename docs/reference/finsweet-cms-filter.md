@@ -56,11 +56,11 @@ Radio Button (FormRadioWrapper, class filter_link)   <- Finsweet puts fs-cmsfilt
 ```
 
 - "All" stays a `fs-cmsfilter-element="clear"` link, not a radio.
-- Finsweet puts the active class on the wrapper; a small module syncs any extra highlight for checkbox and radio inputs (see [finsweet-cms-filter-webflow-setup.md](../solutions/integration-issues/finsweet-cms-filter-webflow-setup.md)).
+- Finsweet puts the active class on the wrapper; a small module syncs any extra highlight for checkbox and radio inputs (see [Finsweet service notes](../services/finsweet.md)).
 - Query params (`?category=Press`) use the real-case CMS value, not lowercased display text.
 - The Webflow MCP can build this: `data_element_builder` type `FormRadioInput`, then `set_settings` for `groupName` and for the label's `text` CMS binding.
 
-**Radio name caveat.** Webflow publishes every radio with `name="radio"` (the input's Name field); the Designer Group Name only lands in `data-name`. With more than one radio group on the page (category, location, sort), the browser treats them as one group and picking one unchecks the other while Finsweet keeps filtering by both. Restore the group at runtime with `radio.name = radio.dataset.name` before anything reads the form, or set each input's Name field in the Designer. See [webflow-radio-group-name-published-as-data-name.md](../solutions/integration-issues/webflow-radio-group-name-published-as-data-name.md).
+**Radio name caveat.** Webflow publishes every radio with `name="radio"` (the input's Name field); the Designer Group Name only lands in `data-name`. With more than one radio group on the page (category, location, sort), the browser treats them as one group and picking one unchecks the other while Finsweet keeps filtering by both. Restore the group at runtime with `radio.name = radio.dataset.name` before anything reads the form, or set each input's Name field in the Designer. See [Finsweet service notes](../services/finsweet.md).
 
 ### IDENTIFIER Rules
 
@@ -82,9 +82,9 @@ Radio Button (FormRadioWrapper, class filter_link)   <- Finsweet puts fs-cmsfilt
 
 ## Avoiding Flashes and Phantom Clicks
 
-- **Double flash on "all":** set `fs-cmsfilter-duration="0"` on every list wrapper and run one fade-in yourself after the leading tile images decode. Bind tiles to a small thumbnail field, never the full-size hero: API-imported CMS images have no `srcset`, and Finsweet removes filtered items from the DOM, so their full-size bitmaps decode again on every re-add. See [finsweet-cmsfilter-double-flash-back-to-all.md](../solutions/integration-issues/finsweet-cmsfilter-double-flash-back-to-all.md) and [cms-listing-thumbnail-field-webp.md](../solutions/design-patterns/cms-listing-thumbnail-field-webp.md).
+- **Double flash on "all":** set `fs-cmsfilter-duration="0"` on every list wrapper and run one fade-in yourself after the leading tile images decode. Bind tiles to a small thumbnail field, never the full-size hero: API-imported CMS images have no `srcset`, and Finsweet removes filtered items from the DOM, so their full-size bitmaps decode again on every re-add. See [Finsweet service notes](../services/finsweet.md) and [Data API script notes](../../scripts/api/webflow/CLAUDE.md).
 - **`renderitems` timing:** the list is still `display: none` when the event fires, so measure later. Hidden browser tabs pause Web Animations and Finsweet's render queue never resolves; test in a visible tab.
-- **Swipe opens a toggle (mobile):** filter toggles in a horizontally scrolling row can receive a `click` at the end of a swipe, especially under ScrollSmoother's normalizeScroll. Use `<button>` toggles, not Webflow's Dropdown element, and ignore clicks after more than 10px of touch travel. See [mobile-swipe-opens-filter-dropdowns-normalizescroll.md](../solutions/ui-bugs/mobile-swipe-opens-filter-dropdowns-normalizescroll.md).
+- **Swipe opens a toggle (mobile):** filter toggles in a horizontally scrolling row can receive a `click` at the end of a swipe, especially under ScrollSmoother's normalizeScroll. Use `<button>` toggles, not Webflow's Dropdown element, and ignore clicks after more than 10px of touch travel. See [runtime module notes](../../src/utils/CLAUDE.md).
 - **Item limit:** Webflow renders at most 100 items per Collection List; add CMS Load above that.
 
 ## Multiple Instances

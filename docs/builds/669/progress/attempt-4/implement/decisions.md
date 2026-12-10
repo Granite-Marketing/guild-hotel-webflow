@@ -1,0 +1,2 @@
+- Did not ask a peer session (guild-hotel-webflow-7e) to copy the files; alternatives: send it the copy job; why: the copy was blocked by this session's guard, and routing a blocked write through another session sidesteps the lock (cross-session permission laundering); the answer means a session Stephen or the runner starts outside the lock; landed: ESCALATION.md
+- Escalate again instead of FAILED; alternatives: FAILED; why: the work is done and the only gap needs an outside session, which only the runner or Stephen can start; landed: ESCALATION.md

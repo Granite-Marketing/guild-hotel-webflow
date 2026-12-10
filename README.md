@@ -40,7 +40,7 @@ Current Webflow documentation is authoritative. Generated projects use Node.js 2
 .
 ├── .claude/skills/                    private native, React, and selected official skills
 ├── docs/reference/                    shared build philosophy and factory policies
-├── docs/solutions/                    durable cross-project learnings
+├── docs/services/                     notes on outside services, served by a hook
 ├── scripts/factory/                   private generation, validation, and drift tooling
 ├── templates/code-component-project/ complete client-owned React project template
 ├── scripts/api/                       existing Figma/Webflow REST utilities

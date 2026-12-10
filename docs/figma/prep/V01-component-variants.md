@@ -25,7 +25,7 @@ Data API tools only; never use `designer_tool`. Work only on Q014's component, H
 
 ## Write
 
-Add a "Component variants (V01)" section to `docs/solutions/integration-issues/webflow-data-api-builders-without-designer.md` answering each question with evidence, ending with a one-line verdict: "per-instance variants through the Data API: yes / partly / no", plus the recommended route for the other components with reference-section variants (Q014, Q017, Q019, Q020, Q021, Q023, Q024, Q025, Q026).
+Add a "Component variants (V01)" section to `docs/services/webflow.md` answering each question with evidence, ending with a one-line verdict: "per-instance variants through the Data API: yes / partly / no", plus the recommended route for the other components with reference-section variants (Q014, Q017, Q019, Q020, Q021, Q023, Q024, Q025, Q026).
 
 ## Definition of done
 

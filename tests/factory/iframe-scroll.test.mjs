@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { quietLenisRootClass } from '../../src/utils/lenisRootClass.ts'
 
 // C4 (8 Dec): iframes (OpenTable's "Make a Reservation") caught the wheel mid-scroll, so the page stalled.
-// See docs/solutions/integration-issues/iframe-scroll-jitter-lenis-2026-12-08.md
+// See src/utils/lenisRootClass.ts
 
 /** A root element with the classList calls quietLenisRootClass makes. */
 const fakeRoot = () => {

@@ -4,7 +4,7 @@
  * attribute and class-substring selectors with descendant parts (the button
  * system's `[class*=...]` variant match), so every rewrite restyles the whole
  * page at the start and end of each scroll: a hitch under the finger (N37,
- * docs/solutions/integration-issues/smooth-scroll-jitter-has-invalidation-2026-11-30.md).
+ * tests/factory/scroll-jitter.test.mjs).
  *
  * Nothing on the site styles the scrolling or smooth states, so the root keeps
  * only `lenis` and `lenis-stopped` (lenis-stopped.css), and its class
@@ -17,7 +17,7 @@
  * per iframe, inline, with no class change on `<html>`: every iframe on the
  * page, queried fresh at each scroll start so late-injected embeds are covered.
  * New embeds need nothing extra.
- * docs/solutions/integration-issues/iframe-scroll-jitter-lenis-2026-12-08.md
+ * tests/factory/iframe-scroll.test.mjs
  */
 
 export const KEPT_ROOT_CLASS = 'lenis'

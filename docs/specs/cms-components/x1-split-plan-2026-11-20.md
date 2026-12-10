@@ -17,7 +17,7 @@ Unused with numbered props (ask Stephen before deleting): faq-accordion, Offers 
 ## Method per new component
 
 1. Duplicate the source component under its new name.
-2. Read the chosen variant's styles (`get_variant_styles` per breakpoint) and write them as named combo classes on the duplicate's elements; check every `url(...)` value survives (see `docs/solutions/integration-issues/webflow-unlink-truncates-url-values.md`).
+2. Read the chosen variant's styles (`get_variant_styles` per breakpoint) and write them as named combo classes on the duplicate's elements; check every `url(...)` value survives (see `docs/services/webflow.md`).
 3. Remove the other variants and the props the layout does not use; numbered repeats become a slot.
 4. Swap each instance: insert the new component before it, copy its prop values, remove the old one.
 5. Publish, confirm `lastPublished` moved, check 390, 650, 800, 991 and 1440 against Figma, console, and the props panel.

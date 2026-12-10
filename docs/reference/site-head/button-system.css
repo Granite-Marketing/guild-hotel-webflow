@@ -2,7 +2,7 @@
    button is-chamfer [colour] [is-outline]: filled at rest unless is-outline; hover wipes to the inverse from the bottom.
    The wipe edge always travels up: an outline fills from the bottom, a fill clears from the bottom (it is anchored to the top), so the rolling label stays on a contrasting ground.
    One technique for anchors and submit inputs: the element keeps a static chamfer clip-path; its background holds a 1px ring
-   (four edges plus four diagonal corner bands, one thickness: --btn-outline-width) and a fill layer whose height animates (docs/solutions/conventions/button-fill-static-clip.md).
+   (four edges plus four diagonal corner bands, one thickness: --btn-outline-width) and a fill layer whose height animates (docs/reference/button-system.md).
    Label roll: src/utils/buttonHover.ts wraps labels in [data-btn-label]; inputs swap colour instead.
    :not(#_) lifts the paint above every Webflow combo and variant style, so this file alone decides fill, ring and label colour.
    Lives in the "Button Styles" embed component inside Site Nav (Designer-visible). Minify: npx esbuild docs/reference/site-head/button-system.css --minify --target=chrome100 */

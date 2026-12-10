@@ -9,7 +9,7 @@ Session setup, before anything else: in your worktree root run `ln -sf ~/guild-h
 ## Lane
 
 - Native Webflow elements and classes, driven by the existing runtime modules, not IX2 interactions: the nav toggle module (`docs/reference/runtime-modules.md`), the modal contract (`docs/reference/modal-setup.md`, `src/utils/modals.ts`), the Swiper contract (`docs/reference/swiper-slider-setup.md`).
-- Build through the Data API by default (`docs/figma/prep/Q-parallel-build.md` rules and the gotchas in `docs/solutions/integration-issues/webflow-data-api-builders-without-designer.md`). Use the Designer MCP only for a step the Data API cannot do, and only if no other session holds the Designer; say so in the PR.
+- Build through the Data API by default (`docs/figma/prep/Q-parallel-build.md` rules and the gotchas in `docs/services/webflow.md`). Use the Designer MCP only for a step the Data API cannot do, and only if no other session holds the Designer; say so in the PR.
 - If an element needs runtime code that does not exist yet, add it in `src/utils/` per `CLAUDE.md` (module pattern, wired in `src/index.ts`) with a Playwright fixture, in the same PR.
 
 ## Steps
