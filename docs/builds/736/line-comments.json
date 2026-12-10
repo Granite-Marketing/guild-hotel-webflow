@@ -1,0 +1,4 @@
+[
+ {"kind":"leftover","title":"Pages watched for limited time","detail":"Each page is watched for about 11 seconds after load, so an error that appears later or only after a click or tap is not caught.","severity":"P3","path":"scripts/api/webflow/staging-check.mjs","line":73},
+ {"kind":"leftover","title":"Unrelated lesson files moved","detail":"The branch also moves two older lesson files into the reference notes so the docs clean-up tests pass; this issue did not ask for it.","severity":"P3","path":"scripts/api/webflow/staging-check.mjs","line":10}
+]
