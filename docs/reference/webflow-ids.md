@@ -152,8 +152,8 @@ Each has one mode, `base`. Variable IDs, values and the convention-name map live
 | Family | Weight | Font ID |
 |---|---|---|
 | Sackers Gothic | 900 | `6ad67b3ff294f472f82ca72c` |
-| Gatchtest | 400 | `6ad67b1b1c2db33882637dce` |
-| Gatchtest | 500 | `6ad67b211c2db33882637e72` |
+| Gatch (renamed from Gatchtest, 9 Dec, #715) | 400 | `6ad67b1b1c2db33882637dce` |
+| Gatch (renamed from Gatchtest, 9 Dec, #715) | 500 | `6ad67b211c2db33882637e72` |
 | Morello Pen | 400 | `6ad67b4109d470f005e31d2b` |
 
 ## CMS Collections
@@ -976,3 +976,36 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 - A style fix to the FAQ section now has to be made on the component and every copy above (they share classes, so class edits still reach all of them).
 - Gotcha: the headless MCP writes a page-level Collection List's filters fine, but a list inside a component definition fails with "No source connected. Set a source first." Set component list filters in the Designer.
 - Gotcha: the MCP rate limit (429) hits after roughly 40 quick calls; `get_settings` is the expensive one. Space calls about 10 seconds apart on long runs.
+
+## Trello round 9 Dec, Designer tickets (spec #706)
+
+- #710 room meta icons. Assets: `room-icon-guests.svg` `6b198b7cd22f8da3c5d43204`, `room-icon-size.svg` `6b198b7cd22f8da3c5d43217`. Styles: `room-meta_item` `d4586e7e-7fe4-338d-6bac-9f7b59d36086` (flex, centred, 0.75rem gap, nowrap), `room-meta_icon` `3f23549d-cdd1-c800-fa26-42c936631adc` (1.5rem). /rooms grid details div `ba3339de-9790-7b91-975e-ea2a580e0fe7` (now wraps, 0.5rem row gap); All Rooms pop-up list `bfb26ce6-3e7c-960b-4148-50ca88a257e3` with items `ae5238b3-580f-fa78-3722-b293a92a9023` (guests) and `d0059103-22f7-c33f-1302-926f9a8f0ab7` (size). Temporary drawn icons removed from the Layout Styles embed.
+- #713 press cards (/press). Logos in asset folder `6b10884fdecf48235c096a5f`: `press-logo-thrillist.svg` `6b198b7cd22f8da3c5d4322a`, `press-logo-brides.svg` `6b198b7c275fed52794c3f95`. Combo `article-card-staggered_figure.is-press` `bc32e16d-72e4-54ae-50c1-08948555fef5` (army green), `article-card-staggered_overlay` `aa6a61b7-8b83-5fea-82c5-93e7a9a525f7` (black, 0.18), `article-card-staggered_outlet` `d01c303e-4b19-7b2b-e4e0-7e8fbe1a0cef` (Sackers, cream, 2rem, 1.5rem mobile). Elements: figure `13aeb12f-249c-be42-cd92-6679261249ec`, image `ddd6ebf1-b098-236b-6ee4-d55895ccc0a9` and overlay `6733b7b4-d205-6f11-2c36-171c9ebb568e` (shown when Card - Image is set), logo wrapper `fc50e3d9-330b-023b-109f-34edd7762a2a` (shown when Card - Logo is set), outlet `f0485140-87f1-278c-cd7a-3335fe568588` (bound to publication, shown when Card - Logo is not set).
+- #714 Footer Links component `14efd120-8e4c-efe3-75b9-396e4792ed73`, legal link `295f1733-c346-c4b0-f994-7bd1bb433ed2`.
+- #711 `split-image-text-light_component` `02471be6-32fc-8496-a297-a5f39cfd231e`: grid columns written as twelve explicit `minmax(0px, 1fr)` tracks (see `docs/solutions/ui-bugs/designer-grid-repeat-collapses-columns.md`).
+- Gotcha: CMS conditional visibility cannot be set through the MCP (`set_visibility` with a cms binding fails "not inside a CMS context"). Set it in the Designer: Settings, the dot beside Visibility, Create conditional, field, is set / is not set.
+
+### #712 BL2, conditional visibility on CMS templates (9 Dec)
+- Full rule table per template lives in issue #712's body. Rules were set in the Designer UI (the MCP cannot write CMS conditions).
+- Component "Image Trio Text Left" `46897c76-730a-1978-c362-54be3e026510`: new boolean prop "Show Section" `ef1070a2-9d00-0cf4-0c8a-5622b2511649` (default Visible) bound to the root section's visibility. Legal Corporates instance `8d6ed2de-4492-327f-2236-20b3f19afb0e` sets it to "Features - Heading is set".
+- Wrapper Divs with a CMS condition (plain Div, no class): Wellness Experiences around Image Trio Text `4150a378-d5fa-3f3c-525d-95145af74386`: `1bb36df7-4d3f-e538-2663-fe9370fd7c24` (Group - Heading); Dinings around Image Trio Text `58d5c5a8`: `d5be00a1-a3fc-c2cc-45b3-7bf37edfd354` (Group Dining - Heading); Legal Corporates around Map Feature Image Bg `bf57849a`: `caa4d210-9c8a-32e1-16a3-1bb8066850a4` (Map - Heading). Other wrappers on those templates are listed in #712.
+- Dinings info section `7b75f1cc-caa9-0b17-844e-273e78e72f7c`: shows when any of Info - Dress Code, Info - Hours, Info - Menu Link, Info - Venue Site Link, Intro - Caption is set. Hero Show Section on Wellness Experiences, Legal Corporates and the three Dinings heroes: Hero - Image or Hero - Heading is set.
+
+### #727 MV1, venue pop-up gallery (9 Dec)
+- Meeting Venues field "Pop-up - Gallery" `c35a6d3268fa83843bcea526c15c96d4` (MultiImage, slug `pop-up---gallery`).
+- Venue Detail Modal `bf7623e5-058f-ec80-12e2-20bb187eaf9c`: slot "Gallery" `635036f1-0283-2e8a-7df1-adffe487d0cf`, last child of the `is-venue` figure.
+- /meetings (page `6ad66fd96684c3e22ea4d417`) modal instance `ed76bffa-830f-341f-6c58-b7ad76dcf64b`, gallery list `39a07467-2a57-d686-ba58-71e61bf1b384`, image `f6926844-b3c9-c447-8520-815bdcdeef32`.
+- Legal Corporates template modal instance `707f801f-f221-feec-8316-719db9f97197`, gallery list `3049852f-1d83-29ed-44b9-b48fdd706f90`, image `52538262-a4d3-4693-b30a-704fec6d6b3d`.
+- Webflow shows at most 5 items in a nested list (checked live 9 Dec: 6 gallery photos, 5 shown). The MCP cannot set a multi-image field as a list source; set it in the Designer.
+
+### #709 GM1, Sticky Book (9 Dec)
+- Component "Sticky Book" (Global) `d87a7fda-d6f6-d3d6-a506-9ba4ec9c47c8`: `sticky-book_component` > `sticky-book_button` `8735a3c9-ab87-9084-f82e-a71e3ec3b127` (`data-sticky-book`) > Button "Cream Wide", link `#book`. Display none at 992px and up.
+- One instance, home page only, last child of `main.main-wrapper`: `02ede46b-0fcc-136c-7d94-2445ab45f1ee`.
+
+### #716 PR1, press card sentences (9 Dec)
+- 36 Press items got an article sentence in `publication` (the card paragraph). Articles can carry invisible control characters (one had U+009D, which showed as a wide gap): check for them before applying a sheet.
+
+### #713 PR3, press card outlet name (9 Dec)
+- New Press field "Card - Outlet Name" `970355014226313b604b67ea4efa69a1` (PlainText, optional, slug `card---outlet-name`), filled on the 21 items with no logo.
+- /press fallback text `article-card-staggered_outlet` `f0485140-87f1-278c-cd7a-3335fe568588` is bound to it (was `publication`, "Card - Description") and shows only when Card - Logo is empty. An item with no logo needs an outlet name, or nothing shows over its photo.
+- Gotcha: `publication` used to hold the outlet name and fed two elements. Writing sentences into it (#716) printed them over the photo too. Before bulk-writing a CMS field, list every element bound to it and check them all live.
