@@ -4,3 +4,5 @@ Product values the build chose so it could keep going. Stephen answers each ques
 
 | # | Assumption | Why | Question for Stephen at merge |
 |---|---|---|---|
+| 1 | Underlines draw in from the left | It matches how the line redraws on hover; the spec gives no direction | Is left to right right? |
+| 2 | Hovering a link does nothing to its line until the line has drawn in | A pointer resting on the link would otherwise show the line before its text | Is that fine? |
