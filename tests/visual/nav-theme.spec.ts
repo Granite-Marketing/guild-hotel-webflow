@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import * as esbuild from 'esbuild'
 
 /**
@@ -189,4 +189,72 @@ test('a figure that holds a map is not a photo, so the logo stays dark over the 
       }),
     )
     .toBe(1)
+})
+
+/** Two sections with a 54px gap at 600px, then a footer that is not a section; `rows` lists where the clone shows in the 80px bar. */
+const openGapPage = async (page: Page, { body = '#f4efdf', header = '#f4efdf', section = '#f4efdf' } = {}) => {
+  await page.setViewportSize({ width: 1000, height: 600 })
+  await page.setContent(`
+    <style>body{margin:0;background:${body}}header{position:fixed;inset:0 0 auto;color:${header}}.site-nav_bar{height:80px}
+      section{height:600px;background:${section}}section+section{margin-top:54px}footer{height:900px;background:#262118}</style>
+    <header data-nav="header"><div class="site-nav_bar"><a href="#">logo</a></div></header>
+    <main><section></section><section></section></main><footer></footer>
+    <script>window.ScrollTrigger = { addEventListener() {} }</script>`)
+  await page.addScriptTag({ content: await bundle() })
+  const rows = () =>
+    page.evaluate(() => {
+      const mask = getComputedStyle(document.querySelector<HTMLElement>('body > [inert]')!).maskImage
+      const stops = [...mask.matchAll(/(rgba?\([^)]+\)) ([\d.]+)px/g)].map(([, colour, at]) => ({ shown: colour === 'rgb(0, 0, 0)', at: Number(at) }))
+      // Stops come in pairs (start, end); neighbouring shown pairs read as one row.
+      const shown: number[][] = []
+      for (let index = 0; index < stops.length; index += 2) {
+        if (!stops[index].shown) continue
+        const last = shown.at(-1)
+        if (last?.[1] === stops[index].at) last[1] = stops[index + 1].at
+        else shown.push([stops[index].at, stops[index + 1].at])
+      }
+      return shown
+    })
+  const scrollTo = (top: number) => page.evaluate((value) => window.scrollTo(0, value), top)
+  return { rows, scrollTo }
+}
+
+test('the nav stays dark over the gap between two light sections (NV1)', async ({ page }) => {
+  // MUTATION: count only sections as light; the clone then disappears at the gap and the nav is cream on cream.
+  const { rows, scrollTo } = await openGapPage(page)
+  await expect.poll(rows).toEqual([[0, 80]])
+  // The 54px gap sits at 10 to 64px inside the bar.
+  await scrollTo(590)
+  await page.waitForTimeout(200)
+  expect(await rows()).toEqual([[0, 80]])
+})
+
+test('a dark page keeps the cream nav in the gap between two light sections (NV1)', async ({ page }) => {
+  // MUTATION: treat every gap as light without reading the page background.
+  const { rows, scrollTo } = await openGapPage(page, { body: '#262118' })
+  await scrollTo(590)
+  await expect.poll(rows).toEqual([
+    [0, 10],
+    [64, 80],
+  ])
+})
+
+test('dark sections and a dark footer outside any section keep the cream nav on a light page (NV1)', async ({ page }) => {
+  // MUTATION: classify only `section` elements; the nav then turns dark on the dark site footer.
+  const { rows, scrollTo } = await openGapPage(page, { section: '#4a1217' })
+  await expect.poll(rows).toEqual([])
+  await scrollTo(590)
+  await expect.poll(rows).toEqual([[10, 64]])
+  await scrollTo(1300)
+  await expect.poll(rows).toEqual([])
+})
+
+test('the Dark header keeps its dark text over a gap on a light page (NV1)', async ({ page }) => {
+  // Here the clone is the cream one, so it must not show over the gap and must cover the whole bar over the footer.
+  const { rows, scrollTo } = await openGapPage(page, { header: '#262118' })
+  await scrollTo(590)
+  await page.waitForTimeout(200)
+  expect(await rows()).toEqual([])
+  await scrollTo(1300)
+  await expect.poll(rows).toEqual([[0, 80]])
 })
