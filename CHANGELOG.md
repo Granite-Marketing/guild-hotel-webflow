@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.68
+
+### Patch Changes
+
+- a15c57e: The day and night picker floats at the bottom of the screen on phones and tablets, above bottom menus and docked buttons, hidden over the gallery boards and closing sections.
+
 ## 1.3.67
 
 ### Patch Changes
