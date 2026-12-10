@@ -67,6 +67,17 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
   for (let el = holder; el && el !== document.body; el = el.parentElement as HTMLElement) {
     if (getComputedStyle(el).zIndex !== 'auto') layer = el
   }
+  // RM1: Safari clips the whole lifted layer, fixed button included, to a hero
+  // that hides its overflow as soon as a pinned section paints over it. Once
+  // that hero is off screen the layer has nothing left to stack, so it steps
+  // out (auto) and the button's own z-index keeps it on top.
+  let clip: HTMLElement | null = layer
+  while (clip && clip !== document.body && getComputedStyle(clip).overflow === 'visible') clip = clip.parentElement
+  if (clip === document.body) clip = null
+  let clipGone = false
+  const liftLayer = () => {
+    if (layer) layer.style.zIndex = clipGone ? 'auto' : '90'
+  }
   let isStuck = false
   // Docked distance from the viewport bottom. When the button starts in the
   // first screen, it docks exactly where it sits, so it never jumps.
@@ -98,7 +109,7 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
     DOCK_STYLES.forEach(([property, value]) => button.style.setProperty(property, value, 'important'))
     setBottom(bottomGap())
     gsap.set(button, { xPercent: -50 })
-    if (layer) layer.style.zIndex = '90'
+    liftLayer()
   }
 
   // Shown in place from load, except a phoneDelayed button, which shows only once docked. All hide at the closing sections.
@@ -153,6 +164,14 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
     },
     onToggle: (self: ScrollTriggerInstance) => setStuck(self.isActive),
   })
+
+  if (clip) {
+    const syncClip = (self: ScrollTriggerInstance) => {
+      clipGone = self.isActive
+      if (button.hasAttribute(DOCKED_ATTRIBUTE)) liftLayer()
+    }
+    ScrollTrigger.create({ trigger: clip, start: 'bottom top', end: 'max', onToggle: syncClip, onRefresh: syncClip })
+  }
 
   // F105: a first-screen button docks where it sits, then eases down once
   // the visitor has scrolled half a screen.
