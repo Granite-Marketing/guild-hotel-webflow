@@ -1019,3 +1019,7 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 - The square knob is drawn in `form-checkbox.css`, live in the Layout Styles embed `3e517645-b421-9e01-a26e-c226bf627cc0` of Global Styles.
 - `form-contact-fields_consent` `7730a594-b151-6a1d-e45d-a1ad90dd8c4a` is a full-width column with a 0.75rem gap. The 100% width keeps the /contact submit button underneath it.
 - Gotcha: a `w-checkbox` label has an empty `::before`, so a `column-gap` on it indents the label.
+
+### #755 MN1, open menu on one screen (10 Dec)
+- Site Nav `fc94d1a2-3399-4de0-e836-0233a6c86cdf`: menu styles embed `fc94d1a2-3399-4de0-e836-0233a6c86d13` is now `<style data-nav-menu>`, repo copy `docs/reference/site-head/nav-menu-scroll.css`. Sizes live on the `site-nav_menu-*` classes in `svh`.
+- Menu footer: address `fc94d1a2-3399-4de0-e836-0233a6c86d0d`, Instagram `cb3816d2-7127-34e1-2237-f0c467f74b06`, email `fc94d1a2-3399-4de0-e836-0233a6c86d11`. Phone, Facebook and TikTok links deleted; class `site-nav_menu-social` is left unused.
