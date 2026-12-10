@@ -169,16 +169,16 @@
       "id": "RM3",
       "image": "rm3-split-image-first-not-connected.webp",
       "role": "bug",
-      "page": "/rooms/apprentice-king-accessible",
+      "page": "/rooms/apprentice-king-ada",
       "width": 1440,
       "check": "measure",
-      "note": "Designer, first Split Image Text Edge: Image and Second image are fixed files, not CMS fields. Page slug to confirm"
+      "note": "Designer, first Split Image Text Edge: Image and Second image are fixed files, not CMS fields"
     },
     {
       "id": "RM3",
       "image": "rm3-split-image-second-not-connected.webp",
       "role": "bug",
-      "page": "/rooms/apprentice-king-accessible",
+      "page": "/rooms/apprentice-king-ada",
       "width": 1440,
       "check": "measure",
       "note": "Designer, second Split Image Text Edge: body is bound to Feature - Text, both images are fixed files"
