@@ -47,8 +47,8 @@ const DARK_COLOR = 'var(--_primitives---colors--neutral-darkest, #262118)'
 const LIGHT_COLOR = 'var(--_primitives---colors--neutral-lightest, #f4efdf)'
 const OPEN_CLASS = 'is-nav-open'
 const LIGHT_LUMINANCE = 0.5
-// The dark site footer sits outside every section; a `footer` inside a section (the CTA wrappers) is part of that section.
-const AREA_SELECTOR = 'section, footer:not(section footer), [data-header-theme]'
+// The dark site footer sits outside every section. Picked by class: modals and CTA wrappers use the `footer` tag too.
+const AREA_SELECTOR = 'section, .section_footer-links, [data-header-theme]'
 /** A photo edge this close to the viewport edge (the page gutter) counts as touching it. */
 const GUTTER_SNAP = 48
 // Loose images (the scattered timeline photos) count too; icons are filtered by size and SVG.

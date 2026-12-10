@@ -198,7 +198,7 @@ const openGapPage = async (page: Page, { body = '#f4efdf', header = '#f4efdf', s
     <style>body{margin:0;background:${body}}header{position:fixed;inset:0 0 auto;color:${header}}.site-nav_bar{height:80px}
       section{height:600px;background:${section}}section+section{margin-top:54px}footer{height:900px;background:#262118}</style>
     <header data-nav="header"><div class="site-nav_bar"><a href="#">logo</a></div></header>
-    <main><section></section><section></section></main><footer></footer>
+    <main><section></section><section></section></main><footer class="section_footer-links"></footer>
     <script>window.ScrollTrigger = { addEventListener() {} }</script>`)
   await page.addScriptTag({ content: await bundle() })
   const rows = () =>
