@@ -1009,3 +1009,13 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 - New Press field "Card - Outlet Name" `970355014226313b604b67ea4efa69a1` (PlainText, optional, slug `card---outlet-name`), filled on the 21 items with no logo.
 - /press fallback text `article-card-staggered_outlet` `f0485140-87f1-278c-cd7a-3335fe568588` is bound to it (was `publication`, "Card - Description") and shows only when Card - Logo is empty. An item with no logo needs an outlet name, or nothing shows over its photo.
 - Gotcha: `publication` used to hold the outlet name and fed two elements. Writing sentences into it (#716) printed them over the photo too. Before bulk-writing a CMS field, list every element bound to it and check them all live.
+
+### #753 FB1, floating Book button (10 Dec)
+- Button variant "Burgundy Small Wide" `c2416254-a2f5-8209-7789-a3dd700b23bd`, used by Sticky Book only. Its no-border rule is in `button-system.css`.
+
+### #754 CK1 and CB1, form checkboxes (10 Dec)
+- Form Photoshoot Request `ae6ed4a3-2655-8c61-7d36-a87b4dd8d607`: new full-width field `34fc98e0-8728-9b53-1e27-d945a6a72f5c` after Backup date, holding the moved "Dates are flexible" checkbox (row `cb0ebc35-14bb-aa26-77c7-1bc0bb03dc8e`, input `…dc8d` with `role="switch"`, label `…dc8f`).
+- Styles: `form-split-script-contact_input is-switch` `c14bafaf-0948-0450-b6b5-e345542621a5` (the row: same height and underline as an input), `form-split-script-contact_switch` `2e7c7d35-e5b9-1717-df0d-54e356c62f28`, `form-split-script-contact_switch-label` `69e58a10-ad25-300b-7b5c-8eebbf9e918c` (2px lower on phones to meet the neighbouring placeholders).
+- The square knob is drawn in `form-checkbox.css`, live in the Layout Styles embed `3e517645-b421-9e01-a26e-c226bf627cc0` of Global Styles.
+- `form-contact-fields_consent` `7730a594-b151-6a1d-e45d-a1ad90dd8c4a` is a full-width column with a 0.75rem gap. The 100% width keeps the /contact submit button underneath it.
+- Gotcha: a `w-checkbox` label has an empty `::before`, so a `column-gap` on it indents the label.

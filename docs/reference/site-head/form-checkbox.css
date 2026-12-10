@@ -6,3 +6,9 @@
 .form-contact-fields_checkbox .form-contact-fields_label,.form-contact-fields_checkbox .form-contact-fields_link{line-height:1.25rem}
 .form-contact-fields_checkbox .form-contact-fields_label{margin:0}
 .form-contact-fields_checkbox .form-contact-fields_link{margin:0 0 0 .35em}
+
+/* "Dates are flexible" switch (photoshoot form, CK1 #754): the row, its size, outline and label are Webflow classes
+   (form-split-script-contact_input is-switch, form-split-script-contact_switch); only the square knob is drawn here. */
+.form-split-script-contact_switch{-webkit-appearance:none;appearance:none;background:linear-gradient(#262118,#262118) 2px 50%/.75rem .75rem no-repeat}
+.form-split-script-contact_switch:checked{background:linear-gradient(#f4efdf,#f4efdf) calc(100% - 2px) 50%/.75rem .75rem no-repeat #262118}
+.form-split-script-contact_switch:focus-visible{outline:1px solid #262118;outline-offset:2px}
