@@ -1,0 +1,3 @@
+# Implement decisions
+- Applied the staged CLAUDE.md unchanged (7,978 bytes, Agent skills section identical, moved rules checked to have homes); alternatives: rewrite it; why: it meets every #673 line and was verified against the tree; landed: 30b4c2e
+- Escalated again for `.claude/build.json` and `.claude/settings.json`: Stephen's yes unlocked only CLAUDE.md because spec_build.py refuses `.claude/` paths in `## Unlock` and named_paths drops them; alternatives: work around the guard (forbidden), defer #674 (would not fix the #673 build.json line or its failing test); why: only Stephen in chat can open those two files (decisions.md row 272 precedent); landed: docs/builds/669/ESCALATION.md

@@ -1,6 +1,6 @@
 # K02: create shared classes, class families and build pages
 
-K01 is merged. Before the shared components are built in parallel through the Data API, you create every class those builds need, so no build session ever creates a class. Parallel class creation is unsafe: X01 found that `create_style` errors on a duplicate, and the WHTML builder silently renames to `name-1` (`docs/solutions/integration-issues/webflow-data-api-builders-without-designer.md`).
+K01 is merged. Before the shared components are built in parallel through the Data API, you create every class those builds need, so no build session ever creates a class. Parallel class creation is unsafe: X01 found that `create_style` errors on a duplicate, and the WHTML builder silently renames to `name-1` (`docs/services/webflow.md`).
 
 You may use subagents. Send research, codebase extraction and verification (local preview checks, real-data runs, test runs, plan-vs-diff checks) to Sonnet subagents, running independent ones in parallel. Keep planning and core implementation in this session.
 

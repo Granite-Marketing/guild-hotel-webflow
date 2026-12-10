@@ -291,7 +291,7 @@ export const navTheme = () => {
   updateMask()
 
   // Only while something can move under the bar: a perpetual rAF loop that reads layout fights Lenis for the main
-  // thread (docs/solutions/integration-issues/lenis-main-thread-jitter-2026-11-27.md). Every scroll, input or
+  // thread (src/utils/CLAUDE.md). Every scroll, input or
   // animation start wakes it; it runs on for ACTIVE_TAIL_MS so eased reveals and tab moves (up to 3s) finish
   // with a correct mask, then stops until the next wake.
   let activeUntil = 0

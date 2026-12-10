@@ -21,7 +21,7 @@
  *
  * Splitting is the expensive part (every split measures layout, and
  * autoSplit re-splits on each font load or resize), so text is split only
- * when it matters (docs/solutions/integration-issues/page-load-scroll-freeze-2026-11-16.md):
+ * when it matters (src/utils/CLAUDE.md):
  *   - text in the first screen (or one viewport below it) is split in one
  *     batch right after the calling module returns, before the first paint;
  *   - text further down is split when it comes within one viewport of the
@@ -139,7 +139,7 @@ const splitNow = (element: Element) => {
  * idle after load, one block per idle moment and never while scrolling, so
  * no split lands mid-scroll (the gallery mosaic captions did). One block at a
  * time keeps the load-time freeze from coming back
- * (docs/solutions/integration-issues/page-load-scroll-freeze-2026-11-16.md).
+ * (src/utils/CLAUDE.md).
  * The observer stays as the fallback for anything not reached yet.
  */
 const IDLE_MIN_MS = 10

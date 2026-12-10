@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Seeds the /rooms quiz CMS data (plan docs/plans/2026-10-27-001-feat-rooms-quiz-plan.md, U1):
+// Seeds the /rooms quiz CMS data (module src/utils/roomsQuiz.ts, U1):
 // the "🧭 Quiz Options" collection, the Rooms "Quiz options" multi-reference field,
 // room tags, and placeholder rooms until exact-match coverage reaches the target.
 //

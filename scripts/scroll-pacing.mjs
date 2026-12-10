@@ -1,4 +1,4 @@
-// Headless scroll pacing check (docs/solutions/integration-issues/scroll-shake-mid-scroll-freezes-2026-12-03.md).
+// Headless scroll pacing check (src/utils/CLAUDE.md).
 // Mouse-wheel notches at 60Hz and 1x pixel density (an office monitor). Lenis eases each notch out geometrically,
 // so the ratio between consecutive frame steps should be constant; its spread is the judder. Also prints the
 // frame times Lenis was given (they should be one refresh, 16.7ms, apart).

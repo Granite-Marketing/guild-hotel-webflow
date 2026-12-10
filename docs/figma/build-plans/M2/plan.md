@@ -1,6 +1,6 @@
 # M2 build plan: booking menu and mobile site nav
 
-Workstream M2 of `docs/plans/2026-11-03-001-feat-mobile-figma-parity-plan.md`. Status: approved by Stephen and built on 2026-11-03; staging verified (see Result).
+Workstream M2 of `figma/mobile/`. Status: approved by Stephen and built on 2026-11-03; staging verified (see Result).
 
 ## Finding: both views already exist
 
@@ -13,7 +13,7 @@ So M2 reuses them. No new class family for the dialogs.
 
 ## Script
 
-`src/utils/modals.ts` already covers the flow; the only change is that dialog hash links are now handled in its capture-phase listener so Webflow.js cannot scroll the page or push `#book` (see `docs/solutions/integration-issues/webflow-js-anchor-scroll-overrides-lenis.md`):
+`src/utils/modals.ts` already covers the flow; the only change is that dialog hash links are now handled in its capture-phase listener so Webflow.js cannot scroll the page or push `#book` (see `docs/services/gsap-lenis.md`):
 
 - Any `a[href="#book"]` opens the dialog whose DOM id is `book`. Every Book link on the site is `#book` today, so they all start working once the dialog exists.
 - "Reserve a table" links to `#book-table`: opening a dialog from inside another closes the first and keeps focus return on the original Book button.

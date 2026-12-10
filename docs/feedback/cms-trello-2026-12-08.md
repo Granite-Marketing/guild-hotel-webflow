@@ -24,7 +24,7 @@ Each item: Stephen's words verbatim, then the reading.
 ## C4. Jitter scrolling past the reservation embed [1 image]
 
 - **Stephen:** "as the user is scrolling past this section here, it's jittering. This is probably because it's an iframe with a fresh URL within it. I think there is a way in Lennus to ignore iframes so it doesn't do that. Let's please investigate this embedded widget and make sure that we are aware of this for any future embedded widgets."
-- **Reading:** code. Lenis' own stylesheet stops iframes catching the wheel while scrolling (`.lenis.lenis-scrolling iframe { pointer-events: none }`), but N37 removed the `lenis-scrolling` class from `<html>` (`src/utils/lenisRootClass.ts`), and the site has no iframe rule, so the wheel stalls whenever the pointer crosses an iframe. Fix in the shared smooth-scroll code so it covers every iframe on every page (future embeds included) without bringing back the whole-page class toggle N37 removed. Record it in `docs/solutions/`.
+- **Reading:** code. Lenis' own stylesheet stops iframes catching the wheel while scrolling (`.lenis.lenis-scrolling iframe { pointer-events: none }`), but N37 removed the `lenis-scrolling` class from `<html>` (`src/utils/lenisRootClass.ts`), and the site has no iframe rule, so the wheel stalls whenever the pointer crosses an iframe. Fix in the shared smooth-scroll code so it covers every iframe on every page (future embeds included) without bringing back the whole-page class toggle N37 removed. Record it in `src/utils/CLAUDE.md`.
 
 ## C5. Dining: group dining block editable from the CMS [3 images]
 

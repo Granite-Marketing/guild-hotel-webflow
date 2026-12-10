@@ -1,4 +1,4 @@
-// Headless scroll frame-time check (docs/solutions/integration-issues/lenis-main-thread-jitter-2026-11-27.md).
+// Headless scroll frame-time check (src/utils/CLAUDE.md).
 // Usage: node scripts/perf-scroll.mjs [--bundle dist/index.js] [--css dist/site.css] [--throttle 4] [--settle 4000] [--pages /,/meetings] [--base https://the-guild-hotel-c34e71.webflow.io]
 import { chromium } from '@playwright/test'
 import { readFileSync } from 'node:fs'

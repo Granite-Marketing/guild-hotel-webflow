@@ -353,3 +353,26 @@ The module:
 Styling: animate `max-height` and `opacity` on the contentWrapper via CSS
 `transition`. Keep the inner `.accordion_content` at its natural height —
 the module reads `offsetHeight` from it to compute the open height.
+
+## Rules from fixed bugs
+
+- **Nav and footer links to CMS items are a Collection List** bound to that collection (link to the item's page, text to `name`), with the empty state hidden and the existing link classes kept. Hand-typed links break when a slug changes. Static pages (Rooms, History) stay normal links. Use a filter or sort when only some items show.
+- **A list whose length varies is its own collection plus a multi-reference**, never numbered field sets (Stephen, 2026-12-01). A nested Collection List then shows exactly the rows an item has. Numbered sets are only for a count the design guarantees. A component cannot hold a Collection List when it sits inside another Collection List: give the component a slot and place the nested list in the slot on each page. Numbers that used to be typed come from a CSS counter in the component's style embed (`site-head/venue-modal-feature-numbers.css`).
+- **A flex item whose size matters (logo, icon, fixed CTA) gets `flex-shrink: 0`.** A sibling that appears (menu opening) otherwise shrinks it, and DevTools shows no rule. Embedded SVGs get `width: 100%` from Webflow: set `svg { width: auto; height: 100% }` to keep the intrinsic size. Check headers at every breakpoint, open and closed.
+- **To put part of an item above an overlay, raise only that part** (the panel and its children), not the item. Raising the item also lifts its divider. Any ancestor `z-index` or `isolation` between the two makes a stacking context: clear it first.
+- **A heading that must be a paragraph on some items** (SEO sheet clashes): two copies of the title with the same classes and binding, each shown by its own switch (`Title as heading`, `Title as text`, kept opposite; a CMS list needs both switches on every item or the title disappears). Webflow leaves a hidden copy out of the published HTML. Check with `curl`, a before and after screenshot at 390 and 1440, and `pnpm heading-check`. A CMS field cannot be bound inside a component definition; unlink the instance, bind on the page, then press Create component in the Designer.
+- **Splitting a variant into its own component:** read the variant's real CSS from the published stylesheet, put its overrides in named combos, `duplicate_component`, swap instances, publish, diff screenshots. Instances cannot be anchors for `before` or `after`: append, then move next to a plain section. `grep` the variant id in `site-head/` and `src` first (those rules stop matching). A combo name used twice in one chain matches twice; give the second its own name. Removing a prop bakes its default into the element, so set the default to the page's value first. Check duplicated element ids against base classes before `set_style`.
+- **Crossfades fade the incoming element over an opaque outgoing one**; fading both shows the page behind. Stack steps in one grid cell (`grid-area: 1/1`) so the layout does not jump.
+- **A Collection Item stays a `div` (`role="listitem"`)**, so keep image selectors class-based, never tag-based.
+- **A family class that sets `display` beats the script's `.hide` at equal specificity.** Hide through a combo or a wrapper instead.
+- **Presence-only data attributes need a value (`"true"`) in builders**; an empty attribute is dropped.
+- **Legal or long copy uses native h2, p and ul, not RichText.** RichText child tags take tag styles that cannot be changed headlessly.
+- **The page shell (`page-wrapper`, `main-wrapper`) goes on every page**, as in Page Shell above.
+- **Query component internals with `scope_component_id`**; page-level queries cannot see inside an instance.
+
+## Semantic HTML and variants
+
+- `<section>` for page sections; `<article>` for component wrappers (not divs); `<figure>` for images; `<header>` for heading areas; `<footer>` for CTA areas. Every image sits in a figure or wrapper div, every heading in a header wrapper div, every CTA button in a footer wrapper div (see the wrapper rules above).
+- Keep a proper heading hierarchy (`h1`, `h2`, ...). Put `aria-label` with the full readable text on headings and text elements; GSAP SplitText splits words at runtime, so the build never creates split divs.
+- Variants use `is-` modifier classes on one component, not separate components.
+- Custom attributes the runtime reads: `data-animation-general` (section trigger), `data-animation-order` (sequence 0, 1, 2...), `mq="mob"` or `mq="desk"` (visibility), `button-function`, `button-function-arg1`, `button-function-arg2` (button behaviour), `data-eapps-font-size` and `data-eapps-line-height` (responsive scaling).

@@ -1,6 +1,6 @@
 # Guild Hotel build: wave 3 runbook (variants, CMS templates, pages)
 
-**To a fresh session reading this:** you are the orchestrator for wave 3. Everything in `docs/figma/HANDOVER.md` still applies (facts, hard rules, preflight, worktree setup line, dispatch loop, model routing, keeping lean), as do the wave 2 lessons recorded in `docs/solutions/integration-issues/webflow-data-api-builders-without-designer.md`. This file adds the wave 3 entries and their order. When every entry in section 3 is `done`, run R01 (the release) per `HANDOVER.md`.
+**To a fresh session reading this:** you are the orchestrator for wave 3. Everything in `docs/figma/HANDOVER.md` still applies (facts, hard rules, preflight, worktree setup line, dispatch loop, model routing, keeping lean), as do the wave 2 lessons recorded in `docs/services/webflow.md`. This file adds the wave 3 entries and their order. When every entry in section 3 is `done`, run R01 (the release) per `HANDOVER.md`.
 
 Last updated: 2026-10-20.
 

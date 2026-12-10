@@ -4,7 +4,7 @@ Declarative ScrollTrigger pin utility for elements that previously relied on
 CSS `position: fixed` or `position: sticky`. Both CSS values break under
 ScrollSmoother because the transformed `#smooth-content` wrapper creates a
 new containing block — see
-[`scrollsmoother-position-fixed-sticky-replacement.md`](../solutions/integration-issues/scrollsmoother-position-fixed-sticky-replacement.md)
+[the GSAP and Lenis service notes](../services/gsap-lenis.md)
 for the architectural explanation.
 
 Module: `src/utils/scrollPin.ts`. Wired into `src/index.ts` after
@@ -180,3 +180,7 @@ and ScrollTrigger applies viewport-correct positioning per frame).
 `[data-stick-viewport]` reparents the element to be a sibling of
 `#smooth-wrapper` so native `position: fixed` works again. Different
 mechanisms, different use cases — don't conflate.
+
+## Sticky inside a component instance
+
+`position: sticky` holds only within its parent. An element nested several wrappers deep in a component instance, whose direct parent is as tall as the element, holds for zero distance, and the Designer cannot lift it out. Use a ScrollTrigger pin with `pinSpacing: false` and an absolute `end` function (see `src/utils/stickyTabs.ts`).

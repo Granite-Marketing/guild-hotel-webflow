@@ -15,7 +15,7 @@ Image trail effect on hover; images come from the Arts CMS collection and click 
 - Animation notes: `figma/animations/home.md`
 - Reference sections (by page and section number; folders are `figma/pages/<page>/sections/NN-*`): `home/14`. View each `section.webp`; read the matching `spec.json` for geometry.
 - Component catalogue: `docs/figma/components.md` (the class family this module attaches to).
-- Conventions: `CLAUDE.md` Custom Code Delivery, `docs/reference/runtime-modules.md`, `docs/solutions/conventions/gsap-module-conventions.md`, `docs/reference/swiper-slider-setup.md` (SplitText rules).
+- Conventions: `CLAUDE.md` Custom Code Delivery, `docs/reference/runtime-modules.md`, `src/utils/CLAUDE.md`, `docs/reference/swiper-slider-setup.md` (SplitText rules).
 
 ## Build
 

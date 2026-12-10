@@ -28,7 +28,7 @@ Do not call `designer_tool` or any tool that needs the Designer. Another session
 
 ## Write
 
-`docs/solutions/integration-issues/webflow-data-api-builders-without-designer.md` with frontmatter (module, tags, problem_type), answering each question with evidence. End with a one-line verdict: "parallel Data API builds: yes / partly / no", and what must stay on the Designer.
+`docs/services/webflow.md` with frontmatter (module, tags, problem_type), answering each question with evidence. End with a one-line verdict: "parallel Data API builds: yes / partly / no", and what must stay on the Designer.
 
 ## Definition of done
 

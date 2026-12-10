@@ -30,7 +30,7 @@
  * font loading events and re-splits every SplitText on the page; the line
  * mask only keeps near-screen text split (lineMaskReveal.ts), which keeps
  * that burst short. See
- * docs/solutions/integration-issues/page-load-scroll-freeze-2026-11-16.md.
+ * src/utils/CLAUDE.md.
  */
 
 import { openInNewTab } from '$utils/directionsLinks'
@@ -300,7 +300,7 @@ const buildMap = async (root: HTMLElement, points: MapPoint[]) => {
  * `document.fonts` loadingdone mid-scroll, and SplitText autoSplit re-splits
  * every live text block in one long task (660 ms on Meetings, 19 Nov). Roboto
  * only styles Google's own controls, which fall back to Arial without it.
- * See docs/solutions/integration-issues/map-scroll-freeze-roboto-2026-11-19.md.
+ * See src/utils/CLAUDE.md.
  */
 const blockGoogleFonts = () => {
   const head = document.head

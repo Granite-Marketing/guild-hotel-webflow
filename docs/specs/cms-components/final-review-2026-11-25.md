@@ -35,7 +35,7 @@ Every static page and at least two live items per CMS template (find the URLs by
 - day and night in both modes, including first load and the nav colour change;
 - console and page errors.
 
-For every component variant found on a page (`w-variant-<id>` classes), render it and Base with the same content at all five widths and state what visibly differs at which width. Follow `docs/solutions/workflow-issues/splitting-variant-components.md`: trust the render, not the stylesheet. Include all templates.
+For every component variant found on a page (`w-variant-<id>` classes), render it and Base with the same content at all five widths and state what visibly differs at which width. Follow `docs/reference/component-patterns.md`: trust the render, not the stylesheet. Include all templates.
 
 ## Lane B: Webflow settings (one linked session on the Mac, read-only)
 

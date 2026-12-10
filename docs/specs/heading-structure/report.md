@@ -41,7 +41,7 @@ Webflow's tools cannot bind a CMS field to an element inside a component. Stephe
 
 - Webflow can only switch a heading between H1 and H6, so each "change to p" or "change p to H2" swapped in a new element with the same classes, text or binding, attributes and IDs, and removed the old one.
 - Webflow cannot turn a box into a heading, so "change div to H3" rows (FAQ questions, homepage meeting tab names) and "wrap logo in H3" rows put the element inside an H3 that adds no layout of its own (`u-display-contents`).
-- Per-item switch (offer cards): two opposite switches on Offers, "Title as heading" and "Title as text". See `docs/solutions/conventions/per-item-heading-tag.md`.
+- Per-item switch (offer cards): two opposite switches on Offers, "Title as heading" and "Title as text". See `docs/reference/component-patterns.md`.
 - Per-page switch (script-intro-centered): two opposite props, "Heading as heading" (default on) and "Heading as text". The Rooms template sets text, so the room pages' intro line is a p (row 2) while every other page keeps its H2.
 
 ## Rows that differ from the sheet

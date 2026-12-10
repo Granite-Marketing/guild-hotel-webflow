@@ -13,7 +13,7 @@ Do not call `designer_tool` or any tool that needs the Designer.
 1. Read `docs/figma/cms-proposal.md` and the C01 row in `docs/figma/decisions.md` (Stephen's approval and any field edits; the edits win).
 2. List the live collections (`data_cms_tool`). Stop and report if any proposed collection already exists.
 3. Present the exact writes to Stephen: collections, fields with types and slugs, and the items with their values (from the snapshot specs under `figma/pages/<page>/`). Rename fields from `s<section>-<role>` to readable names, keeping a map in the PR. Wait for his yes.
-4. Create collections and fields, then items as drafts. Images: use the Webflow asset ids from Q003 (`figma/assets.json`); write each image field once only (see `docs/solutions/conventions/webflow-cms-image-emission.md`).
+4. Create collections and fields, then items as drafts. Images: use the Webflow asset ids from Q003 (`figma/assets.json`); write each image field once only (see `docs/reference/alt-text-pipeline.md`).
 5. Cache every collection and field id in `docs/reference/webflow-ids.md`.
 6. Update the Q027 to Q030 notes in your PR description: which field binds to which section element.
 

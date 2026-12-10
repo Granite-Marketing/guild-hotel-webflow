@@ -8,7 +8,7 @@ Session setup, before anything else: in your worktree root run `ln -sf ~/guild-h
 
 ## Read first
 
-1. The "Component variants (V01)" section and the other gotchas in `docs/solutions/integration-issues/webflow-data-api-builders-without-designer.md`.
+1. The "Component variants (V01)" section and the other gotchas in `docs/services/webflow.md`.
 2. `docs/figma/build-plans/Q0xx/plan.json` (`variants`, `deviations`) and the reference sections on your build page.
 3. `docs/figma/HANDOVER-wave3.md` section 2 (rules).
 
