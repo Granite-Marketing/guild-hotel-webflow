@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.69
+
+### Patch Changes
+
+- caae57e: On History the floating day and night picker hides while the four images come together and returns on the full photo.
+
 ## 1.3.68
 
 ### Patch Changes
