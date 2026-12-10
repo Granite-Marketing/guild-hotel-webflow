@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Line mask underline fixture</title>
+    <!--
+      Underlined links inside line-masked text (LA1, 10 Dec): the line must
+      arrive with its words. Uses the live underline CSS file and module.
+    -->
+    <link rel="stylesheet" href="/docs/reference/site-head/underline-hover.css" />
+    <style>
+      body { margin: 0; padding: 2rem; font: 1.5rem/1.5 sans-serif; color: rgb(60, 20, 30); }
+      body.is-night { color: rgb(240, 230, 210); }
+      p { max-width: 28rem; margin: 0 0 3rem; }
+      a { color: inherit; text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <p data-fixture-text="once">Write to us at <a href="#once">hello@example.com</a> and we will answer.</p>
+    <p data-fixture-text="toggle">Read the <a href="#toggle">full set of rules for guests who bring a camera, a crew or a drone to the hotel</a> first.</p>
+    <p data-fixture-text="plain">This one has <a href="#plain">a link with no reveal</a> at all.</p>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+    <script src="./line-mask-underline.js"></script>
+  </body>
+</html>

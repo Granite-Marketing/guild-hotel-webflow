@@ -8,7 +8,7 @@ Module list, init order and DOM contracts: `docs/reference/runtime-modules.md`. 
 - Scroll-aware theming: one ScrollTrigger per section, keep active ones in a `Set`, evaluate once in a debounced `requestAnimationFrame`. A class toggle per callback flashes.
 - Responsive animation: keyed `gsap.matchMedia()`; a one-shot `matches` guard never tears down.
 - SplitText: `overflow: hidden` on `self.lines`, never `mask: 'lines'` (wraps short phrases). Option is `type` with plural values; keep `autoSplit`. Checked by `tests/factory/gsap-module-rules.test.mjs`.
-- Site footer is `.footer`, never the `footer` tag (every CTA wrapper is one). Checked by the same test.
+- Site footer is `.section_footer-links`, never the `footer` tag or `.footer` (the live footer has no `.footer` class; pop-ups and CTA wrappers use the tag); why: the header colour reads the footer; fix: select by `.section_footer-links` (#748).
 - A clone shown over the page (recoloured header) snaps in and out; a fade exposes the original. Set its state before un-hiding.
 - ScrollSmoother only: `normalizeScroll: { allowNestedScroll: true }`, plus the tap travel guard in `filterPanels.ts` (swipes open dropdowns otherwise).
 

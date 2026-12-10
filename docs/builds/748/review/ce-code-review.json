@@ -1,0 +1,102 @@
+{
+  "status": "complete",
+  "verdict": "Ready with fixes",
+  "scope": {
+    "base": "d6f51ec75c21bbd2975786abf39678d8f498188a",
+    "branch": "build/748-spec-guild-feedback-round-10-dec-fb1-nv1",
+    "head_sha": "571af969ba73b25c779321fd50ccbda90792aa05",
+    "pr_url": null,
+    "files_changed": 31
+  },
+  "intent": "Nav stays dark over light gaps (NV1); underlines draw in with their text (LA1); Marriott offer links open in a new tab (PK1); docked button stays visible in Safari over the enlarging photo (RM1).",
+  "intent_confidence": "explicit",
+  "reviewers": [
+    "correctness",
+    "project-standards",
+    "testing",
+    "adversarial",
+    "julik-frontend-races"
+  ],
+  "findings": [
+    {
+      "#": 1,
+      "title": "Site footer is selected by the footer tag, which the repo forbids, and it also matches modal footers",
+      "severity": "P2",
+      "file": "src/utils/navTheme.ts",
+      "line": 51,
+      "confidence": 100,
+      "autofix_class": "gated_auto",
+      "owner": "downstream-resolver",
+      "requires_verification": true,
+      "pre_existing": false,
+      "suggested_fix": "Use 'section, .section_footer-links, [data-header-theme]' (the class stickyCta and footerBackgroundPhoto already use), correct the comment above it, and give the <footer> in openGapPage (tests/visual/nav-theme.spec.ts) that class.",
+      "first_evidence": "src/utils/navTheme.ts:51 -- const AREA_SELECTOR = 'section, footer:not(section footer), [data-header-theme]'",
+      "why_it_matters": "The nav module treats every footer tag outside a section as a page area. On staging /legal-corporate/legal that also picks up four overlay-detail-panel-modal_footer elements. They are light today so nothing looks wrong, but a dark modal footer would turn the header cream. The factory test for this rule only matches a literal querySelector('footer'), so it did not catch the constant.",
+      "evidence": [
+        "src/utils/navTheme.ts:51 -- const AREA_SELECTOR = 'section, footer:not(section footer), [data-header-theme]'",
+        "src/utils/CLAUDE.md:11 -- Site footer is `.footer`, never the `footer` tag (every CTA wrapper is one).",
+        "src/utils/stickyCta.ts:35 -- const END_SELECTOR = '.section_cta-booking-newsletter, .section_footer-links'",
+        "staging /legal-corporate/legal, 10 Dec: 4 overlay-detail-panel-modal_footer elements outside any section"
+      ],
+      "reviewers": [
+        "fast-pass"
+      ],
+      "independent_reviewers": []
+    }
+  ],
+  "actionable_findings": [
+    {
+      "#": 1,
+      "title": "Site footer is selected by the footer tag, which the repo forbids, and it also matches modal footers",
+      "severity": "P2",
+      "file": "src/utils/navTheme.ts",
+      "line": 51,
+      "confidence": 100,
+      "autofix_class": "gated_auto",
+      "owner": "downstream-resolver",
+      "requires_verification": true,
+      "pre_existing": false,
+      "suggested_fix": "Use 'section, .section_footer-links, [data-header-theme]' (the class stickyCta and footerBackgroundPhoto already use), correct the comment above it, and give the <footer> in openGapPage (tests/visual/nav-theme.spec.ts) that class.",
+      "first_evidence": "src/utils/navTheme.ts:51 -- const AREA_SELECTOR = 'section, footer:not(section footer), [data-header-theme]'",
+      "why_it_matters": "The nav module treats every footer tag outside a section as a page area. On staging /legal-corporate/legal that also picks up four overlay-detail-panel-modal_footer elements. They are light today so nothing looks wrong, but a dark modal footer would turn the header cream. The factory test for this rule only matches a literal querySelector('footer'), so it did not catch the constant.",
+      "evidence": [
+        "src/utils/navTheme.ts:51 -- const AREA_SELECTOR = 'section, footer:not(section footer), [data-header-theme]'",
+        "src/utils/CLAUDE.md:11 -- Site footer is `.footer`, never the `footer` tag (every CTA wrapper is one).",
+        "src/utils/stickyCta.ts:35 -- const END_SELECTOR = '.section_cta-booking-newsletter, .section_footer-links'",
+        "staging /legal-corporate/legal, 10 Dec: 4 overlay-detail-panel-modal_footer elements outside any section"
+      ],
+      "reviewers": [
+        "fast-pass"
+      ],
+      "independent_reviewers": []
+    }
+  ],
+  "triage_groups": [],
+  "pre_existing_findings": [],
+  "requirements_completeness": null,
+  "learnings": [],
+  "agent_native_gaps": [],
+  "deployment_notes": [],
+  "residual_risks": [
+    "stickyCta RM1 lifts and drops only the outermost z-indexed ancestor; a future hero with a second z-indexed ancestor inside it would trap the button. Live rooms, dining and wellness pages have exactly one."
+  ],
+  "testing_gaps": [
+    "The new stickyCta branches are covered only by the opt-in WebKit test; the default Chromium run has no test of them.",
+    "tests/visual/sticky-cta.spec.ts has 4 tests that fail the same way on base and on this branch."
+  ],
+  "coverage": {
+    "depth": "full",
+    "notes": [
+      "Five local reviewers returned no findings. The single finding is the lead's own read, checked by the lead against the rule, the factory test and the live page; the skill's merge, validator and report leaves were not launched for it.",
+      "The staged context file failed to write, so the reviewers worked from the diff, file list and base commit only, without the written intent or off-limits list. The diff they had excluded the builder's notes.",
+      "The adversarial reviewer ran one Playwright spec in the shared checkout; only gitignored build output was written.",
+      "Lead ran in a scratch copy: sticky-cta-enlarge.webkit.ts passes on HEAD and fails with base stickyCta.ts at all six pinned steps; nav-theme, line-mask and directions specs 30/30 in WebKit. Testing reviewer: 30/30 in Chromium, 11 fail on base code."
+    ]
+  },
+  "peer": {
+    "outcome": "in-process-fallback",
+    "coverage": "No external model was used, because that would send private client code to another company; a local adversarial reviewer covered the lens, so there is no cross-model corroboration."
+  },
+  "artifact_path": "/tmp/compound-engineering-1000/ce-code-review/20261210-130621-77dfea47",
+  "run_id": "20261210-130621-77dfea47"
+}

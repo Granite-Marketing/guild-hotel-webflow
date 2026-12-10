@@ -1,0 +1,7 @@
+- Opus implementers for NV1, LA1 and RM1, Sonnet for PK1; alternatives: Sonnet for all; why: global rule puts core implementation and debugging on Opus; landed: n/a
+- Each implementer checks staging with its own bundle swapped in; alternatives: the shared visual-capture command in parallel; why: that command has one spec file and one lock per build; it runs once on the merged branch; landed: docs/builds/748/evidence
+- The site footer is classified like a section in the nav theme; alternatives: set a white header theme on it in Webflow; why: it is dark and outside every section, so a light page would give dark text on it, and code needs no page work; landed: src/utils/navTheme.ts (a4b1815)
+- Underlines draw from the left and hover waits for them; alternatives: from the right, hover always on; why: matches the hover redraw, no early lines; landed: src/utils/lineMaskReveal.ts (0f5034c), ASSUMPTIONS 1 and 2
+- The docked button's lifted layer steps down once the hero that clips it is off screen; alternatives: change the hero's overflow in Webflow, move the button in the page; why: one shared fix for all 14 room pages, nothing changes while the hero shows; landed: src/utils/stickyCta.ts (de59a52)
+- The WebKit project exists only with WEBKIT=1 and its file is not named .spec; alternatives: always on; why: the default run must not change; landed: playwright.config.ts
+- Four sticky-cta tests and one history test left failing; alternatives: fix them here; why: they fail the same on untouched main, already filed as #718 and #471; landed: n/a

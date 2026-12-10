@@ -1,0 +1,2 @@
+- Site footer picked by `.section_footer-links`; alternatives: `.footer` (the name in src/utils/CLAUDE.md); why: the live footer has no `.footer` class, and stickyCta.ts already uses this one; landed: src/utils/navTheme.ts, f56babd
+- The footers the old selector also matched need no replacement; alternatives: list them too; why: on staging they sit in modals above the header (the burgundy room list on /rooms is a z-index 1000 dialog), on light panels, or in the header itself; landed: no code

@@ -18,7 +18,10 @@
  *   - a `section` whose background colour is light (luminance > 0.5)
  *     counts as light; one with a dark background counts as dark. A
  *     transparent section takes the colour of its nearest opaque ancestor
- *     (in the end the body);
+ *     (in the end the body). The site footer is not a section, so it is
+ *     classified the same way;
+ *   - where none of those covers the bar (a margin between two sections) the
+ *     body background decides: a light page gives the dark nav (NV1);
  *   - a figure, video or loose image (not inside a figure, at least 120px,
  *     not an SVG) that reaches both page gutters counts as dark across the
  *     whole bar (a photo keeps the cream nav), using its visible clip-path area.
@@ -44,6 +47,8 @@ const DARK_COLOR = 'var(--_primitives---colors--neutral-darkest, #262118)'
 const LIGHT_COLOR = 'var(--_primitives---colors--neutral-lightest, #f4efdf)'
 const OPEN_CLASS = 'is-nav-open'
 const LIGHT_LUMINANCE = 0.5
+// The dark site footer sits outside every section. Picked by class: modals and CTA wrappers use the `footer` tag too.
+const AREA_SELECTOR = 'section, .section_footer-links, [data-header-theme]'
 /** A photo edge this close to the viewport edge (the page gutter) counts as touching it. */
 const GUTTER_SNAP = 48
 // Loose images (the scattered timeline photos) count too; icons are filtered by size and SVG.
@@ -121,12 +126,15 @@ export const navTheme = () => {
 
   let lightAreas: HTMLElement[] = []
   let darkAreas: HTMLElement[] = []
+  let pageIsLight = false
   let photos: Array<{ element: HTMLElement; clipHost: HTMLElement | null; overflowHosts: HTMLElement[] }> = []
 
   const classifyAreas = () => {
     lightAreas = []
     darkAreas = []
-    document.querySelectorAll<HTMLElement>('section, [data-header-theme]').forEach((element) => {
+    const pageBackground = effectiveBackground(document.body)
+    pageIsLight = !!pageBackground && luminance(pageBackground) > LIGHT_LUMINANCE
+    document.querySelectorAll<HTMLElement>(AREA_SELECTOR).forEach((element) => {
       if (header.contains(element)) return
       const forced = element.dataset.headerTheme
       if (forced === 'dark') return void lightAreas.push(element)
@@ -192,9 +200,10 @@ export const navTheme = () => {
   const updateMask = () => {
     if (header.classList.contains(OPEN_CLASS)) return
 
-    const light: Interval[] = []
+    // NV1: on a light page the whole bar starts light, gaps between sections included, and the dark areas are cut out.
+    const light: Interval[] = pageIsLight ? [{ start: 0, end: navHeight }] : []
     lightAreas.forEach((element) => {
-      if (!mayBeUnderBar(element)) return
+      if (pageIsLight || !mayBeUnderBar(element)) return
       const rect = element.getBoundingClientRect()
       const interval = bandInterval(rect.top, rect.bottom)
       if (interval) light.push(interval)

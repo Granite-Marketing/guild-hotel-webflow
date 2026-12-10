@@ -1217,6 +1217,10 @@ are skipped; anything pinned, sticky or fixed is always read live
   across its own width, and only when the photo is clearly dark (70% of its
   pixels below 0.2 luminance and 90% below 0.4, read once from its smallest
   file); over mixed and bright photos the nav keeps the section's colour.
+- Where no section covers the bar (a margin between two sections) the body
+  background decides: a light page gives the dark nav (NV1). The site footer
+  is classified like a section. Any other dark block placed outside a section
+  needs `data-header-theme="white"`, or the nav turns dark over it.
 - Overrides: `data-header-theme="dark"` forces the dark nav over an
   element, `data-header-theme="white"` forces cream.
 - Dark variant header (dark text, e.g. /contact): the clone is cream and
@@ -1284,6 +1288,9 @@ keeping its progress and direction. `prepareLineMaskReveal(container)` wraps it 
 `play()` (historyStickyYear, F09). Text is split with SplitText
 (`lines,words`, overflow hidden on lines, never `mask: 'lines'`); other
 targets rise from behind a clip wrapper. Reduced motion: nothing is hidden.
+A link's underline (`[data-underline]`, underlineHover) draws in from zero
+width 0.2s after the words of its line start, and ends with them (LA1,
+2026-12-10); the hover redraw is off until then.
 
 **Lazy splitting (page load and scroll, 2026-11-16).** Text is not split
 when the container is created. The calling module returns first, then one
@@ -1405,6 +1412,8 @@ call ends at `.section_card-carousel-header-left` ("Other dining options"),
 else the booking CTA or footer. Fixture: `tests/visual/fixtures/sticky-cta.html`.
 
 Sticky Book (GM1, 2026-12-09): `stickyBook()` in `stickyCta.ts` runs `stickyCta('[data-sticky-book]', undefined, { phoneShowAfter, phoneOnly: true })`. Any element carrying `data-sticky-book` (the Sticky Book component, link `#book`) is hidden at the top, docks bottom centre once the page has scrolled the height of its first `main section` (the hero; one screen when there is none), hides over the booking CTA and footer, returns on scroll up, and below 992px only: at 992px and wider it is never shown. No page id list. `phoneShowAfter` may be a function (re-read on refresh). Test: `npx playwright test tests/visual/sticky-book.spec.ts`.
+
+RM1 (2026-12-10, Safari): the button's outermost z-indexed ancestor is lifted to `z-index: 90` while docked, but steps down to `auto` once the ancestor that clips it (the hero, `overflow: hidden`) has left the top of the screen. A lifted layer inside a clipped hero makes Safari clip the fixed button with it whenever a pinned section (the enlarging photo) paints on top, so the button vanished. Test, WebKit only and opt-in: `npx playwright install webkit` once, then `WEBKIT=1 npx playwright test --project=webkit` (files named `*.webkit.ts`; the default run never picks them up). Safari compositing faults do not show in computed styles, `elementFromPoint` or `page.screenshot()`: judge them on `page.screencast` frames.
 
 ### dayNight (spec #338, ticket #339)
 

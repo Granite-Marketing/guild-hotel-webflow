@@ -1,0 +1,119 @@
+{
+ "routes": [
+  {
+   "path": "/blog/holiday-parties-garden-terrace",
+   "frames": [
+    {
+     "at_ms": [
+      1500
+     ],
+     "scroll_to": "main section:nth-of-type(3)",
+     "measure": [
+      "[data-nav=\"header\"]"
+     ]
+    },
+    {
+     "at_ms": [
+      1500
+     ],
+     "scroll_to": "main section:nth-of-type(4)",
+     "measure": [
+      "[data-nav=\"header\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "/blog"
+  },
+  {
+   "path": "/happenings"
+  },
+  {
+   "path": "/wellness-events"
+  },
+  {
+   "path": "/press",
+   "frames": [
+    {
+     "at_ms": [
+      0,
+      400,
+      1000,
+      2000
+     ],
+     "measure": [
+      "a[data-underline]",
+      "[data-line-mask]"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "/history"
+  },
+  {
+   "path": "/contact",
+   "frames": [
+    {
+     "at_ms": [
+      0,
+      400,
+      1000,
+      2000
+     ],
+     "measure": [
+      "a [data-underline], [data-underline]"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "/contact",
+   "scheme": "dark"
+  },
+  {
+   "path": "/guidelines"
+  },
+  {
+   "path": "/legal-corporate/corporate"
+  },
+  {
+   "path": "/legal-corporate/legal"
+  },
+  {
+   "path": "/packages/fly-in-unwind",
+   "focus": [
+    "a[href*=\"marriott.com/offers/\"]"
+   ]
+  },
+  {
+   "path": "/packages/stay-for-breakfast",
+   "focus": [
+    "a[href*=\"marriott.com/offers/\"]"
+   ]
+  },
+  {
+   "path": "/packages/valet-stay",
+   "focus": [
+    "a[href*=\"marriott.com/offers/\"]"
+   ]
+  },
+  {
+   "path": "/rooms/guild-corner-loft-suite",
+   "frames": [
+    {
+     "at_ms": [
+      0,
+      500,
+      1000
+     ],
+     "scroll_to": "main section:nth-of-type(4)",
+     "measure": [
+      "[data-sticky-book], [data-sticky-cta]"
+     ]
+    }
+   ]
+  }
+ ]
+}
