@@ -21,3 +21,4 @@ Scripts here write to a client's live CMS. Mutations default to dry run and need
 ## Generated data
 - A script that builds JSON-LD or similar from the CMS is read-only. It pages through published items, resolves references, takes every URL from one `SITE_URL` constant and hardcodes no site or organisation name. Placement and size limits: `docs/reference/webflow-scripts-api.md`.
 - Migrating numbered field sets to a multi-reference: back up the parent items, create the child items in one `POST /items`, `PATCH` the multi-reference, read everything back (count, text, alt, image URLs load), publish and check, and only then unbind and delete the old fields.
+- A staging check at width 390 must open as a touch phone (`isMobile` and `hasTouch`), not a narrow desktop window; why: phone-only code branches on `(hover: none)` and a narrow desktop skips it; fix: copy the context flags in `scripts/api/webflow/staging-check.mjs`, never only the viewport (#736)
