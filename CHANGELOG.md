@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.70
+
+### Patch Changes
+
+- e3b9da6: On History the floating day and night picker returns just after the photo text has finished animating, not before it.
+
 ## 1.3.69
 
 ### Patch Changes
