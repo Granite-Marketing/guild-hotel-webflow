@@ -8,6 +8,8 @@
  *     the slide's own buttons when those sit right over the menu;
  *   - an open bottom menu, the gallery and arts boards, the booking CTA and the
  *     footer: the pill is hidden;
+ *   - the History images coming together: hidden until the photo fills the
+ *     screen and shows its caption (historyStickyYear owns that moment);
  *   - the top of the page: hidden until a short scroll, because the hero's copy
  *     and button sit where the pill docks (same rule as the dining button).
  * Pop-ups and the open nav menu cover it by stacking order. Not wired at 992px
@@ -22,6 +24,7 @@ import { END_SELECTOR } from '$utils/stickyCta'
 const BAR_SELECTOR = '.tab-pills-intro_tabs, .venue-card-fullbleed_tabs'
 const OBSTACLE_SELECTOR = `${BAR_SELECTOR}, [data-sticky-cta-docked], .section_venue-card-fullbleed .button`
 const HIDE_SELECTOR = `[data-gallery-canvas], ${END_SELECTOR}`
+const COLLAPSE_SELECTOR = '[data-history-collapse]'
 const GAP = 12
 /** Same short scroll as the dining hero button (index.ts, Stephen 17 Nov). */
 const SHOW_AFTER = 120
@@ -32,6 +35,12 @@ const WAKE_EVENTS = ['scroll', 'resize', 'touchmove', 'click', 'keydown', 'load'
 const isShown = (element: HTMLElement) => {
   const style = getComputedStyle(element)
   return style.visibility !== 'hidden' && Number(style.opacity) > 0 && element.offsetHeight > 0
+}
+
+/** The History section hides the pill only until its caption shows, which is when the photo fills the screen. */
+const isCollapseDone = (section: HTMLElement) => {
+  const caption = section.querySelector<HTMLElement>('[data-history-collapse-caption]')
+  return !!caption && isShown(caption)
 }
 
 export const dayNightPicker = () => {
@@ -69,7 +78,8 @@ export const dayNightPicker = () => {
       const nextHidden =
         window.scrollY < SHOW_AFTER ||
         !!document.querySelector(':is(.tab-pills-intro_tabs, .venue-card-fullbleed_tabs).is-open') ||
-        Array.from(document.querySelectorAll<HTMLElement>(HIDE_SELECTOR)).some((element) => {
+        Array.from(document.querySelectorAll<HTMLElement>(`${HIDE_SELECTOR}, ${COLLAPSE_SELECTOR}`)).some((element) => {
+          if (element.matches(COLLAPSE_SELECTOR) && isCollapseDone(element)) return false
           const rect = element.getBoundingClientRect()
           return rect.height > 0 && rect.top < home.bottom && rect.bottom > home.top
         })

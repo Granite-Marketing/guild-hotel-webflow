@@ -1418,7 +1418,7 @@ RM1 (2026-12-10, Safari): the button's outermost z-indexed ancestor is lifted to
 
 ### dayNightPicker (10 Dec 2026)
 
-The floating day and night pill on phones and tablets, `[data-day-night-picker]`: the "Day Night Picker" component, one instance inside Site Nav, so every page has it. `dayNight` owns the mode. This module hides the pill for the first 120px of scroll (hero copy sits there), lifts it 12px above any bottom menu or docked button that overlaps its spot, and hides it while a bottom menu is open, over `[data-gallery-canvas]`, and over the booking CTA and footer. Pop-ups and the open nav menu cover it by stacking. At 992px and up the nav bar holds the buttons and the pill is hidden. Anything new that docks at the bottom of the screen must be added to its `OBSTACLE_SELECTOR`. Test: `npx playwright test tests/visual/day-night-picker.spec.ts`.
+The floating day and night pill on phones and tablets, `[data-day-night-picker]`: the "Day Night Picker" component, one instance inside Site Nav, so every page has it. `dayNight` owns the mode. This module hides the pill for the first 120px of scroll (hero copy sits there), lifts it 12px above any bottom menu or docked button that overlaps its spot, and hides it while a bottom menu is open, over `[data-gallery-canvas]`, over `[data-history-collapse]` until its caption shows (the photo fills the screen), and over the booking CTA and footer. Pop-ups and the open nav menu cover it by stacking. At 992px and up the nav bar holds the buttons and the pill is hidden. Anything new that docks at the bottom of the screen must be added to its `OBSTACLE_SELECTOR`. Test: `npx playwright test tests/visual/day-night-picker.spec.ts`.
 
 ### dayNight (spec #338, ticket #339)
 
