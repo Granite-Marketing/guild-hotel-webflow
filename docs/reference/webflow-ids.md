@@ -920,7 +920,7 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 ## Button component (3 Dec 2026, shipped in src/utils/buttonHover.ts)
 
 - Component `Button` (group Global) `4d15e2d1-2f09-05dd-b682-df213580bab5`. Root is the Link itself, classes `button is-chamfer`.
-- Variant prop `a622b847-e95f-c592-a1f4-6720bef5897c`. Variants: Cream `base`, Dark `a5c1c64f-eca0-6792-6b77-1a40c2266430`, Burgundy `bb96e6f6-a442-b583-1104-f4ba0ac17ea3`, Blue `c4bf9813-68fe-0f87-2c5a-d0713a81f134`, Cream Outline `e95d39cb-fa67-c327-8686-64eb2c5a66ca`, Dark Outline `95c32c54-ced9-58f8-2766-da1e45ea3342`, Dark Outline Mobile Fill `472c811c-3d97-e511-ff29-ff817bc29056`, Burgundy Label `5da3f6a7-6c64-d823-556c-d7bb05f1db08`, Cream Wide `35dc08b0-f0d1-0bcd-54bc-8f64645c5156`, Burgundy Label Small Wide `154c1955-5b45-a3ae-0b5d-b559ff9dec4a`.
+- Variant prop `a622b847-e95f-c592-a1f4-6720bef5897c`. Variants: Cream `base`, Dark `a5c1c64f-eca0-6792-6b77-1a40c2266430`, Burgundy `bb96e6f6-a442-b583-1104-f4ba0ac17ea3`, Blue `c4bf9813-68fe-0f87-2c5a-d0713a81f134`, Cream Outline `e95d39cb-fa67-c327-8686-64eb2c5a66ca`, Dark Outline `95c32c54-ced9-58f8-2766-da1e45ea3342`, Dark Outline Mobile Fill `472c811c-3d97-e511-ff29-ff817bc29056`, Burgundy Label `5da3f6a7-6c64-d823-556c-d7bb05f1db08`, Cream Wide `35dc08b0-f0d1-0bcd-54bc-8f64645c5156`, Burgundy Label Small Wide `154c1955-5b45-a3ae-0b5d-b559ff9dec4a`. Burgundy Small Wide `c2416254-a2f5-8209-7789-a3dd700b23bd` (#753: floating Book button, no border).
 - Webflow publishes the chosen variant as `data-wf--button--variant="<kebab name>"` on the root (no class while variants carry no styles). `button-system.css` keys every look and size on that attribute. Renaming the component or a variant changes the attribute.
 - Props: Label `091e18fa-09e9-5435-5227-f97992c6fe3f`, Link `c18ec461-f022-1aaf-f873-9bd673dcf601`, Show `4fe5fc26-b176-adee-21d6-b6353e48e855`; attribute props (empty = attribute removed by `buttonComponentAttributes.ts`): Reveal `ea31501e-6b9f-02bb-9b68-73df24623cc2`, Reveal delay `2a9d772d-ad7d-3ea7-0d13-1d95f547ef2c`, CMS link path `4b18cf7e-f3ca-0c7c-221b-e0a179780692`, CMS link slug `175b24af-0270-e9d3-419b-cc4d0fc47890`, Night text `228e1ba1-3d2f-2991-d96f-71516d5d8b42`, Night link `2b234c8f-ca01-3ec6-8616-248f7b30c0e4`, Opens modal `2a16649e-538f-a936-1cc4-bcd4459f6fc6`, Closes modal `e6e9512d-af01-629d-1a40-2a48e3fc7d88`, Has popup `aa82b846-931c-7cc4-4abc-71d036defb50`, Expanded `ae28a9da-7d92-0281-007b-baa3c325c4cc`.
 - Not a Button (deliberately): Hero Fullbleed Centered button (its empty `data-booking-link` sends it to the booking section, and the hero variants style the button), dining "book now" (CMS `data-booking-link`), form submits, rooms quiz toggles, `is-link` text links, venue modal item buttons, template pages.
@@ -999,7 +999,7 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 - Webflow shows at most 5 items in a nested list (checked live 9 Dec: 6 gallery photos, 5 shown). The MCP cannot set a multi-image field as a list source; set it in the Designer.
 
 ### #709 GM1, Sticky Book (9 Dec)
-- Component "Sticky Book" (Global) `d87a7fda-d6f6-d3d6-a506-9ba4ec9c47c8`: `sticky-book_component` > `sticky-book_button` `8735a3c9-ab87-9084-f82e-a71e3ec3b127` (`data-sticky-book`) > Button "Cream Wide", link `#book`. Display none at 992px and up.
+- Component "Sticky Book" (Global) `d87a7fda-d6f6-d3d6-a506-9ba4ec9c47c8`: `sticky-book_component` > `sticky-book_button` `8735a3c9-ab87-9084-f82e-a71e3ec3b127` (`data-sticky-book`) > Button `a68d21d4-6a0c-8772-cb3f-7296cc70af2d` "Burgundy Small Wide" (was Cream Wide, then Burgundy; #753, 10 Dec), link `#book`. Display none at 992px and up.
 - One instance, home page only, last child of `main.main-wrapper`: `02ede46b-0fcc-136c-7d94-2445ab45f1ee`.
 
 ### #716 PR1, press card sentences (9 Dec)
@@ -1009,3 +1009,24 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 - New Press field "Card - Outlet Name" `970355014226313b604b67ea4efa69a1` (PlainText, optional, slug `card---outlet-name`), filled on the 21 items with no logo.
 - /press fallback text `article-card-staggered_outlet` `f0485140-87f1-278c-cd7a-3335fe568588` is bound to it (was `publication`, "Card - Description") and shows only when Card - Logo is empty. An item with no logo needs an outlet name, or nothing shows over its photo.
 - Gotcha: `publication` used to hold the outlet name and fed two elements. Writing sentences into it (#716) printed them over the photo too. Before bulk-writing a CMS field, list every element bound to it and check them all live.
+
+### #753 FB1, floating Book button (10 Dec)
+- Button variant "Burgundy Small Wide" `c2416254-a2f5-8209-7789-a3dd700b23bd`, used by Sticky Book only. Its no-border rule is in `button-system.css`.
+
+### #754 CK1 and CB1, form checkboxes (10 Dec)
+- Form Photoshoot Request `ae6ed4a3-2655-8c61-7d36-a87b4dd8d607`: new full-width field `34fc98e0-8728-9b53-1e27-d945a6a72f5c` after Backup date, holding the moved "Dates are flexible" checkbox (row `cb0ebc35-14bb-aa26-77c7-1bc0bb03dc8e`, input `…dc8d` with `role="switch"`, label `…dc8f`).
+- Styles: `form-split-script-contact_input is-switch` `c14bafaf-0948-0450-b6b5-e345542621a5` (the row: same height and underline as an input), `form-split-script-contact_switch` `2e7c7d35-e5b9-1717-df0d-54e356c62f28`, `form-split-script-contact_switch-label` `69e58a10-ad25-300b-7b5c-8eebbf9e918c` (2px lower on phones to meet the neighbouring placeholders).
+- The square knob is drawn in `form-checkbox.css`, live in the Layout Styles embed `3e517645-b421-9e01-a26e-c226bf627cc0` of Global Styles.
+- `form-contact-fields_consent` `7730a594-b151-6a1d-e45d-a1ad90dd8c4a` is a full-width column with a 0.75rem gap. The 100% width keeps the /contact submit button underneath it.
+- Gotcha: a `w-checkbox` label has an empty `::before`, so a `column-gap` on it indents the label.
+
+### #755 MN1, open menu on one screen (10 Dec)
+- Site Nav `fc94d1a2-3399-4de0-e836-0233a6c86cdf`: menu styles embed `fc94d1a2-3399-4de0-e836-0233a6c86d13` is now `<style data-nav-menu>`, repo copy `docs/reference/site-head/nav-menu-scroll.css`. Sizes live on the `site-nav_menu-*` classes in `svh`.
+- Menu footer: address `fc94d1a2-3399-4de0-e836-0233a6c86d0d`, Instagram `cb3816d2-7127-34e1-2237-f0c467f74b06`, email `fc94d1a2-3399-4de0-e836-0233a6c86d11`. Phone, Facebook and TikTok links deleted; class `site-nav_menu-social` is left unused.
+
+### #756 RM2 and RM3, room photo fields (10 Dec)
+- Rooms collection `6adf8f780ea92c0983eddaac`, 43 fields. Renamed, slugs unchanged: "Photo - Image (Night)" `77f12fccda41916e838fed0f7b82d989` (`night---feature-image`), "Photo - Video (Night)" `ee34198bd3a330f597899917bcd2174c` (`night---feature-video`), "Photo - Text (Night)" `ac216030075509bb58ac61533d456d01` (`night---feature-text`).
+- Group "Full-width photo": Photo - Image `6102e1a4990448cb3bb092ebdea2c3dc` (`photo---image`), the three renamed fields, Photo - Caption, Photo - Video Link. Bound to the photo panel image `d53bf91f-dc04-932f-833e-c7c99246e31b`.
+- Group "Feature (above amenities)", split section `90d46d8d-eb1d-b9b0-a56b-2a524cb2d6bc`: Feature - Image `3478ad218c02a12d7631b183c7317219`, Second Image `984ff7191fa345efcaf551bcaf7d6628`, Image (Night) `97a36cac1c4d7cefecf80934d4bd9ff8`, Text (Night) `91e04376e3b17db7a581099e5e3843e0`, Video (Night) `b8f3f2a7fea58b4a7f4a16f6fd287390`, plus Feature - Text, which also feeds the lower section.
+- Group "Lower feature (below amenities)", split section `8bc48eb2-4325-ca87-3c8b-d72b497e1e16`: Lower Feature - Image `1677d7ce4f10b6849018adc1e4899f09`, Second Image `bb4e6a5ead670c8fb53147a4e156205d`.
+- The five day images are required: an empty bound image publishes blank.
