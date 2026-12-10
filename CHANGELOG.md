@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.71
+
+### Patch Changes
+
+- d6350f2: On History the dark overlay reaches the bottom of the full photo on every screen height.
+
 ## 1.3.70
 
 ### Patch Changes
