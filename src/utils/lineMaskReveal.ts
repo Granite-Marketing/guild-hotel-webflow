@@ -5,8 +5,9 @@
  * paragraphs, figures (logos), `.button`s and any `[data-line-mask]`
  * element, in DOM order, skipping targets nested in another target. Text is
  * split into lines and words: lines get overflow hidden and each line's
- * words rise into place, line after line. Non-text elements (a button, or
- * the logo) rise from behind a clip of their own.
+ * words rise into place, line after line. A link's underline draws in just
+ * after the words of its line. Non-text elements (a button, or the logo)
+ * rise from behind a clip of their own.
  *
  * Two entry points share one paused timeline:
  *   - `createLineMaskTimeline(container)` returns `play()` and `reverse()`
@@ -46,6 +47,15 @@ const REVERSE_SPEED = 1.6
 const HIDDEN = { yPercent: 110 }
 const SHOWN = { yPercent: 0, duration: DURATION, ease: 'power3.out' }
 const WORD_SHOWN = { ...SHOWN, y: 0 }
+/**
+ * An underline is the background of a span round the words (underlineHover), so it stayed put and showed before them
+ * (LA1, Stephen 2026-12-10). It draws in from the left, as on hover, this many seconds after its line's words start.
+ */
+const UNDERLINE_DELAY = 0.2
+const UNDERLINE_SELECTOR = '[data-underline]'
+// The hover redraw is a CSS animation, which beats these inline styles: off until the line is in, then back to the stylesheet's.
+const UNDERLINE_HIDDEN = { backgroundSize: '0% 1px', backgroundPositionX: '0%', animationName: 'none' }
+const UNDERLINE_SHOWN = { backgroundSize: '100% 1px', backgroundPositionX: '0%', animationName: 'revert-layer', ease: 'power3.out' }
 
 /**
  * Extra drop (px) a word needs beyond yPercent 110 to clear its line's clip.
@@ -274,6 +284,8 @@ export const createLineMaskTimeline = (
         words.forEach((word) => drops.set(word, line ? extraDrop(word, line) : 0))
       })
     })
+    // Real seconds whatever the speed, ending with the words so the timeline keeps its length.
+    const underlineDelay = UNDERLINE_DELAY * speed
     const dropOf = (_index: number, word: HTMLElement) => drops.get(word) ?? 0
     timeline.clear()
     splitParts.forEach((part) => {
@@ -289,6 +301,11 @@ export const createLineMaskTimeline = (
           // Pixels only: the number's box is zero tall, so GSAP folded a mixed yPercent + y tween to nothing and the number popped in (Stephen 3 Dec).
           if (indexes.length) timeline.fromTo(indexes, { yPercent: 0, y: dropOf }, { ...SHOWN, y: 0 }, start)
           if (rest.length) timeline.fromTo(rest, { ...HIDDEN, y: dropOf }, WORD_SHOWN, start + lead)
+          const underlines = part.lines[lineIndex].querySelectorAll<HTMLElement>(UNDERLINE_SELECTOR)
+          if (underlines.length) {
+            const shown = { ...UNDERLINE_SHOWN, duration: DURATION - underlineDelay }
+            timeline.fromTo(underlines, UNDERLINE_HIDDEN, shown, start + lead + underlineDelay)
+          }
         })
         return
       }

@@ -1284,6 +1284,9 @@ keeping its progress and direction. `prepareLineMaskReveal(container)` wraps it 
 `play()` (historyStickyYear, F09). Text is split with SplitText
 (`lines,words`, overflow hidden on lines, never `mask: 'lines'`); other
 targets rise from behind a clip wrapper. Reduced motion: nothing is hidden.
+A link's underline (`[data-underline]`, underlineHover) draws in from zero
+width 0.2s after the words of its line start, and ends with them (LA1,
+2026-12-10); the hover redraw is off until then.
 
 **Lazy splitting (page load and scroll, 2026-11-16).** Text is not split
 when the container is created. The calling module returns first, then one
