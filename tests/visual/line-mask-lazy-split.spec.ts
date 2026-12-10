@@ -194,6 +194,7 @@ test.describe('underlined links in masked text (LA1)', () => {
   }
 
   test('after the reveal, hover still wipes the line out and draws it back', async ({ page }) => {
+    // MUTATION: leave `animationName: 'none'` on the line after the reveal; the hover wipe then never runs.
     await open(page)
     await play(page, 'once')
     await expectFull(page, 'once')
@@ -215,6 +216,7 @@ test.describe('underlined links in masked text (LA1)', () => {
   })
 
   test('reduced motion, and text without a reveal, show words and line at once', async ({ page }) => {
+    // MUTATION: drop the reduced-motion return in createLineMaskTimeline; the line then starts at zero width.
     await open(page)
     expect(await record(page, 'plain')).toEqual([{ width: 1, risen: 1 }])
     await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -223,6 +225,7 @@ test.describe('underlined links in masked text (LA1)', () => {
   })
 
   test('the line takes the text colour when the page turns to night', async ({ page }) => {
+    // MUTATION: write the line's `backgroundImage` inline in the reveal; it then keeps the day colour.
     await open(page)
     await play(page, 'once')
     await expectFull(page, 'once')

@@ -84,6 +84,7 @@ test.describe('Marriott offers (PK1)', () => {
     expect(await page.locator('#m1').getAttribute('rel')).toContain('noopener')
   })
   test('other Marriott links and ordinary links stay as they are', async ({ page }) => {
+    // MUTATION: match any `marriott.com` link, or any `/offers/` path; m2 or m3 then gains a target.
     await load(page)
     for (const id of ['m2', 'm3']) expect(await page.locator(`#${id}`).getAttribute('target')).toBeNull()
   })

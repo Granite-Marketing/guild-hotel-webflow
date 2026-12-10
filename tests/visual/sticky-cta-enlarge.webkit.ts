@@ -47,6 +47,7 @@ const scrollAndRead = async (page: Page, latest: () => Buffer, top: number) => {
 }
 
 test('RM1: the docked button stays painted through the enlarge section, down and up', async ({ page }) => {
+  // MUTATION: keep the lifted layer at z-index 90 for the whole scroll; the button is gone at every pinned step.
   await page.goto(`${fixtures.origin}/sticky-cta-enlarge.html`, { waitUntil: 'networkidle' })
   let frame = Buffer.alloc(0)
   await page.screencast.start({ size: PHONE, quality: 90, onFrame: ({ data }) => void (frame = data) })

@@ -1,0 +1,2 @@
+- Opus implementers for NV1, LA1 and RM1, Sonnet for PK1; alternatives: Sonnet for all; why: global rule puts core implementation and debugging on Opus; landed: n/a
+- Each implementer checks staging with its own bundle swapped in; alternatives: the shared visual-capture command in parallel; why: that command has one spec file and one lock per build; it runs once on the merged branch; landed: docs/builds/748/evidence
