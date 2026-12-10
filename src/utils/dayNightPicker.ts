@@ -9,7 +9,7 @@
  *   - an open bottom menu, the gallery and arts boards, the booking CTA and the
  *     footer: the pill is hidden;
  *   - the History images coming together: hidden until the photo fills the
- *     screen and shows its caption (historyStickyYear owns that moment);
+ *     screen and its caption has finished animating (historyStickyYear marks it);
  *   - the top of the page: hidden until a short scroll, because the hero's copy
  *     and button sit where the pill docks (same rule as the dining button).
  * Pop-ups and the open nav menu cover it by stacking order. Not wired at 992px
@@ -19,28 +19,22 @@
  * galleryCanvas and stickyCta.
  */
 
+import { COLLAPSE_DONE_ATTRIBUTE, COLLAPSE_DONE_EVENT } from '$utils/historyStickyYear'
 import { END_SELECTOR } from '$utils/stickyCta'
 
 const BAR_SELECTOR = '.tab-pills-intro_tabs, .venue-card-fullbleed_tabs'
 const OBSTACLE_SELECTOR = `${BAR_SELECTOR}, [data-sticky-cta-docked], .section_venue-card-fullbleed .button`
-const HIDE_SELECTOR = `[data-gallery-canvas], ${END_SELECTOR}`
-const COLLAPSE_SELECTOR = '[data-history-collapse]'
+const HIDE_SELECTOR = `[data-gallery-canvas], [data-history-collapse]:not([${COLLAPSE_DONE_ATTRIBUTE}]), ${END_SELECTOR}`
 const GAP = 12
 /** Same short scroll as the dining hero button (index.ts, Stephen 17 Nov). */
 const SHOW_AFTER = 120
 /** Keeps reading positions this long after the last input, so fades, pins and menu animations settle (ms). */
 const TAIL_MS = 1200
-const WAKE_EVENTS = ['scroll', 'resize', 'touchmove', 'click', 'keydown', 'load'] as const
+const WAKE_EVENTS = ['scroll', 'resize', 'touchmove', 'click', 'keydown', 'load', COLLAPSE_DONE_EVENT] as const
 
 const isShown = (element: HTMLElement) => {
   const style = getComputedStyle(element)
   return style.visibility !== 'hidden' && Number(style.opacity) > 0 && element.offsetHeight > 0
-}
-
-/** The History section hides the pill only until its caption shows, which is when the photo fills the screen. */
-const isCollapseDone = (section: HTMLElement) => {
-  const caption = section.querySelector<HTMLElement>('[data-history-collapse-caption]')
-  return !!caption && isShown(caption)
 }
 
 export const dayNightPicker = () => {
@@ -78,8 +72,7 @@ export const dayNightPicker = () => {
       const nextHidden =
         window.scrollY < SHOW_AFTER ||
         !!document.querySelector(':is(.tab-pills-intro_tabs, .venue-card-fullbleed_tabs).is-open') ||
-        Array.from(document.querySelectorAll<HTMLElement>(`${HIDE_SELECTOR}, ${COLLAPSE_SELECTOR}`)).some((element) => {
-          if (element.matches(COLLAPSE_SELECTOR) && isCollapseDone(element)) return false
+        Array.from(document.querySelectorAll<HTMLElement>(HIDE_SELECTOR)).some((element) => {
           const rect = element.getBoundingClientRect()
           return rect.height > 0 && rect.top < home.bottom && rect.bottom > home.top
         })

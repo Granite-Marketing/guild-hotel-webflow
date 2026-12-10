@@ -171,6 +171,19 @@ test.describe('historyStickyYear', () => {
     expect((await bleedState()).caption).toBe(1)
     await expect(page.locator('[data-history-collapse-fade]').first()).toHaveCSS('visibility', 'hidden')
 
+    // The done mark waits for the caption's words, and goes as soon as the caption leaves.
+    const section = page.locator('[data-history-collapse]')
+    await at(1)
+    await expect(section).not.toHaveAttribute('data-history-collapse-done')
+    await at(2.4)
+    expect((await bleedState()).caption).toBe(1)
+    await expect(section).not.toHaveAttribute('data-history-collapse-done')
+    await page.waitForTimeout(1200)
+    await expect(section).toHaveAttribute('data-history-collapse-done')
+    await at(1)
+    await expect(section).not.toHaveAttribute('data-history-collapse-done')
+    await at(2.4)
+
     // Scrub back and forth: the window is never unmasked.
     for (let round = 0; round < 3; round++) {
       for (const progress of [0.5, 0.32, 0.38]) {
