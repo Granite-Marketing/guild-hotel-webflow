@@ -1446,7 +1446,7 @@ Test: `tests/visual/day-night.spec.ts` (two fixture pages, at 390 and 1440).
 - `ScrollTrigger.refresh()` never runs from a scroll handler, `gsap.ticker` callback or `lenis.on('scroll')` (scroll lock). For a deliberate content-size change (CMS filter, accordion) call `ScrollTrigger.refresh(true)` inline.
 - Lenis is the default smooth scroll (`src/utils/lenisGsap.ts`, `docs/adr/0001-lenis-default-scroll-engine.md`); ScrollSmoother is the opt-in swap (`src/utils/gsapSmoothScroll.ts`, checklist above).
 - Late layout shifts: `eagerImages()` runs first in `Webflow.push` and promotes `[data-eager]` lazy images to eager. Put `data-eager` on images above or inside animated sections. Eliminating the shift beats any refresh hook.
-- Deploy: bump a changeset, run `changeset version`, tag, push. The CDN URL is `https://cdn.jsdelivr.net/gh/Granite-Marketing/<repo>@vX.Y.Z/dist/index.js`. A pushed tag changes nothing live until the Webflow footer URL is edited; curl the jsDelivr URL for the new tag first. Changesets does not create the tag. Script API limits: `docs/reference/webflow-scripts-api.md`.
+- Deploy: bump a changeset, run `changeset version`, tag, push. The CDN URL is `https://cdn.jsdelivr.net/gh/Granite-Marketing/<repo>@vX.Y.Z/dist/index.js`. A pushed tag changes nothing live until the Webflow footer URL is edited; curl the jsDelivr URL for the new tag first. Changesets does not create the tag. Script API limits: `docs/reference/webflow-scripts-api.md`. Then run `pnpm staging-check` with the changed pages (`docs/reference/native-pipeline.md`).
 
 ## Not ported (project-specific)
 
