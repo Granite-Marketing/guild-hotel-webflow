@@ -77,3 +77,11 @@ $ node --experimental-strip-types --test tests/factory/*.test.mjs
 | `node scripts/build-preflight.mjs packages && pnpm check` | 0 | - | pass |
 | `pnpm test:factory` | 0 | - | pass |
 | `pnpm build:check` | 0 | - | pass |
+
+## Attempt 1, mechanical, 2026-12-10 11:24, head 7ac9eec
+
+| Command | Exit | Count | Result |
+|---|---|---|---|
+| `node scripts/build-preflight.mjs packages && pnpm check` | 0 | - | pass |
+| `pnpm test:factory` | 0 | - | pass |
+| `pnpm build:check` | 0 | - | pass |
