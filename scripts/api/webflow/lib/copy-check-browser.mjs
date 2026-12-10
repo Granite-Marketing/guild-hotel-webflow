@@ -34,25 +34,33 @@ export function collectTextElementsInPage() {
   return found
 }
 
+// Opens the URL and brings the page to rest: load, network idle, a scroll to the bottom so lazy content runs, network
+// idle again. Throws when the page cannot be opened; an HTTP error comes back as { status: 'failed' }.
+export async function openAndSettle(page, url) {
+  const response = await page.goto(url, { waitUntil: 'load', timeout: 45000 })
+  const httpStatus = response?.status() ?? null
+  if (httpStatus !== null && httpStatus >= 400) return { status: 'failed', error: `HTTP ${httpStatus}`, httpStatus }
+  await page.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => {})
+  await page.evaluate(async () => {
+    const step = Math.max(300, innerHeight * 0.8)
+    for (let offset = 0; offset < document.documentElement.scrollHeight + step; offset += step) {
+      scrollTo(0, offset)
+      await new Promise((resolve) => setTimeout(resolve, 80))
+    }
+    scrollTo(0, 0)
+  })
+  await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {})
+  await page.waitForTimeout(500)
+  return { status: 'ok', httpStatus }
+}
+
 export async function loadPageElements(browser, url, collect = collectTextElementsInPage) {
   const context = await browser.newContext({ viewport: VIEWPORT })
   try {
     const page = await context.newPage()
-    const response = await page.goto(url, { waitUntil: 'load', timeout: 45000 })
-    const httpStatus = response?.status() ?? null
-    if (httpStatus !== null && httpStatus >= 400) return { status: 'failed', error: `HTTP ${httpStatus}`, httpStatus }
-    await page.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => {})
-    await page.evaluate(async () => {
-      const step = Math.max(300, innerHeight * 0.8)
-      for (let offset = 0; offset < document.documentElement.scrollHeight + step; offset += step) {
-        scrollTo(0, offset)
-        await new Promise((resolve) => setTimeout(resolve, 80))
-      }
-      scrollTo(0, 0)
-    })
-    await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {})
-    await page.waitForTimeout(500)
-    return { status: 'ok', httpStatus, elements: await page.evaluate(collect) }
+    const visit = await openAndSettle(page, url)
+    if (visit.status === 'failed') return visit
+    return { ...visit, elements: await page.evaluate(collect) }
   } catch (error) {
     return { status: 'failed', error: String(error.message).split('\n')[0].slice(0, 200) }
   } finally {

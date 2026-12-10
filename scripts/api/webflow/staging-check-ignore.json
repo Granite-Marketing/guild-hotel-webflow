@@ -1,0 +1,12 @@
+[
+  {
+    "text": "%c%d font-size:0;color:transparent NaN",
+    "sourceStartsWith": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/",
+    "reason": "Cloudflare Turnstile, the bot check Webflow puts on its forms, logs this invisible message from its own frame on every page with a form. Seen on staging 2026-12-10."
+  },
+  {
+    "text": "%c%o font-size:0;color:transparent {}",
+    "sourceStartsWith": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/",
+    "reason": "The second invisible message of the same Cloudflare Turnstile frame, logged right after the first. Seen on staging 2026-12-10."
+  }
+]
