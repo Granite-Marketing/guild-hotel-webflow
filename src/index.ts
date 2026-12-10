@@ -26,6 +26,7 @@ import { cardCarouselHeaderLeft } from '$utils/cardCarouselHeaderLeft'
 import { cmsItemLinks } from '$utils/cmsItemLinks'
 import { contactStickyColumn } from '$utils/contactStickyColumn'
 import { dayNight, dayNightPressed } from '$utils/dayNight'
+import { dayNightPicker } from '$utils/dayNightPicker'
 import { currentYear } from '$utils/currentYear'
 import { eagerImages } from '$utils/eagerImages'
 import { emailLinks } from '$utils/emailLinks'
@@ -219,6 +220,8 @@ window.Webflow.push(() => {
   stickyCta('.section_article-body .article-body_footer .button')
   // Sticky Book component (GM1): any page carrying [data-sticky-book] gets it, phones and tablets only.
   stickyBook()
+  // Floating day and night picker, phones and tablets: after every module that puts something at the bottom of the screen.
+  dayNightPicker()
   // Pins created after the reveals (History's landmark pin) push everything below them down; recalculate in page order so lower reveals fire on time.
   ScrollTrigger.sort()
   ScrollTrigger.refresh()
