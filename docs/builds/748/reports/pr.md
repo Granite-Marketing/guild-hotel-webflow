@@ -5,3 +5,4 @@ Three Done-when lines could not be checked on this machine: /history and 390 for
 The reviewer fixed the one review finding (footer class) and found nothing in round 2.
 Five visual notes are left as residuals in issue 766; one more follow-up (issue 762) covers a wrong class name in a repo note.
 Four sticky button tests were already red on main (issue 718).
+PR: https://github.com/Granite-Marketing/guild-hotel-webflow/pull/767
