@@ -57,6 +57,7 @@ Every module is called once from `src/index.ts` inside `Webflow.push`.
 | navTheme | `navTheme.ts` | wired (next release) | D, after navToggle |
 | mediaTabs | `mediaTabs.ts` | wired (next release) | D, after roomListHoverPreview |
 | stickyCta | `stickyCta.ts` | wired (next release) | G, last |
+| dayNightPicker | `dayNightPicker.ts` | wired | G, after stickyCta and stickyBook |
 | roomGridHoverReveal | `roomGridHoverReveal.ts` | wired (v1.1.4) | D, after imageHoverScale |
 | hoverFollowImage | `hoverFollowImage.ts` | wired (v1.1.4) | D, after imageTrailHover |
 | map | `map.ts` (+ `mapNeeds.ts`) | wired (unreleased) | D, after roomListHoverPreview |
@@ -1414,6 +1415,10 @@ else the booking CTA or footer. Fixture: `tests/visual/fixtures/sticky-cta.html`
 Sticky Book (GM1, 2026-12-09): `stickyBook()` in `stickyCta.ts` runs `stickyCta('[data-sticky-book]', undefined, { phoneShowAfter, phoneOnly: true })`. Any element carrying `data-sticky-book` (the Sticky Book component, link `#book`) is hidden at the top, docks bottom centre once the page has scrolled the height of its first `main section` (the hero; one screen when there is none), hides over the booking CTA and footer, returns on scroll up, and below 992px only: at 992px and wider it is never shown. No page id list. `phoneShowAfter` may be a function (re-read on refresh). Test: `npx playwright test tests/visual/sticky-book.spec.ts`.
 
 RM1 (2026-12-10, Safari): the button's outermost z-indexed ancestor is lifted to `z-index: 90` while docked, but steps down to `auto` once the ancestor that clips it (the hero, `overflow: hidden`) has left the top of the screen. A lifted layer inside a clipped hero makes Safari clip the fixed button with it whenever a pinned section (the enlarging photo) paints on top, so the button vanished. Test, WebKit only and opt-in: `npx playwright install webkit` once, then `WEBKIT=1 npx playwright test --project=webkit` (files named `*.webkit.ts`; the default run never picks them up). Safari compositing faults do not show in computed styles, `elementFromPoint` or `page.screenshot()`: judge them on `page.screencast` frames.
+
+### dayNightPicker (10 Dec 2026)
+
+The floating day and night pill on phones and tablets, `[data-day-night-picker]`: the "Day Night Picker" component, one instance inside Site Nav, so every page has it. `dayNight` owns the mode. This module hides the pill for the first 120px of scroll (hero copy sits there), lifts it 12px above any bottom menu or docked button that overlaps its spot, and hides it while a bottom menu is open, over `[data-gallery-canvas]`, and over the booking CTA and footer. Pop-ups and the open nav menu cover it by stacking. At 992px and up the nav bar holds the buttons and the pill is hidden. Anything new that docks at the bottom of the screen must be added to its `OBSTACLE_SELECTOR`. Test: `npx playwright test tests/visual/day-night-picker.spec.ts`.
 
 ### dayNight (spec #338, ticket #339)
 

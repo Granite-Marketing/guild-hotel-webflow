@@ -32,7 +32,7 @@ const DOCK_GAP = 24
 /** F105: on desktop the docked button settles this close to the bottom once the page scrolls. */
 const DESKTOP_GAP = 16
 const DOCKED_ATTRIBUTE = 'data-sticky-cta-docked'
-const END_SELECTOR = '.section_cta-booking-newsletter, .section_footer-links'
+export const END_SELECTOR = '.section_cta-booking-newsletter, .section_footer-links'
 
 /** Inline, with `important`, so the hero line mask rewriting this button's style cannot undo the dock. */
 const DOCK_STYLES: Array<[string, string]> = [
