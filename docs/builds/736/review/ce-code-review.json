@@ -1,0 +1,93 @@
+{
+  "status": "complete",
+  "verdict": "Ready with fixes",
+  "scope": {
+    "base": "b4a3083ef9caebb661de9042c1d9798257381ca0",
+    "branch": "build/736-staging-check-fails-on-any-browser-error",
+    "head_sha": "b528de2e82f5313bab3701af15d360b662c944bc",
+    "pr_url": null,
+    "files_changed": 13
+  },
+  "intent": "Add pnpm staging-check: opens Home and given paths headless at 390 and 1440 and fails on any uncaught or console error, with a short reasoned ignore list, a test and notes.",
+  "intent_confidence": "explicit",
+  "reviewers": [
+    "correctness",
+    "adversarial"
+  ],
+  "findings": [
+    {
+      "#": 1,
+      "title": "The 390 run is a narrow desktop browser, so errors in phone-only code pass",
+      "severity": "P2",
+      "file": "scripts/api/webflow/staging-check.mjs",
+      "line": 61,
+      "confidence": 75,
+      "autofix_class": "gated_auto",
+      "owner": "downstream-resolver",
+      "requires_verification": true,
+      "pre_existing": false,
+      "suggested_fix": "At width 390 create the context with isMobile: true and hasTouch: true, and add a test page that throws only under matchMedia('(hover: none)') and must fail at 390 and pass at 1440.",
+      "first_evidence": "scripts/api/webflow/staging-check.mjs:61 -- const context = await browser.newContext({ viewport: { width, height: 900 } })",
+      "why_it_matters": "Several site modules branch on '(hover: hover)' / '(pointer: fine)' (src/utils/imageTrailHover.ts:211, mediaTabs.ts:52, galleryCanvas.ts:99). At 390 the check runs the desktop branch and never the phone one, so an uncaught error only phones hit prints ok.",
+      "evidence": [
+        "Measured on staging at 390: without the flags (pointer: coarse) and (hover: none) are false; with them both are true, innerWidth stays 390 and no new error appears."
+      ],
+      "reviewers": [
+        "adversarial"
+      ],
+      "independent_reviewers": [
+        "adversarial"
+      ]
+    }
+  ],
+  "actionable_findings": [
+    {
+      "#": 1,
+      "title": "The 390 run is a narrow desktop browser, so errors in phone-only code pass",
+      "severity": "P2",
+      "file": "scripts/api/webflow/staging-check.mjs",
+      "line": 61,
+      "confidence": 75,
+      "autofix_class": "gated_auto",
+      "owner": "downstream-resolver",
+      "requires_verification": true,
+      "pre_existing": false,
+      "suggested_fix": "At width 390 create the context with isMobile: true and hasTouch: true, and add a test page that throws only under matchMedia('(hover: none)') and must fail at 390 and pass at 1440.",
+      "first_evidence": "scripts/api/webflow/staging-check.mjs:61 -- const context = await browser.newContext({ viewport: { width, height: 900 } })",
+      "why_it_matters": "Several site modules branch on '(hover: hover)' / '(pointer: fine)' (src/utils/imageTrailHover.ts:211, mediaTabs.ts:52, galleryCanvas.ts:99). At 390 the check runs the desktop branch and never the phone one, so an uncaught error only phones hit prints ok.",
+      "evidence": [
+        "Measured on staging at 390: without the flags (pointer: coarse) and (hover: none) are false; with them both are true, innerWidth stays 390 and no new error appears."
+      ],
+      "reviewers": [
+        "adversarial"
+      ],
+      "independent_reviewers": [
+        "adversarial"
+      ]
+    }
+  ],
+  "triage_groups": [],
+  "pre_existing_findings": [],
+  "requirements_completeness": null,
+  "learnings": [],
+  "agent_native_gaps": [],
+  "deployment_notes": [],
+  "residual_risks": [
+    "Adversarial raised (as P1) that an error thrown a few seconds after load passes: proven on a tiny local page with a 3s timer. Not retained as a defect: any check has a finite window, and Home on staging was watched about 11s after load, longer than the site's 4s timers read in src.",
+    "An ignore entry may name cdn.jsdelivr.net/npm/ libraries; it would still be a deliberate, reviewed commit with exact text.",
+    "Chromium only; interaction-only handlers are not exercised."
+  ],
+  "testing_gaps": [
+    "No test for an error in phone-only code (covered by finding 1)."
+  ],
+  "coverage": {
+    "depth": "focused",
+    "notes": "Focused path: own correctness read plus one local adversarial reviewer (sonnet, same model family, so not cross-model). No other reviewers, no validator. Criteria: root CLAUDE.md and scripts/api/webflow/CLAUDE.md, no violations. No review policy, no packs, no plan supplied. Not assessed: learnings, agent-native gaps, deployment notes. Untracked excluded: .claude/build/, docs/builds/736/."
+  },
+  "peer": {
+    "outcome": "in-process-fallback",
+    "coverage": "No different-provider CLI is installed; one local adversarial reviewer covered the lens."
+  },
+  "artifact_path": "/tmp/compound-engineering-1000/ce-code-review/20261210-110845-736",
+  "run_id": "20261210-110845-736"
+}

@@ -31,3 +31,4 @@ Rules for building through the Webflow MCP. Data API and CMS rules: `docs/servic
 - `unlink_component_instance` on a variant can cut `url("https...` in generated combos and silently block every publish (202, `lastPublished` unchanged). Rewrite each combo from `get_variant_styles`, and after any unlink confirm `lastPublished` moved.
 - Variant styles attach through the first class only. A base breakpoint rule beats a variant's desktop rule at that width.
 - The Designer canvas can render API builds wrongly: check the published staging page.
+- After each change on staging run `pnpm staging-check /page`; any browser error fails it.

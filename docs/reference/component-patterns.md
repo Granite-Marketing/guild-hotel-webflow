@@ -369,6 +369,8 @@ the module reads `offsetHeight` from it to compute the open height.
 - **Legal or long copy uses native h2, p and ul, not RichText.** RichText child tags take tag styles that cannot be changed headlessly.
 - **The page shell (`page-wrapper`, `main-wrapper`) goes on every page**, as in Page Shell above.
 - **Query component internals with `scope_component_id`**; page-level queries cannot see inside an instance.
+- **Never write `repeat()` in a grid template through the API or MCP**; list every track. See [the Designer grid lesson](designer-grid-repeat-collapses-columns.md).
+- **Do not wrap a section in a Div to hide it**; sibling selectors in the site-head CSS stop matching. Use a "Show Section" prop. See [the wrapper lesson](wrapper-div-breaks-sibling-css.md).
 
 ## Semantic HTML and variants
 
