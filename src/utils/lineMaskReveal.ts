@@ -105,7 +105,8 @@ interface ElementPart {
 type RevealPart = TextPart | ElementPart
 
 export interface LineMaskTimeline {
-  play: () => void
+  /** `onShown` runs once every line has finished moving. */
+  play: (onShown?: () => void) => void
   reverse: () => void
   /** Snaps the copy to its hidden start state at once, with no outro (splitting it first if needed). */
   reset: () => void
@@ -380,9 +381,10 @@ export const createLineMaskTimeline = (
   }
 
   return {
-    play: () => {
+    play: (onShown) => {
       if (direction === 'forward') return
       direction = 'forward'
+      timeline.eventCallback('onComplete', onShown ?? null)
       ensureAllSplit()
       runDirection()
     },

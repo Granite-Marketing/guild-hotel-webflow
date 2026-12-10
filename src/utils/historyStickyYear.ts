@@ -54,6 +54,10 @@
 
 import { createLineMaskTimeline, prepareLineMaskReveal } from '$utils/lineMaskReveal'
 
+/** On the section, and fired on window, once the photo fills the screen and its caption has finished animating. */
+export const COLLAPSE_DONE_ATTRIBUTE = 'data-history-collapse-done'
+export const COLLAPSE_DONE_EVENT = 'history-collapse-done'
+
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 const DEFAULT_COLLAPSE_DISTANCE = 3
 
@@ -330,11 +334,16 @@ const setupCollapseGallery = (root: HTMLElement) => {
       () => {
         // Called forwards and backwards; the scroll direction picks the reveal direction.
         if (timeline.scrollTrigger?.direction === -1) {
+          root.removeAttribute(COLLAPSE_DONE_ATTRIBUTE)
           captionReveal.reverse()
           gsap.to(caption, { autoAlpha: 0, duration: 0.3, overwrite: true })
         } else {
           gsap.set(caption, { autoAlpha: 1, overwrite: true })
-          captionReveal.play()
+          // The floating day and night picker waits for the last word (Stephen, 10 Dec).
+          captionReveal.play(() => {
+            root.setAttribute(COLLAPSE_DONE_ATTRIBUTE, '')
+            window.dispatchEvent(new Event(COLLAPSE_DONE_EVENT))
+          })
         }
       },
       undefined,

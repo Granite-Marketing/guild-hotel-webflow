@@ -30,6 +30,7 @@ interface GsapTimeline {
   reverse: (from?: number | string) => GsapTimeline;
   call: (callback: () => void, params?: unknown[], position?: number | string) => GsapTimeline;
   clear: (labels?: boolean) => GsapTimeline;
+  eventCallback: (type: string, callback: (() => void) | null) => GsapTimeline;
   duration: () => number;
   tweenTo: (position: number | string, vars?: Record<string, unknown>) => GsapTimeline;
   timeScale: {

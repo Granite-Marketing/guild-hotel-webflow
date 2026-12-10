@@ -72,16 +72,17 @@ test.describe('phone', () => {
     await expect(pill(page)).toHaveCSS('visibility', 'hidden')
   })
 
-  test('hidden while the History images come together, back once the full photo shows its caption', async ({ page }) => {
+  test('hidden while the History images come together, back once its caption has finished animating', async ({ page }) => {
     const setCaption = (on: boolean) =>
       page.evaluate((shown) => {
-        const caption = document.querySelector<HTMLElement>('[data-history-collapse-caption]')!
-        caption.style.cssText = shown ? 'opacity: 1; visibility: inherit' : 'opacity: 0; visibility: hidden'
+        document.querySelector('[data-history-collapse]')!.toggleAttribute('data-history-collapse-done', shown)
+        if (shown) window.dispatchEvent(new Event('history-collapse-done'))
       }, on)
     await scrollTo(page, 5100)
     await expect(pill(page)).toHaveCSS('visibility', 'hidden')
+    // Long after the last scroll: the signal alone brings it back.
+    await page.waitForTimeout(1500)
     await setCaption(true)
-    await scrollTo(page, 5150)
     await expect(pill(page)).toHaveCSS('visibility', 'visible')
     await setCaption(false)
     await scrollTo(page, 5100)
