@@ -1,0 +1,196 @@
+{
+  "refs": [
+    {
+      "id": "FB1",
+      "image": "fb1-floating-book-cream.webp",
+      "role": "bug",
+      "page": "/",
+      "width": 390,
+      "note": "The floating BOOK button at the bottom is cream with a burgundy label; it must be burgundy with a light label and no border. Its width here (194px) is right and must stay. Ignore the rest of the screen."
+    },
+    {
+      "id": "NV1",
+      "image": "nv1-blog-split-nav-cream-on-cream.webp",
+      "role": "bug",
+      "page": "/blog/holiday-parties-garden-terrace",
+      "width": 1512,
+      "check": "measure",
+      "note": "The header is cut off at the section's top edge: below it the logo, Day/Night and Book now are cream on cream. Ignore the browser window and the Request a proposal button."
+    },
+    {
+      "id": "NV1",
+      "image": "nv1-expected-split-at-photo.png",
+      "role": "target",
+      "page": "/blog/holiday-parties-garden-terrace",
+      "width": 1440,
+      "check": "measure",
+      "note": "Our own capture of correct behaviour: header dark over cream, cream only across the photo's width. Judge the header only."
+    },
+    {
+      "id": "NV1",
+      "image": "nv1-safari-strip.webp",
+      "role": "bug",
+      "page": "/blog/holiday-parties-garden-terrace",
+      "width": 1512,
+      "check": "measure",
+      "note": "Safari: only a thin slice of the logo shows; the strip where the nav vanishes is the gap above the split section. Ignore the browser and the dictation pill."
+    },
+    {
+      "id": "NV1",
+      "image": "nv1-devtools-section-above-gap.webp",
+      "role": "bug",
+      "page": "/blog/holiday-parties-garden-terrace",
+      "width": 1221,
+      "check": "measure",
+      "note": "Where the section above ends. Context for the gap; ignore DevTools."
+    },
+    {
+      "id": "NV1",
+      "image": "nv1-devtools-section-below-gap.webp",
+      "role": "bug",
+      "page": "/blog/holiday-parties-garden-terrace",
+      "width": 1221,
+      "check": "measure",
+      "note": "Where the split section starts: the uncoloured band above the green is the gap. Ignore DevTools."
+    },
+    {
+      "id": "LA1",
+      "image": "la1-contact-lines-visible-on-load.webp",
+      "role": "bug",
+      "page": "/contact",
+      "width": 1920,
+      "check": "motion",
+      "note": "three link underlines show on load before their text has animated in; the text itself arriving line by line is fine"
+    },
+    {
+      "id": "CK1",
+      "image": "ck1-guidelines-form.webp",
+      "role": "bug",
+      "page": "/guidelines",
+      "width": 1920,
+      "check": "measure",
+      "note": "the Dates are flexible checkbox sits hard against the Preferred date line; the rest of the form is context"
+    },
+    {
+      "id": "CK1",
+      "image": "ck1-dates-flexible-close-up.png",
+      "role": "bug",
+      "page": "/guidelines",
+      "width": 1920,
+      "check": "measure",
+      "note": "close-up of the same checkbox touching the line"
+    },
+    {
+      "id": "CK1",
+      "image": "ck1-toggle-mockup-1440.png",
+      "role": "target",
+      "page": "/guidelines",
+      "width": 1440,
+      "note": "approved look, switch shown on; ignore the mockup's label size and position, the label must match the neighbouring field labels exactly"
+    },
+    {
+      "id": "CK1",
+      "image": "ck1-toggle-mockup-390.png",
+      "role": "target",
+      "page": "/guidelines",
+      "width": 390,
+      "note": "approved look, switch shown on; ignore the mockup's label size and position, the label must match the neighbouring field labels exactly"
+    },
+    {
+      "id": "CK1",
+      "image": "ck1-row-styling-to-match.png",
+      "role": "target",
+      "page": "/guidelines",
+      "width": 1920,
+      "note": "the label, underline and spacing style the new row must match"
+    },
+    {
+      "id": "CB1",
+      "image": "cb1-consent-checkboxes-side-by-side.png",
+      "role": "bug",
+      "page": "/guidelines",
+      "width": 1920,
+      "check": "measure",
+      "note": "the two consent checkboxes sit side by side and nearly touch; they must be stacked, one per line"
+    },
+    {
+      "id": "CB1",
+      "image": "cb1-consent-checkboxes-side-by-side.png",
+      "role": "bug",
+      "page": "/contact",
+      "width": 1920,
+      "check": "measure",
+      "note": "the two consent checkboxes sit side by side and nearly touch; they must be stacked, one per line"
+    },
+    {
+      "id": "CB1",
+      "image": "cb1-consent-checkboxes-side-by-side.png",
+      "role": "bug",
+      "page": "/press",
+      "width": 1920,
+      "check": "measure",
+      "note": "the two consent checkboxes sit side by side and nearly touch; they must be stacked, one per line"
+    },
+    {
+      "id": "MN1",
+      "image": "mn1-figma-desktop-1600.png",
+      "role": "target",
+      "page": "/",
+      "width": 1600,
+      "note": "open menu, desktop, 1600x900, fills one screen with no scroll"
+    },
+    {
+      "id": "MN1",
+      "image": "mn1-figma-mobile-390.png",
+      "role": "target",
+      "page": "/",
+      "width": 390,
+      "note": "open menu, phone, 390x844, fills one screen with no scroll; Instsagram is a typo, use Instagram"
+    },
+    {
+      "id": "RM1",
+      "image": "rm1-room-enlarge-section-chrome-393.webp",
+      "role": "target",
+      "page": "/rooms/guild-corner-loft-suite",
+      "width": 393,
+      "check": "measure",
+      "note": "Chrome, where it works: Book your stay stays docked over the image enlarge section. In Safari the button disappears here"
+    },
+    {
+      "id": "RM2",
+      "image": "rm2-cms-card-group.webp",
+      "role": "bug",
+      "page": "/rooms/guild-corner-loft-suite",
+      "width": 1440,
+      "check": "measure",
+      "note": "CMS editor, not the site: the Card group has night image slots but no Day Feature slot"
+    },
+    {
+      "id": "RM3",
+      "image": "rm3-split-image-first-not-connected.webp",
+      "role": "bug",
+      "page": "/rooms/apprentice-king-accessible",
+      "width": 1440,
+      "check": "measure",
+      "note": "Designer, first Split Image Text Edge: Image and Second image are fixed files, not CMS fields. Page slug to confirm"
+    },
+    {
+      "id": "RM3",
+      "image": "rm3-split-image-second-not-connected.webp",
+      "role": "bug",
+      "page": "/rooms/apprentice-king-accessible",
+      "width": 1440,
+      "check": "measure",
+      "note": "Designer, second Split Image Text Edge: body is bound to Feature - Text, both images are fixed files"
+    },
+    {
+      "id": "PK1",
+      "image": "pk1-package-book-now.webp",
+      "role": "bug",
+      "page": "/packages/fly-in-unwind",
+      "width": 1920,
+      "check": "measure",
+      "note": "the burgundy Book now button under the text must open in a new tab; its look is right"
+    }
+  ]
+}
