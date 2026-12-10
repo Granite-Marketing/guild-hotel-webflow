@@ -1217,6 +1217,10 @@ are skipped; anything pinned, sticky or fixed is always read live
   across its own width, and only when the photo is clearly dark (70% of its
   pixels below 0.2 luminance and 90% below 0.4, read once from its smallest
   file); over mixed and bright photos the nav keeps the section's colour.
+- Where no section covers the bar (a margin between two sections) the body
+  background decides: a light page gives the dark nav (NV1). The site footer
+  is classified like a section. Any other dark block placed outside a section
+  needs `data-header-theme="white"`, or the nav turns dark over it.
 - Overrides: `data-header-theme="dark"` forces the dark nav over an
   element, `data-header-theme="white"` forces cream.
 - Dark variant header (dark text, e.g. /contact): the clone is cream and
