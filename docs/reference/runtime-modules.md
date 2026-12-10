@@ -1132,6 +1132,7 @@ Collapse gallery (component `gallery-row-dark-titled`, `history/06`):
   negative inset to the viewport size (the img never scales); the caption fades in (2.2 to 2.6), then it holds until
   the pin ends. It does not return to the grid (F09). The card shows the
   centre of the full-size photo from init onward, so nothing recrops.
+- `.history-landmark_overlay` in the bleed figure is sized to the same frame as the photo, so the gradient always ends at the photo's bottom.
 - One GSAP property per element (F20): `clipPath` is tweened only on the
   figure and `x`/`y` only on the items, so a scrub reverse cannot restore a
   stale pre-state. Reverse returns to `inset(0px)`. See

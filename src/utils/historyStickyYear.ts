@@ -252,6 +252,10 @@ const setupCollapseGallery = (root: HTMLElement) => {
     return `inset(${-y}px ${-x}px ${-y}px ${-x}px)`
   }
 
+  // The dark gradient is centred on the same card. At its own 100vh it stopped short of the
+  // photo's bottom wherever the section or window is taller, leaving a bright band.
+  const overlay = bleedItem.querySelector<HTMLElement>('.history-landmark_overlay')
+
   const layoutBleedImage = () => {
     const frameWidth = root.clientWidth
     const frameHeight = bleedHeight()
@@ -264,6 +268,7 @@ const setupCollapseGallery = (root: HTMLElement) => {
       top: `${(bleedItem.offsetHeight - frameHeight) / 2}px`,
       objectFit: 'cover',
     })
+    if (overlay) overlay.style.height = `${frameHeight}px`
   }
 
   // Full-bleed size needs the full-width source, not the card's.

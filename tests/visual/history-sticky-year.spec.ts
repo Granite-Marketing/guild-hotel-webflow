@@ -169,6 +169,11 @@ test.describe('historyStickyYear', () => {
       expect(state.image.bottom).toBeGreaterThanOrEqual(viewport.height - 1)
     }
     expect((await bleedState()).caption).toBe(1)
+    // The dark gradient covers the whole photo, so no bright band shows under it.
+    const overlay = (await page.locator('.history-landmark_overlay').boundingBox())!
+    const photo = (await bleedState()).image
+    expect(Math.abs(overlay.y - photo.top)).toBeLessThan(1)
+    expect(Math.abs(overlay.y + overlay.height - photo.bottom)).toBeLessThan(1)
     await expect(page.locator('[data-history-collapse-fade]').first()).toHaveCSS('visibility', 'hidden')
 
     // The done mark waits for the caption's words, and goes as soon as the caption leaves.
