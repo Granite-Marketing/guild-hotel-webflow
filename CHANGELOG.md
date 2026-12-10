@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.3.66
+
+### Patch Changes
+
+- Sticky Book on phones and tablets ([data-sticky-book], GM1) and the press excerpt script (PR1), spec #706.
+
+## 1.3.65
+
+### Patch Changes
+
+- daf89eb: Venue pop-ups slide only their own photos (Pop-up - Image, then Pop-up - Gallery); a venue with one photo shows it alone, no dots or autoplay (MV1, #727).
+
+## 1.3.64
+
+### Patch Changes
+
+- Forms now land on their thank-you: after sending, the message is scrolled to the middle of the screen below the nav instead of sitting above it. On /contact the map's figure no longer counts as a photo, so the logo stays dark over the light map.
+
+## 1.3.63
+
+### Patch Changes
+
+- Forms and email routing (9 Dec): every email address on the site points to outreach@oramhotels.com with the page's subject; the Contact, Press and Photoshoot forms fill the page URL and campaign tags (kept 90 days in a cookie, newest tagged link wins) and thank the visitor by first name; dining Book now and Happenings Featured and Daily lists.
+
 ## 1.3.62
 
 ### Patch Changes

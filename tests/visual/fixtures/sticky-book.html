@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: sticky Book button (GM1)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <style>
+      body { margin: 0; font-family: sans-serif; }
+      .section_hero { height: 800px; background: #29310c; color: #f4efdf; }
+      .section_content { height: 1800px; background: #e6dcc3; }
+      .section_cta-booking-newsletter { height: 600px; background: #f4efdf; }
+      .section_footer-links { height: 400px; background: #111; color: #fff; }
+      .button { display: inline-block; padding: 0.75rem 1.5rem; background: #7a1f2b; color: #fff; }
+      [role="dialog"] { display: none; position: fixed; inset: 0; z-index: 200; background: #fff; }
+      [role="dialog"].is-open { display: block; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="section_hero">
+        <a class="button" href="#book" data-modal-open="book" data-hero-book>Book</a>
+      </section>
+      <section class="section_content">Content</section>
+      <section class="section_cta-booking-newsletter">Booking CTA</section>
+      <section class="section_footer-links">Footer</section>
+    </main>
+    <!-- The component: sits at the end of the page, outside the layout flow once docked. -->
+    <div class="sticky-book_component">
+      <a class="button" href="#book" data-modal-open="book" data-sticky-book>Book</a>
+    </div>
+    <div id="book" role="dialog" aria-modal="true" aria-hidden="true">
+      <h2>Book</h2>
+      <p>Stay, table, event, appointment</p>
+      <button data-modal-close>Close</button>
+    </div>
+    <script src="./sticky-book.js"></script>
+  </body>
+</html>

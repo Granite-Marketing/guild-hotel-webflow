@@ -1,0 +1,28 @@
+{
+ "refs": [
+  {
+   "id": "RC2",
+   "image": "rc2-figma-room-card-icons.webp",
+   "role": "target",
+   "page": "/rooms",
+   "width": 1440,
+   "note": "room card meta row: people icon before '4 GUESTS', square-with-corner-arrows icon before '52 M2 SIZE'. Judge the icons and their spacing only; ignore the photo, copy values and Figma UI."
+  },
+  {
+   "id": "BL1",
+   "image": "bl1-designer-split-image-tiny.webp",
+   "role": "bug",
+   "page": "/blog/holiday-parties-garden-terrace",
+   "width": 1440,
+   "note": "Split Image Text Compact on the blog template renders tiny: narrow text column and a small image in a big empty section (Heading empty). Ignore the Designer UI."
+  },
+  {
+   "id": "BL2",
+   "image": "bl2-designer-inset-show-section.webp",
+   "role": "bug",
+   "page": "/blog/holiday-parties-garden-terrace",
+   "width": 1440,
+   "note": "Component 'Show Section' is a fixed Visible/True, not tied to whether its CMS field (Inset - Image, Highlight - Text/Image) is filled. Ignore the Designer UI."
+  }
+ ]
+}

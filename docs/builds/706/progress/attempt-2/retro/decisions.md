@@ -1,0 +1,1 @@
+- Took out the "Shared things change everywhere" line in the suggested edit; alternatives: other stale lines; why: it duplicates "Shared changes reach every page"; landed: PR #729 body, Repo lessons section

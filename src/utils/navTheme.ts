@@ -22,7 +22,7 @@
  *   - a figure, video or loose image (not inside a figure, at least 120px,
  *     not an SVG) that reaches both page gutters counts as dark across the
  *     whole bar (a photo keeps the cream nav), using its visible clip-path area.
- *     Map artwork (any class containing "map") is not a photo;
+ *     Map artwork (any class containing "map", or a figure holding one) is not a photo;
  *   - any other photo (a split half, a card, a 2/3-width timeline photo)
  *     keeps the cream nav across its own width only, stretched to the bar
  *     edge when it starts in the gutter so the menu icon is never split (N42) (Stephen, 26 Nov: all photos white;
@@ -49,7 +49,8 @@ const GUTTER_SNAP = 48
 // Loose images (the scattered timeline photos) count too; icons are filtered by size and SVG.
 const PHOTO_SELECTOR = 'figure, video, img:not(figure img)'
 const LOOSE_IMAGE_MIN_SIZE = 120
-const NOT_PHOTO_SELECTOR = '[class*="map"], [class*="map"] *'
+// A figure framing a map (the contact page) is map artwork too (Stephen, 9 Dec: the logo vanished over the map).
+const NOT_PHOTO_SELECTOR = '[class*="map"], [class*="map"] *, :has(> [class*="map"])'
 /** How long the mask keeps updating after the last scroll, input or animation start (ms); covers the 3s tab move. */
 const ACTIVE_TAIL_MS = 3500
 const WAKE_EVENTS = ['scroll', 'wheel', 'touchmove', 'keydown', 'pointerover', 'pointerdown', 'click'] as const

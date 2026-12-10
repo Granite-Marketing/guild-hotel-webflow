@@ -1,0 +1,156 @@
+{
+ "status": "complete",
+ "verdict": "Ready with fixes",
+ "scope": {
+  "base": "0b0ad5d49bd53c45a5fe4a4393aa84b4d0126618",
+  "branch": "build/686-spec-forms-email-routing-dining-book-now",
+  "head_sha": "3d572e1aa6dbe369bb9c6dc540fa73017375ef73",
+  "pr_url": null,
+  "files_changed": 7
+ },
+ "intent": "Intent: Rewrite the site-script email-links module (src/utils/emailLinks.ts, Guild hotel Webflow site) so that every email address in page content becomes, or is rewritten to, a link to mailto:outreach@oramhotels.com?subject=<page subject> (/contact \"Guild Contact Email\", /press \"Guild Press Inquiry\", /guidelines \"Guild Photoshoot Inquiry\", any other page \"Guild Contact Email\"), including plain-text addresses; and so that the three kept Webflow forms (Contact Request, Press Enquiry, Photoshoot Request) get hidden \"Page URL\", utm_source, utm_medium, utm_campaign inputs (UTMs from the visit's landing URL, kept in sessionStorage across pages, empty when none), and a success text \"Thanks, [First name]. We'll reply within one business day.\" with the typed first name or \"Thanks. We'll reply within one business day.\" when empty. The footer newsletter form gets no hidden fields and its success text is unchanged. Tests beside existing factory tests (tests/factory/*.test.mjs, node --test); existing tests and tsc typecheck must stay green. docs/builds/686/** files are build pipeline bookkeeping; docs/builds/686/visual/press-probe.mjs is a throwaway verification probe.",
+ "intent_confidence": "explicit",
+ "reviewers": [
+  "correctness",
+  "project-standards",
+  "testing",
+  "maintainability",
+  "julik-frontend-races",
+  "adversarial"
+ ],
+ "findings": [
+  {
+   "#": 1,
+   "autofix_class": "manual",
+   "confidence": 75,
+   "evidence": [
+    "src/utils/emailLinks.ts:105 -- if (node.parentElement?.closest('a')) {",
+    "Scenario: <a href=\"/team/jane\">Jane, jane@guild.com</a> -> text becomes outreach@oramhotels.com, href unchanged (only a[href^=mailto:] is rewritten at line ~124)"
+   ],
+   "file": "src/utils/emailLinks.ts",
+   "first_evidence": "src/utils/emailLinks.ts:105 -- if (node.parentElement?.closest('a')) {",
+   "independent_reviewers": [
+    "adversarial"
+   ],
+   "line": 105,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "adversarial"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Change the in-link branch to apply only when node.parentElement.closest('a[href^=\"mailto:\" i]') matches; for other anchors skip the node (leave text alone) so label and destination stay consistent.",
+   "title": "Email text inside a non-mailto link is rewritten but the link still goes elsewhere",
+   "why_it_matters": "Any site-wide anchor whose visible text contains an email address but whose href is not mailto (a card link, a social/wa.me link, a CMS item link) now displays outreach@oramhotels.com while navigating to the original target. Visitors see one destination and land on another. The module walks every body text node on every page, so this reaches far beyond the four target pages. Rewriting the href too (mailto links already are) or only touching text inside mailto links avoids the mismatch.",
+   "validation_status": "confirmed",
+   "validation_reason": "emailLinks.ts:105 rewrites text inside any ancestor <a> while only a[href^=mailto:] hrefs are rewritten (line ~124), so a non-mailto anchor with an email in its text shows the outreach address but keeps its href; incidence in Webflow snapshots was not found by grep and not measured further."
+  }
+ ],
+ "actionable_findings": [
+  {
+   "#": 1,
+   "autofix_class": "manual",
+   "confidence": 75,
+   "evidence": [
+    "src/utils/emailLinks.ts:105 -- if (node.parentElement?.closest('a')) {",
+    "Scenario: <a href=\"/team/jane\">Jane, jane@guild.com</a> -> text becomes outreach@oramhotels.com, href unchanged (only a[href^=mailto:] is rewritten at line ~124)"
+   ],
+   "file": "src/utils/emailLinks.ts",
+   "first_evidence": "src/utils/emailLinks.ts:105 -- if (node.parentElement?.closest('a')) {",
+   "independent_reviewers": [
+    "adversarial"
+   ],
+   "line": 105,
+   "owner": "downstream-resolver",
+   "pre_existing": false,
+   "requires_verification": true,
+   "reviewers": [
+    "adversarial"
+   ],
+   "severity": "P2",
+   "suggested_fix": "Change the in-link branch to apply only when node.parentElement.closest('a[href^=\"mailto:\" i]') matches; for other anchors skip the node (leave text alone) so label and destination stay consistent.",
+   "title": "Email text inside a non-mailto link is rewritten but the link still goes elsewhere",
+   "why_it_matters": "Any site-wide anchor whose visible text contains an email address but whose href is not mailto (a card link, a social/wa.me link, a CMS item link) now displays outreach@oramhotels.com while navigating to the original target. Visitors see one destination and land on another. The module walks every body text node on every page, so this reaches far beyond the four target pages. Rewriting the href too (mailto links already are) or only touching text inside mailto links avoids the mismatch.",
+   "validation_status": "confirmed",
+   "validation_reason": "emailLinks.ts:105 rewrites text inside any ancestor <a> while only a[href^=mailto:] hrefs are rewritten (line ~124), so a non-mailto anchor with an email in its text shows the outreach address but keeps its href; incidence in Webflow snapshots was not found by grep and not measured further."
+  }
+ ],
+ "triage_groups": [],
+ "pre_existing_findings": [],
+ "requirements_completeness": null,
+ "learnings": [],
+ "agent_native_gaps": [],
+ "deployment_notes": [],
+ "residual_risks": [
+  "Kept-form allowlist derived from Object.values(SUBJECTS) (src/utils/emailLinks.ts:29): editing a mailto subject silently changes which forms are treated as kept; a literal list would make the coupling explicit (maintainability, P3, single reviewer, demoted).",
+  "First-name token regex is duplicated inline in thanksText (src/utils/emailLinks.ts:90) beside FIRST_NAME_TOKEN (line 34); a token respelling would update only one copy (maintainability, P3, single reviewer, demoted).",
+  "setField looks up existing inputs by name attribute only (src/utils/emailLinks.ts:128). A Designer-made hidden field named 'Page-URL' with data-name 'Page URL' would not match, so a second 'Page URL' input is appended and Webflow submits two inputs under one data-name key; the later (script-set) one wins, so the value is still right.",
+  "thanksText passes the typed first name as a string replacement (line 89), so a name containing '$&' or '$1' is interpreted as a replacement pattern. Cosmetic only, since the result is written via textContent.",
+  "Text inside an existing non-mailto link that holds an email address has its visible text changed to the outreach address but its href is left alone (lines 105-107).",
+  "Did not verify whether pnpm where-used was run for this shared-module change (CLAUDE.md shared-changes rule); build bookkeeping was out of read scope. docs/reference/webflow-ids.md line 634 still describes the old press-only emailLinks hook (reference doc, not a quotable rule).",
+  "thanksText passes the typed name to String.replace as the replacement string, so a first name containing $& or $1 is interpreted as a replacement pattern; untested and unreachable from current tests.",
+  "emailLinks() runs once inside Webflow.push, before pressCategories/categoryListing/scroll reveals; those move or split existing nodes (links survive), but any items a Finsweet CMS load or pagination appends later are never scanned for addresses or mailto hrefs (no observer).",
+  "The submit listener sets the success text at submit time, not on Webflow's ajax success; if Webflow's own handler stops the event before it reaches this listener or validation fails, the text is only stale, never wrong-visible, because .w-form-done stays hidden. Not verified against live Webflow.js handler order (jQuery on the form element, same-target listeners should still fire).",
+  "Page URL field: Designer inputs use name=\"Page-URL\" data-name=\"Page URL\"; setField queries input[name=\"Page URL\"], so it will not find them and appends a second input with the same data-name. Submission relies on webflow.js letting the later (script-added) value win; unverified against a live form. Same for any Designer-made utm_* input with a differently hyphenated name.",
+  "EMAIL regex also matches non-address visible text such as filenames like image@2x.png, which would become an outreach link on any page.",
+  "Text nodes inside <option> or SVG <text> are not skipped; wrapping them in an <a> renders wrongly if an address ever appears there.",
+  "Success-text listener runs on every submit event, including ones Webflow's validation rejects, and textContent replaces any child markup in the done block."
+ ],
+ "testing_gaps": [
+  "DOM wiring in emailLinks (linkAddresses, setField, kept-form submit listener; src/utils/emailLinks.ts:93) has no automated test; tests/factory/email-links.test.mjs covers only the pure helpers (testing, P2, single reviewer, demoted to a testing gap).",
+  "visitUtms with malformed or non-object JSON in sessionStorage is untested",
+  "thanksText with custom success text lacking the token and empty name is untested",
+  "No DOM-level test of the submit listener ordering against Webflow's form handler or of a repeat submit with a different first name; tests cover only the pure helpers.",
+  "No test exercising a Designer-style input (name=\"Page-URL\" data-name=\"Page URL\") to confirm no duplicate field is produced."
+ ],
+ "coverage": {
+  "depth": "full",
+  "applied": "not applicable (report-only, apply_local false)",
+  "suppressed_by_confidence": "1 finding at anchor 50 (fast-pass candidate: Designer hidden input matched by name only, P3, emailLinks.ts:128); also carried as a residual risk",
+  "mode_aware_demotions": 3,
+  "first_evidence_backfilled": 0,
+  "quote_the_line_demotions": 0,
+  "malformed_findings": 0,
+  "malformed_returns": 0,
+  "validator": {
+   "batch": "one batch, verdicts landed",
+   "confirmed": 1,
+   "rejected": 0,
+   "unresolved": 0,
+   "malformed": 0,
+   "failed": 0,
+   "shortcut_skipped": 0,
+   "protected_subject_reclassifications": 0,
+   "degraded_p0_p1": 0,
+   "note": "#1 confirmed with incidence not measured"
+  },
+  "peer": "Cross-model peer not run: the caller pins every helper to Sonnet and keeps client code on this machine; the adversarial lens ran in-process.",
+  "notes": [
+   "Cross-model peer not run: the caller pins every helper to Sonnet and keeps client code on this machine; the adversarial lens ran in-process.",
+   "Project standards: no CODING_STANDARDS.md; root CLAUDE.md used as the instruction-file fallback.",
+   "No plan passed by the caller; requirements completeness not assessed (the caller checks the issue's Done-when separately).",
+   "Learnings, security, performance, reliability, api-contract not selected: no matching surface.",
+   "All reviewers ran on Sonnet by caller constraint.",
+   "Suppressed by confidence: 1 finding at anchor 50 (fast-pass candidate: Designer hidden input matched by name only, P3, emailLinks.ts:128); the same concern is carried as a residual risk by correctness and adversarial.",
+   "Mode-aware demotion: 3 single-reviewer findings moved out of primary (testing P2 to testing gap; two maintainability P3 to residual risks).",
+   "Line correction: the adversarial finding cited line 108; the checked source places the in-link branch at line 105, and the finding was re-anchored to 105 before the final helper pass.",
+   "first_evidence_backfilled: 0; quote-the-line demotions: 0; malformed findings 0, malformed returns 0.",
+   "No settled decisions, review policy, or pack rules applied.",
+   "Validator shortcut-skipped: 0 (no cross-model corroboration available)."
+  ],
+  "failed_reviewers": [],
+  "review_policy": {
+   "sources": [],
+   "removed": 0,
+   "regraded": 0,
+   "not_applied": []
+  }
+ },
+ "peer": {
+  "outcome": "not-run",
+  "coverage": "Cross-model peer not run: the caller pins every helper to Sonnet and keeps client code on this machine; the adversarial lens ran in-process."
+ },
+ "artifact_path": "/tmp/compound-engineering-501/ce-code-review/20261209-161833-dea7f010",
+ "run_id": "20261209-161833-dea7f010"
+}

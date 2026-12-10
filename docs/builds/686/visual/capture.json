@@ -1,0 +1,201 @@
+{
+  "run": "run-2",
+  "base": "https://the-guild-hotel-c34e71.webflow.io",
+  "required_routes": [],
+  "viewports": [
+    {
+      "name": "phone",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "pages": [
+    {
+      "route": "/contact",
+      "path": "/contact",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "contact-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "a[href^='mailto:']",
+              "outcome": "focused",
+              "image": "contact-phone-focus-1.png"
+            }
+          ],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "contact-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "a[href^='mailto:']",
+              "outcome": "focused",
+              "image": "contact-desktop-focus-1.png"
+            }
+          ],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/press",
+      "path": "/press",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "press-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "a[href^='mailto:']",
+              "outcome": "not reachable by keyboard"
+            }
+          ],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "press-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "a[href^='mailto:']",
+              "outcome": "not reachable by keyboard"
+            }
+          ],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/guidelines",
+      "path": "/guidelines",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "guidelines-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "a[href^='mailto:']",
+              "outcome": "focused",
+              "image": "guidelines-phone-focus-1.png"
+            }
+          ],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "guidelines-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "a[href^='mailto:']",
+              "outcome": "focused",
+              "image": "guidelines-desktop-focus-1.png"
+            }
+          ],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/legal-corporate/legal",
+      "path": "/legal-corporate/legal",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "legal-corporate-legal-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "a[href^='mailto:']",
+              "outcome": "focused",
+              "image": "legal-corporate-legal-phone-focus-1.png"
+            }
+          ],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "legal-corporate-legal-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "a[href^='mailto:']",
+              "outcome": "focused",
+              "image": "legal-corporate-legal-desktop-focus-1.png"
+            }
+          ],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    }
+  ],
+  "blocked_hosts": [
+    "challenges.cloudflare.com",
+    "maps.google.com",
+    "maps.googleapis.com",
+    "webflow-files-prod.global.ssl.fastly.net"
+  ],
+  "auth": "not configured",
+  "replaced": [
+    "https://cdn.jsdelivr.net/gh/Granite-Marketing/guild-hotel-webflow@v1.3.62/dist/index.js",
+    "https://cdn.jsdelivr.net/gh/Granite-Marketing/guild-hotel-webflow@v1.3.62/dist/site.css"
+  ],
+  "status": "captured",
+  "captured": 4,
+  "total": 4,
+  "problems": [],
+  "marker": "Visual capture: 4 of 4 pages captured"
+}
