@@ -1,0 +1,12 @@
+/* Lives in the <style data-floating-bar-clearance> embed in the Global Styles component (the Layout Styles embed is near Webflow's 10,000 character limit).
+   Text at the bottom of the expanding photos stays above the floating day and night picker (10 Dec 2026).
+   The native base (clear of the picker alone) is set in the Designer: .venue-card-fullbleed_content.is-bleed
+   padding-bottom and .history-landmark_caption bottom, 4.75rem at tablet and below. This file adds:
+   - the height of the phone browser's toolbar while it shows (these photos are 100vh, so it covers their bottom);
+   - 3.25rem more only while a floating button is docked, which lifts the picker by that much. */
+@media (max-width:991px){
+  .venue-card-fullbleed_content.is-bleed .venue-card-fullbleed_header{margin-bottom:calc(100vh - 100dvh);transition:margin-bottom .3s ease}
+  body:has([data-sticky-cta-docked]) .venue-card-fullbleed_content.is-bleed .venue-card-fullbleed_header{margin-bottom:calc(100vh - 100dvh + 3.25rem)}
+  /* History is taller than short phones, so its caption is placed from the top of the pinned screen instead of the section's bottom. */
+  .section_history-landmark .history-landmark_caption{top:calc(100dvh - 4.75rem);bottom:auto;translate:0 -100%;transition:top .3s ease}
+}
