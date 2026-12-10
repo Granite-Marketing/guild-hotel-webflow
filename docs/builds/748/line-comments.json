@@ -1,0 +1,9 @@
+[
+{"kind":"assumption","title":"Underlines draw in from the left","detail":"Each link underline draws in from left to right after its line's words start.","why":"It matches how the line redraws on hover; the spec gives no direction.","question":"Is left to right right?","path":"src/utils/lineMaskReveal.ts","line":58},
+{"kind":"assumption","title":"Hover waits until the line has drawn","detail":"Hovering a link does nothing to its underline until the reveal has finished.","why":"A pointer resting on the link would otherwise show the line before its text.","question":"Is that fine?","path":"src/utils/lineMaskReveal.ts","line":57},
+{"kind":"leftover","title":"Split photo never under the bar","detail":"The blog page capture never puts the split photo under the header, so the cream-over-photo part is shown only by the fixture test.","severity":"P2","path":"src/utils/navTheme.ts","line":51},
+{"kind":"leftover","title":"Night mode not captured","detail":"The contact page night capture used the system dark setting, not the site's Day/Night toggle, so the night line colour was judged only by the fixture test.","severity":"P2","path":"src/utils/lineMaskReveal.ts","line":58},
+{"kind":"leftover","title":"Sticky button not measured in captures","detail":"The capture could not find the docked button on the room page and WebKit was not captured; the WebKit test covers it.","severity":"P2","path":"src/utils/stickyCta.ts","line":29},
+{"kind":"leftover","title":"Marriott link focus ring unclear","detail":"The focused Book now link on the fly-in package page shows no distinct ring beyond the button itself.","severity":"P3","path":"src/utils/directionsLinks.ts","line":13},
+{"kind":"leftover","title":"Social underlines show at start","detail":"Instagram and Facebook underlines on contact show at 0ms, but their text is visible too, so no underline appears without text.","severity":"P3","path":"src/utils/lineMaskReveal.ts","line":304}
+]

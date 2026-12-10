@@ -1,0 +1,1033 @@
+{
+  "run": "run-6",
+  "base": "https://the-guild-hotel-c34e71.webflow.io",
+  "required_routes": [],
+  "viewports": [
+    {
+      "name": "phone",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "pages": [
+    {
+      "route": "/blog/holiday-parties-garden-terrace",
+      "path": "/blog/holiday-parties-garden-terrace",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "blog-holiday-parties-garden-terrace-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": "main section:nth-of-type(3)",
+              "shots": [
+                {
+                  "ms": 1500,
+                  "image": "blog-holiday-parties-garden-terrace-phone-frames-1-1500ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-nav=\"header\"]",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 64,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "scrollTo": "main section:nth-of-type(4)",
+              "shots": [
+                {
+                  "ms": 1500,
+                  "image": "blog-holiday-parties-garden-terrace-phone-frames-2-1500ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-nav=\"header\"]",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 64,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "blog-holiday-parties-garden-terrace-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": "main section:nth-of-type(3)",
+              "shots": [
+                {
+                  "ms": 1500,
+                  "image": "blog-holiday-parties-garden-terrace-desktop-frames-1-1500ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-nav=\"header\"]",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 92,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "scrollTo": "main section:nth-of-type(4)",
+              "shots": [
+                {
+                  "ms": 1500,
+                  "image": "blog-holiday-parties-garden-terrace-desktop-frames-2-1500ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-nav=\"header\"]",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 92,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/blog",
+      "path": "/blog",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "blog-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "blog-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/happenings",
+      "path": "/happenings",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "happenings-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "happenings-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/wellness-events",
+      "path": "/wellness-events",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "wellness-events-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "wellness-events-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/press",
+      "path": "/press",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "press-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": null,
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "press-phone-frames-1-0ms.png",
+                  "measures": [
+                    {
+                      "selector": "a[data-underline]",
+                      "found": false
+                    },
+                    {
+                      "selector": "[data-line-mask]",
+                      "found": true,
+                      "x": 20,
+                      "y": 30970,
+                      "width": 192,
+                      "height": 18,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 30144
+                    }
+                  ]
+                },
+                {
+                  "ms": 400,
+                  "image": "press-phone-frames-1-400ms.png",
+                  "measures": [
+                    {
+                      "selector": "a[data-underline]",
+                      "found": false
+                    },
+                    {
+                      "selector": "[data-line-mask]",
+                      "found": true,
+                      "x": 20,
+                      "y": 30970,
+                      "width": 192,
+                      "height": 18,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 30144
+                    }
+                  ]
+                },
+                {
+                  "ms": 1000,
+                  "image": "press-phone-frames-1-1000ms.png",
+                  "measures": [
+                    {
+                      "selector": "a[data-underline]",
+                      "found": false
+                    },
+                    {
+                      "selector": "[data-line-mask]",
+                      "found": true,
+                      "x": 20,
+                      "y": 30970,
+                      "width": 192,
+                      "height": 18,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 30144
+                    }
+                  ]
+                },
+                {
+                  "ms": 2000,
+                  "image": "press-phone-frames-1-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": "a[data-underline]",
+                      "found": false
+                    },
+                    {
+                      "selector": "[data-line-mask]",
+                      "found": true,
+                      "x": 20,
+                      "y": 30970,
+                      "width": 192,
+                      "height": 18,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 30144
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "press-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": null,
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "press-desktop-frames-1-0ms.png",
+                  "measures": [
+                    {
+                      "selector": "a[data-underline]",
+                      "found": false
+                    },
+                    {
+                      "selector": "[data-line-mask]",
+                      "found": true,
+                      "x": 32,
+                      "y": 50886,
+                      "width": 192,
+                      "height": 19,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 50006
+                    }
+                  ]
+                },
+                {
+                  "ms": 400,
+                  "image": "press-desktop-frames-1-400ms.png",
+                  "measures": [
+                    {
+                      "selector": "a[data-underline]",
+                      "found": false
+                    },
+                    {
+                      "selector": "[data-line-mask]",
+                      "found": true,
+                      "x": 32,
+                      "y": 50886,
+                      "width": 192,
+                      "height": 19,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 50006
+                    }
+                  ]
+                },
+                {
+                  "ms": 1000,
+                  "image": "press-desktop-frames-1-1000ms.png",
+                  "measures": [
+                    {
+                      "selector": "a[data-underline]",
+                      "found": false
+                    },
+                    {
+                      "selector": "[data-line-mask]",
+                      "found": true,
+                      "x": 32,
+                      "y": 50886,
+                      "width": 192,
+                      "height": 19,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 50006
+                    }
+                  ]
+                },
+                {
+                  "ms": 2000,
+                  "image": "press-desktop-frames-1-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": "a[data-underline]",
+                      "found": false
+                    },
+                    {
+                      "selector": "[data-line-mask]",
+                      "found": true,
+                      "x": 32,
+                      "y": 50886,
+                      "width": 192,
+                      "height": 19,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 50006
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/history",
+      "path": "/history",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "history-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "history-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/contact",
+      "path": "/contact",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "contact-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": null,
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "contact-phone-frames-1-0ms.png",
+                  "measures": [
+                    {
+                      "selector": "a [data-underline], [data-underline]",
+                      "found": true,
+                      "x": 20,
+                      "y": 309,
+                      "width": 285,
+                      "height": 17,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 400,
+                  "image": "contact-phone-frames-1-400ms.png",
+                  "measures": [
+                    {
+                      "selector": "a [data-underline], [data-underline]",
+                      "found": true,
+                      "x": 20,
+                      "y": 309,
+                      "width": 285,
+                      "height": 17,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 1000,
+                  "image": "contact-phone-frames-1-1000ms.png",
+                  "measures": [
+                    {
+                      "selector": "a [data-underline], [data-underline]",
+                      "found": true,
+                      "x": 20,
+                      "y": 309,
+                      "width": 285,
+                      "height": 17,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 2000,
+                  "image": "contact-phone-frames-1-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": "a [data-underline], [data-underline]",
+                      "found": true,
+                      "x": 20,
+                      "y": 309,
+                      "width": 285,
+                      "height": 17,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "contact-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": null,
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "contact-desktop-frames-1-0ms.png",
+                  "measures": [
+                    {
+                      "selector": "a [data-underline], [data-underline]",
+                      "found": true,
+                      "x": 32,
+                      "y": 342,
+                      "width": 285,
+                      "height": 17,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 400,
+                  "image": "contact-desktop-frames-1-400ms.png",
+                  "measures": [
+                    {
+                      "selector": "a [data-underline], [data-underline]",
+                      "found": true,
+                      "x": 32,
+                      "y": 342,
+                      "width": 285,
+                      "height": 17,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 1000,
+                  "image": "contact-desktop-frames-1-1000ms.png",
+                  "measures": [
+                    {
+                      "selector": "a [data-underline], [data-underline]",
+                      "found": true,
+                      "x": 32,
+                      "y": 342,
+                      "width": 285,
+                      "height": 17,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 2000,
+                  "image": "contact-desktop-frames-1-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": "a [data-underline], [data-underline]",
+                      "found": true,
+                      "x": 32,
+                      "y": 342,
+                      "width": 285,
+                      "height": 17,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/contact",
+      "path": "/contact",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "contact-dark-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "contact-dark-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        }
+      ],
+      "scheme": "dark",
+      "status": "captured"
+    },
+    {
+      "route": "/guidelines",
+      "path": "/guidelines",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "guidelines-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "guidelines-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/legal-corporate/corporate",
+      "path": "/legal-corporate/corporate",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "legal-corporate-corporate-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "legal-corporate-corporate-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/legal-corporate/legal",
+      "path": "/legal-corporate/legal",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "legal-corporate-legal-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "legal-corporate-legal-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/packages/fly-in-unwind",
+      "path": "/packages/fly-in-unwind",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "packages-fly-in-unwind-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "a[href*=\"marriott.com/offers/\"]",
+              "outcome": "focused",
+              "image": "packages-fly-in-unwind-phone-focus-1.png"
+            }
+          ],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "packages-fly-in-unwind-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "a[href*=\"marriott.com/offers/\"]",
+              "outcome": "focused",
+              "image": "packages-fly-in-unwind-desktop-focus-1.png"
+            }
+          ],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/packages/stay-for-breakfast",
+      "path": "/packages/stay-for-breakfast",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "packages-stay-for-breakfast-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "a[href*=\"marriott.com/offers/\"]",
+              "outcome": "focused",
+              "image": "packages-stay-for-breakfast-phone-focus-1.png"
+            }
+          ],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "packages-stay-for-breakfast-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "a[href*=\"marriott.com/offers/\"]",
+              "outcome": "focused",
+              "image": "packages-stay-for-breakfast-desktop-focus-1.png"
+            }
+          ],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/packages/valet-stay",
+      "path": "/packages/valet-stay",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "packages-valet-stay-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "a[href*=\"marriott.com/offers/\"]",
+              "outcome": "focused",
+              "image": "packages-valet-stay-phone-focus-1.png"
+            }
+          ],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "packages-valet-stay-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "a[href*=\"marriott.com/offers/\"]",
+              "outcome": "focused",
+              "image": "packages-valet-stay-desktop-focus-1.png"
+            }
+          ],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/rooms/guild-corner-loft-suite",
+      "path": "/rooms/guild-corner-loft-suite",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "rooms-guild-corner-loft-suite-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": "main section:nth-of-type(4)",
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "rooms-guild-corner-loft-suite-phone-frames-1-0ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-sticky-book], [data-sticky-cta]",
+                      "found": false
+                    }
+                  ]
+                },
+                {
+                  "ms": 500,
+                  "image": "rooms-guild-corner-loft-suite-phone-frames-1-500ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-sticky-book], [data-sticky-cta]",
+                      "found": false
+                    }
+                  ]
+                },
+                {
+                  "ms": 1000,
+                  "image": "rooms-guild-corner-loft-suite-phone-frames-1-1000ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-sticky-book], [data-sticky-cta]",
+                      "found": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "rooms-guild-corner-loft-suite-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": "main section:nth-of-type(4)",
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "rooms-guild-corner-loft-suite-desktop-frames-1-0ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-sticky-book], [data-sticky-cta]",
+                      "found": false
+                    }
+                  ]
+                },
+                {
+                  "ms": 500,
+                  "image": "rooms-guild-corner-loft-suite-desktop-frames-1-500ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-sticky-book], [data-sticky-cta]",
+                      "found": false
+                    }
+                  ]
+                },
+                {
+                  "ms": 1000,
+                  "image": "rooms-guild-corner-loft-suite-desktop-frames-1-1000ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-sticky-book], [data-sticky-cta]",
+                      "found": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "captured"
+    }
+  ],
+  "blocked_hosts": [
+    "challenges.cloudflare.com",
+    "dl.dropboxusercontent.com",
+    "maps.google.com",
+    "maps.googleapis.com",
+    "webflow-files-prod.global.ssl.fastly.net"
+  ],
+  "auth": "not configured",
+  "replaced": [
+    "https://cdn.jsdelivr.net/gh/Granite-Marketing/guild-hotel-webflow@v1.3.66/dist/index.js",
+    "https://cdn.jsdelivr.net/gh/Granite-Marketing/guild-hotel-webflow@v1.3.66/dist/site.css"
+  ],
+  "status": "captured",
+  "captured": 15,
+  "total": 15,
+  "problems": [],
+  "marker": "Visual capture: 15 of 15 pages captured"
+}
