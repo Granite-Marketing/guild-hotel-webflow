@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Staging check: opens Home and every page path given, headless at 390 and 1440 wide, and fails on any uncaught page
-// error, any console error and any page that does not load. Read only: page loads (GET) are the only network use.
+// Staging check: opens Home and every page path given, headless at 390 (as a touch phone) and 1440 wide, and fails on any
+// uncaught page error, any console error and any page that does not load. Read only: page loads (GET) are the only network use.
 // Usage: pnpm staging-check [/meetings /rooms/cozy-king ...] [--base <url>] [--ignore <list.json>]
 // Exit code 0 means every page loaded without an error. Third-party noise is ignored only through
 // staging-check-ignore.json: an entry needs the exact error text, the start of the URL it comes from, and a reason.
@@ -11,7 +11,8 @@ import { openAndSettle, openBrowser } from './lib/copy-check-browser.mjs'
 import { STAGING } from './copy-check.mjs'
 
 export const IGNORE_LIST = path.join(path.dirname(fileURLToPath(import.meta.url)), 'staging-check-ignore.json')
-const WIDTHS = [390, 1440]
+const PHONE_WIDTH = 390 // opened as a touch phone, so modules that branch on hover or pointer type run their phone code
+const WIDTHS = [PHONE_WIDTH, 1440]
 const WORKERS = 4
 // Places that serve our own code and content. An ignore entry may never reach any of them.
 const FIRST_PARTY = [`${STAGING}/`, 'https://cdn.jsdelivr.net/gh/Granite-Marketing/', 'https://cdn.prod.website-files.com/']
@@ -58,7 +59,8 @@ const isIgnored = (found, ignoreList) =>
 
 /** Opens one page at one width. Returns its failures as printable text, and how many listed noise messages it skipped. */
 async function checkPage(browser, { base, pagePath, width }, ignoreList) {
-  const context = await browser.newContext({ viewport: { width, height: 900 } })
+  const isPhone = width === PHONE_WIDTH
+  const context = await browser.newContext({ viewport: { width, height: 900 }, isMobile: isPhone, hasTouch: isPhone })
   const found = []
   // Attached before the page exists, so an error during the very first script is caught.
   context.on('weberror', (webError) => found.push({ kind: 'uncaught error', text: String(webError.error()), source: webError.location().url }))

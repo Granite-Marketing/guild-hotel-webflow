@@ -18,6 +18,8 @@ const PAGES = {
   '/console-error': '<h1>Logs</h1><script>console.error("gallery has no slides")</script>',
   '/missing-file': '<h1>Missing file</h1><script src="/gone.js"></script>',
   '/late': '<h1>Late</h1><div style="height:4000px"></div><p>End</p><script>new IntersectionObserver(([entry]) => { if (entry.isIntersecting) throw new Error("broke on scroll") }).observe(document.querySelector("p"))</script>',
+  '/phone-only': '<h1>Phone</h1><script>if (matchMedia("(hover: none)").matches) throw new Error("tap code broke")</script>',
+  '/desktop-only': '<h1>Desktop</h1><script>if (matchMedia("(hover: hover)").matches) throw new Error("hover code broke")</script>',
   '/noisy': '<h1>Noisy</h1><script src="NOISE/widget.js"></script>',
   '/noisy-and-broken': '<h1>Noisy</h1><script src="NOISE/widget.js"></script><script>console.error("widget noise")</script>',
   '/noisy-and-widget-broken': '<h1>Noisy</h1><script src="NOISE/widget.js"></script><script src="NOISE/broken.js"></script>',
@@ -105,6 +107,16 @@ test('console errors, rejected promises, missing files and errors on scroll all 
     assert.match(output, new RegExp(`FAIL /missing-file at ${width}: console error: Failed to load resource.*404.*${urlOf(site)}/gone.js`))
     assert.match(output, new RegExp(`FAIL /late at ${width}: uncaught error: Error: broke on scroll`))
   }
+})
+
+// MUTATION: run on 10 Dec without `isMobile` and `hasTouch` on the 390 context, then with both on at every width: red both times.
+test('390 runs as a touch phone and 1440 as a desktop with a mouse, so code for only one of them is checked', async () => {
+  const { exitCode, output } = await runCheck('/phone-only', '/desktop-only')
+  assert.equal(exitCode, 1, output)
+  assert.match(output, /FAIL \/phone-only at 390: uncaught error: Error: tap code broke/)
+  assert.match(output, /ok   \/phone-only at 1440/)
+  assert.match(output, /ok   \/desktop-only at 390/)
+  assert.match(output, /FAIL \/desktop-only at 1440: uncaught error: Error: hover code broke/)
 })
 
 // MUTATION: run on 10 Dec with the HTTP status check, the caught load error, then the redirect check each switched off: red each time.

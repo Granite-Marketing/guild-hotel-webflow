@@ -58,7 +58,7 @@ Skills: `/export-assets` (export and upload), `/asset-metadata` (alt text with C
 
 Run `pnpm staging-check /meetings /rooms/cozy-king` on staging after each change (a publish or a new bundle), with every page the change touches. One uncaught error can stop every module on a page, and a screenshot may not show it.
 
-- It opens Home plus the paths given, headless at 390 and 1440, scrolls each page, and exits 1 on any uncaught error, console error, or page that does not load or redirects elsewhere. Each failure names the page, the width, the error and the URL it came from. `--base <url>` points it at another site.
+- It opens Home plus the paths given, headless at 390 (as a touch phone) and 1440, scrolls each page, and exits 1 on any uncaught error, console error, or page that does not load or redirects elsewhere. Each failure names the page, the width, the error and the URL it came from. `--base <url>` points it at another site.
 - Fix our own errors; never list them. Third-party noise goes in `scripts/api/webflow/staging-check-ignore.json` with the exact text, the start of its source URL and a reason. The command refuses an entry with no reason or one that covers our own bundle, pages or content.
 
 ## What the automation handles, and what GSAP handles at runtime
