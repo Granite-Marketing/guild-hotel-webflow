@@ -66,7 +66,7 @@ import { scriptReveal } from '$utils/scriptReveal'
 import { mediaVideo } from '$utils/mediaVideo'
 import { smoothScroll } from '$utils/smoothScroll'
 import { staggerCards } from '$utils/staggerCards'
-import { stickyBook, stickyCta } from '$utils/stickyCta'
+import { RESERVE_PHONE_SHOW_AFTER, stickyBook, stickyCta } from '$utils/stickyCta'
 import { scriptTiltSpace } from '$utils/scriptTiltSpace'
 import { stickyTabs } from '$utils/stickyTabs'
 import { swiperSliders } from '$utils/swiperSliders'
@@ -214,7 +214,7 @@ window.Webflow.push(() => {
       .map((pageId) => `html[data-wf-page="${pageId}"] .section_hero-fullbleed-centered .button`)
       .join(', '),
     '.section_card-stagger-header-left, .section_card-carousel-header-left, .section_cta-booking-newsletter, .section_footer-links',
-    { phoneShowAfter: 120 }, // Stephen 17 Nov: on phones it covered the copy or was cropped at the screen edge; show it docked after a short scroll
+    { phoneShowAfter: RESERVE_PHONE_SHOW_AFTER }, // Stephen 17 Nov: on phones it covered the copy or was cropped at the screen edge; show it docked after a short scroll
   )
   // Story "Learn more" floats over the copy (Figma mobile; F80 desktop too).
   stickyCta('.section_article-body .article-body_footer .button')

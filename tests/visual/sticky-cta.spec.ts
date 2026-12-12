@@ -1,10 +1,12 @@
 import { expect, test, type Page } from '@playwright/test'
 import * as esbuild from 'esbuild'
+import { RESERVE_PHONE_SHOW_AFTER } from '../../src/utils/stickyCta'
 
 /**
- * stickyCta (M21, M22): the Reserve a table button is on screen from first
- * load without scrolling (even when the hero is taller than the screen and the
- * button's own spot is below the fold), stays docked while scrolling, hides
+ * stickyCta (M21, M22, Stephen 17 Nov): on desktop the Reserve a table button
+ * docks at its own spot under the hero copy from first load; on phones it is
+ * hidden at the top and shows docked after a short scroll (it covered the copy
+ * or was cropped at the screen edge). It stays docked while scrolling, hides
  * once "Other dining options" comes into view, and returns on scrolling back.
  *
  * Serves the repo root with esbuild (fixture entry built in memory). GSAP
@@ -66,11 +68,22 @@ for (const viewport of [
       await page.waitForTimeout(900)
     })
 
-    test('is on screen on first load, before any scroll', async ({ page }) => {
-      expect(await page.evaluate(() => window.scrollY)).toBe(0)
-      await expect(button(page)).toHaveAttribute('data-sticky-cta-docked', '')
-      expect(await isOnScreen(page)).toBe(true)
-    })
+    if (viewport.width >= 768) {
+      test('is docked at its own spot on first load, before any scroll', async ({ page }) => {
+        expect(await page.evaluate(() => window.scrollY)).toBe(0)
+        await expect(button(page)).toHaveAttribute('data-sticky-cta-docked', '')
+        expect(await isOnScreen(page)).toBe(true)
+      })
+    } else {
+      test('is hidden at the top and shows docked after a short scroll', async ({ page }) => {
+        expect(await page.evaluate(() => window.scrollY)).toBe(0)
+        await expect(button(page)).toHaveCSS('visibility', 'hidden')
+
+        await scrollTo(page, RESERVE_PHONE_SHOW_AFTER + 80)
+        await expect(button(page)).toHaveAttribute('data-sticky-cta-docked', '')
+        expect(await isOnScreen(page)).toBe(true)
+      })
+    }
 
     test('stays on screen above later z-indexed sections while scrolling', async ({ page }) => {
       await scrollTo(page, 500)
@@ -89,11 +102,14 @@ for (const viewport of [
     })
 
     test('keeps its docked position after the inline style is rewritten and the page refreshes', async ({ page }) => {
+      // Phones show the button only past the short scroll, so start there.
+      if (viewport.width < 768) await scrollTo(page, RESERVE_PHONE_SHOW_AFTER + 80)
       await page.evaluate(() => {
         document.querySelector<HTMLElement>('[data-reserve]')!.removeAttribute('style')
         window.ScrollTrigger.refresh()
       })
       await page.waitForTimeout(300)
+      await expect(button(page)).toHaveAttribute('data-sticky-cta-docked', '')
       expect(await isOnScreen(page)).toBe(true)
     })
   })
