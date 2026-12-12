@@ -62,14 +62,16 @@ const imageAspect = (item: HTMLElement) => {
 // nearest the target width. No row holds a single photo while two or more are
 // shown (a lone photo looks stranded): it takes the previous row's last photo
 // when that row keeps two, else joins its neighbour. Rows are not stretched, so
-// a row may end up wider or narrower than the others.
-const packRows = (naturalWidths: number[], gap: number, targetWidth: number) => {
+// a row may end up wider or narrower than the others, but never wider than
+// maxWidth while it holds two or more photos (so the overview still fits).
+const packRows = (naturalWidths: number[], gap: number, targetWidth: number, maxWidth = Infinity) => {
   const rows: number[][] = [[]]
   let rowWidth = 0
   naturalWidths.forEach((width, index) => {
     const currentRow = rows[rows.length - 1]
     const withItem = rowWidth + (currentRow.length ? gap : 0) + width
-    if (currentRow.length && withItem - targetWidth > targetWidth - rowWidth) {
+    const overshoots = withItem - targetWidth > targetWidth - rowWidth || withItem > maxWidth
+    if (currentRow.length && overshoots) {
       rows.push([index])
       rowWidth = width
     } else {
@@ -142,7 +144,10 @@ export const galleryCanvas = () => {
 
       // Every photo keeps its natural width (Stephen, 9 Dec: stretching rows to
       // one shared width cropped photos); each row is centred on the board.
-      const rows = packRows(naturalWidths, gap, targetWidth)
+      // At the overview step the whole board fits the window across: no row
+      // grows past that width when the target leaves room for it (#661).
+      const overviewWidth = windowWidth / ZOOM_STEPS[0]
+      const rows = packRows(naturalWidths, gap, targetWidth, targetWidth <= overviewWidth ? overviewWidth : Infinity)
       const rowWidths = rows.map(
         (row) => row.reduce((total, index) => total + naturalWidths[index], 0) + gap * (row.length - 1),
       )
