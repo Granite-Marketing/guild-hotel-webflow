@@ -1,0 +1,5 @@
+[
+{"kind":"leftover","title":"Phone threshold edge not tested","detail":"The phone test checks hidden at the top and docked after scrolling past the threshold, but not that it stays hidden just under it.","severity":"P3","path":"tests/visual/sticky-cta.spec.ts","line":78},
+{"kind":"leftover","title":"Tall desktop hero no longer covered","detail":"The test page's desktop hero is now one screen tall, so a taller desktop hero is not exercised. Fine while the live hero is full screen height.","severity":"P3","path":"tests/visual/fixtures/sticky-cta.html","line":13},
+{"kind":"leftover","title":"New export in sticky CTA module","detail":"The module gains a second named export so the live code and the test page share one threshold value.","severity":"P3","path":"src/utils/stickyCta.ts","line":36}
+]

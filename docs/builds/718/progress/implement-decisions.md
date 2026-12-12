@@ -1,0 +1,2 @@
+- Build the one ticket inline as lead rather than via an implementer subagent; alternatives: worktree subagent per skill; why: one small test-only change and a $7 cap, a worktree round trip costs more than the work; landed: build branch directly
+- Follow the escalation's planned change as answered (Stephen, 2026-12-12); alternatives: restore dockFromLoad; why: his answer picked option 1; landed: tests/visual/
