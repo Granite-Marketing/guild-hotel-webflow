@@ -59,17 +59,21 @@ const imageAspect = (item: HTMLElement) => {
 }
 
 // Brick rows of photo indexes in reading order: close a row where it lands
-// nearest the target width. No row holds a single photo while two or more are
-// shown (a lone photo looks stranded): it takes the previous row's last photo
-// when that row keeps two, else joins its neighbour. Rows are not stretched, so
-// a row may end up wider or narrower than the others.
-const packRows = (naturalWidths: number[], gap: number, targetWidth: number) => {
+// nearest the target width. A lone photo looks stranded, so it joins its
+// neighbour, or takes the previous row's last photo, whichever stays within
+// maxWidth (taking can leave that row alone, which is then rebalanced in turn).
+// When neither fits, the photo stays alone: the overview fitting the window
+// wins over the look. Rows are not stretched, so a row may end up wider or
+// narrower than the others, but a row only passes maxWidth when one photo
+// alone is wider than it.
+const packRows = (naturalWidths: number[], gap: number, targetWidth: number, maxWidth = Infinity) => {
   const rows: number[][] = [[]]
   let rowWidth = 0
   naturalWidths.forEach((width, index) => {
     const currentRow = rows[rows.length - 1]
     const withItem = rowWidth + (currentRow.length ? gap : 0) + width
-    if (currentRow.length && withItem - targetWidth > targetWidth - rowWidth) {
+    const overshoots = withItem - targetWidth > targetWidth - rowWidth || withItem > maxWidth
+    if (currentRow.length && overshoots) {
       rows.push([index])
       rowWidth = width
     } else {
@@ -77,11 +81,22 @@ const packRows = (naturalWidths: number[], gap: number, targetWidth: number) => 
       rowWidth = withItem
     }
   })
+  const widthOf = (row: number[]) =>
+    row.reduce((total, index) => total + naturalWidths[index], 0) + gap * (row.length - 1)
   for (let index = rows.length - 1; index >= 0 && rows.length > 1; index -= 1) {
     if (rows[index].length !== 1) continue
-    if (index > 0 && rows[index - 1].length >= 3) rows[index].unshift(rows[index - 1].pop()!)
-    else if (index > 0) rows[index - 1].push(...rows.splice(index, 1)[0])
-    else rows[1].unshift(...rows.splice(0, 1)[0])
+    const lone = rows[index]
+    if (index > 0) {
+      const previous = rows[index - 1]
+      const borrowed = previous[previous.length - 1]
+      if (previous.length >= 3 && widthOf([borrowed, ...lone]) <= maxWidth) lone.unshift(previous.pop()!)
+      else if (widthOf([...previous, ...lone]) <= maxWidth) previous.push(...rows.splice(index, 1)[0])
+      else if (previous.length >= 2 && widthOf([borrowed, ...lone]) <= maxWidth) lone.unshift(previous.pop()!)
+    } else {
+      const next = rows[1]
+      if (widthOf([...lone, ...next]) <= maxWidth) next.unshift(...rows.splice(0, 1)[0])
+      else if (next.length >= 3 && widthOf([...lone, next[0]]) <= maxWidth) lone.push(next.shift()!)
+    }
   }
   return rows
 }
@@ -142,7 +157,10 @@ export const galleryCanvas = () => {
 
       // Every photo keeps its natural width (Stephen, 9 Dec: stretching rows to
       // one shared width cropped photos); each row is centred on the board.
-      const rows = packRows(naturalWidths, gap, targetWidth)
+      // At the overview step the whole board fits the window across: no row
+      // grows past that width when the target leaves room for it (#661).
+      const overviewWidth = windowWidth / ZOOM_STEPS[0]
+      const rows = packRows(naturalWidths, gap, targetWidth, targetWidth <= overviewWidth ? overviewWidth : Infinity)
       const rowWidths = rows.map(
         (row) => row.reduce((total, index) => total + naturalWidths[index], 0) + gap * (row.length - 1),
       )
