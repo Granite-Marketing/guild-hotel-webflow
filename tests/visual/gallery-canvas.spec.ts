@@ -8,7 +8,7 @@ import { extname, join } from 'node:path'
  * Gallery canvas: builds tests/visual/fixtures/gallery-canvas.{html,ts} the
  * way `pnpm dev` does, serves it from a fake origin and checks layout, mouse
  * pan, wheel behaviour, zoom steps, filter relayout, drag-vs-click on Arts
- * tiles and the touch joystick. GSAP and its plugins load from jsDelivr.
+ * tiles and touch tap-to-enter. GSAP and its plugins load from jsDelivr.
  */
 
 const FIXTURE_ORIGIN = 'http://fixture.test'
@@ -134,6 +134,7 @@ test('mouse: drag pans the board, plain wheel scrolls the page', async ({ page }
   expect((await boardState(page, 'gallery')).scale).toBe(1)
 })
 
+// The reset link reads "zoom" (Figma 19 Nov); its aria-label names the level.
 test('zoom: minus and plus step and dim at the ends, the label names the level; ctrl+wheel does not zoom the board', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await openFixture(page)
@@ -147,7 +148,7 @@ test('zoom: minus and plus step and dim at the ends, the label names the level; 
   await page.locator('#gallery [data-gallery-canvas-zoom="in"]').click()
   await settle(page)
   expect((await boardState(page, 'gallery')).scale).toBeCloseTo(1.6)
-  await expect(page.locator('#gallery [data-gallery-canvas-zoom="reset"]')).toHaveText('close up')
+  await expect(page.locator('#gallery [data-gallery-canvas-zoom="reset"]')).toHaveAttribute('aria-label', 'Zoom: close up. Reset to normal')
   await expect(page.locator('#gallery [data-gallery-canvas-zoom="in"]')).toHaveAttribute('aria-disabled', 'true')
 
   const zoomOut = page.locator('#gallery [data-gallery-canvas-zoom="out"]')
@@ -157,7 +158,7 @@ test('zoom: minus and plus step and dim at the ends, the label names the level; 
   await settle(page)
   const zoomedOut = await boardState(page, 'gallery')
   expect(zoomedOut.scale).toBeCloseTo(0.5)
-  await expect(page.locator('#gallery [data-gallery-canvas-zoom="reset"]')).toHaveText('overview')
+  await expect(page.locator('#gallery [data-gallery-canvas-zoom="reset"]')).toHaveAttribute('aria-label', 'Zoom: overview. Reset to normal')
   await expect(zoomOut).toHaveAttribute('aria-disabled', 'true')
   await expect(page.locator('#gallery [data-gallery-canvas-zoom="in"]')).toHaveAttribute('aria-disabled', 'false')
   await expect(page.locator('#gallery .gallery-all_zoom .is-active')).toHaveCount(0)
@@ -177,7 +178,7 @@ test('filter: board re-lays out and returns to centre at Normal', async ({ page 
   expect(await page.locator('#gallery .gallery-all_item:not(.hide)').count()).toBeLessThan(24)
   expect(state.x).toBeCloseTo((state.windowWidth - state.boardWidth) / 2, 0)
   expect(state.y).toBeCloseTo((state.windowHeight - state.boardHeight) / 2, 0)
-  await expect(page.locator('#gallery [data-gallery-canvas-zoom="reset"]')).toHaveText('normal')
+  await expect(page.locator('#gallery [data-gallery-canvas-zoom="reset"]')).toHaveAttribute('aria-label', 'Zoom: normal. Reset to normal')
 })
 
 test('arts: a drag released on a tile does not open it, a click does', async ({ page }) => {
@@ -286,35 +287,47 @@ test('last row: one visible photo stays a single row', async ({ page }) => {
 test.describe('touch', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
 
-  test('joystick moves the board; the board does not capture swipes', async ({ page }) => {
-    await openFixture(page)
-    const joystick = page.locator('#gallery .gallery-all_joystick')
-    await expect(joystick).toHaveClass(/is-active/)
+  // Figma 19 Nov retired the joystick: a phone taps to enter the board, drags it, then exits.
+  test('tap to enter: a swipe scrolls the page until entered, then a finger drags the board; exit leaves', async ({ page }) => {
+    const root = await openFixture(page)
+    // MUTATION: with `gated` forced to false in galleryCanvas.ts this fails at the first assertion.
+    await expect(root).toHaveClass(/is-gated/)
+    await expect(root).not.toHaveClass(/is-entered/)
     const before = await boardState(page, 'gallery')
 
-    // Real touch input through CDP: press the centre, push right, hold, lift.
-    const box = (await joystick.boundingBox())!
-    const centreX = box.x + box.width / 2
-    const centreY = box.y + box.height / 2
+    // Real touch input through CDP: one finger from centre towards the left.
+    const windowBox = (await page.locator('#gallery .gallery-all_scroller').boundingBox())!
     const cdp = await page.context().newCDPSession(page)
     const touch = (type: string, x: number, y: number) =>
       cdp.send('Input.dispatchTouchEvent', {
         type,
         touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }],
       })
-    await touch('touchStart', centreX, centreY)
-    await touch('touchMove', centreX + box.width, centreY)
-    await page.waitForTimeout(800)
-    await touch('touchEnd', centreX + box.width, centreY)
-    const after = await boardState(page, 'gallery')
-    // Full deflection right for 0.5s reaches the board's right edge.
-    expect(after.x).toBeCloseTo(after.windowWidth - after.boardWidth, 0)
-    expect(after.x).toBeLessThan(before.x)
+    const swipeLeft = async (startX: number, startY: number) => {
+      await touch('touchStart', startX, startY)
+      for (let stepIndex = 1; stepIndex <= 10; stepIndex += 1) {
+        await touch('touchMove', startX - stepIndex * 15, startY)
+      }
+      await touch('touchEnd', startX - 150, startY)
+      await page.waitForTimeout(400)
+    }
 
-    const touchAction = await page.evaluate(
-      () => getComputedStyle(document.querySelector('#gallery .gallery-all_grid')!).touchAction,
-    )
-    expect(touchAction).toBe('auto')
+    const visibleTop = Math.max(windowBox.y, 0)
+    const visibleBottom = Math.min(windowBox.y + windowBox.height, 844)
+    await swipeLeft(260, (visibleTop + visibleBottom) / 2)
+    expect((await boardState(page, 'gallery')).x).toBeCloseTo(before.x, 0)
+
+    await page.locator('#gallery [data-gallery-canvas-enter]').tap()
+    await expect(root).toHaveClass(/is-entered/)
+    await page.waitForTimeout(300)
+    await swipeLeft(260, 422)
+    const dragged = await boardState(page, 'gallery')
+    expect(dragged.x).toBeLessThan(before.x - 20)
+
+    // The fixture lacks the site's layout styles, so the fixed controls sit below
+    // the emulated phone screen; a click event stands in for the tap.
+    await page.locator('#gallery [data-gallery-canvas-exit]').dispatchEvent('click')
+    await expect(root).not.toHaveClass(/is-entered/)
     await page.screenshot({ path: 'test-results/gallery-canvas-390.png' })
   })
 })
