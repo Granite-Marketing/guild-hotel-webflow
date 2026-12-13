@@ -8,8 +8,9 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
     <style>
       body { margin: 0; font-family: sans-serif; }
-      /* Hero taller than the screen, like the phone hero (min-height 800px), with the button at its foot. */
+      /* Hero taller than the screen on phones, like the phone hero (min-height 800px), and one screen tall from 768px, with the button at its foot. */
       .section_hero { position: relative; overflow: hidden; height: 130vh; background: #29310c; color: #f4efdf; }
+      @media (min-width: 768px) { .section_hero { height: 100vh; } }
       .hero_component { position: relative; z-index: 2; height: 100%; }
       .hero_footer { position: absolute; bottom: 2rem; left: 0; right: 0; text-align: center; }
       .button { display: inline-block; padding: 0.75rem 1.5rem; background: #7a1f2b; color: #fff; }

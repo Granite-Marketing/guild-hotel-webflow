@@ -32,6 +32,8 @@ const DOCK_GAP = 24
 /** F105: on desktop the docked button settles this close to the bottom once the page scrolls. */
 const DESKTOP_GAP = 16
 const DOCKED_ATTRIBUTE = 'data-sticky-cta-docked'
+/** Stephen 17 Nov: on phones the hero Reserve button shows docked after this many px of scroll (index.ts and its test fixture). */
+export const RESERVE_PHONE_SHOW_AFTER = 120
 export const END_SELECTOR = '.section_cta-booking-newsletter, .section_footer-links'
 
 /** Inline, with `important`, so the hero line mask rewriting this button's style cannot undo the dock. */

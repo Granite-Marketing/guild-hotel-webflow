@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","focus":[".section_hero-fullbleed-centered .button"]},{"path":"/tests/visual/fixtures/sticky-cta.html","not_captured":"test fixture, not served by the staging site the capture runs against (HTTP 404)"}]}
