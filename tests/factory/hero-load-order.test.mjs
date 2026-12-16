@@ -22,3 +22,8 @@ test('the first-screen pre-hide holds the photo and the nav until the bundle run
   assert.match(css, /@keyframes hero-zoom-failsafe \{ to \{[^}]*opacity: 1/)
   assert.match(css, /@keyframes hero-nav-failsafe \{ to \{ opacity: 1/)
 })
+
+test('the FAQ rows are held hidden until the bundle runs (they flashed on /faq, 16 Dec)', () => {
+  const css = readFileSync(new URL('../../docs/reference/site-head/reveal-prehide.css', import.meta.url), 'utf8')
+  assert.match(css, /html\.w-mod-js:not\(\.reveal-ready\) :is\(\[data-reveal\][^{]*\.faq-accordion_list \.accordion_item[^{]*\{\s*visibility: hidden/)
+})
