@@ -316,6 +316,41 @@ test('a press held past the end of the video does not move the slide under the f
   await waitForSlides(page, 2)
 })
 
+/** A press with no release, as when the browser's own menu opens and swallows it. */
+const press = (page: Page, init: PointerEventInit, menu: boolean) =>
+  page.locator('#s1').evaluate(
+    (slide, { init, menu }) => {
+      slide.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, ...init }))
+      if (menu) slide.dispatchEvent(new PointerEvent('contextmenu', { bubbles: true, ...init }))
+    },
+    { init, menu },
+  )
+
+// MUTATION: dropping the button check, or the contextmenu release, turns one of these red.
+for (const { name, init, menu } of [
+  { name: 'a right-click', init: { pointerType: 'mouse', button: 2 }, menu: false },
+  { name: 'a ctrl-click that opens the menu', init: { pointerType: 'mouse', button: 0, ctrlKey: true }, menu: true },
+]) {
+  test(`${name} whose release never arrives does not hold the carousel`, async ({ page }) => {
+    await open(page, ['', 'clip.webm'])
+    await waitForSlides(page, 1)
+    await press(page, init, menu)
+    await page.waitForTimeout(STILL.max + 500)
+    expect((await slideChanges(page)).length).toBe(2)
+  })
+}
+
+// MUTATION: releasing on every contextmenu turns this red.
+test('a finger held down still holds the slide when the long press fires contextmenu', async ({ page }) => {
+  await open(page, ['', 'clip.webm'])
+  await waitForSlides(page, 1)
+  await press(page, { pointerType: 'touch', button: 0 }, true)
+  await page.waitForTimeout(STILL.max + 500)
+  expect((await slideChanges(page)).length).toBe(1)
+  await page.evaluate(() => window.dispatchEvent(new PointerEvent('pointerup', { pointerType: 'touch' })))
+  await waitForSlides(page, 2)
+})
+
 // MUTATION: making running() always true turns this red.
 test('a hidden tab holds the carousel, and it carries on when shown', async ({ page }) => {
   await open(page, ['', 'clip.webm'])

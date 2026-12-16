@@ -138,11 +138,14 @@ export const runCarousel = (
     pressed = false
     hold()
   }
-  container.addEventListener('pointerdown', () => {
+  container.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return
     pressed = true
     hold()
     window.addEventListener('pointerup', release, { once: true })
     window.addEventListener('pointercancel', release, { once: true })
+    // The menu a ctrl-click opens can swallow the release. A long press also opens it, with the finger still down.
+    if (event.pointerType === 'mouse') window.addEventListener('contextmenu', release, { once: true })
   })
   document.addEventListener('visibilitychange', sync)
 
