@@ -603,6 +603,10 @@ Any media frame can show a video instead of its image (Y1, Y2, Y3). Replaces
   already holds a video, so each slide video has one owner.
 - Carousels without a file video, and a "carousel" of one slide, are unchanged:
   Swiper's own autoplay, and mediaVideo's looping video.
+- A press-and-hold pause (`pointerdown` to `pointerup`) must also end on
+  `contextmenu` for a mouse press, never for touch: a right-click or ctrl-click
+  menu swallows the release and the carousel sticks until the next click.
+  `autoAdvance.ts` still has this fault (#812).
 - Check: `npx playwright test tests/visual/carousel-video.spec.ts`.
 
 ### navToggle

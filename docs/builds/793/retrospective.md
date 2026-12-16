@@ -11,7 +11,7 @@ supervisor: on   runs: 0   skipped: 0   unusable: 0   notes: 0   routine: 0   as
 - Review is 38 percent of the $22.27: a full panel on 30 files and 1833 lines for one real finding.
 
 ## Lessons
-- scope: this-repo | landed: note src/utils/CLAUDE.md | a press-and-hold pause must also end on `contextmenu` for a mouse press, never for touch. Evidence: review round 1 P2 #1, fix 72cec5e, same fault filed as #812 in `autoAdvance.ts`.
+- scope: this-repo | landed: note docs/reference/runtime-modules.md | a press-and-hold pause must also end on `contextmenu` for a mouse press, never for touch. Evidence: review round 1 P2 #1, fix 72cec5e, same fault filed as #812 in `autoAdvance.ts`.
 - scope: everywhere | promote-to: rule | a repo's size-limit test that is already red on main should be fixed (or its limit changed) in its own ticket before spec builds start, so notes lessons can land without worsening it. Evidence: validation attempts 1 and 2 both list `docs-cleanup.test.mjs` red on base (`src/utils/CLAUDE.md` over 4,000 bytes), so every build carries a known-red line.
 - scope: everywhere | promote-to: skill | when review and a later reviewer disagree on a library behaviour, settle it with one run (a test), not two readings; put that step in the review skill. Evidence: ponytail should-fix on Swiper cloned slides in a looping carousel was read from code, not run; review had already "checked and dismissed" it by reading Swiper 12.
 
