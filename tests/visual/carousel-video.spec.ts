@@ -117,6 +117,7 @@ for (const { name, slides } of [
   { name: '4 slides, looping', slides: ['', 'clip.webm', '', ''] },
 ]) {
   test.describe(name, () => {
+    // MUTATION: leaving the video looping turns this red.
     test('the video plays once from its start, then the carousel moves on; images stay 3 seconds', async ({ page }) => {
       await open(page, slides)
       const [first, second, third] = await waitForSlides(page, 3)
@@ -142,11 +143,15 @@ for (const { name, slides } of [
       expectStill(third, fourth)
     })
 
+    // MUTATION: dropping the pause in showSlide (carouselVideo.ts) turns this red.
     test('a drag mid-play pauses the video, and the carousel carries on from the new slide', async ({ page }) => {
       await open(page, slides)
       await waitForEntry(page, 'playing', 's2')
       await page.waitForTimeout(1500)
       await drag(page, 250)
+      await waitForSlides(page, 3)
+      await page.waitForTimeout(300)
+      expect(await videoState(page, 's2')).toMatchObject({ paused: true })
       const changes = await waitForSlides(page, 4)
       expect(changes.map(({ slide }) => slide)).toEqual(['s1', 's2', 's1', 's2'])
       expect(changes[3].at - changes[2].at).toBeLessThan(STILL.max + 500)
@@ -185,6 +190,7 @@ for (const { name, slides } of [
       expect(changes[2].at - end.at).toBeLessThan(300)
     })
 
+    // MUTATION: making running() always true turns this red.
     test('out of view it waits, and back in view it carries on', async ({ page }) => {
       await open(page, slides)
       await waitForEntry(page, 'playing', 's2')
@@ -202,6 +208,7 @@ for (const { name, slides } of [
       expectStill(changes[2], changes[3])
     })
 
+    // MUTATION: ignoring a failed video (fail and video.error) turns this red.
     test('a broken link shows the image and moves on after 3 seconds', async ({ page }) => {
       await open(page, ['', 'missing.webm', ...slides.slice(2)])
       await waitForSlides(page, 2)
@@ -230,6 +237,7 @@ test('a long video that keeps playing is never cut off', async ({ page }) => {
   expect(second.at - end.at).toBeLessThan(300)
 })
 
+// MUTATION: ignoring a failed video turns this red.
 test('a refused autoplay shows the image and moves on after 3 seconds', async ({ page }) => {
   await page.addInitScript(() => {
     HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('refused', 'NotAllowedError'))
@@ -242,6 +250,7 @@ test('a refused autoplay shows the image and moves on after 3 seconds', async ({
   expectStill(changes[1], changes[2])
 })
 
+// MUTATION: dropping the reduced motion check in layCarouselVideos turns this red.
 test('reduced motion shows the image and moves on after 3 seconds', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page, ['', 'clip.webm'])
@@ -250,6 +259,7 @@ test('reduced motion shows the image and moves on after 3 seconds', async ({ pag
   expectStill(changes[1], changes[2])
 })
 
+// MUTATION: a stall limit of 60 seconds turns this red.
 test('a video that stalls part way moves on', async ({ page }) => {
   await open(page, ['', 'stall.webm'])
   // It also waits for its first frame at 0; the stall is the later one.
@@ -262,12 +272,14 @@ test('a video that stalls part way moves on', async ({ page }) => {
   expect((await readLog(page)).some(({ type }) => type === 'ended')).toBe(false)
 })
 
+// MUTATION: a stall limit of 60 seconds turns this red.
 test('a video that never loads moves on', async ({ page }) => {
   await open(page, ['', 'never.webm'])
   const changes = await waitForSlides(page, 3)
   expect(changes[2].at - changes[1].at).toBeLessThan(TRANSITION + 6700)
 })
 
+// MUTATION: treating an AbortError as a refusal turns this red.
 test('leaving view while the video still loads is no refusal: it stays ready to show', async ({ page }) => {
   await open(page, ['never.webm', ''])
   await page.waitForTimeout(500)
@@ -291,6 +303,7 @@ test('coming back before the slide has even left still starts the video from its
   expect(starts[1].time).toBeLessThan(0.3)
 })
 
+// MUTATION: ignoring the press turns this red.
 test('a press held past the end of the video does not move the slide under the finger', async ({ page }) => {
   await open(page, ['clip.webm', ''])
   await waitForEntry(page, 'playing', 's1')
@@ -303,6 +316,7 @@ test('a press held past the end of the video does not move the slide under the f
   await waitForSlides(page, 2)
 })
 
+// MUTATION: making running() always true turns this red.
 test('a hidden tab holds the carousel, and it carries on when shown', async ({ page }) => {
   await open(page, ['', 'clip.webm'])
   await waitForEntry(page, 'playing', 's2')
@@ -361,6 +375,7 @@ test('one slide is no carousel: its video loops like any frame', async ({ page }
   expect((await videoState(page, 's1'))!.loop).toBe(true)
 })
 
+// MUTATION: not setting aria-live turns this red.
 test('automatic slide changes are not announced to screen readers', async ({ page }) => {
   for (const slides of [['', ''], ['', 'clip.webm']]) {
     await open(page, slides)

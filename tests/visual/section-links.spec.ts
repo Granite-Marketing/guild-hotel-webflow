@@ -121,6 +121,7 @@ test('a dialog opened by the page address does not come back', async ({ page }) 
   await expect(page.locator('[role="dialog"].is-open')).toHaveCount(0)
 })
 
+// MUTATION: comparing the query string even when the link has none turns this red.
 test('tracking parameters in the page address do not turn the link into a page load', async ({ page }) => {
   await load(page, '?utm_source=newsletter')
   await openBooking(page)
@@ -130,6 +131,7 @@ test('tracking parameters in the page address do not turn the link into a page l
 })
 
 test.describe('left to the browser', () => {
+  // MUTATION: falling back to another section in fullAddressSection turns this red.
   test('a section that does not exist here', async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
@@ -144,6 +146,7 @@ test.describe('left to the browser', () => {
     expect(errors).toEqual([])
   })
 
+  // MUTATION: dropping the path check in fullAddressSection turns this red.
   test('another page', async ({ page }) => {
     await load(page)
     await openBooking(page)
@@ -152,6 +155,7 @@ test.describe('left to the browser', () => {
   })
 
   for (const where of ['page', 'booking']) {
+    // MUTATION: dropping the target check in fullAddressSection turns this red.
     test(`a new tab link (${where})`, async ({ page, context: browser }) => {
       await load(page)
       if (where === 'booking') await openBooking(page)
@@ -161,6 +165,7 @@ test.describe('left to the browser', () => {
       if (where === 'booking') await expect(page.locator('#booking')).toHaveClass(/is-open/)
     })
 
+    // MUTATION: dropping the key checks in isPlainClick turns this red.
     test(`a click with a modifier key (${where})`, async ({ page, context: browser }) => {
       await load(page)
       if (where === 'booking') await openBooking(page)
@@ -176,6 +181,7 @@ test.describe('left to the browser', () => {
 })
 
 test.describe('not section links', () => {
+  // MUTATION: dropping the dialog check in fullAddressSection turns this red.
   test('a place inside the open dialog keeps the dialog open', async ({ page }) => {
     await load(page)
     await openBooking(page)
@@ -184,6 +190,7 @@ test.describe('not section links', () => {
     await expect(page.locator('#booking')).toHaveClass(/is-open/)
   })
 
+  // MUTATION: dropping the dialog check in fullAddressSection turns this red.
   test('a full address naming a dialog is not treated as a section', async ({ page }) => {
     await load(page)
     await openBooking(page)
@@ -193,6 +200,7 @@ test.describe('not section links', () => {
     expect(await page.evaluate(() => window.scrollY)).toBe(0)
   })
 
+  // MUTATION: dropping the data-modal-open check in fullAddressSection turns this red.
   test('a dialog trigger opens its dialog whatever its address', async ({ page }) => {
     await load(page)
     await page.locator('#page-trigger').click()
@@ -200,6 +208,7 @@ test.describe('not section links', () => {
     expect(await page.evaluate(() => window.scrollY)).toBe(0)
   })
 
+  // MUTATION: dropping the nav menu check in anchorScroll turns this red.
   test('a menu link is left alone, so the menu can close itself', async ({ page }) => {
     await load(page)
     await page.locator('#menu-full').click()

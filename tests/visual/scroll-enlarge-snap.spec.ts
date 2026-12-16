@@ -288,6 +288,7 @@ for (const viewport of [
 
 // EV1 (#796): the booking pop-up can be opened while a section holds the scroll, and a page
 // opened at a section below can land inside the pinned range on the browser's first jump.
+// MUTATION: not listening for ANCHOR_SCROLL_EVENT in scrollEnlargeSnap.ts turns this red.
 for (const viewport of [
   { width: 390, height: 844 },
   { width: 1440, height: 900 },

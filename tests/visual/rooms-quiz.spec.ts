@@ -218,6 +218,7 @@ test('results show at once without CMS Nest, and the closest, empty and loading 
 })
 
 // The Designer removes the box after release; until then it ships with its "2x Rooms" text.
+// MUTATION: not emptying the box in clearRoom turns this red.
 for (const state of ['hidden', 'shown']) {
   test(`RQ1: a count box left in the page ${state} with Designer text ends hidden and empty`, async ({ page }) => {
     if (state === 'shown') {
