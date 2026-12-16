@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.72
+
+### Patch Changes
+
+- d2eb42f: The rooms quiz recommends one room per answer set, the default carousel waits for a slide's video to play once, and full-address links to a section of the current page close the pop-up and scroll (#793).
+
 ## 1.3.71
 
 ### Patch Changes
