@@ -1020,9 +1020,9 @@ menu background to that page's photo. Built in the Site Nav component
 
 Feedback F26: the /rooms quiz shows one step at a time; clicking an option
 records it and advances, and after step 3 the results show the client's
-main room for the three answers, then its alternate, from the table in
-`src/utils/roomsQuizResults.ts` (#634; client files in
-`docs/specs/rooms-quiz-lookup/`). Plan: `src/utils/roomsQuiz.ts`.
+one room for the three answers, from the table in
+`src/utils/roomsQuizResults.ts` (RQ1, #794; client files of 14 Dec 2026 in
+`docs/feedback/source/2026-12-16/`). Plan: `src/utils/roomsQuiz.ts`.
 Ids: `docs/reference/webflow-ids.md` "F26 Rooms quiz CMS".
 
 | Attribute | On | Value |
@@ -1033,7 +1033,7 @@ Ids: `docs/reference/webflow-ids.md` "F26 Rooms quiz CMS".
 | `data-rooms-quiz-back` | back link on steps 2 and 3 | `true` |
 | `data-rooms-quiz-results` | the recommendations and room grid sections | `true`; hidden by an `is-hidden` combo |
 | `data-rooms-quiz-group` | the room block line in the recommendations intro, between "back to the quiz" and "see all rooms" | `true`; hidden by `is-hidden`, shown only for the `5-plus-guests` answer. Its link URL is set in the Designer |
-| `data-rooms-quiz-count` | one corner box inside each room card | `true`; hidden by `is-hidden`; the quiz writes the card's box text ("2x Rooms", "3x Rooms", "High floor") and shows it only on cards that have one |
+| `data-rooms-quiz-count` | one corner box inside each room card | `true`; no longer used: the quiz empties it and keeps it hidden until the Designer removes it (#799) |
 | `data-rooms-quiz-closest` / `-empty` / `-loading` | old result lines | `true`; kept hidden, results no longer produce them |
 | `data-rooms-quiz-restart` | "back to the quiz" on the results | `true` |
 | `fs-cmsnest-element="list"` | the room grid collection list | each of its items is a card, identified by the room page its link points to (`/rooms/{slug}`) |
@@ -1058,17 +1058,13 @@ Ids: `docs/reference/webflow-ids.md` "F26 Rooms quiz CMS".
   call `preventDefault()` (the links carry `href="#"` or `#rooms-quiz`).
 - After step 3 the quiz stays on step 3; the results show, scroll into view
   through the engine's `scrollTo`, then `ScrollTrigger.refresh(true)`.
-- Results: the table lists, per answer set (`guests|stay|priority` by
-  option slug), the cards in order: main room, then alternate. Shown cards
-  move to the end of the list in that order so the main room leads; the
-  rest get `is-hidden`. With an odd number of cards the last card item gets
+- Results: the table names exactly one room per answer set
+  (`guests|stay|priority` by option slug). That room's card shows and gets
   `is-wide` (`.rooms-collection-room-grid_item.is-wide` spans both columns
-  at 16:9; the card fills it through `height: 100%`). Text-only alternates:
-  "Two X" shows X with "2x Rooms", "X with a high-floor request" shows X
-  with "High floor", "X plus Y" shows both, "Room block" and "Two or more
-  rooms" add no card (the 5+ line covers them). The four accessible rooms
-  are not in the client's table, so they never show. The old slug
-  `elevator-proximity` answers as `best-value` until the CMS rename.
+  at 16:9; the card fills it through `height: 100%` and the `width: 100%`
+  in `rooms-quiz-crossfade.css`); every other card gets `is-hidden`. There are no alternates, room counts or high-floor requests.
+  The four accessible rooms are not in the client's table, so they never
+  show.
 - CMS Nest (v1, /rooms head code) and the room Quiz options tags are left in
   place but no longer read: results show at once on step 3.
 - The all-rooms dialog's "back to the quiz" (`#rooms-quiz`) is handled by
