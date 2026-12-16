@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.74
+
+### Patch Changes
+
+- 274b949: Room pages: the hero copy sits at the foot of the photo and the booking button fades in after a short scroll.
+
 ## 1.3.73
 
 ### Patch Changes
