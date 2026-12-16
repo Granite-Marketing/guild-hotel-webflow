@@ -17,7 +17,7 @@
 
 import { accordion } from '$utils/accordion'
 import { anchorScroll } from '$utils/anchorScroll'
-import { bookingLinks } from '$utils/bookingLinks'
+import { bookingLabels, bookingLinks } from '$utils/bookingLinks'
 import { buttonComponentAttributes } from '$utils/buttonComponentAttributes'
 import { buttonHover } from '$utils/buttonHover'
 import { directionsLinks } from '$utils/directionsLinks'
@@ -101,6 +101,8 @@ window.Webflow ||= [] as unknown as WebflowQueue
 window.Webflow.push(() => {
   // Before every module that reads button hook attributes (dayNight, scrollReveal, cmsItemLinks).
   buttonComponentAttributes()
+  // Before buttonHover and scrollEnlargeSnap, which wrap and mask button text.
+  bookingLabels()
   // #339: first of all, so night content is in place before any module splits text or measures layout.
   dayNight()
   // Promote [data-eager] images before any ScrollTrigger exists, so

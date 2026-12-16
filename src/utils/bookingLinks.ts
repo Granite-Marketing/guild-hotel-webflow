@@ -14,6 +14,7 @@
  */
 
 const BOOKING_ID = 'booking'
+const DEFAULT_LABEL = 'learn more'
 
 /** Target for one link, or null to leave it as the Designer set it. */
 export const bookingTarget = (href: string, external: string, pageUrl: string, pageHasBooking: boolean) => {
@@ -37,5 +38,18 @@ export const bookingLinks = () => {
       link.target = '_blank'
       link.rel = 'noopener'
     }
+  })
+}
+
+/**
+ * An external button whose CMS wording is empty says "learn more": Webflow
+ * hides an empty text binding (`w-dyn-bind-empty`), so a link alone showed no
+ * button. Runs before the modules that split or animate button text.
+ */
+export const bookingLabels = () => {
+  document.querySelectorAll<HTMLAnchorElement>('a[data-booking-link].w-dyn-bind-empty').forEach((link) => {
+    if (!link.dataset.bookingLink?.trim()) return
+    link.textContent = DEFAULT_LABEL
+    link.classList.remove('w-dyn-bind-empty')
   })
 }
