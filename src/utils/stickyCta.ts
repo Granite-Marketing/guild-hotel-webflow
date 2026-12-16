@@ -28,9 +28,8 @@
 
 const DEFAULT_SELECTOR = '[data-sticky-cta]'
 const STUCK_CLASS = 'is-stuck'
-const DOCK_GAP = 24
-/** F105: on desktop the docked button settles this close to the bottom once the page scrolls. */
-const DESKTOP_GAP = 16
+/** Same distance from the bottom as the press page's floating tabs, at every width (Stephen, 16 Dec; was 16 desktop, 24 phones). */
+const DOCK_GAP = 32
 const DOCKED_ATTRIBUTE = 'data-sticky-cta-docked'
 /** Stephen 17 Nov (phones), 16 Dec (every width): hero buttons show docked after this many px of scroll (index.ts and its test fixture). */
 export const HERO_SHOW_AFTER = 120
@@ -87,15 +86,14 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
   const isDesktop = !options.phoneOnly && window.matchMedia('(min-width: 768px)').matches
   let settled = false
   const delayed = options.showAfter !== undefined
-  const bottomGap = () => (isDesktop && settled ? DESKTOP_GAP : dockGap)
+  const bottomGap = () => (isDesktop && settled ? DOCK_GAP : dockGap)
 
   const measureDock = () => {
     const naturalBottom = holder.getBoundingClientRect().bottom + window.scrollY
     const gapAtTop = window.innerHeight - naturalBottom
     // One pixel under its own spot, so a first-screen button is docked from
     // load instead of being clipped by the hero edge until the first scroll.
-    const defaultGap = isDesktop ? DESKTOP_GAP : DOCK_GAP
-    dockGap = !delayed && gapAtTop > 0 ? Math.max(0, gapAtTop - 1) : defaultGap
+    dockGap = !delayed && gapAtTop > 0 ? Math.max(0, gapAtTop - 1) : DOCK_GAP
   }
 
   const resolveShowAfter = () =>

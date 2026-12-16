@@ -75,6 +75,8 @@ for (const viewport of [
       await scrollTo(page, HERO_SHOW_AFTER + 80)
       await expect(button(page)).toHaveAttribute('data-sticky-cta-docked', '')
       expect(await isOnScreen(page)).toBe(true)
+      // Same gap as the press page's floating tabs.
+      await expect(button(page)).toHaveCSS('bottom', '32px')
 
       await scrollTo(page, 0)
       await expect(button(page)).toHaveCSS('visibility', 'hidden')
