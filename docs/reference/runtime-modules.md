@@ -362,6 +362,18 @@ W02 additions (no new attributes):
   quiz" link in the /rooms all-rooms dialog. If the href names a dialog, it
   switches to that dialog instead.
 
+Section links with a full address (EV1, #796; no attribute):
+`/meetings#request-for-proposal` clicked on /meetings inside an open dialog
+closes every open dialog, frees the page scroll, scrolls to the section and
+focuses it. With no dialog open, `anchorScroll` scrolls to it. Both ask
+`src/utils/sectionLink.ts`, which leaves everything else to the browser: another
+page, a missing section, a new tab, a download, a modifier key, a dialog id or a
+place inside a dialog, a `[data-modal-open]` trigger. A link without a query
+string matches whatever query the page was opened with (`?utm_source=...`); a
+link with its own must match exactly. If the page address named the dialog
+(`#book`), it is changed to the section so Back or reload does not reopen it.
+Spec: `tests/visual/section-links.spec.ts`.
+
 Fixture and spec: `tests/visual/fixtures/runtime-keys-and-hash.{html,ts}`,
 `tests/visual/runtime-keys-and-hash.spec.ts`.
 
@@ -421,7 +433,9 @@ transition (image wipe, then a text transition). Guild Figma Home-Animation-1 (h
   trackpad inertia never skips panels. Up on the first panel or down on the
   last releases the page with a short carry-on scroll; Home and End release.
   Anchor scrolls (`smoothScroll.scrollTo`, sticky tabs) pass through without
-  locking via Lenis `userData.anchor`.
+  locking via Lenis `userData.anchor`. A section that is already locked lets go
+  when `smoothScroll.scrollTo` starts (`ANCHOR_SCROLL_EVENT`), so a section link
+  in a pop-up opened over it, or arriving at `/page#section`, reaches its target.
 - Content (F15): each panel's content line-masks in at 60% of the move, while its wipe finishes
   (one continuous motion), and the old copy snaps
   back to hidden at that moment, with no outro (Stephen 19 Nov). Scrolling up out
@@ -1516,7 +1530,7 @@ M19: open and close are animated with GSAP. The panel's height eases from the pi
 - **scriptReveal**: script (Morello Pen) headings write in line by line, left to right, on scroll (2s per line, power2.out, 0.5s stagger; plays on enter and reverses when scrolled back above, Script Reveal card 2026-11-12). Found by computed font, no attribute. Marks them `data-script-reveal`; `lineMaskReveal` skips marked headings. Runs before `scrollReveal`.
 - **underlineHover**: links drawn with an underline get `data-underline` (the roll label of a `[data-btn]` link, or the link). CSS `underline-hover.css` wipes the line out to the right and back in from the left on hover. Runs after `buttonHover`.
 - **modalTextMask**: dialogs with `data-modal-reveal` (on the dialog or a wrapper, e.g. Booking Menu root) mask their panel copy in line by line on open and reverse on close. Watches `is-open` from `modals.ts`.
-- **anchorScroll**: every same-page `#section` link uses the eased, distance-scaled `anchorScrollOptions` jump (about 0.9s for a short hop, 2.8s from five viewports). Capture phase; skips dialog ids, links inside dialogs and `[data-sticky-tabs="true"]` bars.
+- **anchorScroll**: every same-page `#section` link uses the eased, distance-scaled `anchorScrollOptions` jump (about 0.9s for a short hop, 2.8s from five viewports). Capture phase; skips dialog ids, links inside dialogs and `[data-sticky-tabs="true"]` bars. Also takes a section of this page written with its full address (`/meetings#form` on /meetings; rules in `sectionLink.ts`, see modals), except in the nav menu.
 - **mediaTabs**: a row link with a real href navigates on click; hover still previews.
 - **historyStickyYear**: the sticky badge starts in the middle of the first photo (label wrap margin from the photo height) and the year swap eases text and badge width.
 - **scrollEnlargeSnap**: scrub 1.2, snap delay 0.25s, duration 0.4 to 1s.
