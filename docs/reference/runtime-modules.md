@@ -18,7 +18,7 @@ Every module is called once from `src/index.ts` inside `Webflow.push`.
 | formPlaceholders | `formPlaceholders.ts` | wired (F24, next release) | directly after eagerImages |
 | buttonHover | `buttonHover.ts` | wired (F34, next release) | directly after formPlaceholders, before the scroll engine and swiperSliders |
 | smoothScroll (engine) | `smoothScroll.ts` + `lenisGsap.ts` | wired | after eagerImages |
-| swiperSliders | `swiperSliders.ts` | wired | C |
+| swiperSliders | `swiperSliders.ts` | wired | C, before mediaVideo (carouselVideo owns its slides' videos) |
 | accordion | `accordion.ts` | wired | D |
 | modals | `modals.ts` | wired | D |
 | currentYear | `currentYear.ts` | wired | E |
@@ -563,6 +563,33 @@ Any media frame can show a video instead of its image (Y1, Y2, Y3). Replaces
   just before the section; the section's first image's parent is the frame.
 - Check: `npx playwright test tests/visual/media-video.spec.ts`,
   `node --experimental-strip-types --test tests/factory/hero-video-load.test.mjs tests/factory/video-src.test.mjs`.
+
+### carouselVideo (default carousel with video slides, HC1)
+
+`swiperSliders` hands a default carousel (`.swiper.default`) to
+`carouselVideo.ts` when one of its slides has a file or Dropbox link. Set
+`data-video-link` on the slide, or on a frame inside it that holds the
+`<img>`, exactly as for mediaVideo (poster included).
+
+- The video starts from its beginning each time its slide becomes the current
+  one, plays once, and its end moves the carousel on. It never runs while
+  another slide is current.
+- Image slides stay 3 seconds (`CAROUSEL_STILL_MS`).
+- **YouTube and Vimeo slides also stay 3 seconds**, whatever the video's
+  length: their players give no end signal. Use a file or Dropbox link when the
+  whole video must be seen.
+- Broken link or refused autoplay: the video is hidden, the slide shows its
+  image and moves on after 3 seconds. Reduced motion: no video, 3 seconds.
+- A video that loads slowly or stalls moves on after 6 seconds without progress
+  (`CAROUSEL_STALL_MS`). The count restarts with every bit of progress, so
+  length is no limit.
+- Out of view or in a hidden tab, the video and the timer pause, and carry on
+  afterwards. Dragging and the dots work as usual; a press holds the timer.
+- Order: `swiperSliders()` before `mediaVideo()`. mediaVideo skips a frame that
+  already holds a video, so each slide video has one owner.
+- Carousels without a file video, and a "carousel" of one slide, are unchanged:
+  Swiper's own autoplay, and mediaVideo's looping video.
+- Check: `npx playwright test tests/visual/carousel-video.spec.ts`.
 
 ### navToggle
 
