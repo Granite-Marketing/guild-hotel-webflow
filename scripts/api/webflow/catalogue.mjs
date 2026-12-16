@@ -214,7 +214,7 @@ async function crawl() {
     targets.push({ path: sample || null, kind: 'cms-sample', pageId: t.id, title: t.title, templatePath: prefix, itemsInSitemap: under.length })
   }
   // fallback: follow links on listing pages for templates with no sitemap sample
-  const listingPaths = { '/happenings-stories': '/happenings', '/packages': '/packages', '/rooms': '/rooms', '/dining': '/dining' }
+  const listingPaths = { '/happenings-stories': '/happenings', '/rooms': '/rooms', '/dining': '/dining' }
   const page = await ctx.newPage()
   for (const t of targets.filter((x) => x.kind === 'cms-sample' && !x.path)) {
     const listing = listingPaths[t.templatePath] || t.templatePath

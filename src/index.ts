@@ -123,7 +123,7 @@ window.Webflow.push(() => {
   // #181: one Press list grouped by category; drops repeat headings and
   // rebuilds the subnav tabs, so before tabDropdown and the scroll engine.
   pressCategories()
-  // #318: any other category listing (Blog, Happenings, Packages) by generic attributes.
+  // #318: any other category listing (Blog, Happenings, Offers) by generic attributes.
   categoryListing()
   // M6: mobile tab bars collapse to a compact selector; before the scroll
   // engine because it shortens the bars below 768px.

@@ -1510,7 +1510,7 @@ M19: open and close are animated with GSAP. The panel's height eases from the pi
 One Collection List of every item, grouped by category: keeps one heading per
 category, sorts items by category order and rebuilds the tab pills from the
 categories that have items. A new category appears and an emptied one
-disappears with no Designer work. Used for Blog, Happenings and Packages;
+disappears with no Designer work. Used for Blog, Happenings and Offers;
 `/press` keeps its older `data-press-*` attributes through `pressCategories`,
 a thin wrapper over the same code.
 

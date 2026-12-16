@@ -70,7 +70,7 @@ test('pressCategories drops the tab of a category with no items', async ({ page 
 
 /**
  * #318 categoryListing: the same module driven by the generic attributes
- * (Blog, Happenings, Packages). A category added appears, a category
+ * (Blog, Happenings, Offers). A category added appears, a category
  * emptied disappears, and the tabs match the headings.
  */
 const genericItem = (slug: string, order: number, name: string, title: string) => `
