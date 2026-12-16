@@ -28,8 +28,9 @@ export interface SmoothScrollEngine {
   /**
    * Scroll the page to an element (engine-smoothed, else native), clear of
    * a fixed nav unless the element carries `data-scroll-flush`.
+   * `immediate` jumps there without the ease.
    */
-  scrollTo: (target: HTMLElement) => void
+  scrollTo: (target: HTMLElement, immediate?: boolean) => void
   /** Current scroll offset in pixels. */
   scrollTop: () => number
   /** Engine-specific state for the debug overlay. */

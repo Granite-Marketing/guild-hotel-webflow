@@ -570,8 +570,27 @@ export const modals = () => {
   // A page-load hash naming a section: the browser jumps before the lazy
   // images above it load, which leaves the page short. Load those images,
   // then scroll there again once the page has settled (below the nav).
+  // A slow embed can hold that for seconds while pins push the section down,
+  // so every refresh until then lands on it again. A visitor who moves first
+  // is left alone.
   const initialSection = !initialDialog && initialHash ? document.getElementById(initialHash) : null
   if (initialSection) {
+    let visitorMoved = false
+    const land = () => {
+      if (!topModal()) smoothScroll.scrollTo(initialSection, true)
+    }
+    const stopLanding = () => ScrollTrigger.removeEventListener('refresh', land)
+    ScrollTrigger.addEventListener('refresh', land)
+    ;['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) =>
+      window.addEventListener(
+        type,
+        () => {
+          visitorMoved = true
+          stopLanding()
+        },
+        { capture: true, passive: true, once: true },
+      ),
+    )
     const imagesAbove = Array.from(document.images).filter(
       (image) => image.compareDocumentPosition(initialSection) & Node.DOCUMENT_POSITION_FOLLOWING,
     )
@@ -595,7 +614,9 @@ export const modals = () => {
     })
     const timeout = new Promise<void>((resolve) => window.setTimeout(resolve, HASH_SCROLL_TIMEOUT))
     Promise.race([Promise.all([imagesLoaded, pageLoaded]), timeout]).then(() => {
+      stopLanding()
       ScrollTrigger.refresh()
+      if (visitorMoved) return
       if (topModal()) return // opened while the page was loading: leave the page where it is
       smoothScroll.scrollTo(initialSection)
     })

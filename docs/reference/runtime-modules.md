@@ -356,6 +356,10 @@ W02 additions (no new attributes):
   trigger that opened the first dialog.
 - A `location.hash` naming a dialog id opens it on load, and a later
   `hashchange` to a dialog id (back/forward, typed URL) opens it too.
+- A `location.hash` naming a section lands on it after every ScrollTrigger
+  refresh until the page has loaded (5s at most), then eases to the settled
+  place. A slow embed no longer delays it, and a visitor who scrolls, taps or
+  presses a key first is left alone.
 - A `[data-modal-close]` with `href="#{section-id}"` on a non-dialog element
   closes the dialog, scrolls to the section with `smoothScroll.scrollTo()`
   and focuses it (adds `tabindex="-1"` if needed). Used by the "back to the
