@@ -3,7 +3,14 @@
  *
  * Swiper-based sliders. The text-animation variant runs a SplitText mask
  * reveal on hero titles as slides change (matches generalScrollTextReveal).
+ *
+ * The default variant moves on every 3 seconds. A slide with a file or Dropbox
+ * video (`data-video-link`) stays until its video has played once (HC1, see
+ * carouselVideo.ts). A YouTube or Vimeo slide keeps the 3 seconds: those
+ * players give no end signal.
  */
+
+import { CAROUSEL_STILL_MS, layCarouselVideos, runCarousel } from '$utils/carouselVideo'
 
 export const swiperSliders = () => {
   const sliderWrappers = document.querySelectorAll<HTMLElement>('.swiper_slider')
@@ -110,14 +117,16 @@ export const swiperSliders = () => {
 
     // Shared components can leave a default slider with one visible slide; a looping Swiper of one breaks.
     if (defaultSlider && defaultSlideCount > 1) {
-      new Swiper(defaultSlider, {
+      const videos = layCarouselVideos(defaultSlider)
+      const swiper = new Swiper(defaultSlider, {
         // Loop duplicates slides; with two it glitches, so it starts at three.
         loop: defaultSlideCount > 2,
         speed: 1000,
         slidesPerView: 1,
         grabCursor: true,
-        autoplay: {
-          delay: 3000,
+        // With a video to wait for, runCarousel decides when to move on.
+        autoplay: !videos.size && {
+          delay: CAROUSEL_STILL_MS,
           disableOnInteraction: false,
         },
         pagination: {
@@ -125,6 +134,7 @@ export const swiperSliders = () => {
           clickable: true,
         },
       })
+      if (videos.size) runCarousel(swiper, defaultSlider, videos)
     }
 
     if (splitSlider) {

@@ -274,7 +274,11 @@ interface SwiperInstance {
   slides: SwiperSlide[];
   activeIndex: number;
   previousIndex: number;
+  isEnd: boolean;
+  params: { loop?: boolean };
   slideTo(index: number, speed?: number): void;
+  slideNext(speed?: number): void;
+  on(event: string, handler: () => void): void;
   destroy(deleteInstance?: boolean, cleanStyles?: boolean): void;
 }
 
