@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.77
+
+### Patch Changes
+
+- 09cd4a3: Dining and inside-wellness heroes: no empty space under the copy; the floating button fades in after a short scroll, like the room pages.
+
 ## 1.3.76
 
 ### Patch Changes
