@@ -114,3 +114,21 @@ for (const viewport of [
     })
   })
 }
+
+// Stephen 16 Dec: the Rooms hero left empty photo under its copy where the button's slot was kept.
+for (const width of [390, 800, 1440]) {
+  test(`delayAllWidths at ${width}px: no slot in the hero, shows docked after a short scroll, hides again at the top`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 700 })
+    await page.goto(`${origin}${FIXTURE_PATH}?delay-all-widths`, { waitUntil: 'networkidle' })
+    await page.waitForTimeout(900)
+    await expect(button(page)).toHaveCSS('visibility', 'hidden')
+    // Not just empty: an empty footer still takes the flex gap under the copy.
+    await expect(page.locator('.hero_footer')).toHaveCSS('display', 'contents')
+
+    await scrollTo(page, RESERVE_PHONE_SHOW_AFTER + 80)
+    expect(await isOnScreen(page)).toBe(true)
+
+    await scrollTo(page, 0)
+    await expect(button(page)).toHaveCSS('visibility', 'hidden')
+  })
+}

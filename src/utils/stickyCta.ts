@@ -45,6 +45,8 @@ const DOCK_STYLES: Array<[string, string]> = [
 export interface StickyCtaOptions {
   /** Phones only: hide the button until this many px of scroll, then show it docked (hero buttons whose own spot the screen edge crops). */
   phoneShowAfter?: number | (() => number)
+  /** Apply phoneShowAfter at every width, so no slot is kept for the button in the hero (Rooms). */
+  delayAllWidths?: boolean
   /** Phones and tablets only (under 992px, CLAUDE.md breakpoints): at 992px and wider the button never shows. Implies the phoneShowAfter behaviour at every width below that. */
   phoneOnly?: boolean
 }
@@ -86,7 +88,7 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
   let dockGap = DOCK_GAP
   const isDesktop = !options.phoneOnly && window.matchMedia('(min-width: 768px)').matches
   let settled = false
-  const phoneDelayed = !isDesktop && options.phoneShowAfter !== undefined
+  const delayed = (!isDesktop || options.delayAllWidths) && options.phoneShowAfter !== undefined
   const bottomGap = () => (isDesktop && settled ? DESKTOP_GAP : dockGap)
 
   const measureDock = () => {
@@ -94,7 +96,8 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
     const gapAtTop = window.innerHeight - naturalBottom
     // One pixel under its own spot, so a first-screen button is docked from
     // load instead of being clipped by the hero edge until the first scroll.
-    dockGap = phoneDelayed ? DOCK_GAP : gapAtTop > 0 ? Math.max(0, gapAtTop - 1) : isDesktop ? DESKTOP_GAP : DOCK_GAP
+    const defaultGap = isDesktop ? DESKTOP_GAP : DOCK_GAP
+    dockGap = !delayed && gapAtTop > 0 ? Math.max(0, gapAtTop - 1) : defaultGap
   }
 
   const resolveShowAfter = () =>
@@ -114,14 +117,17 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
     liftLayer()
   }
 
-  // Shown in place from load, except a phoneDelayed button, which shows only once docked. All hide at the closing sections.
+  // Shown in place from load, except a delayed button, which shows only once docked. All hide at the closing sections.
   let atEnd = false
   const showIfDue = () =>
-    gsap.to(button, { autoAlpha: !atEnd && (!phoneDelayed || isStuck) ? 1 : 0, duration: 0.3, overwrite: 'auto' })
-  if (phoneDelayed) {
+    gsap.to(button, { autoAlpha: !atEnd && (!delayed || isStuck) ? 1 : 0, duration: 0.3, overwrite: 'auto' })
+  if (delayed) {
     // Docked from load and out of the layout, so no empty slot is left under the hero copy.
     gsap.set(button, { autoAlpha: 0 })
     holder.style.display = 'contents'
+    // The emptied hero footer would still take the flex gap under the copy.
+    if (options.delayAllWidths) holder.closest('footer')?.style.setProperty('display', 'contents')
+    measureDock()
     applyDock()
   } else {
     holdSpace()
@@ -130,8 +136,8 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
   const setStuck = (stuck: boolean) => {
     if (stuck === isStuck) return
     isStuck = stuck
-    // A phoneDelayed button is docked for good; scroll only shows or hides it.
-    if (phoneDelayed) {
+    // A delayed button is docked for good; scroll only shows or hides it.
+    if (delayed) {
       showIfDue()
       return
     }
@@ -152,14 +158,14 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
     trigger: holder,
     start: () => {
       measureDock()
-      return phoneDelayed ? resolveShowAfter() : `bottom bottom-=${dockGap}`
+      return delayed ? resolveShowAfter() : `bottom bottom-=${dockGap}`
     },
     end: 'max',
     onRefreshInit: () => setStuck(false),
     // onToggle does not fire again when the trigger stays active through a
     // refresh, so re-apply the docked state here.
     onRefresh: (self: ScrollTriggerInstance) => {
-      if (phoneDelayed) applyDock()
+      if (delayed) applyDock()
       else holdSpace()
       isStuck = false
       setStuck(self.isActive)

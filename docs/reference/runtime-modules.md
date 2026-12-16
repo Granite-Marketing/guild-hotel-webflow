@@ -1460,6 +1460,8 @@ else the booking CTA or footer. Fixture: `tests/visual/fixtures/sticky-cta.html`
 
 Sticky Book (GM1, 2026-12-09): `stickyBook()` in `stickyCta.ts` runs `stickyCta('[data-sticky-book]', undefined, { phoneShowAfter, phoneOnly: true })`. Any element carrying `data-sticky-book` (the Sticky Book component, link `#book`) is hidden at the top, docks bottom centre once the page has scrolled the height of its first `main section` (the hero; one screen when there is none), hides over the booking CTA and footer, returns on scroll up, and below 992px only: at 992px and wider it is never shown. No page id list. `phoneShowAfter` may be a function (re-read on refresh). Test: `npx playwright test tests/visual/sticky-book.spec.ts`.
 
+Rooms (2026-12-16): `delayAllWidths: true` applies `phoneShowAfter` at every width. The Rooms hero button takes no space under the copy; it fades in docked after 120px of scroll and hides again at the top. Dining and wellness heroes still show it from load at 768px and wider.
+
 RM1 (2026-12-10, Safari): the button's outermost z-indexed ancestor is lifted to `z-index: 90` while docked, but steps down to `auto` once the ancestor that clips it (the hero, `overflow: hidden`) has left the top of the screen. A lifted layer inside a clipped hero makes Safari clip the fixed button with it whenever a pinned section (the enlarging photo) paints on top, so the button vanished. Test, WebKit only and opt-in: `npx playwright install webkit` once, then `WEBKIT=1 npx playwright test --project=webkit` (files named `*.webkit.ts`; the default run never picks them up). Safari compositing faults do not show in computed styles, `elementFromPoint` or `page.screenshot()`: judge them on `page.screencast` frames.
 
 ### dayNightPicker (10 Dec 2026)
