@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.76
+
+### Patch Changes
+
+- 1164d06: FAQ questions stay hidden until their fade-in is ready, so they no longer flash on load.
+
 ## 1.3.75
 
 ### Patch Changes
