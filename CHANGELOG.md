@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.73
+
+### Patch Changes
+
+- 90e007f: A page opened at a section (Host an event to the Meetings form) lands on it at once instead of after the form embed has loaded, and leaves a visitor who has already scrolled where they are.
+
 ## 1.3.72
 
 ### Patch Changes
