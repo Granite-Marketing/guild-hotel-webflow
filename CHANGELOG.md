@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.78
+
+### Patch Changes
+
+- 98ad369: Floating buttons sit 32px from the bottom of the screen at every width, matching the press page tabs.
+
 ## 1.3.77
 
 ### Patch Changes
