@@ -1,5 +1,7 @@
 # Rooms quiz lookup (client, 2 Dec 2026)
 
+Replaced by the client's 14 Dec table in `docs/feedback/source/2026-12-16/` (RQ1, #794). Kept for history; no code or test reads it.
+
 Client handoff for the /rooms quiz, received 8 Dec 2026 via Omar's Loom "CMS Content Questions and Fixes Overview".
 
 - `developer-handoff.pdf`: the client's write-up (questions, ten result rooms with max guests, display rules, grids).
