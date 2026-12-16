@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.75
+
+### Patch Changes
+
+- a6da408: External link buttons show with "learn more" when their CMS wording is empty.
+
 ## 1.3.74
 
 ### Patch Changes
