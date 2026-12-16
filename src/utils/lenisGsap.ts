@@ -42,6 +42,9 @@ export const anchorScrollOptions = (distance: number) => ({
   easing: (progress: number) => (1 - Math.cos(Math.PI * progress)) / 2,
 })
 
+/** Fired just before a section link scrolls the page, so a section holding the scroll lets go (EV1, #796). */
+export const ANCHOR_SCROLL_EVENT = 'guild:anchor-scroll'
+
 /**
  * Lenis measures an element target from its own animated scroll, which lags a
  * native scroll (the position restored on reload) until the next scroll event,
@@ -111,6 +114,7 @@ export const lenisEngine: SmoothScrollEngine = {
   stop: () => lenis.stop(),
   start: () => lenis.start(),
   scrollTo: (target: HTMLElement) => {
+    window.dispatchEvent(new Event(ANCHOR_SCROLL_EVENT))
     // A full-height section with `data-scroll-flush` lines up with the
     // viewport top under the transparent nav, so no earlier section shows.
     const offset = target.hasAttribute('data-scroll-flush') ? 0 : -fixedNavOffset()

@@ -18,7 +18,7 @@ Every module is called once from `src/index.ts` inside `Webflow.push`.
 | formPlaceholders | `formPlaceholders.ts` | wired (F24, next release) | directly after eagerImages |
 | buttonHover | `buttonHover.ts` | wired (F34, next release) | directly after formPlaceholders, before the scroll engine and swiperSliders |
 | smoothScroll (engine) | `smoothScroll.ts` + `lenisGsap.ts` | wired | after eagerImages |
-| swiperSliders | `swiperSliders.ts` | wired | C |
+| swiperSliders | `swiperSliders.ts` | wired | C, before mediaVideo (carouselVideo owns its slides' videos) |
 | accordion | `accordion.ts` | wired | D |
 | modals | `modals.ts` | wired | D |
 | currentYear | `currentYear.ts` | wired | E |
@@ -362,6 +362,18 @@ W02 additions (no new attributes):
   quiz" link in the /rooms all-rooms dialog. If the href names a dialog, it
   switches to that dialog instead.
 
+Section links with a full address (EV1, #796; no attribute):
+`/meetings#request-for-proposal` clicked on /meetings inside an open dialog
+closes every open dialog, frees the page scroll, scrolls to the section and
+focuses it. With no dialog open, `anchorScroll` scrolls to it. Both ask
+`src/utils/sectionLink.ts`, which leaves everything else to the browser: another
+page, a missing section, a new tab, a download, a modifier key, a dialog id or a
+place inside a dialog, a `[data-modal-open]` trigger. A link without a query
+string matches whatever query the page was opened with (`?utm_source=...`); a
+link with its own must match exactly. If the page address named the dialog
+(`#book`), it is changed to the section so Back or reload does not reopen it.
+Spec: `tests/visual/section-links.spec.ts`.
+
 Fixture and spec: `tests/visual/fixtures/runtime-keys-and-hash.{html,ts}`,
 `tests/visual/runtime-keys-and-hash.spec.ts`.
 
@@ -421,7 +433,9 @@ transition (image wipe, then a text transition). Guild Figma Home-Animation-1 (h
   trackpad inertia never skips panels. Up on the first panel or down on the
   last releases the page with a short carry-on scroll; Home and End release.
   Anchor scrolls (`smoothScroll.scrollTo`, sticky tabs) pass through without
-  locking via Lenis `userData.anchor`.
+  locking via Lenis `userData.anchor`. A section that is already locked lets go
+  when `smoothScroll.scrollTo` starts (`ANCHOR_SCROLL_EVENT`), so a section link
+  in a pop-up opened over it, or arriving at `/page#section`, reaches its target.
 - Content (F15): each panel's content line-masks in at 60% of the move, while its wipe finishes
   (one continuous motion), and the old copy snaps
   back to hidden at that moment, with no outro (Stephen 19 Nov). Scrolling up out
@@ -563,6 +577,37 @@ Any media frame can show a video instead of its image (Y1, Y2, Y3). Replaces
   just before the section; the section's first image's parent is the frame.
 - Check: `npx playwright test tests/visual/media-video.spec.ts`,
   `node --experimental-strip-types --test tests/factory/hero-video-load.test.mjs tests/factory/video-src.test.mjs`.
+
+### carouselVideo (default carousel with video slides, HC1)
+
+`swiperSliders` hands a default carousel (`.swiper.default`) to
+`carouselVideo.ts` when one of its slides has a file or Dropbox link. Set
+`data-video-link` on the slide, or on a frame inside it that holds the
+`<img>`, exactly as for mediaVideo (poster included).
+
+- The video starts from its beginning each time its slide becomes the current
+  one, plays once, and its end moves the carousel on. It never runs while
+  another slide is current.
+- Image slides stay 3 seconds (`CAROUSEL_STILL_MS`).
+- **YouTube and Vimeo slides also stay 3 seconds**, whatever the video's
+  length: their players give no end signal. Use a file or Dropbox link when the
+  whole video must be seen.
+- Broken link or refused autoplay: the video is hidden, the slide shows its
+  image and moves on after 3 seconds. Reduced motion: no video, 3 seconds.
+- A video that loads slowly or stalls moves on after 6 seconds without progress
+  (`CAROUSEL_STALL_MS`). The count restarts with every bit of progress, so
+  length is no limit.
+- Out of view or in a hidden tab, the video and the timer pause, and carry on
+  afterwards. Dragging and the dots work as usual; a press holds the timer.
+- Order: `swiperSliders()` before `mediaVideo()`. mediaVideo skips a frame that
+  already holds a video, so each slide video has one owner.
+- Carousels without a file video, and a "carousel" of one slide, are unchanged:
+  Swiper's own autoplay, and mediaVideo's looping video.
+- A press-and-hold pause (`pointerdown` to `pointerup`) must also end on
+  `contextmenu` for a mouse press, never for touch: a right-click or ctrl-click
+  menu swallows the release and the carousel sticks until the next click.
+  `autoAdvance.ts` still has this fault (#812).
+- Check: `npx playwright test tests/visual/carousel-video.spec.ts`.
 
 ### navToggle
 
@@ -1020,9 +1065,9 @@ menu background to that page's photo. Built in the Site Nav component
 
 Feedback F26: the /rooms quiz shows one step at a time; clicking an option
 records it and advances, and after step 3 the results show the client's
-main room for the three answers, then its alternate, from the table in
-`src/utils/roomsQuizResults.ts` (#634; client files in
-`docs/specs/rooms-quiz-lookup/`). Plan: `src/utils/roomsQuiz.ts`.
+one room for the three answers, from the table in
+`src/utils/roomsQuizResults.ts` (RQ1, #794; client files of 14 Dec 2026 in
+`docs/feedback/source/2026-12-16/`). Plan: `src/utils/roomsQuiz.ts`.
 Ids: `docs/reference/webflow-ids.md` "F26 Rooms quiz CMS".
 
 | Attribute | On | Value |
@@ -1033,7 +1078,7 @@ Ids: `docs/reference/webflow-ids.md` "F26 Rooms quiz CMS".
 | `data-rooms-quiz-back` | back link on steps 2 and 3 | `true` |
 | `data-rooms-quiz-results` | the recommendations and room grid sections | `true`; hidden by an `is-hidden` combo |
 | `data-rooms-quiz-group` | the room block line in the recommendations intro, between "back to the quiz" and "see all rooms" | `true`; hidden by `is-hidden`, shown only for the `5-plus-guests` answer. Its link URL is set in the Designer |
-| `data-rooms-quiz-count` | one corner box inside each room card | `true`; hidden by `is-hidden`; the quiz writes the card's box text ("2x Rooms", "3x Rooms", "High floor") and shows it only on cards that have one |
+| `data-rooms-quiz-count` | one corner box inside each room card | `true`; no longer used: the quiz empties it and keeps it hidden until the Designer removes it (#799) |
 | `data-rooms-quiz-closest` / `-empty` / `-loading` | old result lines | `true`; kept hidden, results no longer produce them |
 | `data-rooms-quiz-restart` | "back to the quiz" on the results | `true` |
 | `fs-cmsnest-element="list"` | the room grid collection list | each of its items is a card, identified by the room page its link points to (`/rooms/{slug}`) |
@@ -1058,17 +1103,13 @@ Ids: `docs/reference/webflow-ids.md` "F26 Rooms quiz CMS".
   call `preventDefault()` (the links carry `href="#"` or `#rooms-quiz`).
 - After step 3 the quiz stays on step 3; the results show, scroll into view
   through the engine's `scrollTo`, then `ScrollTrigger.refresh(true)`.
-- Results: the table lists, per answer set (`guests|stay|priority` by
-  option slug), the cards in order: main room, then alternate. Shown cards
-  move to the end of the list in that order so the main room leads; the
-  rest get `is-hidden`. With an odd number of cards the last card item gets
+- Results: the table names exactly one room per answer set
+  (`guests|stay|priority` by option slug). That room's card shows and gets
   `is-wide` (`.rooms-collection-room-grid_item.is-wide` spans both columns
-  at 16:9; the card fills it through `height: 100%`). Text-only alternates:
-  "Two X" shows X with "2x Rooms", "X with a high-floor request" shows X
-  with "High floor", "X plus Y" shows both, "Room block" and "Two or more
-  rooms" add no card (the 5+ line covers them). The four accessible rooms
-  are not in the client's table, so they never show. The old slug
-  `elevator-proximity` answers as `best-value` until the CMS rename.
+  at 16:9; the card fills it through `height: 100%` and the `width: 100%`
+  in `rooms-quiz-crossfade.css`); every other card gets `is-hidden`. There are no alternates, room counts or high-floor requests.
+  The four accessible rooms are not in the client's table, so they never
+  show.
 - CMS Nest (v1, /rooms head code) and the room Quiz options tags are left in
   place but no longer read: results show at once on step 3.
 - The all-rooms dialog's "back to the quiz" (`#rooms-quiz`) is handled by
@@ -1493,7 +1534,7 @@ M19: open and close are animated with GSAP. The panel's height eases from the pi
 - **scriptReveal**: script (Morello Pen) headings write in line by line, left to right, on scroll (2s per line, power2.out, 0.5s stagger; plays on enter and reverses when scrolled back above, Script Reveal card 2026-11-12). Found by computed font, no attribute. Marks them `data-script-reveal`; `lineMaskReveal` skips marked headings. Runs before `scrollReveal`.
 - **underlineHover**: links drawn with an underline get `data-underline` (the roll label of a `[data-btn]` link, or the link). CSS `underline-hover.css` wipes the line out to the right and back in from the left on hover. Runs after `buttonHover`.
 - **modalTextMask**: dialogs with `data-modal-reveal` (on the dialog or a wrapper, e.g. Booking Menu root) mask their panel copy in line by line on open and reverse on close. Watches `is-open` from `modals.ts`.
-- **anchorScroll**: every same-page `#section` link uses the eased, distance-scaled `anchorScrollOptions` jump (about 0.9s for a short hop, 2.8s from five viewports). Capture phase; skips dialog ids, links inside dialogs and `[data-sticky-tabs="true"]` bars.
+- **anchorScroll**: every same-page `#section` link uses the eased, distance-scaled `anchorScrollOptions` jump (about 0.9s for a short hop, 2.8s from five viewports). Capture phase; skips dialog ids, links inside dialogs and `[data-sticky-tabs="true"]` bars. Also takes a section of this page written with its full address (`/meetings#form` on /meetings; rules in `sectionLink.ts`, see modals), except in the nav menu.
 - **mediaTabs**: a row link with a real href navigates on click; hover still previews.
 - **historyStickyYear**: the sticky badge starts in the middle of the first photo (label wrap margin from the photo height) and the year swap eases text and badge width.
 - **scrollEnlargeSnap**: scrub 1.2, snap delay 0.25s, duration 0.4 to 1s.

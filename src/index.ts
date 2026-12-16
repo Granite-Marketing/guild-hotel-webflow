@@ -141,6 +141,7 @@ window.Webflow.push(() => {
   scrollEnlargeSnap()
 
   // slot C: backgroundVideo(), heroTextReveal()
+  // Before mediaVideo: a default carousel owns its slides' videos (HC1).
   swiperSliders()
   // Mobile review: the venue modal image is a slider on every width (Figma Meetings-Overlay).
   modalImageSlider()

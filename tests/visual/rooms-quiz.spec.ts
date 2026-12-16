@@ -1,11 +1,11 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import * as esbuild from 'esbuild'
 
 /**
  * F26 rooms quiz: one step at a time, click to answer and advance, back
- * keeps answers, and step 3 reveals the client's main room for the three
- * answers, then its alternate (#634), with a count box on cards that need
- * more than one room and the room block line for 5+ guests.
+ * keeps answers, and step 3 reveals the client's one room for the three
+ * answers (RQ1, #794), with the room block line for 5+ guests.
  *
  * Fixture rooms: the ten rooms of the client's table in CMS sort order, plus
  * the four accessible rooms the table leaves out. CMS Nest never fills.
@@ -16,7 +16,34 @@ import * as esbuild from 'esbuild'
 
 const FIXTURE_PATH = '/tests/visual/fixtures/rooms-quiz.html'
 const FADE_SETTLE_MS = 700
-const ACCESSIBLE_ROOMS = ['society-king', 'artisan-king', 'apprentice-queen-ada', 'apprentice-king-ada']
+const ACCESSIBLE_ROOMS = ['society-king-ada', 'artisan-king-ada', 'apprentice-queen-ada', 'apprentice-king-ada']
+
+// The client's labels on the options, as the Quiz Options slugs read.
+const SLUGS: Record<string, string> = {
+  'Just me': 'just-me',
+  'Two guests': 'two-guests',
+  '3-4 guests': '3-4-guests',
+  '5+ guests': '5-plus-guests',
+  'Couples Getaway': 'couples-getaway',
+  'Business Trip': 'business-trip',
+  'Family & Friends': 'family-and-friends',
+  Celebration: 'celebration',
+  'Extended Stay': 'extended-stay',
+  Spaciousness: 'spaciousness',
+  'Best Value': 'best-value',
+  'Courtyard View': 'courtyard-view',
+  'Street View': 'street-view',
+  Quiet: 'quiet',
+}
+const clientResults = (
+  JSON.parse(readFileSync('docs/feedback/source/2026-12-16/rooms-quiz-lookup-data.json', 'utf8')) as {
+    results: Record<string, { room_id: string }>
+  }
+).results
+const answerSets = Object.entries(clientResults).map(([key, result]) => ({
+  slugs: key.split('|').map((label) => SLUGS[label]),
+  room: result.room_id,
+}))
 
 let context: esbuild.BuildContext
 let origin = ''
@@ -57,7 +84,7 @@ const answer = async (page: Page, slugs: string[]) => {
   for (const slug of slugs) await option(page, slug).click()
 }
 
-// The rooms of the visible cards, in the order they show.
+// The rooms of the visible cards.
 const shownRooms = async (page: Page) => {
   await expect(results(page).first()).toBeVisible()
   return page
@@ -66,13 +93,18 @@ const shownRooms = async (page: Page) => {
 }
 
 for (const width of [390, 1440]) {
-  test(`Q1 at ${width}: two guests, business trip, best value shows Cozy King then Guild Double only`, async ({ page }) => {
+  test(`RQ1 at ${width}: one card shows, full width, and every other room card is hidden`, async ({ page }) => {
     await load(page, width)
     await answer(page, ['two-guests', 'business-trip', 'best-value'])
-    expect(await shownRooms(page)).toEqual(['cozy-king', 'guild-double'])
+    expect(await shownRooms(page)).toEqual(['cozy-king'])
+    const list = page.locator('.rooms-collection-room-grid_list')
+    const cards = list.locator('> .w-dyn-item')
+    await expect(cards).toHaveCount(14)
+    await expect(cards.filter({ visible: true })).toHaveCount(1)
     await expect(card(page, 'cozy-king')).toBeVisible()
-    await expect(card(page, 'guild-double')).toBeVisible()
-    await expect(page.locator('.w-dyn-item.is-wide')).toHaveCount(0)
+    // The link holds the photo: the item around it can span the row while the photo fills only half.
+    const photo = card(page, 'cozy-king').locator('> a')
+    expect((await photo.boundingBox())?.width).toBe((await list.boundingBox())?.width)
   })
 }
 
@@ -121,20 +153,62 @@ test('Enter on a focused option advances the step', async ({ page }) => {
   await expect(option(page, 'just-me')).toHaveAttribute('aria-pressed', 'true')
 })
 
-test('Q1: a row with no alternate shows its main room alone, full width', async ({ page }) => {
+// Answers through the DOM, synchronously, so all 100 sets run in one page without waiting on the crossfades.
+// MUTATION: changing any room in roomsQuizResults.ts turns this red.
+for (const retake of ['after a restart', 'by answering again on the open results']) {
+  test(`RQ1: all 100 answer sets show the client's one room, and no accessible room, ${retake}`, async ({ page }) => {
+    await load(page)
+    const shown = await page.evaluate(
+      ({ sets, restarts }) =>
+        sets.map((slugs) => {
+          if (restarts) document.querySelector<HTMLElement>('[data-rooms-quiz-restart]')?.click()
+          slugs.forEach((slug) => document.querySelector<HTMLElement>(`[data-rooms-quiz-option="${slug}"]`)?.click())
+          const cards = Array.from(document.querySelectorAll<HTMLElement>('.rooms-collection-room-grid_list > .w-dyn-item'))
+          return {
+            rooms: cards
+              .filter((item) => getComputedStyle(item).visibility === 'visible')
+              .map((item) => item.querySelector('a')?.getAttribute('href')?.replace('/rooms/', '')),
+            groupLine: !document.querySelector('[data-rooms-quiz-group]')?.classList.contains('is-hidden'),
+          }
+        }),
+      { sets: answerSets.map(({ slugs }) => slugs), restarts: retake === 'after a restart' },
+    )
+    expect(shown).toHaveLength(100)
+    expect(shown).toEqual(answerSets.map(({ slugs, room }) => ({ rooms: [room], groupLine: slugs[0] === '5-plus-guests' })))
+    for (const { rooms } of shown) expect(ACCESSIBLE_ROOMS).not.toContain(rooms[0])
+  })
+}
+
+test('RQ1: one card shows when cards arrive after load and CMS Nest fills them with nested items', async ({ page }) => {
   await load(page)
-  await answer(page, ['3-4-guests', 'business-trip', 'best-value'])
-  expect(await shownRooms(page)).toEqual(['guild-double'])
-  await expect(card(page, 'guild-double')).toHaveClass(/is-wide/)
+  await page.evaluate(() => {
+    const list = document.querySelector<HTMLElement>('.rooms-collection-room-grid_list')
+    const cards = Array.from(list?.querySelectorAll<HTMLElement>(':scope > .w-dyn-item') ?? [])
+    const cardOf = (slug: string) => cards.find((item) => item.querySelector(`a[href="/rooms/${slug}"]`))
+    // The wanted room and an accessible one load late, as fresh markup the module has not seen.
+    for (const slug of ['cozy-king', 'society-king-ada']) {
+      const late = cardOf(slug)
+      if (!late) throw new Error(`no ${slug} card in the fixture`)
+      const fresh = late.cloneNode(true) as HTMLElement
+      fresh.classList.remove('is-hidden')
+      fresh.inert = false
+      fresh.querySelector('[data-rooms-quiz-count]')!.textContent = '2x Rooms'
+      late.remove()
+      list?.append(fresh)
+    }
+    list?.querySelectorAll('[fs-cmsnest-element="nest-target"]').forEach((target) => {
+      target.outerHTML =
+        '<div class="w-dyn-list"><div class="w-dyn-items"><div class="w-dyn-item"><a href="/rooms/guild-double">nested</a></div></div></div>'
+    })
+  })
+  await answer(page, ['two-guests', 'business-trip', 'best-value'])
+  await expect(card(page, 'cozy-king')).toBeVisible()
+  await expect(page.locator('.rooms-collection-room-grid_list > .w-dyn-item').filter({ visible: true })).toHaveCount(1)
+  await expect(countBox(page, 'cozy-king')).toBeHidden()
+  await expect(countBox(page, 'cozy-king')).toHaveText('')
 })
 
-test('Q1: the main room shows before its alternate even when the CMS sorts it later', async ({ page }) => {
-  await load(page)
-  await answer(page, ['3-4-guests', 'couples-getaway', 'best-value'])
-  expect(await shownRooms(page)).toEqual(['guild-double', 'cozy-king'])
-})
-
-test('Q1: results show at once without CMS Nest, and the closest, empty and loading lines never show', async ({ page }) => {
+test('results show at once without CMS Nest, and the closest, empty and loading lines never show', async ({ page }) => {
   await load(page)
   await answer(page, ['just-me', 'celebration', 'street-view'])
   expect((await shownRooms(page)).length).toBeGreaterThan(0)
@@ -143,40 +217,28 @@ test('Q1: results show at once without CMS Nest, and the closest, empty and load
   await expect(loading(page)).toBeHidden()
 })
 
-// MUTATION: adding { room: 'society-king' } to the two-guests|business-trip|best-value row in roomsQuizResults.ts turns this red.
-test('Q2: the accessible rooms never show', async ({ page }) => {
-  await load(page)
-  for (const picks of [
-    ['two-guests', 'business-trip', 'best-value'],
-    ['5-plus-guests', 'family-and-friends', 'courtyard-view'],
-  ]) {
-    await answer(page, picks)
-    const shown = await shownRooms(page)
-    expect(shown.length).toBeGreaterThan(0)
-    for (const slug of ACCESSIBLE_ROOMS) {
-      expect(shown).not.toContain(slug)
-      await expect(card(page, slug)).toBeHidden()
+// The Designer removes the box after release; until then it ships with its "2x Rooms" text.
+// MUTATION: not emptying the box in clearRoom turns this red.
+for (const state of ['hidden', 'shown']) {
+  test(`RQ1: a count box left in the page ${state} with Designer text ends hidden and empty`, async ({ page }) => {
+    if (state === 'shown') {
+      await page.route(`**${FIXTURE_PATH}`, async (route) => {
+        const response = await route.fetch()
+        await route.fulfill({ response, body: (await response.text()).replaceAll('_count is-hidden"', '_count"') })
+      })
     }
-    await restart(page).click()
-  }
-})
-
-test('Q5: a 2x main room shows "2x Rooms" and its single alternate shows no box', async ({ page }) => {
-  await load(page)
-  await answer(page, ['3-4-guests', 'couples-getaway', 'street-view'])
-  expect(await shownRooms(page)).toEqual(['guild-city-level-loft', 'guild-loft-suite'])
-  await expect(countBox(page, 'guild-city-level-loft')).toBeVisible()
-  await expect(countBox(page, 'guild-city-level-loft')).toHaveText('2x Rooms')
-  await expect(countBox(page, 'guild-loft-suite')).toBeHidden()
-})
-
-test('Q5: a 3x main room shows "3x Rooms"', async ({ page }) => {
-  await load(page)
-  await answer(page, ['5-plus-guests', 'family-and-friends', 'courtyard-view'])
-  expect((await shownRooms(page))[0]).toBe('cozy-courtyard-king')
-  await expect(countBox(page, 'cozy-courtyard-king')).toBeVisible()
-  await expect(countBox(page, 'cozy-courtyard-king')).toHaveText('3x Rooms')
-})
+    await load(page)
+    const boxes = page.locator('[data-rooms-quiz-count]')
+    const expectClear = async () => {
+      await expect(boxes).toHaveText(Array(14).fill(''))
+      await expect(boxes.filter({ visible: true })).toHaveCount(0)
+    }
+    await expectClear()
+    await answer(page, ['3-4-guests', 'family-and-friends', 'courtyard-view'])
+    await expect(results(page).first()).toBeVisible()
+    await expectClear()
+  })
+}
 
 test('Q6: the room block line shows for 5+ guests only', async ({ page }) => {
   await load(page)
@@ -190,36 +252,6 @@ test('Q6: the room block line shows for 5+ guests only', async ({ page }) => {
     await expect(groupLine(page)).toBeHidden()
     await restart(page).click()
   }
-})
-
-test('Q7: a high-floor alternate shows its room with "High floor"', async ({ page }) => {
-  await load(page)
-  await answer(page, ['two-guests', 'couples-getaway', 'quiet'])
-  expect(await shownRooms(page)).toEqual(['city-level-below-ground', 'cozy-king'])
-  await expect(countBox(page, 'cozy-king')).toHaveText('High floor')
-  await expect(countBox(page, 'cozy-king')).toBeVisible()
-  await expect(countBox(page, 'city-level-below-ground')).toBeHidden()
-})
-
-test('Q7: "Two Cozy Kings" shows the Cozy King card with "2x Rooms"', async ({ page }) => {
-  await load(page)
-  await answer(page, ['3-4-guests', 'couples-getaway', 'best-value'])
-  await expect(countBox(page, 'cozy-king')).toHaveText('2x Rooms')
-  await expect(countBox(page, 'cozy-king')).toBeVisible()
-})
-
-test('Q7: a "plus" alternate shows both rooms', async ({ page }) => {
-  await load(page)
-  await answer(page, ['5-plus-guests', 'couples-getaway', 'street-view'])
-  expect(await shownRooms(page)).toEqual(['two-bedroom-loft-suite', 'guild-loft-suite', 'guild-city-level-loft'])
-  await expect(card(page, 'guild-city-level-loft')).toHaveClass(/is-wide/)
-})
-
-test('Q7: "Room block" and "Two or more rooms" alternates add no card', async ({ page }) => {
-  await load(page)
-  await answer(page, ['5-plus-guests', 'couples-getaway', 'spaciousness'])
-  expect(await shownRooms(page)).toEqual(['two-bedroom-loft-suite'])
-  await expect(groupLine(page)).toBeVisible()
 })
 
 test('after step 3 the step 3 panel stays visible with its pick pressed', async ({ page }) => {

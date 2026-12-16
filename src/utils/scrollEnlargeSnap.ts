@@ -50,7 +50,7 @@
  * still locks, and panels swap instantly.
  */
 
-import { lenis } from '$utils/lenisGsap'
+import { ANCHOR_SCROLL_EVENT, lenis } from '$utils/lenisGsap'
 import { createLineMaskTimeline } from '$utils/lineMaskReveal'
 import { FRAME_SELECTOR as VIDEO_FRAME_SELECTOR, hasVideoLink } from '$utils/mediaVideo'
 
@@ -306,6 +306,11 @@ const initSlider = (parts: SnapParts, reduce: boolean) => {
     window.removeEventListener('keydown', onKey)
     lenis.start()
   }
+  // A section link followed while locked (from a pop-up, or on arrival at `/page#section`) takes the page with it.
+  const yieldToAnchor = () => {
+    if (locked) unlockInPlace()
+  }
+  window.addEventListener(ANCHOR_SCROLL_EVENT, yieldToAnchor)
   const inZone = (scroll: number) => scroll >= trigger.start - 1 && scroll <= trigger.end + 1
 
   function maybeLock(scroll: number) {
@@ -383,6 +388,7 @@ const initSlider = (parts: SnapParts, reduce: boolean) => {
   maybeLock(trigger.scroll())
   return () => {
     if (locked) release(1)
+    window.removeEventListener(ANCHOR_SCROLL_EVENT, yieldToAnchor)
     observer.kill()
     moving?.kill()
     handoff?.kill()

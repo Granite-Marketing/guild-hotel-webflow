@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Section links fixture</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+    <style>
+      html { height: 100%; }
+      body { margin: 0; font-family: sans-serif; }
+      a, button { display: block; }
+      [data-nav="header"] { position: fixed; inset: 0 0 auto; height: 80px; background: #ddd; z-index: 5; }
+      main { padding-top: 80px; }
+      .spacer { height: 2400px; }
+      #proposal { height: 600px; background: #c9b27c; }
+      [role="dialog"] { position: fixed; inset: 0; background: #fff; opacity: 0; visibility: hidden; z-index: 20; overflow-y: auto; transition: opacity 0.2s, visibility 0.2s; }
+      [role="dialog"].is-open { opacity: 1; visibility: visible; }
+    </style>
+  </head>
+  <body>
+    <header data-nav="header">
+      nav
+      <div data-nav="menu"><a id="menu-full" href="/tests/visual/fixtures/section-links.html#proposal">menu link</a></div>
+    </header>
+    <main>
+      <button type="button" id="open-booking" data-modal-open="booking">book</button>
+      <a id="page-hash" href="#proposal">section, hash only</a>
+      <a id="page-full" href="/tests/visual/fixtures/section-links.html#proposal">section, full address</a>
+      <a id="page-new-tab" target="_blank" href="/tests/visual/fixtures/section-links.html#proposal">section, new tab</a>
+      <a id="page-trigger" data-modal-open="booking" href="/tests/visual/fixtures/section-links.html#proposal">dialog trigger with a section address</a>
+    </main>
+    <div class="spacer"></div>
+    <section id="proposal"><h2>request for proposal</h2></section>
+    <div class="spacer"></div>
+
+    <div data-modal-overlay aria-hidden="true"></div>
+    <div id="booking" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1">
+      <button type="button" data-modal-close>close</button>
+      <h2 id="booking-heading">booking</h2>
+      <a id="booking-full" href="/tests/visual/fixtures/section-links.html#proposal">host an event</a>
+      <a id="booking-missing" href="/tests/visual/fixtures/section-links.html#nowhere">missing section</a>
+      <a id="booking-malformed" href="/tests/visual/fixtures/section-links.html#%E0%A4%A">malformed hash</a>
+      <a id="booking-other" href="/tests/visual/fixtures/modal-back-chain.html#proposal">other page</a>
+      <a id="booking-new-tab" target="_blank" href="/tests/visual/fixtures/section-links.html#proposal">new tab</a>
+      <a id="booking-inner" href="/tests/visual/fixtures/section-links.html#booking-heading">place inside this dialog</a>
+      <a id="booking-dialog" href="/tests/visual/fixtures/section-links.html#table">dialog, full address</a>
+      <button type="button" id="open-table" data-modal-open="table">table</button>
+    </div>
+    <div id="table" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1">
+      <a id="table-back" data-modal-close href="#booking">back</a>
+      <h2>table</h2>
+      <a id="table-full" href="/tests/visual/fixtures/section-links.html#proposal">host an event</a>
+    </div>
+    <script src="./section-links.js"></script>
+  </body>
+</html>
