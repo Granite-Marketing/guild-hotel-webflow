@@ -109,6 +109,43 @@ for (const width of [390, 1440]) {
   })
 }
 
+test.describe('opened at a section while the page is still loading', () => {
+  /** Keeps `load` waiting (a slow form embed) and pins a block above the section (1000px more page) after the first landing. */
+  const openSlowly = async (page: Page) => {
+    await page.route('**/never-loads.png', () => {})
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => {
+        document.body.append(Object.assign(new Image(), { src: '/never-loads.png' }))
+        setTimeout(() => {
+          ScrollTrigger.create({ trigger: 'main', pin: true, start: 'top top', end: '+=1000' })
+          ScrollTrigger.refresh()
+          document.documentElement.dataset.grown = ''
+        }, 600)
+      })
+    })
+    await page.goto(`${origin}${PATH}#proposal`, { waitUntil: 'commit' })
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000)
+  }
+
+  // MUTATION: dropping the refresh listener in modals turns this red.
+  test('the section stays put when the layout above it grows', async ({ page }) => {
+    await openSlowly(page)
+    await expect(page.locator('html')).toHaveAttribute('data-grown', '')
+    await expect.poll(() => sectionTop(page), { timeout: 2000 }).toBe(NAV_HEIGHT)
+    expect(await page.evaluate(() => document.readyState)).not.toBe('complete')
+  })
+
+  // MUTATION: dropping visitorMoved in modals turns this red.
+  test('a visitor who scrolls first is left where they are', async ({ page }) => {
+    await openSlowly(page)
+    await page.mouse.move(200, 300)
+    await page.mouse.wheel(0, -500)
+    await expect(page.locator('html')).toHaveAttribute('data-grown', '')
+    await page.waitForTimeout(6000) // past the 5s limit in modals.ts
+    expect(await sectionTop(page)).toBeGreaterThan(400)
+  })
+})
+
 test('a dialog opened by the page address does not come back', async ({ page }) => {
   await load(page, '#booking')
   await expect(page.locator('#booking')).toHaveClass(/is-open/)

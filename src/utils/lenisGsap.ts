@@ -113,15 +113,16 @@ export const lenisEngine: SmoothScrollEngine = {
   init: () => lenisGsap(gsap, ScrollTrigger),
   stop: () => lenis.stop(),
   start: () => lenis.start(),
-  scrollTo: (target: HTMLElement) => {
+  scrollTo: (target: HTMLElement, immediate = false) => {
     window.dispatchEvent(new Event(ANCHOR_SCROLL_EVENT))
     // A full-height section with `data-scroll-flush` lines up with the
     // viewport top under the transparent nav, so no earlier section shows.
     const offset = target.hasAttribute('data-scroll-flush') ? 0 : -fixedNavOffset()
     if (instance) syncLenisScroll(instance)
     // userData: scroll-enlarge-snap sections let an anchor scroll pass without locking (#257).
-    if (instance) instance.scrollTo(target, { offset, userData: { anchor: true }, ...anchorScrollOptions(target.getBoundingClientRect().top + offset) })
-    else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY + offset, behavior: 'smooth' })
+    if (instance && immediate) instance.scrollTo(target, { offset, immediate, force: true })
+    else if (instance) instance.scrollTo(target, { offset, userData: { anchor: true }, ...anchorScrollOptions(target.getBoundingClientRect().top + offset) })
+    else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY + offset, behavior: immediate ? 'instant' : 'smooth' })
   },
   scrollTop: () => instance?.scroll ?? window.scrollY,
   describe: (): Record<string, string | number | boolean> =>
