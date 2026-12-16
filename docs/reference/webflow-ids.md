@@ -105,7 +105,7 @@ Draft pages, one per wave 2 parallel build, created by K02 on 2026-10-20. Not in
 
 | Component | ID | Notes |
 |---|---|---|
-| Global Styles | `ab488b17-f25a-fbf8-5f54-4a3955eb57e5` | Relume starter global styles embed. Also holds the `<style data-paragraph-size>` embed `642ce024-597a-077a-4751-83d60f9e31e6` (#182, desktop body text 16px, hero stays 18px; source `docs/reference/site-head/paragraph-size.css`). |
+| Global Styles | `ab488b17-f25a-fbf8-5f54-4a3955eb57e5` | Relume starter global styles embed. The desktop 16px paragraph embed (#182) was removed 2026-12-16 (GF1, #797): body text is now 1.125rem and weight 500 on the classes, 1rem at small. |
 | Footer Links | `14efd120-8e4c-efe3-75b9-396e4792ed73` | Q013 site footer, no props; built on `🧱 footer-links` (2026-10-20). Dining column gap (F35): the CMS list wrapper `6d849dd0-bd96-3cdd-c3ba-77644e482bf8` and the static "in-room dining" `ul.footer-links_list` are separate flex children of `footer-links_column` (row-gap 2rem, 1.25rem at max-width 767px), so the gap after the last CMS item is 32px (20px mobile) instead of the 12px list gap. Fix is combo class `is-after-cms` on the static ul only: margin-top -1.25rem, -0.5rem at max-width 767px. Ul element id not cached yet. |
 | CTA Booking Newsletter | `916e4ffc-007b-3572-a686-946c6645b2e8` | Q012, no props; instance on `🧱 cta-booking-newsletter` |
 | faq-accordion | `064f3089-65e4-65ec-6f9a-dc5cb4ab8ee7` | **Deleted 2026-11-23.** Q015, built on `/build-faq-accordion` (2026-10-20), no props |
