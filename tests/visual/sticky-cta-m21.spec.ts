@@ -2,10 +2,9 @@ import { expect, test, type Page } from '@playwright/test'
 import * as esbuild from 'esbuild'
 
 /**
- * M21 and M22 (Stephen, 17 Nov). Phones: the Reserve button is hidden at load,
- * fades in docked at the bottom centre after a short scroll, hides again back
- * at the top, never cropped. Desktop: fully visible in the hero on first
- * load, then docks. Both: hidden once "Other dining options" is in view.
+ * M21 and M22 (Stephen, 17 Nov; every width since 16 Dec). The hero button is
+ * hidden at load, fades in docked at the bottom centre after a short scroll,
+ * hides again back at the top, never cropped. Hidden once "Other dining options" is in view.
  * Needs network for GSAP from jsDelivr.
  */
 
@@ -55,8 +54,8 @@ const centreOffset = (page: Page) =>
   })
 
 for (const viewport of [
-  { width: 390, height: 700, phone: true },
-  { width: 1440, height: 700, phone: false },
+  { width: 390, height: 700 },
+  { width: 1440, height: 700 },
 ]) {
   test.describe(`M21/M22 at ${viewport.width}px`, () => {
     test.use({ viewport: { width: viewport.width, height: viewport.height } })
@@ -66,9 +65,8 @@ for (const viewport of [
       await page.waitForTimeout(900)
     })
 
-    test('first load: hidden on phones, fully visible on desktop', async ({ page }) => {
-      expect(await isOnScreen(page)).toBe(!viewport.phone)
-      if (viewport.phone) await expect(button(page)).toHaveCSS('visibility', 'hidden')
+    test('first load: hidden', async ({ page }) => {
+      await expect(button(page)).toHaveCSS('visibility', 'hidden')
     })
 
     test('after a short scroll it is shown docked at the bottom, centred and uncropped', async ({ page }) => {
@@ -81,16 +79,14 @@ for (const viewport of [
       expect(bottomGap).toBeLessThan(40)
     })
 
-    test('M21 phones: hidden again back at the top', async ({ page }) => {
-      test.skip(!viewport.phone, 'phone behaviour')
+    test('M21: hidden again back at the top', async ({ page }) => {
       await scrollTo(page, 400)
       expect(await isOnScreen(page)).toBe(true)
       await scrollTo(page, 0)
       await expect(button(page)).toHaveCSS('visibility', 'hidden')
     })
 
-    test('M21 phones: no empty slot is left in the hero', async ({ page }) => {
-      test.skip(!viewport.phone, 'phone behaviour')
+    test('M21: no empty slot is left in the hero', async ({ page }) => {
       const holderHeight = await page.evaluate(
         () => document.querySelector<HTMLElement>('[data-reserve]')!.parentElement!.getBoundingClientRect().height,
       )

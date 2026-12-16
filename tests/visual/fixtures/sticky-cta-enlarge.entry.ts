@@ -9,6 +9,6 @@ import { stickyCta } from '$utils/stickyCta'
 
 smoothScroll.init()
 scrollEnlargeSnap()
-stickyCta(undefined, undefined, { phoneShowAfter: 120 })
+stickyCta(undefined, undefined, { showAfter: 120 })
 ScrollTrigger.sort()
 ScrollTrigger.refresh()
