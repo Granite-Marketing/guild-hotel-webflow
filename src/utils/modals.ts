@@ -26,6 +26,10 @@
  *   - Close and scroll: a `[data-modal-close]` with `href="#{section-id}"`
  *                 pointing at a non-dialog element closes the dialog, then
  *                 scrolls to that element and moves focus there.
+ *   - Section link with a full address: inside an open dialog, a link to a
+ *                 section of the current page (`/meetings#request-for-proposal`
+ *                 on /meetings) closes every open dialog and scrolls there the
+ *                 same way, with no attribute (EV1, `$utils/sectionLink`).
  *
  * Dialog stack: opening a dialog from a trigger inside an open dialog pushes
  * it. The dialog beneath loses `is-open` (hidden, `aria-hidden="true"`) but
@@ -69,6 +73,7 @@
  * and dialogs can live anywhere in the DOM.
  */
 
+import { fullAddressSection, hashId, isPlainClick } from '$utils/sectionLink'
 import { smoothScroll } from '$utils/smoothScroll'
 
 const FOCUSABLE_SELECTOR = [
@@ -157,11 +162,7 @@ export const modals = () => {
   /** The element id named by an `href="#id"`, or null for `#`, empty or other URLs. */
   function hashTarget(href: string | null): string | null {
     if (!href || !href.startsWith('#') || href.length < 2) return null
-    try {
-      return decodeURIComponent(href.slice(1))
-    } catch {
-      return href.slice(1)
-    }
+    return hashId(href)
   }
 
   function getFocusableElements(root: HTMLElement): HTMLElement[] {
@@ -469,6 +470,18 @@ export const modals = () => {
   document.addEventListener(
     'click',
     (event) => {
+      const addressedSection = topModal() && isPlainClick(event) ? fullAddressSection(event) : null
+      if (addressedSection) {
+        event.preventDefault()
+        event.stopPropagation()
+        closeAndScrollTo(addressedSection)
+        // A page address that opened the dialog would open it again on reload or Back.
+        if (getDialog(hashTarget(window.location.hash))) {
+          history.replaceState(null, '', `#${encodeURIComponent(addressedSection.id)}`)
+        }
+        return
+      }
+
       const link = (event.target as HTMLElement | null)?.closest<HTMLElement>('a[href^="#"]')
       const targetId = hashTarget(link?.getAttribute('href') ?? null)
       if (!link || !targetId) return
@@ -583,6 +596,7 @@ export const modals = () => {
     const timeout = new Promise<void>((resolve) => window.setTimeout(resolve, HASH_SCROLL_TIMEOUT))
     Promise.race([Promise.all([imagesLoaded, pageLoaded]), timeout]).then(() => {
       ScrollTrigger.refresh()
+      if (topModal()) return // opened while the page was loading: leave the page where it is
       smoothScroll.scrollTo(initialSection)
     })
   }

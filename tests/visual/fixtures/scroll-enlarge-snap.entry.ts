@@ -3,6 +3,8 @@
  * Section crops stand in for the real venue photography.
  */
 
+import { anchorScroll } from '$utils/anchorScroll'
+import { modals } from '$utils/modals'
 import { scrollEnlargeSnap } from '$utils/scrollEnlargeSnap'
 import { smoothScroll } from '$utils/smoothScroll'
 
@@ -44,6 +46,8 @@ window.Webflow ||= [] as unknown as WebflowQueue
 window.Webflow.push(() => {
   smoothScroll.init()
   scrollEnlargeSnap()
+  modals()
+  anchorScroll()
   window.fixtureReady = true
 })
 

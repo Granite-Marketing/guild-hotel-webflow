@@ -30,6 +30,10 @@
  * Inside a hexagon scroll mask panel, scrollEnlargeSnap scales the whole frame
  * (image and video together) when `hasVideoLink(frame)` is true (#428).
  *
+ * In the default carousel (HC1) a slide's file video is laid and played by
+ * carouselVideo.ts instead; it runs first, and a frame that already holds a
+ * video is skipped here.
+ *
  * Legacy markup (Dinings): a hidden `[data-section-video="{url}"]` marker
  * sits just before the section; its first image's parent is the frame.
  */
@@ -48,7 +52,7 @@ const LEGACY_MARKER_SELECTOR = '[data-section-video]'
 /** If the video cannot play within this time, the photo comes back instead of an empty frame (decision 5, 3 Dec). */
 export const HERO_VIDEO_GIVE_UP_MS = 3000
 /** Non-hero players start loading this far outside the viewport (decision 6, 3 Dec). */
-const NEAR_VIEWPORT_MARGIN = '50% 0px'
+export const NEAR_VIEWPORT_MARGIN = '50% 0px'
 
 const fadeIn = (video: HTMLElement) => {
   video.style.opacity = ''
@@ -101,23 +105,22 @@ const playNearViewport = (frame: HTMLElement, player: EmbeddedVideo) => {
   ).observe(frame)
 }
 
-const coverFrame = (frame: HTMLElement, image: HTMLImageElement, url: string) => {
+/** Lays the video over the frame without starting it; who plays it is the caller's choice (carouselVideo.ts). */
+export const coverFrame = (frame: HTMLElement, image: HTMLImageElement, url: string) => {
   const player = embedVideo(url, frame)
-  if (!player) return
+  if (!player) return null
   if (getComputedStyle(frame).position === 'static') frame.style.position = 'relative'
   frame.style.overflow = 'hidden'
 
   const video = player.element
-  const hero = frame.matches(HERO_FRAME_SELECTOR)
-  const poster = frameVideoPoster(frame)
   if (video instanceof HTMLVideoElement) {
     const imageStyle = getComputedStyle(image)
     // Only the hero loads at once; other players keep embedVideo's preload none until they come near.
-    if (hero) {
+    if (frame.matches(HERO_FRAME_SELECTOR)) {
       video.autoplay = true
       video.preload = 'auto'
     }
-    video.poster = poster || image.currentSrc || image.src
+    video.poster = frameVideoPoster(frame) || image.currentSrc || image.src
     Object.assign(video.style, {
       position: 'absolute',
       inset: '0',
@@ -129,9 +132,15 @@ const coverFrame = (frame: HTMLElement, image: HTMLImageElement, url: string) =>
   }
   video.setAttribute('aria-hidden', 'true')
   frame.append(video)
-  if (!hero) playNearViewport(frame, player)
-  else if (poster) playOverPoster(video, player)
-  else dissolveHeroVideo(frame, video, player)
+  return player
+}
+
+const showVideo = (frame: HTMLElement, image: HTMLImageElement, url: string) => {
+  const player = coverFrame(frame, image, url)
+  if (!player) return
+  if (!frame.matches(HERO_FRAME_SELECTOR)) playNearViewport(frame, player)
+  else if (frameVideoPoster(frame)) playOverPoster(player.element, player)
+  else dissolveHeroVideo(frame, player.element, player)
 }
 
 /** True when this frame will show a video: its link is set and playable. */
@@ -150,7 +159,7 @@ export const mediaVideo = () => {
     const url = frameVideoUrl(frame)
     const image = frame.querySelector<HTMLImageElement>('img')
     if (!url || !image || frame.querySelector('video, iframe')) return
-    coverFrame(frame, image, url)
+    showVideo(frame, image, url)
   })
 
   markers.forEach((marker) => {
@@ -158,6 +167,6 @@ export const mediaVideo = () => {
     const image = marker.nextElementSibling?.querySelector<HTMLImageElement>('img')
     const frame = image?.parentElement
     if (!url || !image || !frame || frame.querySelector('video, iframe')) return
-    coverFrame(frame, image, url)
+    showVideo(frame, image, url)
   })
 }

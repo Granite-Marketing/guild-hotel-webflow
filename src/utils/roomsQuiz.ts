@@ -1,8 +1,8 @@
 /**
  * Rooms quiz (feedback F26): the /rooms quiz shows one step at a time.
  * Clicking an option records it, marks it selected and moves to the next
- * step; after step 3 the results show the client's main room for the three
- * answers, then its alternate (#634), from the table in `roomsQuizResults`.
+ * step; after step 3 the results show the client's one room for the three
+ * answers (RQ1, #794), from the table in `roomsQuizResults`.
  *
  * DOM contract (built in Webflow, see docs/reference/runtime-modules.md):
  *   - Root:     `[data-rooms-quiz]`, the quiz section.
@@ -25,16 +25,14 @@
  *               lands them at the viewport top, under the transparent nav.
  *   - Cards:    each item of the `[fs-cmsnest-element="list"]` room list is a
  *               room card, identified by the room page it links to
- *               (`/rooms/{slug}`). The table's cards show in its order (main
- *               room first) and the rest are hidden. With an odd number of
- *               cards the last gets `is-wide` and spans the row.
- *   - Count:    `[data-rooms-quiz-count]`, one per card, hidden by
- *               `is-hidden`; the quiz writes the card's box text ("2x Rooms",
- *               "High floor") and shows it only on cards that have one.
+ *               (`/rooms/{slug}`). The table's room shows with `is-wide`
+ *               (spans the row) and the rest are hidden.
+ *   - Old box:  `[data-rooms-quiz-count]` is emptied and kept hidden until
+ *               the Designer removes it (#799).
  *   CMS Nest and the room tags are left in place but no longer read.
  */
 
-import { roomsQuizPicks } from '$utils/roomsQuizResults'
+import { roomsQuizRoom } from '$utils/roomsQuizResults'
 import { smoothScroll } from '$utils/smoothScroll'
 
 // Found by class first, so the SEO tag (h2, h3 or p) can change under it; h2 or h3 is the fallback,
@@ -76,9 +74,9 @@ export const roomsQuiz = () => {
     document.querySelectorAll<HTMLElement>('[data-rooms-quiz-closest], [data-rooms-quiz-empty], [data-rooms-quiz-loading]'),
   )
   const groupLine = document.querySelector<HTMLElement>('[data-rooms-quiz-group]')
-  const cards = Array.from(
-    document.querySelectorAll<HTMLElement>('[fs-cmsnest-element="list"] > .w-dyn-items > .w-dyn-item'),
-  )
+  // Read on every use, so a card that arrives after load is hidden or shown like the rest.
+  const roomCards = () =>
+    Array.from(document.querySelectorAll<HTMLElement>('[fs-cmsnest-element="list"] > .w-dyn-items > .w-dyn-item'))
 
   for (const element of resultSections) {
     if (element.classList.replace(LEGACY_HIDDEN_CLASS, HIDDEN_CLASS)) element.inert = true
@@ -156,54 +154,46 @@ export const roomsQuiz = () => {
   const cardRoom = (card: HTMLElement) =>
     card.querySelector<HTMLAnchorElement>('a[href*="/rooms/"]')?.pathname.split('/').filter(Boolean).pop()
 
-  const setCountBox = (card: HTMLElement, text: string | undefined) => {
-    const countBox = card.querySelector<HTMLElement>('[data-rooms-quiz-count]')
-    if (!countBox) return
-    countBox.textContent = text ?? ''
-    setHidden(countBox, !text)
-  }
-
-  const clearPicks = () => {
-    cards.forEach((card) => {
+  const clearRoom = () => {
+    roomCards().forEach((card) => {
       setHidden(card, true)
       card.classList.remove(WIDE_CLASS)
-      setCountBox(card, undefined)
+    })
+    // The old count box ships with Designer text ("2x Rooms"); delete this once #799 has removed it.
+    document.querySelectorAll<HTMLElement>('[data-rooms-quiz-count]').forEach((box) => {
+      box.textContent = ''
+      setHidden(box, true)
     })
     setHidden(groupLine, true)
     oldLines.forEach((line) => setHidden(line, true))
   }
 
-  const showPicks = () => {
-    clearPicks()
+  const showRoom = () => {
+    clearRoom()
     const [guests = '', stay = '', priority = ''] = Array.from({ length: STEPS }, (_, index) => answers.get(index + 1))
-    const shown = roomsQuizPicks(guests, stay, priority).flatMap((pick) => {
-      const card = cards.find((candidate) => cardRoom(candidate) === pick.room)
-      return card ? [{ card, box: pick.box }] : []
-    })
-    shown.forEach(({ card, box }) => {
-      // Moved to the end of the list in table order, so the main room leads whatever the CMS sort.
-      card.parentElement?.append(card)
+    const room = roomsQuizRoom(guests, stay, priority)
+    const card = room && roomCards().find((candidate) => cardRoom(candidate) === room)
+    if (card) {
       setHidden(card, false)
-      setCountBox(card, box)
-    })
-    if (shown.length % 2 === 1) shown[shown.length - 1].card.classList.add(WIDE_CLASS)
+      card.classList.add(WIDE_CLASS)
+    }
     setHidden(groupLine, guests !== GROUP_GUESTS)
     ScrollTrigger.refresh(true)
   }
 
   const revealResults = () => {
     resultSections.forEach((section) => setHidden(section, false))
-    showPicks()
+    showRoom()
     if (resultSections[0]) smoothScroll.scrollTo(resultSections[0])
   }
 
   const hideResults = () => {
     resultSections.forEach((section) => setHidden(section, true))
-    clearPicks()
+    clearRoom()
     ScrollTrigger.refresh(true)
   }
 
-  clearPicks()
+  clearRoom()
 
   const choose = (option: HTMLElement) => {
     const step = Number(option.closest<HTMLElement>('[data-rooms-quiz-step]')?.dataset.roomsQuizStep)
