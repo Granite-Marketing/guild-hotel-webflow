@@ -1,6 +1,6 @@
 {
  "base": "https://the-guild-hotel-c34e71.webflow.io",
- "generated": "2026-12-16T15:28:56.354Z",
+ "generated": "2026-12-16T16:23:04.070Z",
  "pages": [
   "/",
   "/accessibility",
@@ -353,11 +353,6 @@
    "/legal-corporate/legal",
    "/meetings",
    "/neighborhood",
-   "/rooms/city-level-below-ground",
-   "/rooms/cozy-courtyard-king",
-   "/rooms/guild-corner-loft-suite",
-   "/rooms/guild-double",
-   "/rooms/guild-loft-suite",
    "/rooms/two-bedroom-loft-suite",
    "/wellness-experiences/fitness-center",
    "/wellness-experiences/in-room-wellness",
@@ -1607,11 +1602,6 @@
     "/legal-corporate/legal",
     "/meetings",
     "/neighborhood",
-    "/rooms/city-level-below-ground",
-    "/rooms/cozy-courtyard-king",
-    "/rooms/guild-corner-loft-suite",
-    "/rooms/guild-double",
-    "/rooms/guild-loft-suite",
     "/rooms/two-bedroom-loft-suite",
     "/wellness-experiences/fitness-center",
     "/wellness-experiences/in-room-wellness",
@@ -3542,14 +3532,6 @@
     "roomsQuiz"
    ]
   },
-  "data-rooms-quiz-count": {
-   "pages": [
-    "/rooms"
-   ],
-   "readBy": [
-    "roomsQuiz"
-   ]
-  },
   "data-rooms-quiz-empty": {
    "pages": [
     "/rooms"
@@ -3819,6 +3801,7 @@
   },
   "data-scroll-flush": {
    "pages": [
+    "/meetings",
     "/rooms"
    ],
    "readBy": [

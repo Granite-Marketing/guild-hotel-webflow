@@ -48,7 +48,7 @@ Before changing anything shared (a class family, a component, a data attribute, 
 | `data-gallery-filter-item` | galleryCanvas, galleryFilter, galleryLightbox | /arts, /gallery, /rooms |
 | `data-gallery-filter-tag` | galleryFilter | /arts, /gallery, /rooms |
 | `data-gallery-lightbox` | galleryLightbox | /gallery |
-| `data-gallery-mosaic-layout` | none | /dining/* (3), /history, /legal-corporate/* (2), /meetings, /neighborhood, /rooms/* (6), /wellness-experiences/* (3) |
+| `data-gallery-mosaic-layout` | none | /dining/* (3), /history, /legal-corporate/* (2), /meetings, /neighborhood, /rooms/* (1), /wellness-experiences/* (3) |
 | `data-header-theme` | navTheme | /rooms |
 | `data-hide-discover` | none | /wellness |
 | `data-history-collapse` | dayNightPicker, historyStickyYear, scriptReveal, scrollReveal | /history |
@@ -132,7 +132,6 @@ Before changing anything shared (a class family, a component, a data attribute, 
 | `data-rooms-quiz` | anchorScroll, roomsQuiz, scrollReveal | /rooms |
 | `data-rooms-quiz-back` | anchorScroll, roomsQuiz | /rooms |
 | `data-rooms-quiz-closest` | roomsQuiz | /rooms |
-| `data-rooms-quiz-count` | roomsQuiz | /rooms |
 | `data-rooms-quiz-empty` | roomsQuiz | /rooms |
 | `data-rooms-quiz-group` | roomsQuiz | /rooms |
 | `data-rooms-quiz-loading` | roomsQuiz | /rooms |
@@ -151,7 +150,7 @@ Before changing anything shared (a class family, a component, a data attribute, 
 | `data-scroll-enlarge-snap-stage` | scrollEnlargeSnap | /, /arts, /blog, /dining, /happenings, /legal-corporate/* (2), /meetings, /press, /rooms/* (10), /wellness |
 | `data-scroll-enlarge-snap-step` | scrollEnlargeSnap | /, /arts, /rooms/* (10) |
 | `data-scroll-enlarge-snap-tab` | scrollEnlargeSnap | /blog, /dining, /happenings, /legal-corporate/* (2), /meetings, /press, /wellness |
-| `data-scroll-flush` | lenisGsap, roomsQuiz, smoothScroll | /rooms |
+| `data-scroll-flush` | lenisGsap, roomsQuiz, smoothScroll | /meetings, /rooms |
 | `data-section-video` | mediaVideo | /dining/* (5) |
 | `data-site-css` | none | all 42 pages |
 | `data-sticky-tabs` | anchorScroll, stickyTabs | /blog, /happenings, /neighborhood, /press |
@@ -183,7 +182,7 @@ Before changing anything shared (a class family, a component, a data attribute, 
 | `form-contact-fields` | /contact, /guidelines, /press |
 | `form-split-script-contact` | /contact, /guidelines, /legal-corporate/* (2), /meetings, /press |
 | `gallery-all` | /arts, /gallery |
-| `gallery-mosaic-captioned` | /dining/* (3), /history, /legal-corporate/* (2), /meetings, /neighborhood, /rooms/* (6), /wellness-experiences/* (3) |
+| `gallery-mosaic-captioned` | /dining/* (3), /history, /legal-corporate/* (2), /meetings, /neighborhood, /rooms/* (1), /wellness-experiences/* (3) |
 | `guidelines-feature` | /guidelines |
 | `guidelines-process` | /guidelines |
 | `hero-fullbleed-centered` | /, /arts, /blog, /dining, /dining/* (5), /gallery, /guidelines, /happenings, /history, /legal-corporate/* (2), /meetings, /neighborhood, /offers, /offers/* (3), /press, /rooms, /rooms/* (10), /wellness, /wellness-events, /wellness-experiences/* (3) |

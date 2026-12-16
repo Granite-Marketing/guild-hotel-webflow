@@ -1082,7 +1082,7 @@ Ids: `docs/reference/webflow-ids.md` "F26 Rooms quiz CMS".
 | `data-rooms-quiz-closest` / `-empty` / `-loading` | old result lines | `true`; kept hidden, results no longer produce them |
 | `data-rooms-quiz-restart` | "back to the quiz" on the results | `true` |
 | `fs-cmsnest-element="list"` | the room grid collection list | each of its items is a card, identified by the room page its link points to (`/rooms/{slug}`) |
-| `data-scroll-flush` | the quiz section and the recommendations section | `true`; `smoothScroll.scrollTo` lands them at the viewport top instead of below the transparent fixed nav |
+| `data-scroll-flush` | the quiz section, the recommendations section and the /meetings proposal form | `true`; `smoothScroll.scrollTo` lands them at the viewport top instead of below the transparent fixed nav |
 | `data-header-theme` | the quiz section | `white`: navTheme keeps the cream nav over the burgundy panel and photo (the section itself is transparent, so it would read as light) |
 
 - Nothing in the quiz is `display: none`, so search engines read every step
