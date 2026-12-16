@@ -285,3 +285,51 @@ for (const viewport of [
     })
   })
 }
+
+// EV1 (#796): the booking pop-up can be opened while a section holds the scroll, and a page
+// opened at a section below can land inside the pinned range on the browser's first jump.
+for (const viewport of [
+  { width: 390, height: 844 },
+  { width: 1440, height: 900 },
+]) {
+  test.describe(`section links past a locked section at ${viewport.width}px`, () => {
+    test.use({ viewport })
+
+    const expectAtEnd = async (page: Page) => {
+      await expect(page.locator('#end')).toBeInViewport({ timeout: 8000 })
+      await page.waitForTimeout(SETTLE_MS)
+      await expect(page.locator('#end')).toBeInViewport()
+      expect(await isLocked(page)).toBe(false)
+    }
+
+    test('from a dialog opened over it', async ({ page }) => {
+      await open(page)
+      await lockSection(page, 'wellness')
+      await page.evaluate(() => (window.location.hash = 'booking'))
+      await expect(page.locator('#booking')).toHaveClass(/is-open/)
+      await page.locator('#booking-end').click()
+      await expectAtEnd(page)
+      await expect(page.locator('#booking')).not.toHaveClass(/is-open/)
+    })
+
+    test('on arrival from another page', async ({ page }) => {
+      // Hold the load event until the section has locked, as slow images do on the site.
+      await page.route('**/hold.png', async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 2500))
+        await route.abort()
+      })
+      await page.route('**/scroll-enlarge-snap.html', async (route) => {
+        const response = await route.fetch()
+        await route.fulfill({ response, body: (await response.text()).replace('</body>', '<img src="/hold.png" alt="" /></body>') })
+      })
+      await page.goto(`${fixtures.origin}${FIXTURE}#end`, { waitUntil: 'commit' })
+      await page.waitForFunction(() => window.fixtureReady === true)
+      await page.evaluate(() => {
+        const { start, end } = ScrollTrigger.getAll().find((trigger) => trigger.pin)!
+        window.scrollTo(0, start + (end - start) * 0.8)
+      })
+      await expect.poll(() => isLocked(page)).toBe(true)
+      await expectAtEnd(page)
+    })
+  })
+}
