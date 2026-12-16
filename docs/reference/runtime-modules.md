@@ -1086,7 +1086,7 @@ Ids: `docs/reference/webflow-ids.md` "F26 Rooms quiz CMS".
 | `data-rooms-quiz-closest` / `-empty` / `-loading` | old result lines | `true`; kept hidden, results no longer produce them |
 | `data-rooms-quiz-restart` | "back to the quiz" on the results | `true` |
 | `fs-cmsnest-element="list"` | the room grid collection list | each of its items is a card, identified by the room page its link points to (`/rooms/{slug}`) |
-| `data-scroll-flush` | the quiz section and the recommendations section | `true`; `smoothScroll.scrollTo` lands them at the viewport top instead of below the transparent fixed nav |
+| `data-scroll-flush` | the quiz section, the recommendations section and the /meetings proposal form | `true`; `smoothScroll.scrollTo` lands them at the viewport top instead of below the transparent fixed nav |
 | `data-header-theme` | the quiz section | `white`: navTheme keeps the cream nav over the burgundy panel and photo (the section itself is transparent, so it would read as light) |
 
 - Nothing in the quiz is `display: none`, so search engines read every step
@@ -1555,7 +1555,7 @@ M19: open and close are animated with GSAP. The panel's height eases from the pi
 One Collection List of every item, grouped by category: keeps one heading per
 category, sorts items by category order and rebuilds the tab pills from the
 categories that have items. A new category appears and an emptied one
-disappears with no Designer work. Used for Blog, Happenings and Packages;
+disappears with no Designer work. Used for Blog, Happenings and Offers;
 `/press` keeps its older `data-press-*` attributes through `pressCategories`,
 a thin wrapper over the same code.
 

@@ -20,7 +20,7 @@ Rules for building through the Webflow MCP. Data API and CMS rules: `docs/servic
 - Give each parallel session its own `agent_id`, page and class family. Publishing is rate limited across sessions (429 once per minute): wait, make one call.
 
 ## Cannot be set headlessly (use the Designer)
-- Input `placeholder` (the site sets it at runtime from labels, `src/utils/formPlaceholders.ts`; keep the visible label until it exists), `FormSelect` options (build a `DOM` `select` with `option` children), rich text child styling, "Link to current item", and a Reference filter equal to the current item.
+- Input `placeholder` (the site sets it at runtime from labels, `src/utils/formPlaceholders.ts`; keep the visible label until it exists), `FormSelect` options (build a `DOM` `select` with `option` children), rich text child styling, "Link to current item", and a Reference or multi-reference filter on the current item.
 - Slots: `create_prop` has no slot type; a published slot is an unclassed wrapper `div`. Use `display: contents` on `.parent > div:not([class])` and descendant selectors for nth-child rules.
 - A Collection List inside a component definition takes a source but no CMS context. Bind it on a page, or create the component by hand in the Designer.
 - Rich text content (add or edit) and per-element style overrides (use combo classes). Real form elements do build; check them.
