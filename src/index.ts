@@ -66,7 +66,7 @@ import { scriptReveal } from '$utils/scriptReveal'
 import { mediaVideo } from '$utils/mediaVideo'
 import { smoothScroll } from '$utils/smoothScroll'
 import { staggerCards } from '$utils/staggerCards'
-import { RESERVE_PHONE_SHOW_AFTER, stickyBook, stickyCta } from '$utils/stickyCta'
+import { HERO_SHOW_AFTER, stickyBook, stickyCta } from '$utils/stickyCta'
 import { scriptTiltSpace } from '$utils/scriptTiltSpace'
 import { stickyTabs } from '$utils/stickyTabs'
 import { swiperSliders } from '$utils/swiperSliders'
@@ -212,17 +212,13 @@ window.Webflow.push(() => {
   // template's booking button to Marriott (spec #633 Q8, 2026-12-08). The button
   // sits in the shared Hero component, so it is scoped by the template page ids.
   // It leaves at "Other dining options" (DiningIndividual feedback, 2026-11-12).
-  const heroButton = (pageId: string) => `html[data-wf-page="${pageId}"] .section_hero-fullbleed-centered .button`
-  const heroButtonEnd =
-    '.section_card-stagger-header-left, .section_card-carousel-header-left, .section_cta-booking-newsletter, .section_footer-links'
-  stickyCta([DININGS_TEMPLATE_PAGE_ID, WELLNESS_TEMPLATE_PAGE_ID].map(heroButton).join(', '), heroButtonEnd, {
-    phoneShowAfter: RESERVE_PHONE_SHOW_AFTER, // Stephen 17 Nov: on phones it covered the copy or was cropped at the screen edge; show it docked after a short scroll
-  })
-  // Stephen 16 Dec: on room pages the same at every width, so the copy sits at the foot of the photo.
-  stickyCta(heroButton(ROOMS_TEMPLATE_PAGE_ID), heroButtonEnd, {
-    phoneShowAfter: RESERVE_PHONE_SHOW_AFTER,
-    delayAllWidths: true,
-  })
+  stickyCta(
+    [DININGS_TEMPLATE_PAGE_ID, WELLNESS_TEMPLATE_PAGE_ID, ROOMS_TEMPLATE_PAGE_ID]
+      .map((pageId) => `html[data-wf-page="${pageId}"] .section_hero-fullbleed-centered .button`)
+      .join(', '),
+    '.section_card-stagger-header-left, .section_card-carousel-header-left, .section_cta-booking-newsletter, .section_footer-links',
+    { showAfter: HERO_SHOW_AFTER }, // Stephen 16 Dec: hidden at the top on every width, so the copy sits at the foot of the photo
+  )
   // Story "Learn more" floats over the copy (Figma mobile; F80 desktop too).
   stickyCta('.section_article-body .article-body_footer .button')
   // Sticky Book component (GM1): any page carrying [data-sticky-book] gets it, phones and tablets only.

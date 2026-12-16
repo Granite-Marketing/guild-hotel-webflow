@@ -211,24 +211,13 @@ export const STAND_IN_FILE_IDS = [
   '6b0ee54b86976df2005659c3', '6b0ee54b86976df2005659bf', '6b0ee54b86976df2005659a4', '6b0ee54d86976df200565a24',
 ]
 
-/** Distinct approved photos already on press items, used as stand-ins until Stephen sends each card's own image. */
-export function standInImages(cmsItems, allowedFileIds = STAND_IN_FILE_IDS) {
-  const byFile = new Map()
-  cmsItems.forEach((item) => {
-    const image = item.fieldData.image
-    if (image?.fileId && allowedFileIds.includes(image.fileId) && !byFile.has(image.fileId)) byFile.set(image.fileId, { fileId: image.fileId, url: image.url, ...(image.alt ? { alt: image.alt } : {}) })
-  })
-  return [...byFile.values()]
-}
-
 /**
  * The CMS writes for a plan: one create per new link that has a tab, and one
- * update per matched item that lacks a logo its outlet has, or lacks a photo
- * (the cream logos sit on the photo, so a card with none shows a blank box).
+ * update per matched item that lacks a logo its outlet has. A card with no
+ * photo stays empty: it shows army green with its logo (Omar, 16 Dec).
  * Links with no tab are returned as unfiled and never written.
  */
-export function pressWrites(plan, { logoAssets, existingSlugs = [], standIns = [] }) {
-  const standInFor = (rowNumber) => (standIns.length ? standIns[rowNumber % standIns.length] : null)
+export function pressWrites(plan, { logoAssets, existingSlugs = [] }) {
   const assetById = new Map(logoAssets.map((asset) => [asset.id, asset]))
   const usedSlugs = new Set(existingSlugs)
   const uniqueSlug = (text) => {
@@ -251,7 +240,6 @@ export function pressWrites(plan, { logoAssets, existingSlugs = [], standIns = [
       'press-category': PRESS_CATEGORY_IDS[category],
     }
     if (entry.logoAssetId) fieldData.logo = logoField(assetById.get(entry.logoAssetId))
-    if (standInFor(entry.rowNumber)) fieldData.image = standInFor(entry.rowNumber)
     creates.push({ entry, category, fieldData })
   })
   const updates = plan.matched
@@ -259,7 +247,6 @@ export function pressWrites(plan, { logoAssets, existingSlugs = [], standIns = [
       const fieldData = {}
       if (entry.logoAssetId && (!entry.item.fieldData.logo || entry.clearLogo)) fieldData.logo = logoField(assetById.get(entry.logoAssetId))
       else if (entry.clearLogo) fieldData.logo = null
-      if (!entry.item.fieldData.image && standInFor(entry.rowNumber)) fieldData.image = standInFor(entry.rowNumber)
       return { id: entry.item.id, fieldData }
     })
     .filter((update) => Object.keys(update.fieldData).length)
@@ -337,7 +324,6 @@ async function main(args) {
     const writes = pressWrites(plan, {
       logoAssets: state.logoAssets,
       existingSlugs: state.cmsItems.map((item) => item.fieldData.slug),
-      standIns: standInImages(state.cmsItems),
     })
     for (const { fieldData } of writes.creates) {
       await webflow('POST', `/collections/${PRESS_COLLECTION_ID}/items`, { isDraft: false, isArchived: false, fieldData })
@@ -346,7 +332,7 @@ async function main(args) {
       await webflow('PATCH', `/collections/${PRESS_COLLECTION_ID}/items/${id}`, { isDraft: false, fieldData })
     }
     await webflow('POST', `/sites/${SITE_ID}/publish`, { publishToWebflowSubdomain: true })
-    console.error(`Created ${writes.creates.length}, updated ${writes.updates.length} (logo or stand-in photo), ${writes.unfiled.length} unfiled; published to staging.`)
+    console.error(`Created ${writes.creates.length}, updated ${writes.updates.length} (logo), ${writes.unfiled.length} unfiled; published to staging.`)
     state = await loadState(sheetPath)
   }
   const plan = reconcilePress(state)

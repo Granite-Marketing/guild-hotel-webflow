@@ -32,8 +32,8 @@ const DOCK_GAP = 24
 /** F105: on desktop the docked button settles this close to the bottom once the page scrolls. */
 const DESKTOP_GAP = 16
 const DOCKED_ATTRIBUTE = 'data-sticky-cta-docked'
-/** Stephen 17 Nov: on phones the hero Reserve button shows docked after this many px of scroll (index.ts and its test fixture). */
-export const RESERVE_PHONE_SHOW_AFTER = 120
+/** Stephen 17 Nov (phones), 16 Dec (every width): hero buttons show docked after this many px of scroll (index.ts and its test fixture). */
+export const HERO_SHOW_AFTER = 120
 export const END_SELECTOR = '.section_cta-booking-newsletter, .section_footer-links'
 
 /** Inline, with `important`, so the hero line mask rewriting this button's style cannot undo the dock. */
@@ -43,11 +43,9 @@ const DOCK_STYLES: Array<[string, string]> = [
   ['z-index', '90'],
 ]
 export interface StickyCtaOptions {
-  /** Phones only: hide the button until this many px of scroll, then show it docked (hero buttons whose own spot the screen edge crops). */
-  phoneShowAfter?: number | (() => number)
-  /** Apply phoneShowAfter at every width, so no slot is kept for the button in the hero (Rooms). */
-  delayAllWidths?: boolean
-  /** Phones and tablets only (under 992px, CLAUDE.md breakpoints): at 992px and wider the button never shows. Implies the phoneShowAfter behaviour at every width below that. */
+  /** Hide the button until this many px of scroll, then show it docked. No slot is kept for it, so hero copy sits at the foot of the photo. */
+  showAfter?: number | (() => number)
+  /** Phones and tablets only (under 992px, CLAUDE.md breakpoints): at 992px and wider the button never shows. Implies the showAfter behaviour at every width below that. */
   phoneOnly?: boolean
 }
 
@@ -88,7 +86,7 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
   let dockGap = DOCK_GAP
   const isDesktop = !options.phoneOnly && window.matchMedia('(min-width: 768px)').matches
   let settled = false
-  const delayed = (!isDesktop || options.delayAllWidths) && options.phoneShowAfter !== undefined
+  const delayed = options.showAfter !== undefined
   const bottomGap = () => (isDesktop && settled ? DESKTOP_GAP : dockGap)
 
   const measureDock = () => {
@@ -101,7 +99,7 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
   }
 
   const resolveShowAfter = () =>
-    typeof options.phoneShowAfter === 'function' ? options.phoneShowAfter() : options.phoneShowAfter
+    typeof options.showAfter === 'function' ? options.showAfter() : options.showAfter
   const holdSpace = () => {
     holder.style.minHeight = ''
     holder.style.minHeight = `${button.offsetHeight}px`
@@ -126,7 +124,7 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
     gsap.set(button, { autoAlpha: 0 })
     holder.style.display = 'contents'
     // The emptied hero footer would still take the flex gap under the copy.
-    if (options.delayAllWidths) holder.closest('footer')?.style.setProperty('display', 'contents')
+    if (!options.phoneOnly) holder.closest('footer')?.style.setProperty('display', 'contents')
     measureDock()
     applyDock()
   } else {
@@ -223,4 +221,4 @@ export const stickyCta = (selector = DEFAULT_SELECTOR, endSelector = END_SELECTO
 export const STICKY_BOOK_SELECTOR = '[data-sticky-book]'
 const heroHeight = () => document.querySelector<HTMLElement>('main section')?.offsetHeight || window.innerHeight
 
-export const stickyBook = () => stickyCta(STICKY_BOOK_SELECTOR, undefined, { phoneShowAfter: heroHeight, phoneOnly: true })
+export const stickyBook = () => stickyCta(STICKY_BOOK_SELECTOR, undefined, { showAfter: heroHeight, phoneOnly: true })

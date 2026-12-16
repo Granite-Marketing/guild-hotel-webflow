@@ -1,12 +1,10 @@
 import { expect, test, type Page } from '@playwright/test'
 import * as esbuild from 'esbuild'
-import { RESERVE_PHONE_SHOW_AFTER } from '../../src/utils/stickyCta'
+import { HERO_SHOW_AFTER } from '../../src/utils/stickyCta'
 
 /**
- * stickyCta (M21, M22, Stephen 17 Nov): on desktop the Reserve a table button
- * docks at its own spot under the hero copy from first load; on phones it is
- * hidden at the top and shows docked after a short scroll (it covered the copy
- * or was cropped at the screen edge). It stays docked while scrolling, hides
+ * stickyCta (M21, M22, Stephen 17 Nov; every width, 16 Dec): the hero button
+ * is hidden at the top and shows docked after a short scroll. It stays docked while scrolling, hides
  * once "Other dining options" comes into view, and returns on scrolling back.
  *
  * Serves the repo root with esbuild (fixture entry built in memory). GSAP
@@ -58,6 +56,7 @@ const sectionTop = (page: Page, selector: string) =>
 
 for (const viewport of [
   { width: 390, height: 700 },
+  { width: 800, height: 700 },
   { width: 1440, height: 700 },
 ]) {
   test.describe(`${viewport.width}px`, () => {
@@ -68,22 +67,18 @@ for (const viewport of [
       await page.waitForTimeout(900)
     })
 
-    if (viewport.width >= 768) {
-      test('is docked at its own spot on first load, before any scroll', async ({ page }) => {
-        expect(await page.evaluate(() => window.scrollY)).toBe(0)
-        await expect(button(page)).toHaveAttribute('data-sticky-cta-docked', '')
-        expect(await isOnScreen(page)).toBe(true)
-      })
-    } else {
-      test('is hidden at the top and shows docked after a short scroll', async ({ page }) => {
-        expect(await page.evaluate(() => window.scrollY)).toBe(0)
-        await expect(button(page)).toHaveCSS('visibility', 'hidden')
+    test('is hidden at the top with no slot in the hero, shows docked after a short scroll, hides again at the top', async ({ page }) => {
+      await expect(button(page)).toHaveCSS('visibility', 'hidden')
+      // Not just empty: an empty footer still takes the flex gap under the copy.
+      await expect(page.locator('.hero_footer')).toHaveCSS('display', 'contents')
 
-        await scrollTo(page, RESERVE_PHONE_SHOW_AFTER + 80)
-        await expect(button(page)).toHaveAttribute('data-sticky-cta-docked', '')
-        expect(await isOnScreen(page)).toBe(true)
-      })
-    }
+      await scrollTo(page, HERO_SHOW_AFTER + 80)
+      await expect(button(page)).toHaveAttribute('data-sticky-cta-docked', '')
+      expect(await isOnScreen(page)).toBe(true)
+
+      await scrollTo(page, 0)
+      await expect(button(page)).toHaveCSS('visibility', 'hidden')
+    })
 
     test('stays on screen above later z-indexed sections while scrolling', async ({ page }) => {
       await scrollTo(page, 500)
@@ -102,8 +97,7 @@ for (const viewport of [
     })
 
     test('keeps its docked position after the inline style is rewritten and the page refreshes', async ({ page }) => {
-      // Phones show the button only past the short scroll, so start there.
-      if (viewport.width < 768) await scrollTo(page, RESERVE_PHONE_SHOW_AFTER + 80)
+      await scrollTo(page, HERO_SHOW_AFTER + 80)
       await page.evaluate(() => {
         document.querySelector<HTMLElement>('[data-reserve]')!.removeAttribute('style')
         window.ScrollTrigger.refresh()
@@ -112,23 +106,5 @@ for (const viewport of [
       await expect(button(page)).toHaveAttribute('data-sticky-cta-docked', '')
       expect(await isOnScreen(page)).toBe(true)
     })
-  })
-}
-
-// Stephen 16 Dec: the Rooms hero left empty photo under its copy where the button's slot was kept.
-for (const width of [390, 800, 1440]) {
-  test(`delayAllWidths at ${width}px: no slot in the hero, shows docked after a short scroll, hides again at the top`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 700 })
-    await page.goto(`${origin}${FIXTURE_PATH}?delay-all-widths`, { waitUntil: 'networkidle' })
-    await page.waitForTimeout(900)
-    await expect(button(page)).toHaveCSS('visibility', 'hidden')
-    // Not just empty: an empty footer still takes the flex gap under the copy.
-    await expect(page.locator('.hero_footer')).toHaveCSS('display', 'contents')
-
-    await scrollTo(page, RESERVE_PHONE_SHOW_AFTER + 80)
-    expect(await isOnScreen(page)).toBe(true)
-
-    await scrollTo(page, 0)
-    await expect(button(page)).toHaveCSS('visibility', 'hidden')
   })
 }
