@@ -1,0 +1,5 @@
+/* Second <style data-unlinked-booking> in the Global Styles embed 8b558ade-4525-4d5f-c56c-50400113d68e, after floating-bar-clearance.css.
+   A dining venue with no booking link in the CMS shows no "book now" (venue lists) and no "reserve" (Reserve a table pop-up);
+   the button returns by itself once the link is filled in (Stephen, 17 Dec 2026). */
+.venue-card-fullbleed_footer a[data-booking-link=""],
+.overlay-detail-panel-modal_item-button:not(.is-booking)[href="#"]{display:none}
