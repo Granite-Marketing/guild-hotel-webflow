@@ -1411,7 +1411,7 @@ Mobile standard (2026-11-03): below 768px every `.tab-pills-intro_tabs` with in-
 Feedback F36. Pins `nav.tab-pills-intro_tabs[data-sticky-tabs="true"]` to the bottom of
 the viewport, 2rem above the bottom edge (same offset as the gallery/arts
 sticky tag bar, F44), from the moment its natural position reaches that line
-until the last rendered `.section_article-card-staggered` after it ends, with a ScrollTrigger pin and `pinSpacing: false`. CSS sticky cannot
+until the section the last rendered tab target sits in ends (V15, 23 Dec: the target itself when it is a `section_*` element, as `#map` on /neighborhood, else the `section_*` element around it, as the category headings on /blog, /press and /offers), with a ScrollTrigger pin and `pinSpacing: false`; the bar then fades once the next section comes into view. CSS sticky cannot
 work: the nav sits six wrappers deep in the component instance and its
 containing block is the 56px frame. Scrollspy moves `is-active` and
 `aria-current` across the tab links; clicks scroll through Lenis with an
@@ -1420,7 +1420,7 @@ scroll does not run too) and update the hash. Tab targets are element ids
 (`#dining`, `#culture`, `#conferences`; `#press`, `#design`, `#community`).
 Only bars with `data-sticky-tabs="true"` pin; the value is bound to the tab-pills-intro "Sticky tabs" prop (empty by default). Order: after `staggerCards()`,
 `scrollEnlargeSnap()`, `swiperSliders()`, `gsapBasicAnimations()`, next to
-`imageStackCollapse()`.
+`imageStackCollapse()`. Test: `npx playwright test tests/visual/sticky-tabs.spec.ts` (fixtures shaped like /neighborhood, /happenings, /blog and /press).
 
 ### pressCategories
 
