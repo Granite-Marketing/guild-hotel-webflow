@@ -1,0 +1,166 @@
+{
+  "run": "run-3",
+  "base": "https://the-guild-hotel-c34e71.webflow.io",
+  "required_routes": [],
+  "viewports": [
+    {
+      "name": "phone",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "pages": [
+    {
+      "route": "/rooms",
+      "path": "/rooms",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "rooms-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "[data-rooms-quiz-option]",
+              "outcome": "focused",
+              "image": "rooms-phone-focus-1.png"
+            },
+            {
+              "selector": "[data-rooms-quiz-back]",
+              "outcome": "not reachable by keyboard"
+            },
+            {
+              "selector": "[data-rooms-quiz-restart]",
+              "outcome": "not reachable by keyboard"
+            }
+          ],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "rooms-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "[data-rooms-quiz-option]",
+              "outcome": "focused",
+              "image": "rooms-desktop-focus-1.png"
+            },
+            {
+              "selector": "[data-rooms-quiz-back]",
+              "outcome": "not reachable by keyboard"
+            },
+            {
+              "selector": "[data-rooms-quiz-restart]",
+              "outcome": "not reachable by keyboard"
+            }
+          ],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/",
+      "path": "/",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "home-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "a[href^='#']",
+              "outcome": "focused",
+              "image": "home-phone-focus-1.png"
+            }
+          ],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "home-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [
+            {
+              "selector": "a[href^='#']",
+              "outcome": "focused",
+              "image": "home-desktop-focus-1.png"
+            }
+          ],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/dining",
+      "path": "/dining",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "dining-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "dining-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    }
+  ],
+  "blocked_hosts": [
+    "challenges.cloudflare.com",
+    "elfsightcdn.com",
+    "maps.googleapis.com",
+    "web.cmp.usercentrics.eu",
+    "webflow-files-prod.global.ssl.fastly.net"
+  ],
+  "auth": "not configured",
+  "replaced": [
+    "https://cdn.jsdelivr.net/gh/Granite-Marketing/guild-hotel-webflow@v1.3.78/dist/index.js",
+    "https://cdn.jsdelivr.net/gh/Granite-Marketing/guild-hotel-webflow@v1.3.78/dist/site.css"
+  ],
+  "status": "captured",
+  "captured": 3,
+  "total": 3,
+  "problems": [],
+  "marker": "Visual capture: 3 of 3 pages captured"
+}
