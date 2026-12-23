@@ -15,6 +15,7 @@ Every module is called once from `src/index.ts` inside `Webflow.push`.
 | Module | File | Default | Slot in `src/index.ts` |
 |---|---|---|---|
 | eagerImages | `eagerImages.ts` | wired | first |
+| removeOrphans | `removeOrphans.ts` | wired (V37, next release) | directly after dayNight, before buttonHover, opticalAlign and every line mask or SplitText module; joins the last two words of `p`, `h1` to `h6`, `.orphan-free`, `[orphan-free]` with a no-break space; skips elements with child elements and anything inside `[ignore-orphan]`. `trackSplit` sets `reduceWhiteSpace: false` so the join survives the split |
 | formPlaceholders | `formPlaceholders.ts` | wired (F24, next release) | directly after eagerImages |
 | buttonHover | `buttonHover.ts` | wired (F34, next release) | directly after formPlaceholders, before the scroll engine and swiperSliders |
 | smoothScroll (engine) | `smoothScroll.ts` + `lenisGsap.ts` | wired | after eagerImages |

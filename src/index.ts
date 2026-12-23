@@ -53,6 +53,7 @@ import { navToggle } from '$utils/navToggle'
 import { offersSliderSplit } from '$utils/offersSliderSplit'
 import { opticalAlign } from '$utils/opticalAlign'
 import { placeholderLinks } from '$utils/placeholderLinks'
+import { removeOrphans } from '$utils/removeOrphans'
 import { pressCategories } from '$utils/pressCategories'
 import { categoryListing } from '$utils/categoryListing'
 import { roomGridHoverReveal } from '$utils/roomGridHoverReveal'
@@ -105,6 +106,8 @@ window.Webflow.push(() => {
   bookingLabels()
   // #339: first of all, so night content is in place before any module splits text or measures layout.
   dayNight()
+  // V37: last two words of every paragraph and heading joined by a no-break space; before any module wraps or splits text into lines.
+  removeOrphans()
   // Promote [data-eager] images before any ScrollTrigger exists, so
   // window.load waits for them and the load refresh measures settled layout.
   eagerImages()
