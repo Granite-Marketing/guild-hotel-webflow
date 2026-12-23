@@ -163,7 +163,8 @@ const cachePath = (entry) => path.join(CACHE, createHash('md5').update(entry.url
 /** Download and convert to a 1200px JPEG with sharp. Returns the jpeg path. */
 async function prepareImage (entry) {
   const base = cachePath(entry)
-  const original = `${base}.${entry.extension || 'bin'}`
+  // .src suffix: a .jpg original would otherwise share the converted JPEG's path
+  const original = `${base}.src.${entry.extension || 'bin'}`
   const jpeg = `${base}.jpg`
   if (fs.existsSync(jpeg)) return jpeg
   if (!fs.existsSync(original)) {
