@@ -54,6 +54,7 @@ import { offersSliderSplit } from '$utils/offersSliderSplit'
 import { opticalAlign } from '$utils/opticalAlign'
 import { placeholderLinks } from '$utils/placeholderLinks'
 import { pressCategories } from '$utils/pressCategories'
+import { privacyChoices } from '$utils/privacyChoices'
 import { categoryListing } from '$utils/categoryListing'
 import { roomGridHoverReveal } from '$utils/roomGridHoverReveal'
 import { roomListHoverPreview } from '$utils/roomListHoverPreview'
@@ -116,6 +117,7 @@ window.Webflow.push(() => {
   contactStickyColumn()
   emailLinks()
   placeholderLinks()
+  privacyChoices()
   // F34: wrap button labels for the fill-and-roll hover (CSS in the site head
   // block). Before the scroll engine and before swiperSliders so Swiper loop
   // clones copy already-wrapped markup.
