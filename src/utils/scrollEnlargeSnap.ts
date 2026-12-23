@@ -46,6 +46,14 @@
  * Hidden panels are `visibility: hidden`, so keyboard and screen reader users
  * reach panels through the tabs (links) or the arrow keys.
  *
+ * V6 (Stephen 23 Dec 2026, replacing the 16 Dec caption lift): a single
+ * panel with no tabs (room pages, /arts) holds its caption back while a
+ * floating button is docked (`[data-sticky-cta-docked]`, stickyCta). The
+ * caption stays hidden at full size and masks in once the page has scrolled
+ * on far enough that it clears the button; it keeps the section's padding.
+ * Venue sections with several panels (/, /dining, /meetings), and a single
+ * panel with no docked button, reveal at full size as before.
+ *
  * prefers-reduced-motion: the frame is full size from the start, the section
  * still locks, and panels swap instantly.
  */
@@ -73,6 +81,10 @@ const WHEEL_RISE = 1.5
 const SWIPE_RAMP = 300
 /** Share of the stage the page travels on release. */
 const RELEASE_NUDGE = 0.25
+/** A floating button stickyCta has docked at this width (V6). */
+const DOCKED_BUTTON_SELECTOR = '[data-sticky-cta-docked]'
+/** Space between a revealed single-panel caption and the docked button, in px (V6). */
+const BUTTON_CLEARANCE = 16
 const NEXT_KEYS = ['ArrowDown', 'PageDown']
 const PREVIOUS_KEYS = ['ArrowUp', 'PageUp']
 
@@ -198,6 +210,16 @@ const initSlider = (parts: SnapParts, reduce: boolean) => {
   let handoff: GsapDelayedCall | null = null
   let open = reduce
 
+  // V6: a single panel with no tabs waits for its caption to clear a docked button. The button is
+  // looked up each time: stickyCta runs after this module and docks only at some widths.
+  const captionWaits = !reduce && items.length === 1 && !parts.tabs.length
+  const dockedButton = () => (captionWaits ? document.querySelector<HTMLElement>(DOCKED_BUTTON_SELECTOR) : null)
+  let captionClear = false
+  const shownIndex = () => {
+    if (dockedButton()) return captionClear ? currentIndex : -1
+    return open ? currentIndex : -1
+  }
+
   const moveTo = (index: number, fromTab = false) => {
     if (index === currentIndex && !moving) return
     const hops = Math.max(1, Math.abs(index - panels.time()))
@@ -232,7 +254,7 @@ const initSlider = (parts: SnapParts, reduce: boolean) => {
     defaults: { ease: 'none' },
     onUpdate: () => {
       open = reduce || timeline.time() >= openSteps - FULL_EPSILON
-      if (!moving) syncContent(open ? currentIndex : -1)
+      if (!moving) syncContent(shownIndex())
       syncTabBar(open)
     },
     scrollTrigger: {
@@ -260,6 +282,26 @@ const initSlider = (parts: SnapParts, reduce: boolean) => {
 
   const trigger = timeline.scrollTrigger as ScrollTriggerInstance
   const lockPoint = () => trigger.start + (trigger.end - trigger.start) * (openSteps / (openSteps + HOLD))
+  if (captionWaits) {
+    // Scroll at which the caption's bottom sits BUTTON_CLEARANCE above the docked button. After the
+    // pin ends the stage moves with the page, so its bottom is stage height minus the scroll past the end.
+    const captionClearScroll = () => {
+      const button = dockedButton()
+      const content = items[0].querySelector<HTMLElement>('[data-scroll-enlarge-snap-content]')
+      if (!button || !content) return trigger.end
+      const caption = content.lastElementChild ?? content
+      const gapBelowCaption = stage.getBoundingClientRect().bottom - caption.getBoundingClientRect().bottom
+      const buttonTop = button.getBoundingClientRect().top
+      return trigger.end + Math.max(1, stage.offsetHeight - gapBelowCaption - buttonTop + BUTTON_CLEARANCE)
+    }
+    const syncCaption = (self: ScrollTriggerInstance) => {
+      captionClear = self.isActive
+      // No docked button: the copy follows the open step, as before.
+      if (dockedButton()) syncContent(shownIndex())
+    }
+    ScrollTrigger.create({ start: captionClearScroll, end: 'max', onToggle: syncCaption, onRefresh: syncCaption })
+  }
+
   // Venue selector hidden from first paint until the frame is fully open (M18); onUpdate only runs once scrolling starts.
   syncTabBar(reduce || trigger.progress >= openSteps / (openSteps + HOLD) - 0.001)
 

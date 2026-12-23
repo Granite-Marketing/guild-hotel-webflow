@@ -1326,6 +1326,14 @@ new JS: the guard is attribute-based and the bundle loads site wide. The old
 image-inset-single and Hero Fullbleed Centered Left instances are hidden, not
 removed.
 
+V6 (Stephen, 23 Dec 2026, replaces the 16 Dec 3.25rem caption lift in
+`site-head/floating-bar-clearance.css`): on a single panel with no tabs (rooms,
+/arts) while a `[data-sticky-cta-docked]` button exists, the caption stays
+hidden at full size and line-masks in once the page has scrolled past the pin
+far enough that the caption sits 16px above the button. Multi-panel venue
+sections and pages without a docked button reveal at full size as before.
+Check: `npx playwright test tests/visual/room-caption.spec.ts`.
+
 ### lineMaskReveal (helper)
 
 `createLineMaskTimeline(container)` hides a container's headings,
