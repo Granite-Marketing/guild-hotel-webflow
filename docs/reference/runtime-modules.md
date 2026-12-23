@@ -1121,27 +1121,39 @@ Ids: `docs/reference/webflow-ids.md` "F26 Rooms quiz CMS".
 
 ### hoverFollowImage
 
-One photo that follows the pointer while an item in a grid is hovered
-(legal/04 "why teams choose the guild" on the Legal Corporates template).
+Each item's own photo follows the pointer while that item in a grid is
+hovered (legal/04 "why teams choose the guild" on the Legal Corporates
+template). V21 and V22 (23 Dec): the photo is the item's own image and the
+module makes the floating frame itself.
 
 | Attribute | On | Value |
 |---|---|---|
 | `data-hover-image` | zone (list or grid wrapper) | none |
-| `data-hover-image-item` | each hover target | none |
-| `data-hover-image-src` | item, optional | photo URL to swap in for that item (srcset and sizes are dropped) |
-| `data-hover-image-alt` | item, optional | alt text set on the photo when that item is hovered |
-| `data-hover-image-media` | figure holding one `img`, inside the zone | none |
+| `data-hover-image-item` | each hover target | none; its first `img` is the photo its hover shows |
 
-- The module makes the zone `position: relative` (if static), positions the
-  media absolutely, centres it on the pointer with `gsap.quickTo`, and fades
-  it with `autoAlpha`. Set the media width in its class (Figma 377 x 486).
-- The photo renders behind the text (media `z-index: 0`) at 0.55 opacity
-  (`HOVER_OPACITY` in the module). The grid, header and footer wrappers need
-  `position: relative; z-index: 1` in Webflow so rules, text and logo paint
-  over it.
-- On the first pointer entry into the zone every item photo is preloaded.
-- The hovered item and the visible media get `is-active`.
-- Touch devices and `prefers-reduced-motion: reduce`: the media stays hidden.
+- The photo is the item's first `img`: today the phone photo
+  (`feature-grid-dark-eyebrow_item-figure`, shown under the item below
+  768px), on the V20 component its Photo prop. It is read on every hover, so
+  replacing an item's photo in the Designer changes its hover. `src`,
+  `srcset` and `alt` are copied; `sizes` is set to the frame width (377px).
+- `data-hover-image-src` and `data-hover-image-alt` are no longer read
+  (leftover attributes are harmless; remove them in the Designer).
+- The module appends `figure[data-hover-image-frame]` to the zone
+  (`aria-hidden`, 23.5625rem wide, aspect 377/486, 50% black tint, z-index
+  10, inline styles), makes the zone `position: relative` if static, centres
+  the frame on the pointer with `gsap.quickTo` and fades it with
+  `autoAlpha`. Nothing for it sits in the Designer.
+- An old shared `[data-hover-image-media]` figure left in the zone is
+  removed at init and never shown; delete it in the Designer (V22).
+- The hovered item's text rises above the frame (`hover-follow-text.css`,
+  `.feature-grid-dark-eyebrow_item.is-active > *` at z-index 12).
+- On the first pointer entry into the zone every item photo is preloaded at
+  the frame size.
+- The hovered item and the visible frame get `is-active`.
+- Below 768px, on touch devices and with `prefers-reduced-motion: reduce`
+  nothing follows the pointer (touch and reduced motion get no frame at
+  all); the phone photos show under their items as the Designer sets them.
+- Fixture test: `tests/visual/hover-follow-image.spec.ts`.
 
 ### historyStickyYear
 
