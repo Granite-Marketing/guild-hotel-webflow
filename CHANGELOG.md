@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.80
+
+### Patch Changes
+
+- db25108: Tab bars whose full row is wider than 800px use the compact selector at every width (V16).
+
 ## 1.3.79
 
 ### Patch Changes
