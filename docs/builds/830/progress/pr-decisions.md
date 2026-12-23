@@ -1,0 +1,1 @@
+- removed Refs line from #830 body on GitHub; alternatives: leave; why: Stephen answered yes; landed: gh issue #830

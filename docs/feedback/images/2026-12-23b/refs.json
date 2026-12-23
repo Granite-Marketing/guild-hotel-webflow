@@ -1,0 +1,301 @@
+{
+ "refs": [
+  {
+   "id": "V1",
+   "image": "v1-home-nav-light-bg.webp",
+   "role": "bug",
+   "page": "/",
+   "width": 1512,
+   "note": "nav and text on the light background are dark brown #262118; they should be the army green accent #29310c. Ignore the drawing and script heading."
+  },
+  {
+   "id": "V3",
+   "image": "v3-meetings-venue-display-heading.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 1512,
+   "note": "venue name (COUNCIL BOARDROOM) too loose and large; target 4.5rem, line-height 0.8, letter-spacing -0.075em. Ignore the photo and buttons."
+  },
+  {
+   "id": "V4",
+   "image": "v4-booking-panel-tall.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 1512,
+   "note": "booking pop-up taller than its three links need; height should come from the links and padding, photo fills it."
+  },
+  {
+   "id": "V6",
+   "image": "v6-room-caption-raised.webp",
+   "role": "bug",
+   "page": "/rooms/guild-city-level-loft",
+   "width": 1512,
+   "note": "caption lifted above the floating button, uneven padding."
+  },
+  {
+   "id": "V6",
+   "image": "v6-room-caption-scrolled.webp",
+   "role": "target",
+   "page": "/rooms/guild-city-level-loft",
+   "width": 1512,
+   "check": "motion",
+   "note": "caption at the section's normal padding, appearing only once the visitor has scrolled a little."
+  },
+  {
+   "id": "V7",
+   "image": "v7-room-hero-heading-gap.webp",
+   "role": "bug",
+   "page": "/rooms/guild-city-level-loft",
+   "width": 1512,
+   "check": "measure",
+   "note": "gap between GUILD CITY LEVEL LOFT and 'Welcome to the loft life.' should halve (28px to 14px)."
+  },
+  {
+   "id": "V8",
+   "image": "v8-history-year-badge-mid-text.webp",
+   "role": "bug",
+   "page": "/history",
+   "width": 1512,
+   "check": "measure",
+   "note": "the sticky year badge sits mid-screen over the text people are reading; it should be 4 to 6px smaller and sit at the bottom of the screen with padding like the floating book button. Ignore the Loom face bubble."
+  },
+  {
+   "id": "V9",
+   "image": "v9-history-hero-load.webp",
+   "role": "target",
+   "page": "/history",
+   "width": 1512,
+   "check": "motion",
+   "note": "the hero photo is visible from the first frame and only settles from a slight zoom to normal size; no grey overlay-only frame before it. Nav and heading then follow as today."
+  },
+  {
+   "id": "V15",
+   "image": "v15-neighborhood-tabs-no-map.webp",
+   "role": "bug",
+   "page": "/neighborhood",
+   "width": 1512,
+   "note": "the sticky tab bar (arts, landmarks, services, dining) has no map tab; add one that jumps to the map section. Ignore the Loom face bubble."
+  },
+  {
+   "id": "V16",
+   "image": "v16-meetings-venue-tabs-too-wide.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 1512,
+   "note": "the seven-venue tab bar runs almost edge to edge on desktop; past the max width it should use the compact pill selector, as on phones. Ignore the Loom face bubble."
+  },
+  {
+   "id": "V17",
+   "image": "v17-hex-overlay-light.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 1512,
+   "note": "the dark overlay on the hexagon venue photo is too light; make it 15 points darker (40% to 55% black). Ignore the Loom bubble and player bar."
+  },
+  {
+   "id": "V18",
+   "image": "v18-venue-popup-five-features.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 1512,
+   "note": "small conference center pop-up lists only 5 features; the CMS item has 6 (Capacity: 70 missing). Every feature must show, in Sort Order."
+  },
+  {
+   "id": "V18",
+   "image": "v18-venue-cms-six-features.webp",
+   "role": "before",
+   "page": "/meetings",
+   "width": 1512,
+   "note": "CMS: the item's six Pop-up - Features. Context only."
+  },
+  {
+   "id": "V27",
+   "image": "v27-gallery-grouped-order.webp",
+   "role": "bug",
+   "page": "/gallery",
+   "width": 1512,
+   "note": "photos of the same kind sit together; the mix should feel random. Ignore the photos themselves."
+  },
+  {
+   "id": "V28",
+   "image": "v28-gallery-top-row-under-nav.webp",
+   "role": "bug",
+   "page": "/gallery",
+   "width": 1512,
+   "check": "measure",
+   "note": "top row of photos sits under the nav; must sit fully below it when dragged to the top"
+  },
+  {
+   "id": "V28",
+   "image": "v28-gallery-bottom-row-under-tabs.webp",
+   "role": "bug",
+   "page": "/gallery",
+   "width": 1512,
+   "check": "measure",
+   "note": "bottom row sits under the zoom and category bars; must sit fully above them when dragged to the bottom"
+  },
+  {
+   "id": "V32",
+   "image": "v32-home-book-your-stay.webp",
+   "role": "bug",
+   "page": "/",
+   "width": 1512,
+   "note": "book your stay opens the booking pop-up; it must open the booking engine directly"
+  },
+  {
+   "id": "V34",
+   "image": "v34-home-lobby-bar-no-book.webp",
+   "role": "before",
+   "page": "/",
+   "width": 1512,
+   "note": "only discover more; a book button that opens the venue's booking link must sit beside it"
+  },
+  {
+   "id": "V35",
+   "image": "v35-home-retail-narrow-text.webp",
+   "role": "bug",
+   "page": "/",
+   "width": 390,
+   "note": "the retail slide text column is too narrow on phones; ignore the Word window"
+  },
+  {
+   "id": "V36",
+   "image": "v36-home-meeting-spaces.webp",
+   "role": "bug",
+   "page": "/",
+   "width": 1512,
+   "note": "context: the meeting spaces list must look the same once it reads from the CMS"
+  },
+  {
+   "id": "V37",
+   "image": "v37-rooms-intro-orphan.webp",
+   "role": "bug",
+   "page": "/rooms",
+   "width": 1512,
+   "note": "the intro's last line is the single word 'details.'; the last two words must sit together"
+  },
+  {
+   "id": "V38",
+   "image": "v38-rooms-quiz-step1-base.webp",
+   "role": "bug",
+   "page": "/rooms",
+   "width": 1512,
+   "note": "context: the step photo on the right is the base photo that must be editable; the page must look the same"
+  },
+  {
+   "id": "V43",
+   "image": "v43-corporate-packages-static.webp",
+   "role": "bug",
+   "page": "/legal-corporate/corporate",
+   "width": 1512,
+   "note": "context: the three packages must look the same once they read from the CMS"
+  },
+  {
+   "id": "V44",
+   "image": "v44-corporate-package-heading-gap.webp",
+   "role": "bug",
+   "page": "/legal-corporate/corporate",
+   "width": 1440,
+   "check": "measure",
+   "note": "the title 'WAR ROOM SETUP' sits flush on its text; there must be a clear gap (about 20px)"
+  },
+  {
+   "id": "V48",
+   "image": "v48-blog-inset-image.webp",
+   "role": "bug",
+   "page": "/blog/history-of-the-guild-hotel",
+   "width": 1440,
+   "note": "context: these photos must hide when their CMS field is empty"
+  },
+  {
+   "id": "V48",
+   "image": "v48-blog-highlight-text.webp",
+   "role": "bug",
+   "page": "/blog/history-of-the-guild-hotel",
+   "width": 1440,
+   "note": "context: the quote hides when its CMS field is empty"
+  },
+  {
+   "id": "V49",
+   "image": "v49-blog-byline-date.webp",
+   "role": "bug",
+   "page": "/blog/history-of-the-guild-hotel",
+   "width": 1440,
+   "note": "the 'The Guild, a Tribute Portfolio Hotel' line must be gone and the date centred"
+  },
+  {
+   "id": "V50",
+   "image": "v50-contact-social.webp",
+   "role": "bug",
+   "page": "/contact",
+   "width": 362,
+   "note": "social shows Instagram only; LinkedIn must sit under it, no Facebook"
+  },
+  {
+   "id": "V52",
+   "image": "v52-neighbourhood-legal-packages-cta.webp",
+   "role": "bug",
+   "page": "/neighborhood",
+   "width": 1440,
+   "note": "the 'legal packages' button goes nowhere today"
+  },
+  {
+   "id": "V52",
+   "image": "v52-legal-packages-target.webp",
+   "role": "target",
+   "page": "/legal-corporate/legal",
+   "width": 1440,
+   "check": "measure",
+   "note": "clicking the button lands here, 'Tailored group packages' heading in view below the nav"
+  },
+  {
+   "id": "V37",
+   "image": "v54-offers-hero-orphan.webp",
+   "role": "bug",
+   "page": "/offers",
+   "width": 1440,
+   "note": "hero intro ends on the single word 'booking.'; the last line must hold at least two words"
+  },
+  {
+   "id": "V56",
+   "image": "v56-zuma-discover-same-tab.webp",
+   "role": "bug",
+   "page": "/dining/zuma",
+   "width": 1440,
+   "check": "measure",
+   "note": "'discover zuma san diego' must open in a new tab (target _blank)"
+  },
+  {
+   "id": "V37",
+   "image": "v56-zuma-group-dining-orphan.webp",
+   "role": "bug",
+   "page": "/dining/zuma",
+   "width": 1440,
+   "note": "group dining intro ends on the single word 'guests.'; the last line must hold at least two words"
+  },
+  {
+   "id": "V59",
+   "image": "v59-lobbybar-hours-one-block.webp",
+   "role": "bug",
+   "page": "/dining/lobbybar",
+   "width": 1440,
+   "note": "hours run together as one block; each day range and each service must be on its own line"
+  },
+  {
+   "id": "V65",
+   "image": "v65-guidelines-process-number-own-line.webp",
+   "role": "bug",
+   "page": "/guidelines",
+   "width": 1440,
+   "note": "step numbers sit on their own line above the text"
+  },
+  {
+   "id": "V65",
+   "image": "v65-guidelines-process-target.webp",
+   "role": "target",
+   "page": "/guidelines",
+   "width": 1440,
+   "note": "Figma: the small number starts the first line of the text; following lines wrap to the left edge"
+  }
+ ]
+}

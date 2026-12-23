@@ -238,6 +238,25 @@ for (const state of ['hidden', 'shown']) {
   })
 }
 
+test('RQ3: a 5+ guests result shows the Two Bedroom Loft Suite with only back to the quiz and see all rooms, and no group line', async ({ page }) => {
+  // A leftover group element in the page HTML must be left alone: the quiz no longer reads data-rooms-quiz-group.
+  await page.route(`${origin}${FIXTURE_PATH}`, async (route) => {
+    const response = await route.fetch()
+    const planted = '<p data-rooms-quiz-group="true" class="is-hidden">Travelling as a larger group?</p>'
+    await route.fulfill({ response, body: (await response.text()).replace('<a href="#" data-modal-open="all-rooms">see all rooms</a>', `${planted}$&`) })
+  })
+  await load(page)
+  await expect(page.locator('[data-rooms-quiz-group]')).toHaveCount(1)
+  await answer(page, ['5-plus-guests', 'business-trip', 'quiet'])
+  await expect(results(page).first()).toBeVisible()
+  await expect(page.locator('.rooms-collection-room-grid_item:visible')).toHaveCount(1)
+  await expect(page.locator('.rooms-collection-room-grid_item:visible a')).toHaveAttribute('href', '/rooms/two-bedroom-loft-suite')
+  await expect(page.locator('[data-rooms-quiz-group]')).toHaveClass(/is-hidden/)
+  await expect(page.locator('[data-rooms-quiz-group]')).toBeHidden()
+  await expect(restart(page)).toBeVisible()
+  await expect(page.getByRole('link', { name: 'see all rooms', exact: true })).toBeVisible()
+})
+
 test('after step 3 the step 3 panel stays visible with its pick pressed', async ({ page }) => {
   await load(page)
   await answer(page, ['two-guests', 'couples-getaway', 'quiet'])
