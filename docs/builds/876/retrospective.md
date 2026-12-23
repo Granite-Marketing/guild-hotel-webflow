@@ -11,9 +11,14 @@ supervisor: on   runs: 0   skipped: 0   unusable: 0   notes: 0   routine: 0   as
 - Validate passed first time; no gate retries.
 
 ## Lessons
-- Evidence: review-round-1.md findings 1-3 (three P2 risks from text splitters and the day/night swap the build never listed). scope: this-repo | landed: note src/utils/CLAUDE.md | every `new SplitText` needs `reduceWhiteSpace: false` or the orphan join is lost.
-- Evidence: review-round-1.md "Spec" (tests and module landed in one commit 3b90b8f, so no red commit exists to prove "failing before the module exists"). scope: everywhere | promote-to: skill | A spec-build ticket that says "tests failing before the code" should get a separate test-first commit; the gate cannot otherwise prove it.
-- Evidence: reports/visual.md (capture ran against live staging, so it could not exercise this branch's module). scope: everywhere | promote-to: skill | For a runtime module that only reaches a live site after a release, the visual stage should serve the built bundle locally (fixture or route override) instead of capturing unchanged staging.
+Evidence: review-round-1.md findings 1-3 (three P2 risks from text splitters and the day/night swap the build never listed).
+- scope: this-repo | landed: note src/utils/CLAUDE.md | every `new SplitText` needs `reduceWhiteSpace: false` or the orphan join is lost.
+
+Evidence: review-round-1.md "Spec" (tests and module landed in one commit 3b90b8f, so no red commit exists to prove "failing before the module exists").
+- scope: everywhere | promote-to: skill | A spec-build ticket that says "tests failing before the code" should get a separate test-first commit; the gate cannot otherwise prove it.
+
+Evidence: reports/visual.md (capture ran against live staging, so it could not exercise this branch's module).
+- scope: everywhere | promote-to: skill | For a runtime module that only reaches a live site after a release, the visual stage should serve the built bundle locally (fixture or route override) instead of capturing unchanged staging.
 
 ## What worked and should stay
 - Blank-slate held-out validator ran 18 assertions in real Chromium and passed first time.
