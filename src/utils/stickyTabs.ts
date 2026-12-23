@@ -13,15 +13,16 @@
  *                                                Designer; other pages never pin)
  *     a[href="#id"]                              one per section; the target
  *                                                element id must exist
- *   .section_article-card-staggered              card sections; the last one
- *                                                after the bar ends the pin
+ *   the page section around the last tab's target ends the pin (V15): the
+ *   target itself when it is a section (`#map` on /neighborhood), or the
+ *   `section_*` element holding it (category headings on /blog and /press)
  *
  * Why not CSS sticky: the nav lives inside a component instance whose frame
  * wrapper is only as tall as the bar, so sticky would hold for zero distance.
  * A ScrollTrigger pin (pinSpacing: false) keeps layout unchanged.
  *
  * Exit (F49, Stephen 2026-11-17): the bar stays fully visible to the end of
- * the last section, then fades over a quarter viewport once the next
+ * the last tab's section, then fades over a quarter viewport once the next
  * section comes into view; scrolling back fades it in.
  *
  * Active state: `is-active` and `aria-current="true"` move to the link whose
@@ -58,6 +59,9 @@ const bottomGap = () =>
 
 type TabEntry = { link: HTMLAnchorElement; target: HTMLElement }
 
+// A page section: Client-First section wrappers carry a `section_<component>` class.
+const PAGE_SECTION = '[class^="section_"], [class*=" section_"]'
+
 // Mobile standard (Figma "fixed bottom"): every in-page tab pill pins on
 // mobile, even where the Designer prop leaves it unpinned on desktop.
 const MOBILE_BARS = '.tab-pills-intro_tabs:not(.is-media):not([data-sticky-tabs="true"])'
@@ -86,17 +90,19 @@ const pinTabs = (tabs: HTMLElement, warn: boolean) => {
     return
   }
 
-  const sections = [...document.querySelectorAll<HTMLElement>('.section_article-card-staggered')].filter(
-    (section) => tabs.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING,
-  )
-  // Empty or display:none groups (for example the hidden conferences group
-  // on /happenings) have no layout, so they must not end the pin. Resolved
-  // on every refresh because CMS lists and tabs can change what renders.
-  const isRendered = (section: HTMLElement) =>
-    section.offsetParent !== null && section.offsetHeight > 0
-  const fallbackSection = entries[entries.length - 1].target
-  const lastSection = () =>
-    [...sections].reverse().find(isRendered) ?? [...entries].reverse().find((e) => isRendered(e.target))?.target ?? fallbackSection
+  // V15 (23 Dec): the pin ends at the section the last tab links to, so a
+  // tab after the card sections (the /neighborhood map) still turns active
+  // under the pinned bar. Empty or display:none targets (an empty CMS group)
+  // have no layout, so they must not end the pin. Resolved on every refresh
+  // because CMS lists and tabs can change what renders.
+  const isRendered = (element: HTMLElement) =>
+    element.offsetParent !== null && element.offsetHeight > 0
+  const sectionOf = (target: HTMLElement) => target.closest<HTMLElement>(PAGE_SECTION) ?? target
+  const fallbackSection = sectionOf(entries[entries.length - 1].target)
+  const lastSection = () => {
+    const lastTarget = [...entries].reverse().find((entry) => isRendered(entry.target))?.target
+    return lastTarget ? sectionOf(lastTarget) : fallbackSection
+  }
   // Area covered by the fixed nav at the top; the bar sits at the bottom.
   const clearance = () => navBottom()
 
