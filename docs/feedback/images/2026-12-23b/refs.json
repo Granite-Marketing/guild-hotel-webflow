@@ -1,0 +1,138 @@
+{
+ "refs": [
+  {
+   "id": "V1",
+   "image": "v1-home-nav-light-bg.webp",
+   "role": "bug",
+   "page": "/",
+   "width": 1512,
+   "note": "nav and text on the light background are dark brown #262118; they should be the army green accent #29310c. Ignore the drawing and script heading."
+  },
+  {
+   "id": "V3",
+   "image": "v3-meetings-venue-display-heading.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 1512,
+   "note": "venue name (COUNCIL BOARDROOM) too loose and large; target 4.5rem, line-height 0.8, letter-spacing -0.075em. Ignore the photo and buttons."
+  },
+  {
+   "id": "V4",
+   "image": "v4-booking-panel-tall.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 1512,
+   "note": "booking pop-up taller than its three links need; height should come from the links and padding, photo fills it."
+  },
+  {
+   "id": "V6",
+   "image": "v6-room-caption-raised.webp",
+   "role": "bug",
+   "page": "/rooms/guild-city-level-loft",
+   "width": 1512,
+   "note": "caption lifted above the floating button, uneven padding."
+  },
+  {
+   "id": "V6",
+   "image": "v6-room-caption-scrolled.webp",
+   "role": "target",
+   "page": "/rooms/guild-city-level-loft",
+   "width": 1512,
+   "check": "motion",
+   "note": "caption at the section's normal padding, appearing only once the visitor has scrolled a little."
+  },
+  {
+   "id": "V7",
+   "image": "v7-room-hero-heading-gap.webp",
+   "role": "bug",
+   "page": "/rooms/guild-city-level-loft",
+   "width": 1512,
+   "check": "measure",
+   "note": "gap between GUILD CITY LEVEL LOFT and 'Welcome to the loft life.' should halve (28px to 14px)."
+  },
+  {
+   "id": "V8",
+   "image": "v8-history-year-badge-mid-text.webp",
+   "role": "bug",
+   "page": "/history",
+   "width": 1512,
+   "check": "measure",
+   "note": "the sticky year badge sits mid-screen over the text people are reading; it should be 4 to 6px smaller and sit at the bottom of the screen with padding like the floating book button. Ignore the Loom face bubble."
+  },
+  {
+   "id": "V9",
+   "image": "v9-history-hero-load.webp",
+   "role": "target",
+   "page": "/history",
+   "width": 1512,
+   "check": "motion",
+   "note": "the hero photo is visible from the first frame and only settles from a slight zoom to normal size; no grey overlay-only frame before it. Nav and heading then follow as today."
+  },
+  {
+   "id": "V15",
+   "image": "v15-neighborhood-tabs-no-map.webp",
+   "role": "bug",
+   "page": "/neighborhood",
+   "width": 1512,
+   "note": "the sticky tab bar (arts, landmarks, services, dining) has no map tab; add one that jumps to the map section. Ignore the Loom face bubble."
+  },
+  {
+   "id": "V16",
+   "image": "v16-meetings-venue-tabs-too-wide.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 1512,
+   "note": "the seven-venue tab bar runs almost edge to edge on desktop; past the max width it should use the compact pill selector, as on phones. Ignore the Loom face bubble."
+  },
+  {
+   "id": "V17",
+   "image": "v17-hex-overlay-light.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 1512,
+   "note": "the dark overlay on the hexagon venue photo is too light; make it 15 points darker (40% to 55% black). Ignore the Loom bubble and player bar."
+  },
+  {
+   "id": "V18",
+   "image": "v18-venue-popup-five-features.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 1512,
+   "note": "small conference center pop-up lists only 5 features; the CMS item has 6 (Capacity: 70 missing). Every feature must show, in Sort Order."
+  },
+  {
+   "id": "V18",
+   "image": "v18-venue-cms-six-features.webp",
+   "role": "before",
+   "page": "/meetings",
+   "width": 1512,
+   "note": "CMS: the item's six Pop-up - Features. Context only."
+  },
+  {
+   "id": "V27",
+   "image": "v27-gallery-grouped-order.webp",
+   "role": "bug",
+   "page": "/gallery",
+   "width": 1512,
+   "note": "photos of the same kind sit together; the mix should feel random. Ignore the photos themselves."
+  },
+  {
+   "id": "V28",
+   "image": "v28-gallery-top-row-under-nav.webp",
+   "role": "bug",
+   "page": "/gallery",
+   "width": 1512,
+   "check": "measure",
+   "note": "top row of photos sits under the nav; must sit fully below it when dragged to the top"
+  },
+  {
+   "id": "V28",
+   "image": "v28-gallery-bottom-row-under-tabs.webp",
+   "role": "bug",
+   "page": "/gallery",
+   "width": 1512,
+   "check": "measure",
+   "note": "bottom row sits under the zoom and category bars; must sit fully above them when dragged to the bottom"
+  }
+ ]
+}
