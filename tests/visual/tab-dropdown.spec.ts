@@ -182,3 +182,80 @@ test('tabs Webflow wraps in a slot div still become the phone menu', async ({ pa
   await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false')
   await expect(links(page)).toHaveCount(2)
 })
+
+test.describe('bars wider than 800px (V16)', () => {
+  // Fixture bars sized like the live rows at 1440 (23 Dec): /meetings 1340px,
+  // /dining 795px, /gallery 710px, /wellness 691px, /press 481px, plus a fluid
+  // row that is 864px at 1440 and 595px at 991.
+  const WIDTHS_PATH = '/tests/visual/fixtures/tab-dropdown-widths.html'
+  const NARROW_BARS = ['dining', 'gallery', 'wellness', 'press']
+
+  const bar = (page: Page, name: string) => page.locator(`[data-fixture="${name}"]`)
+  const barToggle = (page: Page, name: string) => bar(page, name).locator('[data-tab-dropdown-toggle]')
+
+  // What a visitor sees: the compact pill with every tab tucked away, or the full row with no pill.
+  const layout = (page: Page, name: string) =>
+    bar(page, name).evaluate((element) => {
+      const shown = (node: Element | null) => !!node && node.getBoundingClientRect().width > 0
+      const tabs = [...element.querySelectorAll('[data-tab-dropdown-panel] > a')]
+      const pill = shown(element.querySelector('[data-tab-dropdown-toggle]'))
+      if (pill && tabs.every((tab) => !shown(tab))) return 'compact'
+      if (!pill && tabs.every((tab) => shown(tab))) return 'full'
+      return 'mixed'
+    })
+
+  const loadWidths = async (page: Page, width: number) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto(`${origin}${WIDTHS_PATH}`, { waitUntil: 'networkidle' })
+  }
+
+  for (const width of [1440, 991]) {
+    test(`at ${width} the 7 venue bar is the compact selector and bars of 800px or less keep their row`, async ({ page }) => {
+      await loadWidths(page, width)
+      expect(await layout(page, 'meetings')).toBe('compact')
+      const pill = await barToggle(page, 'meetings').boundingBox()
+      expect(pill?.width).toBeLessThan(260)
+      await expect(barToggle(page, 'meetings')).toContainText('Ballroom')
+
+      for (const name of NARROW_BARS) {
+        expect(await layout(page, name), name).toBe('full')
+      }
+      // The row itself is unchanged: no pill styling squeezes the narrow bars.
+      expect((await bar(page, 'dining').boundingBox())?.width).toBeCloseTo(795, 0)
+      expect((await bar(page, 'press').boundingBox())?.width).toBeCloseTo(481, 0)
+    })
+
+    test(`at ${width} choosing a venue from the compact selector works as on phones`, async ({ page }) => {
+      await loadWidths(page, width)
+      await barToggle(page, 'meetings').click()
+      await expect(barToggle(page, 'meetings')).toHaveAttribute('aria-expanded', 'true')
+      const venue = bar(page, 'meetings').locator('[data-tab-dropdown-panel] > a', { hasText: 'Terrace' })
+      await expect.poll(() => venue.evaluate((item) => getComputedStyle(item).visibility)).toBe('visible')
+      await venue.click()
+      expect(page.url()).toContain('#terrace')
+      await expect(barToggle(page, 'meetings')).toHaveAttribute('aria-expanded', 'false')
+      expect(await layout(page, 'meetings')).toBe('compact')
+    })
+  }
+
+  test('resizing across the thresholds switches bars without a reload', async ({ page }) => {
+    await loadWidths(page, 1440)
+    expect(await layout(page, 'fluid')).toBe('compact')
+    expect(await layout(page, 'dining')).toBe('full')
+
+    await page.setViewportSize({ width: 991, height: 900 })
+    await expect.poll(() => layout(page, 'fluid')).toBe('full')
+    expect(await layout(page, 'meetings')).toBe('compact')
+
+    // Below 768px every bar is the compact selector, as today.
+    await page.setViewportSize({ width: 390, height: 900 })
+    for (const name of ['meetings', 'fluid', ...NARROW_BARS]) {
+      await expect.poll(() => layout(page, name), name).toBe('compact')
+    }
+
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await expect.poll(() => layout(page, 'fluid')).toBe('compact')
+    await expect.poll(() => layout(page, 'dining')).toBe('full')
+    expect(await layout(page, 'meetings')).toBe('compact')
+  })
+})

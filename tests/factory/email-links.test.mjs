@@ -59,8 +59,9 @@ test('text without an address is left alone', () => {
   assert.equal(emailParts('Follow us @theguildhotel or ask ana@guild', '/contact'), null)
 })
 
-test('only the three kept forms get the helpers, never the newsletter or the legal form', () => {
-  for (const name of ['Contact Request', 'Press Enquiry', 'Photoshoot Request', 'Guild Contact Email', 'Guild Press Inquiry', 'Guild Photoshoot Inquiry']) {
+test('only the kept forms get the helpers, never the newsletter or the legal form', () => {
+  // PC1 (#832): the privacy request form on /your-privacy-choices is kept too.
+  for (const name of ['Contact Request', 'Press Enquiry', 'Photoshoot Request', 'Guild Contact Email', 'Guild Press Inquiry', 'Guild Photoshoot Inquiry', 'Guild Privacy Request']) {
     assert.equal(isKeptForm(name), true, name)
   }
   // MUTATION: treating every form as kept turns this red.

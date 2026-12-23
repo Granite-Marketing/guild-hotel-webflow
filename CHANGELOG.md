@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.80
+
+### Patch Changes
+
+- db25108: Tab bars whose full row is wider than 800px use the compact selector at every width (V16).
+
+## 1.3.79
+
+### Patch Changes
+
+- Round of 23 Dec: booking buttons without a link are hidden natively in Webflow (the old booking-link script is gone), anchor links scroll at one consistent speed, the rooms quiz drops the group line, the privacy page opt-out button opens the cookie settings, and the new privacy request form is tracked like the other forms.
+- 55d8d22: Sideways-phone menu shows its six links as two columns of three.
+
 ## 1.3.78
 
 ### Patch Changes

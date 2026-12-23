@@ -151,19 +151,47 @@ test('zoom: minus and plus step and dim at the ends, the label names the level; 
   await expect(page.locator('#gallery [data-gallery-canvas-zoom="reset"]')).toHaveAttribute('aria-label', 'Zoom: close up. Reset to normal')
   await expect(page.locator('#gallery [data-gallery-canvas-zoom="in"]')).toHaveAttribute('aria-disabled', 'true')
 
+  // V29: four steps, wide (about 0.33), overview (0.5), normal (1), close up (1.6).
   const zoomOut = page.locator('#gallery [data-gallery-canvas-zoom="out"]')
+  const zoomIn = page.locator('#gallery [data-gallery-canvas-zoom="in"]')
+  const reset = page.locator('#gallery [data-gallery-canvas-zoom="reset"]')
   await zoomOut.click()
   await settle(page)
+  expect((await boardState(page, 'gallery')).scale).toBeCloseTo(1)
+  await expect(reset).toHaveAttribute('aria-label', 'Zoom: normal. Reset to normal')
+  await expect(zoomIn).toHaveAttribute('aria-disabled', 'false')
   await zoomOut.click()
   await settle(page)
   const zoomedOut = await boardState(page, 'gallery')
   expect(zoomedOut.scale).toBeCloseTo(0.5)
-  await expect(page.locator('#gallery [data-gallery-canvas-zoom="reset"]')).toHaveAttribute('aria-label', 'Zoom: overview. Reset to normal')
-  await expect(zoomOut).toHaveAttribute('aria-disabled', 'true')
-  await expect(page.locator('#gallery [data-gallery-canvas-zoom="in"]')).toHaveAttribute('aria-disabled', 'false')
-  await expect(page.locator('#gallery .gallery-all_zoom .is-active')).toHaveCount(0)
+  await expect(reset).toHaveAttribute('aria-label', 'Zoom: overview. Reset to normal')
+  await expect(zoomOut).toHaveAttribute('aria-disabled', 'false')
   // At 0.5 the whole board fits the window.
   expect(zoomedOut.boardWidth * 0.5).toBeLessThanOrEqual(zoomedOut.windowWidth)
+  await zoomOut.click()
+  await settle(page)
+  const widest = await boardState(page, 'gallery')
+  expect(widest.scale).toBeCloseTo(0.33, 1)
+  expect(widest.scale).toBeLessThan(0.4)
+  await expect(reset).toHaveAttribute('aria-label', 'Zoom: wide. Reset to normal')
+  await expect(zoomOut).toHaveAttribute('aria-disabled', 'true')
+  await expect(zoomIn).toHaveAttribute('aria-disabled', 'false')
+  await expect(page.locator('#gallery .gallery-all_zoom .is-active')).toHaveCount(0)
+  // Normal view keeps its rows: the board is the same size it was at the overview.
+  expect(widest.boardWidth).toBe(zoomedOut.boardWidth)
+
+  // Plus walks back up through all four.
+  const expectedScales = [0.5, 1, 1.6]
+  for (const expectedScale of expectedScales) {
+    await zoomIn.click()
+    await settle(page)
+    expect((await boardState(page, 'gallery')).scale).toBeCloseTo(expectedScale)
+  }
+  await expect(zoomIn).toHaveAttribute('aria-disabled', 'true')
+  await expect(zoomOut).toHaveAttribute('aria-disabled', 'false')
+  await zoomOut.click()
+  await zoomOut.click()
+  await settle(page)
   await page.screenshot({ path: 'test-results/gallery-canvas-zoomed-out.png' })
 })
 
@@ -331,3 +359,134 @@ test.describe('touch', () => {
     await page.screenshot({ path: 'test-results/gallery-canvas-390.png' })
   })
 })
+
+// V27: photos come in a mixed order on every visit. On-screen order is the
+// visible photos by row, then left to right; each entry is the photo's number
+// (from its alt text), its category and its place in the page (the order the
+// lightbox steps through).
+const screenOrder = (page: Page) =>
+  page.evaluate(() => {
+    const items = Array.from(document.querySelectorAll<HTMLElement>('#gallery .gallery-all_item:not(.hide)'))
+    return items
+      .map((item, pageIndex) => ({
+        photo: Number(item.querySelector('img')!.alt.replace(/\D/g, '')),
+        category: item.getAttribute('data-gallery-filter-item') ?? '',
+        pageIndex,
+        top: Number(gsap.getProperty(item, 'top')),
+        left: Number(gsap.getProperty(item, 'left')),
+      }))
+      .sort((first, second) => first.top - second.top || first.left - second.left)
+  })
+
+const longestCategoryRun = (categories: string[]) => {
+  let longest = 0
+  let run = 0
+  categories.forEach((category, index) => {
+    run = index > 0 && categories[index - 1] === category ? run + 1 : 1
+    longest = Math.max(longest, run)
+  })
+  return longest
+}
+
+for (const { name, width, height } of [
+  { name: '1440', width: 1440, height: 900 },
+  { name: '390', width: 390, height: 844 },
+]) {
+  test(`order: two loads at ${name} give different mixed orders that the lightbox follows`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    const orders: number[][] = []
+    for (let load = 0; load < 2; load += 1) {
+      await openFixture(page, 'gallery', '?order=grouped')
+      const order = await screenOrder(page)
+      // The lightbox steps through the page order, which is the on-screen order.
+      expect(order.map((entry) => entry.pageIndex)).toEqual(order.map((_, index) => index))
+      // The fixture groups categories in blocks of five; on screen no category runs past three.
+      expect(longestCategoryRun(order.map((entry) => entry.category))).toBeLessThanOrEqual(3)
+      orders.push(order.map((entry) => entry.photo))
+    }
+    expect(orders[0]).toHaveLength(24)
+    expect(orders[1]).not.toEqual(orders[0])
+    expect(orders[0]).not.toEqual(orders[0].toSorted((first, second) => first - second))
+  })
+}
+
+test('order: category tabs filter the mixed set and All brings back the same mixed order', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await openFixture(page, 'gallery', '?order=grouped')
+  const before = await screenOrder(page)
+  await page.locator('#gallery [data-gallery-filter-tag="dining"]').click()
+  await page.waitForTimeout(1500)
+  const dining = await screenOrder(page)
+  expect(dining.map((entry) => entry.category)).toEqual(Array(5).fill('dining'))
+  // The dining photos keep their mixed order, the same one the lightbox follows.
+  expect(dining.map((entry) => entry.photo)).toEqual(
+    before.filter((entry) => entry.category === 'dining').map((entry) => entry.photo),
+  )
+  expect(dining.map((entry) => entry.pageIndex)).toEqual(dining.map((_, index) => index))
+
+  await page.locator('#gallery [data-gallery-filter-tag="all"]').click()
+  await page.waitForTimeout(1500)
+  const after = await screenOrder(page)
+  expect(after.map((entry) => entry.photo)).toEqual(before.map((entry) => entry.photo))
+  expect(longestCategoryRun(after.map((entry) => entry.category))).toBeLessThanOrEqual(3)
+})
+
+// V28: dragged to the very top, the first row sits fully below the fixed nav;
+// dragged to the very bottom, the last row sits fully above the zoom and
+// category bars. Measured on screen, at every zoom step.
+const clearances = (page: Page) =>
+  page.evaluate(() => {
+    const root = document.querySelector<HTMLElement>('#gallery')!
+    const photoBoxes = Array.from(root.querySelectorAll<HTMLElement>('.gallery-all_item:not(.hide)')).map((item) =>
+      item.getBoundingClientRect(),
+    )
+    const barTops = Array.from(root.querySelectorAll<HTMLElement>('.gallery-all_controls, .gallery-all_tags-wrapper'))
+      .map((bar) => bar.getBoundingClientRect())
+      .filter((box) => box.height > 0)
+      .map((box) => box.top)
+    return {
+      navBottom: document.querySelector('[data-nav="header"] .site-nav_bar')!.getBoundingClientRect().bottom,
+      barsTop: Math.min(...barTops),
+      firstRowTop: Math.min(...photoBoxes.map((box) => box.top)),
+      lastRowBottom: Math.max(...photoBoxes.map((box) => box.bottom)),
+    }
+  })
+
+const dragBoard = async (page: Page, width: number, height: number, direction: 1 | -1) => {
+  const startY = height * (direction === 1 ? 0.3 : 0.7)
+  for (let dragIndex = 0; dragIndex < 4; dragIndex += 1) {
+    await page.mouse.move(width / 2, startY)
+    await page.mouse.down()
+    await page.mouse.move(width / 2, startY + direction * height * 0.4, { steps: 12 })
+    await page.mouse.up()
+    await page.waitForTimeout(150)
+  }
+  await page.waitForTimeout(1600)
+}
+
+for (const { name, width, height } of [
+  { name: '1440', width: 1440, height: 900 },
+  { name: '991', width: 991, height: 900 },
+  { name: '390', width: 390, height: 844 },
+]) {
+  test(`edges: at ${name} the first row clears the nav and the last row clears the bars at every zoom step`, async ({ page }) => {
+    test.setTimeout(120_000)
+    await page.setViewportSize({ width, height })
+    await openFixture(page, 'gallery', '?nav')
+    const zoomOut = page.locator('#gallery [data-gallery-canvas-zoom="out"]')
+    const zoomIn = page.locator('#gallery [data-gallery-canvas-zoom="in"]')
+    // Widest step first (two below normal), then plus through the rest.
+    await zoomOut.click()
+    await zoomOut.click()
+    for (let step = 0; step < 4; step += 1) {
+      if (step > 0) await zoomIn.click()
+      await settle(page)
+      await dragBoard(page, width, height, 1)
+      const atTop = await clearances(page)
+      expect(atTop.firstRowTop, `step ${step}: first row below the nav`).toBeGreaterThanOrEqual(atTop.navBottom)
+      await dragBoard(page, width, height, -1)
+      const atBottom = await clearances(page)
+      expect(atBottom.lastRowBottom, `step ${step}: last row above the bars`).toBeLessThanOrEqual(atBottom.barsTop)
+    }
+  })
+}

@@ -1,13 +1,15 @@
 /**
  * Hero Image Scale (M23) and hero load order (N33)
  *
- * On load the hero plays in a fixed order: the full-bleed hero photo dissolves
- * in (opacity) while it settles from a slight zoom to its normal size, then
- * the nav fades in, then the hero heading and text reveal (scrollReveal
- * text-mask on `.hero-fullbleed-centered_component`, started at
- * HERO_TEXT_DELAY). The photo, the nav and the copy are all hidden before the
- * bundle runs (docs/reference/site-head/reveal-prehide.css), so nothing shows
- * early and then jumps. Pages without a hero photo leave the nav alone.
+ * On load the hero plays in a fixed order: the full-bleed hero photo settles
+ * from a slight zoom to its normal size, then the nav fades in, then the hero
+ * heading and text reveal (scrollReveal text-mask on
+ * `.hero-fullbleed-centered_component`, started at HERO_TEXT_DELAY). V9
+ * (23 Dec, overrides N33 for the photo): the photo is visible from the first
+ * paint and only zooms, never fades, so the darkening overlay never shows
+ * alone as a grey screen. Before the bundle runs the photo is held zoomed and
+ * the nav and the copy are hidden (docs/reference/site-head/reveal-prehide.css),
+ * so nothing jumps. Pages without a hero photo leave the nav alone.
  *
  * DOM contract (Hero Fullbleed Centered component, every page that uses it):
  *   <figure class="hero-fullbleed-centered_figure">   the frame
@@ -30,7 +32,8 @@ export const HERO_IMAGE_DURATION = 1.8
 /** GSAP's power2.out as a CSS easing. */
 const POWER2_OUT = 'cubic-bezier(0.215, 0.61, 0.355, 1)'
 
-/** Load order, in seconds from the moment the bundle runs: photo dissolve, then nav, then hero copy. */
+/** Load order, in seconds from the moment the bundle runs: photo zoom, then nav, then hero copy. */
+/** The D6 hero video's dissolve (mediaVideo); the photo itself never fades (V9). */
 export const HERO_IMAGE_FADE_DURATION = 0.9
 export const HERO_NAV_DELAY = 0.7
 export const HERO_NAV_DURATION = 0.5
@@ -97,11 +100,14 @@ export const heroImageScale = () => {
     }
     // A1 (Stephen 19 Nov: jittery during load): a Web Animation of transform runs on the
     // compositor, so page-load work on the main thread cannot drop its frames as a GSAP tween's.
-    image.animate([{ transform: `scale(${HERO_IMAGE_START_SCALE})` }, { transform: 'none' }], {
-      duration: HERO_IMAGE_DURATION * 1000,
-      easing: POWER2_OUT,
-    })
-    image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: HERO_IMAGE_FADE_DURATION * 1000, easing: 'ease-out' })
+    // V9: opacity is pinned at 1 for the whole zoom, so a cached older pre-hide stylesheet cannot fade the photo from blank.
+    image.animate(
+      [
+        { transform: `scale(${HERO_IMAGE_START_SCALE})`, opacity: 1 },
+        { transform: 'none', opacity: 1 },
+      ],
+      { duration: HERO_IMAGE_DURATION * 1000, easing: POWER2_OUT },
+    )
   })
 
   const nav = document.querySelector<HTMLElement>(NAV)

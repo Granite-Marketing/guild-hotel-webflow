@@ -77,7 +77,6 @@ const results = (page: Page) => page.locator('[data-rooms-quiz-results]')
 const closest = (page: Page) => page.locator('[data-rooms-quiz-closest]')
 const empty = (page: Page) => page.locator('[data-rooms-quiz-empty]')
 const loading = (page: Page) => page.locator('[data-rooms-quiz-loading]')
-const groupLine = (page: Page) => page.locator('[data-rooms-quiz-group]')
 const restart = (page: Page) => page.locator('[data-rooms-quiz-restart]')
 
 const answer = async (page: Page, slugs: string[]) => {
@@ -168,13 +167,12 @@ for (const retake of ['after a restart', 'by answering again on the open results
             rooms: cards
               .filter((item) => getComputedStyle(item).visibility === 'visible')
               .map((item) => item.querySelector('a')?.getAttribute('href')?.replace('/rooms/', '')),
-            groupLine: !document.querySelector('[data-rooms-quiz-group]')?.classList.contains('is-hidden'),
           }
         }),
       { sets: answerSets.map(({ slugs }) => slugs), restarts: retake === 'after a restart' },
     )
     expect(shown).toHaveLength(100)
-    expect(shown).toEqual(answerSets.map(({ slugs, room }) => ({ rooms: [room], groupLine: slugs[0] === '5-plus-guests' })))
+    expect(shown).toEqual(answerSets.map(({ room }) => ({ rooms: [room] })))
     for (const { rooms } of shown) expect(ACCESSIBLE_ROOMS).not.toContain(rooms[0])
   })
 }
@@ -240,18 +238,23 @@ for (const state of ['hidden', 'shown']) {
   })
 }
 
-test('Q6: the room block line shows for 5+ guests only', async ({ page }) => {
+test('RQ3: a 5+ guests result shows the Two Bedroom Loft Suite with only back to the quiz and see all rooms, and no group line', async ({ page }) => {
+  // A leftover group element in the page HTML must be left alone: the quiz no longer reads data-rooms-quiz-group.
+  await page.route(`${origin}${FIXTURE_PATH}`, async (route) => {
+    const response = await route.fetch()
+    const planted = '<p data-rooms-quiz-group="true" class="is-hidden">Travelling as a larger group?</p>'
+    await route.fulfill({ response, body: (await response.text()).replace('<a href="#" data-modal-open="all-rooms">see all rooms</a>', `${planted}$&`) })
+  })
   await load(page)
+  await expect(page.locator('[data-rooms-quiz-group]')).toHaveCount(1)
   await answer(page, ['5-plus-guests', 'business-trip', 'quiet'])
-  await expect(groupLine(page)).toBeVisible()
-  await restart(page).click()
-  await expect(groupLine(page)).toBeHidden()
-  for (const guests of ['just-me', 'two-guests', '3-4-guests']) {
-    await answer(page, [guests, 'business-trip', 'quiet'])
-    await expect(results(page).first()).toBeVisible()
-    await expect(groupLine(page)).toBeHidden()
-    await restart(page).click()
-  }
+  await expect(results(page).first()).toBeVisible()
+  await expect(page.locator('.rooms-collection-room-grid_item:visible')).toHaveCount(1)
+  await expect(page.locator('.rooms-collection-room-grid_item:visible a')).toHaveAttribute('href', '/rooms/two-bedroom-loft-suite')
+  await expect(page.locator('[data-rooms-quiz-group]')).toHaveClass(/is-hidden/)
+  await expect(page.locator('[data-rooms-quiz-group]')).toBeHidden()
+  await expect(restart(page)).toBeVisible()
+  await expect(page.getByRole('link', { name: 'see all rooms', exact: true })).toBeVisible()
 })
 
 test('after step 3 the step 3 panel stays visible with its pick pressed', async ({ page }) => {
@@ -275,13 +278,11 @@ test('AE3: back on step 3 shows step 2 with its answer pressed, and a new pick r
   await expect(panel(page, 3)).toBeVisible()
 })
 
-test('AE3: back to the quiz from the results clears answers, hides results, count boxes and the 5+ line, and shows step 1', async ({ page }) => {
+test('AE3: back to the quiz from the results clears answers, hides results and count boxes, and shows step 1', async ({ page }) => {
   await load(page)
   await answer(page, ['5-plus-guests', 'family-and-friends', 'courtyard-view'])
-  await expect(groupLine(page)).toBeVisible()
   await restart(page).click()
   await expect(panel(page, 1)).toBeVisible()
-  await expect(groupLine(page)).toHaveClass(/is-hidden/)
   await expect(page.locator('[data-rooms-quiz-count]:not(.is-hidden)')).toHaveCount(0)
   await expect(countBox(page, 'cozy-courtyard-king')).toHaveText('')
   await expect(panel(page, 3)).toBeHidden()

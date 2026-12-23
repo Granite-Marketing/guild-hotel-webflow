@@ -17,7 +17,6 @@
 
 import { accordion } from '$utils/accordion'
 import { anchorScroll } from '$utils/anchorScroll'
-import { bookingLabels, bookingLinks } from '$utils/bookingLinks'
 import { buttonComponentAttributes } from '$utils/buttonComponentAttributes'
 import { buttonHover } from '$utils/buttonHover'
 import { directionsLinks } from '$utils/directionsLinks'
@@ -55,6 +54,7 @@ import { opticalAlign } from '$utils/opticalAlign'
 import { placeholderLinks } from '$utils/placeholderLinks'
 import { removeOrphans } from '$utils/removeOrphans'
 import { pressCategories } from '$utils/pressCategories'
+import { privacyChoices } from '$utils/privacyChoices'
 import { categoryListing } from '$utils/categoryListing'
 import { roomGridHoverReveal } from '$utils/roomGridHoverReveal'
 import { roomListHoverPreview } from '$utils/roomListHoverPreview'
@@ -102,8 +102,6 @@ window.Webflow ||= [] as unknown as WebflowQueue
 window.Webflow.push(() => {
   // Before every module that reads button hook attributes (dayNight, scrollReveal, cmsItemLinks).
   buttonComponentAttributes()
-  // Before buttonHover and scrollEnlargeSnap, which wrap and mask button text.
-  bookingLabels()
   // #339: first of all, so night content is in place before any module splits text or measures layout.
   dayNight()
   // V37: last two words of every paragraph and heading joined by a no-break space; before any module wraps or splits text into lines.
@@ -119,6 +117,7 @@ window.Webflow.push(() => {
   contactStickyColumn()
   emailLinks()
   placeholderLinks()
+  privacyChoices()
   // F34: wrap button labels for the fill-and-roll hover (CSS in the site head
   // block). Before the scroll engine and before swiperSliders so Swiper loop
   // clones copy already-wrapped markup.
@@ -182,8 +181,6 @@ window.Webflow.push(() => {
   // slot E: viewSwitcher(), cmsFilterLinks()
   // F30: CMS card and category links (Designer cannot bind current-item links headlessly)
   cmsItemLinks()
-  // D12 (after cmsItemLinks, which writes the listing hrefs): dining Book now and the hero button pick the venue's own booking site (new tab) or its #booking section.
-  bookingLinks()
   // F36: alternate CMS cards across groups (Figma)
   staggerCards()
   galleryFilter()
