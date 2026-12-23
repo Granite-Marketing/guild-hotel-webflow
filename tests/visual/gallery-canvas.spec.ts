@@ -375,7 +375,7 @@ const screenOrder = (page: Page) =>
         top: Number(gsap.getProperty(item, 'top')),
         left: Number(gsap.getProperty(item, 'left')),
       }))
-      .sort((a, b) => a.top - b.top || a.left - b.left)
+      .sort((first, second) => first.top - second.top || first.left - second.left)
   })
 
 const longestCategoryRun = (categories: string[]) => {
@@ -406,7 +406,7 @@ for (const { name, width, height } of [
     }
     expect(orders[0]).toHaveLength(24)
     expect(orders[1]).not.toEqual(orders[0])
-    expect(orders[0]).not.toEqual(orders[0].toSorted((a, b) => a - b))
+    expect(orders[0]).not.toEqual(orders[0].toSorted((first, second) => first - second))
   })
 }
 
