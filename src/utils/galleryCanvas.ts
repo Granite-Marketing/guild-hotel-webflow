@@ -13,6 +13,11 @@
  *               "Zoom" and resets to Normal, and out/in get aria-disabled at the ends
  *   - Enter:    `[data-gallery-canvas-enter]` link ("Tap to enter gallery")
  *   - Exit:     `[data-gallery-canvas-exit]` link
+ *   - Room:     the fixed nav (`[data-nav="header"] .site-nav_bar`) and the
+ *               `.gallery-all_controls` and `.gallery-all_tags-wrapper` bars are
+ *               measured so the first and last rows can rest clear of them (V28)
+ * Photos are moved into a fresh mixed order on every visit, no category more
+ * than three in a row, before layout and before galleryLightbox reads them (V27).
  * Layout and window styles live in docs/reference/site-head/gallery-canvas.css.
  *
  * Mouse: drag pans with inertia; the wheel always scrolls the page. Zoom is
@@ -27,8 +32,12 @@
 
 import { smoothScroll } from '$utils/smoothScroll'
 
-const ZOOM_STEPS = [0.5, 1, 1.6]
-const NORMAL_STEP = 1
+// V29: wide, overview, normal, close up. Rows are packed for the overview (#661),
+// so the wide step only shows more of the same board.
+const ZOOM_STEPS = [0.33, 0.5, 1, 1.6]
+const ZOOM_LABELS = ['wide', 'overview', 'normal', 'close up']
+const OVERVIEW_STEP = 1
+const NORMAL_STEP = 2
 const HIDDEN_CLASS = 'hide'
 const GATED_CLASS = 'is-gated'
 const ENTERED_CLASS = 'is-entered'
@@ -101,6 +110,56 @@ const packRows = (naturalWidths: number[], gap: number, targetWidth: number, max
   return rows
 }
 
+// V27: a fresh mixed order on every visit, with no category more than
+// MAX_CATEGORY_RUN photos in a row. Each pick is random among the photos left,
+// skipping the category that has just run MAX_CATEGORY_RUN times; a run can
+// still form at the very end when one category is all that is left, so a few
+// attempts are made and the one with the shortest longest run wins.
+const MAX_CATEGORY_RUN = 3
+const SHUFFLE_ATTEMPTS = 12
+
+const categoryOf = (item: HTMLElement) =>
+  (item.getAttribute('data-gallery-filter-item') ?? '').trim().toLowerCase()
+
+const longestRun = (order: HTMLElement[]) => {
+  let longest = 0
+  let run = 0
+  order.forEach((item, index) => {
+    run = index > 0 && categoryOf(order[index - 1]) === categoryOf(item) ? run + 1 : 1
+    longest = Math.max(longest, run)
+  })
+  return longest
+}
+
+const randomOrder = (items: HTMLElement[]) => {
+  const remaining = [...items]
+  const order: HTMLElement[] = []
+  let runCategory = ''
+  let runLength = 0
+  while (remaining.length) {
+    const allowed = runLength >= MAX_CATEGORY_RUN
+      ? remaining.filter((item) => categoryOf(item) !== runCategory)
+      : remaining
+    const pool = allowed.length ? allowed : remaining
+    const picked = pool[Math.floor(Math.random() * pool.length)]
+    remaining.splice(remaining.indexOf(picked), 1)
+    order.push(picked)
+    const category = categoryOf(picked)
+    runLength = category === runCategory ? runLength + 1 : 1
+    runCategory = category
+  }
+  return order
+}
+
+const mixedOrder = (items: HTMLElement[]) => {
+  let best = randomOrder(items)
+  for (let attempt = 1; attempt < SHUFFLE_ATTEMPTS && longestRun(best) > MAX_CATEGORY_RUN; attempt += 1) {
+    const candidate = randomOrder(items)
+    if (longestRun(candidate) < longestRun(best)) best = candidate
+  }
+  return best
+}
+
 type Camera = { x: number; y: number; scale: number }
 type Bounds = { minX: number; maxX: number; minY: number; maxY: number }
 
@@ -114,10 +173,16 @@ export const galleryCanvas = () => {
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
   roots.forEach((root) => {
-    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-gallery-filter-item]'))
-    const board = items[0]?.parentElement
+    const sourceItems = Array.from(root.querySelectorAll<HTMLElement>('[data-gallery-filter-item]'))
+    const board = sourceItems[0]?.parentElement
     const windowElement = board?.parentElement
     if (!board || !windowElement) return
+
+    // V27: move the photos into a mixed order in the page itself, so the rows
+    // and the lightbox (galleryLightbox runs after this and follows page order)
+    // both show it. The filter only hides photos, so tabs filter this order.
+    const items = mixedOrder(sourceItems)
+    items.forEach((item) => board.append(item))
 
     const zoomLinks = Array.from(root.querySelectorAll<HTMLElement>('[data-gallery-canvas-zoom]'))
     const enterLink = root.querySelector<HTMLElement>('[data-gallery-canvas-enter]')
@@ -159,7 +224,7 @@ export const galleryCanvas = () => {
       // one shared width cropped photos); each row is centred on the board.
       // At the overview step the whole board fits the window across: no row
       // grows past that width when the target leaves room for it (#661).
-      const overviewWidth = windowWidth / ZOOM_STEPS[0]
+      const overviewWidth = windowWidth / ZOOM_STEPS[OVERVIEW_STEP]
       const rows = packRows(naturalWidths, gap, targetWidth, targetWidth <= overviewWidth ? overviewWidth : Infinity)
       const rowWidths = rows.map(
         (row) => row.reduce((total, index) => total + naturalWidths[index], 0) + gap * (row.length - 1),
@@ -197,15 +262,46 @@ export const galleryCanvas = () => {
       scale: Number(gsap.getProperty(board, 'scale')),
     })
 
-    const axisRange = (windowSize: number, boardSize: number) => {
+    // V28: the fixed nav covers the top of the window and the zoom and
+    // category bars its bottom. Both are read from the live elements on every
+    // bounds check (their size differs per width, and the bars only show once
+    // a phone enters the board), plus one row gap of breathing room.
+    const navBar = () => {
+      const header = document.querySelector<HTMLElement>('[data-nav="header"]')
+      return header?.querySelector<HTMLElement>('.site-nav_bar') ?? header
+    }
+    const bars = Array.from(root.querySelectorAll<HTMLElement>('.gallery-all_controls, .gallery-all_tags-wrapper'))
+
+    const verticalInsets = () => {
+      const { gap } = rowMetrics()
+      const navBox = navBar()?.getBoundingClientRect()
+      // A nav slid up out of sight still comes back, so it keeps its full height.
+      const navCover = navBox ? Math.max(navBox.bottom, navBox.height) : 0
+      const windowBottom = windowElement.getBoundingClientRect().bottom
+      const barTops = bars
+        .map((bar) => bar.getBoundingClientRect())
+        .filter((box) => box.height > 0)
+        .map((box) => box.top)
+      const barsCover = barTops.length ? Math.max(0, windowBottom - Math.min(...barTops)) : 0
+      return {
+        top: navCover > 0 ? navCover + gap : 0,
+        bottom: barsCover > 0 ? barsCover + gap : 0,
+      }
+    }
+
+    const axisRange = (windowSize: number, boardSize: number, startInset = 0, endInset = 0) => {
       const overflow = windowSize - boardSize
       // Smaller than the window: centre and lock this axis.
-      return overflow >= 0 ? [overflow / 2, overflow / 2] : [overflow, 0]
+      const [edgeMin, edgeMax] = overflow >= 0 ? [overflow / 2, overflow / 2] : [overflow, 0]
+      // V28: the range also reaches far enough for the first photos to rest past
+      // the start inset and the last ones before the end inset.
+      return [Math.min(edgeMin, windowSize - endInset - boardSize), Math.max(edgeMax, startInset)]
     }
 
     const boundsFor = (scale: number): Bounds => {
+      const insets = verticalInsets()
       const [minX, maxX] = axisRange(windowElement.clientWidth, boardWidth * scale)
-      const [minY, maxY] = axisRange(windowElement.clientHeight, boardHeight * scale)
+      const [minY, maxY] = axisRange(windowElement.clientHeight, boardHeight * scale, insets.top, insets.bottom)
       return { minX, maxX, minY, maxY }
     }
 
@@ -218,10 +314,13 @@ export const galleryCanvas = () => {
       }
     }
 
-    const centred = (scale: number): Camera => {
-      const bounds = boundsFor(scale)
-      return { x: (bounds.minX + bounds.maxX) / 2, y: (bounds.minY + bounds.maxY) / 2, scale }
-    }
+    // The board's middle on the window's middle, kept within reach of the edges.
+    const centred = (scale: number): Camera =>
+      clamp({
+        x: (windowElement.clientWidth - boardWidth * scale) / 2,
+        y: (windowElement.clientHeight - boardHeight * scale) / 2,
+        scale,
+      })
 
     let boardDraggable: DraggableInstance | undefined
 
@@ -256,7 +355,6 @@ export const galleryCanvas = () => {
 
     // Minus and plus step one level; the middle "Zoom" link resets to Normal
     // and names the current level to screen readers. Minus and plus dim at the ends.
-    const ZOOM_LABELS = ['overview', 'normal', 'close up']
     const markZoomStep = () => {
       zoomLinks.forEach((link) => {
         const action = link.getAttribute('data-gallery-canvas-zoom')
@@ -360,6 +458,8 @@ export const galleryCanvas = () => {
         if (next === entered) return
         entered = next
         root.classList.toggle(ENTERED_CLASS, next)
+        // The bars show or move: re-read the room they take (V28).
+        glideTo(camera(), 0)
         if (next) {
           draggable.enable()
           smoothScroll.stop()
