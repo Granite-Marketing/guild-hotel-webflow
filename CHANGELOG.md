@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.81
+
+### Patch Changes
+
+- Orphan script: paragraphs and headings never end on one word (V37).
+
 ## 1.3.80
 
 ### Patch Changes
