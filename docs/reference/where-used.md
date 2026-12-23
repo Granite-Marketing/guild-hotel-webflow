@@ -133,7 +133,7 @@ Before changing anything shared (a class family, a component, a data attribute, 
 | `data-rooms-quiz-back` | anchorScroll, roomsQuiz | /rooms |
 | `data-rooms-quiz-closest` | roomsQuiz | /rooms |
 | `data-rooms-quiz-empty` | roomsQuiz | /rooms |
-| `data-rooms-quiz-group` | roomsQuiz | /rooms |
+| `data-rooms-quiz-group` | none | /rooms |
 | `data-rooms-quiz-loading` | roomsQuiz | /rooms |
 | `data-rooms-quiz-option` | roomsQuiz | /rooms |
 | `data-rooms-quiz-restart` | anchorScroll, roomsQuiz | /rooms |

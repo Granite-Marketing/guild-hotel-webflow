@@ -1081,7 +1081,6 @@ Ids: `docs/reference/webflow-ids.md` "F26 Rooms quiz CMS".
 | `data-rooms-quiz-option` | each option link (Quiz Options list) | option slug |
 | `data-rooms-quiz-back` | back link on steps 2 and 3 | `true` |
 | `data-rooms-quiz-results` | the recommendations and room grid sections | `true`; hidden by an `is-hidden` combo |
-| `data-rooms-quiz-group` | the room block line in the recommendations intro, between "back to the quiz" and "see all rooms" | `true`; hidden by `is-hidden`, shown only for the `5-plus-guests` answer. Its link URL is set in the Designer |
 | `data-rooms-quiz-count` | one corner box inside each room card | `true`; no longer used: the quiz empties it and keeps it hidden until the Designer removes it (#799) |
 | `data-rooms-quiz-closest` / `-empty` / `-loading` | old result lines | `true`; kept hidden, results no longer produce them |
 | `data-rooms-quiz-restart` | "back to the quiz" on the results | `true` |

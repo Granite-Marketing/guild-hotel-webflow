@@ -3544,9 +3544,7 @@
    "pages": [
     "/rooms"
    ],
-   "readBy": [
-    "roomsQuiz"
-   ]
+   "readBy": []
   },
   "data-rooms-quiz-loading": {
    "pages": [
