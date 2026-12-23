@@ -34,11 +34,11 @@ import { scrollTriggerRefresh } from '$utils/scrollTriggerRefresh'
 
 let instance: LenisInstance | null = null
 
-// Trello "Subnav" (2026-11-12): duration grows with distance, about 0.9s for a short hop up to 2.8s from
-// five viewports, so neighbour links respond at once and long jumps stay calm. easeInOutSine peaks at about
-// 1.6x the average speed (easeInOutCubic peaked at 3x), so long jumps no longer rush through the middle.
+// Trello "Subnav" (2026-11-12) asked for a calm eased jump; E3 (Omar, 23 Dec: anchors slow on phones) caps it. Duration
+// grows with distance from 0.5s for a short hop to 0.8s at three viewports and never more, so a long page arrives within
+// a second (it was up to 2.8s). easeInOutSine peaks at about 1.6x the average speed, so long jumps do not rush the middle.
 export const anchorScrollOptions = (distance: number) => ({
-  duration: Math.min(0.9 + 0.38 * (Math.abs(distance) / window.innerHeight), 2.8),
+  duration: Math.min(0.5 + 0.1 * (Math.abs(distance) / window.innerHeight), 0.8),
   easing: (progress: number) => (1 - Math.cos(Math.PI * progress)) / 2,
 })
 
@@ -108,6 +108,58 @@ const fixedNavOffset = () => {
   return Math.max(0, bar.getBoundingClientRect().bottom)
 }
 
+const MIN_RETARGET_SECONDS = 0.25
+const SETTLE_TOLERANCE = 1
+const MAX_SETTLE_PASSES = 3
+
+let stopFollowing: (() => void) | null = null
+
+/**
+ * E3 (#843): Lenis measures an element target once, when the scroll starts. Lazy images and late embeds above the
+ * target grow the page after that, so the scroll arrived short of the section. While an anchor scroll runs, a body
+ * resize aims it again at the section's new place, using the time left (never less than a quarter second), and a
+ * last check at arrival closes any remaining gap. Touch or wheel input hands the page back to the visitor.
+ * Returns the arrival check to pass as the scroll's `onComplete`.
+ */
+const followTarget = (lenisInstance: LenisInstance, target: HTMLElement, offset: number, endsAt: number) => {
+  stopFollowing?.()
+  let deadline = endsAt
+  let settlePasses = 0
+  const gap = () => target.getBoundingClientRect().top + offset
+  const stop = () => {
+    observer.disconnect()
+    window.removeEventListener('wheel', stop)
+    window.removeEventListener('touchstart', stop)
+    if (stopFollowing === stop) stopFollowing = null
+  }
+  const aim = (seconds: number) => {
+    const duration = Math.max(seconds, MIN_RETARGET_SECONDS)
+    lenisInstance.resize()
+    lenisInstance.scrollTo(target, {
+      offset,
+      userData: { anchor: true },
+      duration,
+      easing: anchorScrollOptions(gap()).easing,
+      onComplete: settle,
+    })
+    deadline = performance.now() + duration * 1000
+  }
+  const settle = () => {
+    if (Math.abs(gap()) <= SETTLE_TOLERANCE || settlePasses >= MAX_SETTLE_PASSES) return stop()
+    settlePasses += 1
+    aim(MIN_RETARGET_SECONDS)
+  }
+  const observer = new ResizeObserver(() => {
+    if (Math.abs(gap()) <= SETTLE_TOLERANCE) return
+    aim((deadline - performance.now()) / 1000)
+  })
+  observer.observe(document.body)
+  window.addEventListener('wheel', stop, { passive: true })
+  window.addEventListener('touchstart', stop, { passive: true })
+  stopFollowing = stop
+  return settle
+}
+
 export const lenisEngine: SmoothScrollEngine = {
   name: 'Lenis',
   init: () => lenisGsap(gsap, ScrollTrigger),
@@ -120,8 +172,13 @@ export const lenisEngine: SmoothScrollEngine = {
     const offset = target.hasAttribute('data-scroll-flush') ? 0 : -fixedNavOffset()
     if (instance) syncLenisScroll(instance)
     // userData: scroll-enlarge-snap sections let an anchor scroll pass without locking (#257).
+    if (immediate) stopFollowing?.()
     if (instance && immediate) instance.scrollTo(target, { offset, immediate, force: true })
-    else if (instance) instance.scrollTo(target, { offset, userData: { anchor: true }, ...anchorScrollOptions(target.getBoundingClientRect().top + offset) })
+    else if (instance) {
+      const options = anchorScrollOptions(target.getBoundingClientRect().top + offset)
+      const settle = followTarget(instance, target, offset, performance.now() + options.duration * 1000)
+      instance.scrollTo(target, { offset, userData: { anchor: true }, ...options, onComplete: settle })
+    }
     else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY + offset, behavior: immediate ? 'instant' : 'smooth' })
   },
   scrollTop: () => instance?.scroll ?? window.scrollY,
