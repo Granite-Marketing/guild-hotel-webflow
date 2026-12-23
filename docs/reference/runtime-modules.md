@@ -124,6 +124,10 @@ the single export line in that file (see the checklist below).
 - Native `position: sticky` and `position: fixed` work.
 - Never combine Lenis with `ScrollTrigger.normalizeScroll`: they fight over
   touch input.
+- `anchorScrollOptions` is shared by every anchor-style jump, so changing its
+  duration cap also changes subnav tab jumps (0.5s to 0.8s in #843). Before
+  touching it run `pnpm where-used` on `lenisGsap` and keep
+  `tests/visual/anchor-arrival.spec.ts` plus the subnav tests green (#830).
 
 ### scrollTriggerRefresh (engine-neutral, called by the engine)
 
