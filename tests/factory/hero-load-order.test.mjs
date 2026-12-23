@@ -3,12 +3,12 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import * as hero from '../../src/utils/heroImageScale.ts'
 
-const { HERO_IMAGE_DURATION, HERO_NAV_DELAY, HERO_NAV_DURATION, HERO_TEXT_DELAY } = hero
+const { HERO_IMAGE_FADE_DURATION, HERO_NAV_DELAY, HERO_NAV_DURATION, HERO_TEXT_DELAY } = hero
 
-test('hero load order: photo zoom first, the nav starts before the zoom is done, the copy starts after the nav has begun', () => {
+test('hero load order: photo first, the nav starts before the photo is done, the copy starts after the nav has begun', () => {
   // MUTATION: setting HERO_NAV_DELAY to 0 or HERO_TEXT_DELAY below HERO_NAV_DELAY turns this red.
-  assert.ok(HERO_NAV_DELAY > 0, 'nav starts after the photo zoom has begun')
-  assert.ok(HERO_NAV_DELAY < HERO_IMAGE_DURATION, 'nav starts while the photo is still settling, no dead gap')
+  assert.ok(HERO_NAV_DELAY > 0, 'nav starts after the photo has begun')
+  assert.ok(HERO_NAV_DELAY < HERO_IMAGE_FADE_DURATION, 'nav overlaps the end of the photo entrance, no dead gap')
   assert.ok(HERO_TEXT_DELAY > HERO_NAV_DELAY, 'copy starts after the nav has begun')
   assert.ok(HERO_TEXT_DELAY <= HERO_NAV_DELAY + HERO_NAV_DURATION, 'copy does not wait for the nav to finish')
 })

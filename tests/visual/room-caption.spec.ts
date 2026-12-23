@@ -83,7 +83,16 @@ for (const { name, viewport } of WIDTHS) {
     test.use({ viewport })
 
     test(`${name}: the caption keeps the section padding while the button is docked`, async ({ page }) => {
-      await open(page)
+      await page.goto(`${fixtures.origin}${FIXTURE}`)
+      await page.waitForFunction(() => window.fixtureReady === true)
+      const readPadding = () =>
+        page.evaluate(() => {
+          const style = getComputedStyle(document.querySelector('#room [data-scroll-enlarge-snap-content]') as HTMLElement)
+          return [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft].map(parseFloat)
+        })
+      // The section's normal padding: the section's own styles, before the floating bar clearance source is added.
+      const normalPadding = await readPadding()
+      await page.addStyleTag({ content: CLEARANCE_CSS })
       await scrollToFullSize(page, 'room')
       await expect(page.locator('[data-sticky-cta]')).toHaveAttribute('data-sticky-cta-docked', '')
       const box = await page.evaluate(() => {
@@ -94,13 +103,22 @@ for (const { name, viewport } of WIDTHS) {
         const headerRect = header.getBoundingClientRect()
         return {
           headerMargin: parseFloat(getComputedStyle(header).marginBottom),
+          topGap: headerRect.top - contentRect.top,
+          rightGap: contentRect.right - headerRect.right,
           bottomGap: contentRect.bottom - headerRect.bottom,
           leftGap: headerRect.left - contentRect.left,
+          paddingTop: parseFloat(style.paddingTop),
+          paddingRight: parseFloat(style.paddingRight),
           paddingBottom: parseFloat(style.paddingBottom),
           paddingLeft: parseFloat(style.paddingLeft),
         }
       })
       expect(box.headerMargin).toBe(0)
+      // All four sides keep the normal padding while docked (no lift on any side).
+      expect(await readPadding()).toEqual(normalPadding)
+      // The caption sits in the bottom-left corner of that padding box and inside it on the top and right.
+      expect(box.topGap).toBeGreaterThanOrEqual(box.paddingTop - 1)
+      expect(box.rightGap).toBeGreaterThanOrEqual(box.paddingRight - 1)
       expect(Math.abs(box.bottomGap - box.paddingBottom)).toBeLessThan(1)
       expect(Math.abs(box.leftGap - box.paddingLeft)).toBeLessThan(1)
     })
@@ -133,6 +151,38 @@ for (const { name, viewport } of WIDTHS) {
       await scrollToFullSize(page, 'venues')
       await expect(page.locator('[data-sticky-cta]')).toHaveAttribute('data-sticky-cta-docked', '')
       await expect.poll(async () => isShown(await wordOffsets(page, 'venues')), { timeout: 3000 }).toBe(true)
+    })
+  })
+}
+
+for (const { name, viewport } of WIDTHS) {
+  test.describe(`V6 room photo caption under reduced motion at ${viewport.width}`, () => {
+    test.use({ viewport, reducedMotion: 'reduce' })
+
+    test(`${name}: the caption waits until it clears the docked button, then shows at once`, async ({ page }) => {
+      await open(page)
+      const { start } = await pinRange(page, 'room')
+      await page.evaluate((top) => window.scrollTo(0, top), start - 200)
+      await page.waitForTimeout(500)
+      // Reduced motion: the frame is full size from the start of the pin.
+      await page.evaluate((top) => window.scrollTo(0, top), start + 1)
+      await page.waitForTimeout(SETTLE_MS)
+      await expect(page.locator('[data-sticky-cta]')).toHaveAttribute('data-sticky-cta-docked', '')
+      const read = () =>
+        page.evaluate(() => {
+          const content = document.querySelector('#room [data-scroll-enlarge-snap-content]') as HTMLElement
+          const caption = (content.querySelector('.venue-card-fullbleed_header') as HTMLElement).getBoundingClientRect()
+          const button = (document.querySelector('[data-sticky-cta]') as HTMLElement).getBoundingClientRect()
+          return { visible: getComputedStyle(content).visibility !== 'hidden', captionBottom: caption.bottom, buttonTop: button.top }
+        })
+      const atFullSize = await read()
+      // Docked: either still held back or already clear of the button, never under it.
+      if (atFullSize.visible) expect(atFullSize.captionBottom).toBeLessThanOrEqual(atFullSize.buttonTop)
+
+      for (let notch = 0; notch < 6 && !(await read()).visible; notch += 1) await wheelNotch(page)
+      const shown = await read()
+      expect(shown.visible).toBe(true)
+      expect(shown.captionBottom).toBeLessThanOrEqual(shown.buttonTop)
     })
   })
 }

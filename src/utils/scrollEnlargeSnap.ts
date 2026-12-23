@@ -52,7 +52,8 @@
  * caption stays hidden at full size and masks in once the page has scrolled
  * on far enough that it clears the button; it keeps the section's padding.
  * Venue sections with several panels (/, /dining, /meetings), and a single
- * panel with no docked button, reveal at full size as before.
+ * panel with no docked button, reveal at full size as before. Under reduced
+ * motion the caption waits the same way and appears at once.
  *
  * prefers-reduced-motion: the frame is full size from the start, the section
  * still locks, and panels swap instantly.
@@ -151,6 +152,9 @@ const initSlider = (parts: SnapParts, reduce: boolean) => {
     return content ? createLineMaskTimeline(content) : null
   })
   const mask = createChamferMask(stage, media)
+  // V6 under reduced motion: the line mask is a no-op, so the single caption is shown and hidden at once.
+  const reducedCaption =
+    reduce && items.length === 1 && !parts.tabs.length ? items[0].querySelector<HTMLElement>('[data-scroll-enlarge-snap-content]') : null
   if (reduce) {
     mask.state.progress = 1
     mask.apply()
@@ -162,6 +166,11 @@ const initSlider = (parts: SnapParts, reduce: boolean) => {
   // mask-out): an outro still running when the next panel wiped in jumped.
   // The copy starts the moment its image is fully in, no gap (Stephen 19 Nov: one continuous motion).
   const syncContent = (next: number) => {
+    // Checked on every call: a set made during a ScrollTrigger refresh can be undone by it.
+    if (reducedCaption) {
+      const alpha = next === 0 ? 1 : 0
+      if (gsap.getProperty(reducedCaption, 'opacity') !== alpha) gsap.set(reducedCaption, { autoAlpha: alpha })
+    }
     if (next === targetIndex) return
     targetIndex = next
     // Closing the frame (scrolling up out of the section) masks the copy out; panel changes hide it at once (Stephen 19 Nov).
@@ -212,7 +221,8 @@ const initSlider = (parts: SnapParts, reduce: boolean) => {
 
   // V6: a single panel with no tabs waits for its caption to clear a docked button. The button is
   // looked up each time: stickyCta runs after this module and docks only at some widths.
-  const captionWaits = !reduce && items.length === 1 && !parts.tabs.length
+  // Reduced motion waits too (reducedCaption above).
+  const captionWaits = items.length === 1 && !parts.tabs.length
   const dockedButton = () => (captionWaits ? document.querySelector<HTMLElement>(DOCKED_BUTTON_SELECTOR) : null)
   let captionClear = false
   const shownIndex = () => {
@@ -255,6 +265,8 @@ const initSlider = (parts: SnapParts, reduce: boolean) => {
     onUpdate: () => {
       open = reduce || timeline.time() >= openSteps - FULL_EPSILON
       if (!moving) syncContent(shownIndex())
+      // Reduced motion updates once per scroll, before stickyCta docks the button on that same update: check again a frame later.
+      if (reducedCaption) requestAnimationFrame(() => syncContent(shownIndex()))
       syncTabBar(open)
     },
     scrollTrigger: {
@@ -300,6 +312,11 @@ const initSlider = (parts: SnapParts, reduce: boolean) => {
       if (dockedButton()) syncContent(shownIndex())
     }
     ScrollTrigger.create({ start: captionClearScroll, end: 'max', onToggle: syncCaption, onRefresh: syncCaption })
+  }
+  if (reducedCaption) {
+    // Hidden matches targetIndex -1 (nothing shown); then shown at once unless a docked button holds it.
+    gsap.set(reducedCaption, { autoAlpha: 0 })
+    syncContent(shownIndex())
   }
 
   // Venue selector hidden from first paint until the frame is fully open (M18); onUpdate only runs once scrolling starts.
