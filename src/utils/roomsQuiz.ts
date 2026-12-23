@@ -12,9 +12,6 @@
  *   - Back:     `[data-rooms-quiz-back]` inside panels 2 and 3.
  *   - Results:  `[data-rooms-quiz-results]`, one or more sections, hidden by
  *               an `is-hidden` combo until the quiz is finished.
- *   - Group:    `[data-rooms-quiz-group]`, the room block line in the
- *               recommendations intro, hidden by `is-hidden`; shown only when
- *               the guest answer is 5+. Its link URL is set in the Designer.
  *   - Old lines: `[data-rooms-quiz-closest]`, `-empty`, `-loading` are kept
  *               hidden; results no longer produce them.
  *   Hidden items use `is-hidden` (visibility, not display:none) so search
@@ -49,7 +46,6 @@ const LEGACY_HIDDEN_CLASS = 'hide'
 const STEPS = 3
 const CROSSFADE = 0.6
 const ENTERING_CLASS = 'is-entering'
-const GROUP_GUESTS = '5-plus-guests'
 // hoverImageSwap listens for this to put a panel back on its resting photo.
 const SWAP_RESET_EVENT = 'hover-swap:reset'
 
@@ -73,7 +69,6 @@ export const roomsQuiz = () => {
   const oldLines = Array.from(
     document.querySelectorAll<HTMLElement>('[data-rooms-quiz-closest], [data-rooms-quiz-empty], [data-rooms-quiz-loading]'),
   )
-  const groupLine = document.querySelector<HTMLElement>('[data-rooms-quiz-group]')
   // Read on every use, so a card that arrives after load is hidden or shown like the rest.
   const roomCards = () =>
     Array.from(document.querySelectorAll<HTMLElement>('[fs-cmsnest-element="list"] > .w-dyn-items > .w-dyn-item'))
@@ -164,7 +159,6 @@ export const roomsQuiz = () => {
       box.textContent = ''
       setHidden(box, true)
     })
-    setHidden(groupLine, true)
     oldLines.forEach((line) => setHidden(line, true))
   }
 
@@ -177,7 +171,6 @@ export const roomsQuiz = () => {
       setHidden(card, false)
       card.classList.add(WIDE_CLASS)
     }
-    setHidden(groupLine, guests !== GROUP_GUESTS)
     ScrollTrigger.refresh(true)
   }
 
