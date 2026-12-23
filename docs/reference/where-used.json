@@ -1,6 +1,6 @@
 {
  "base": "https://the-guild-hotel-c34e71.webflow.io",
- "generated": "2026-12-23T18:06:45.894Z",
+ "generated": "2026-12-23T23:03:07.722Z",
  "pages": [
   "/",
   "/accessibility",
@@ -9,9 +9,8 @@
   "/contact",
   "/dining",
   "/dining/garden-terrace",
-  "/dining/lobby-bar",
+  "/dining/lobbybar",
   "/dining/pool-lounge",
-  "/dining/solana-coffee",
   "/dining/zuma",
   "/faq",
   "/gallery",
@@ -51,7 +50,7 @@
    "/arts",
    "/contact",
    "/dining/garden-terrace",
-   "/dining/lobby-bar",
+   "/dining/lobbybar",
    "/dining/pool-lounge",
    "/dining/zuma",
    "/faq",
@@ -88,7 +87,8 @@
    "/press"
   ],
   "booking-embed": [
-   "/dining/zuma"
+   "/dining/garden-terrace",
+   "/dining/lobbybar"
   ],
   "booking-menu": [
    "/",
@@ -98,9 +98,8 @@
    "/contact",
    "/dining",
    "/dining/garden-terrace",
-   "/dining/lobby-bar",
+   "/dining/lobbybar",
    "/dining/pool-lounge",
-   "/dining/solana-coffee",
    "/dining/zuma",
    "/faq",
    "/gallery",
@@ -139,9 +138,8 @@
    "/blog",
    "/contact",
    "/dining/garden-terrace",
-   "/dining/lobby-bar",
+   "/dining/lobbybar",
    "/dining/pool-lounge",
-   "/dining/solana-coffee",
    "/dining/zuma",
    "/gallery",
    "/happenings",
@@ -165,7 +163,8 @@
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
    "/rooms/society-king-ada",
-   "/rooms/two-bedroom-loft-suite"
+   "/rooms/two-bedroom-loft-suite",
+   "/wellness"
   ],
   "cta-booking-newsletter": [
    "/",
@@ -175,9 +174,8 @@
    "/contact",
    "/dining",
    "/dining/garden-terrace",
-   "/dining/lobby-bar",
+   "/dining/lobbybar",
    "/dining/pool-lounge",
-   "/dining/solana-coffee",
    "/dining/zuma",
    "/faq",
    "/gallery",
@@ -222,9 +220,8 @@
    "/contact",
    "/dining",
    "/dining/garden-terrace",
-   "/dining/lobby-bar",
+   "/dining/lobbybar",
    "/dining/pool-lounge",
-   "/dining/solana-coffee",
    "/dining/zuma",
    "/faq",
    "/gallery",
@@ -266,9 +263,8 @@
    "/contact",
    "/dining",
    "/dining/garden-terrace",
-   "/dining/lobby-bar",
+   "/dining/lobbybar",
    "/dining/pool-lounge",
-   "/dining/solana-coffee",
    "/dining/zuma",
    "/faq",
    "/gallery",
@@ -309,9 +305,8 @@
    "/contact",
    "/dining",
    "/dining/garden-terrace",
-   "/dining/lobby-bar",
+   "/dining/lobbybar",
    "/dining/pool-lounge",
-   "/dining/solana-coffee",
    "/dining/zuma",
    "/faq",
    "/gallery",
@@ -348,7 +343,8 @@
   "form-contact-fields": [
    "/contact",
    "/guidelines",
-   "/press"
+   "/press",
+   "/your-privacy-choices"
   ],
   "form-split-script-contact": [
    "/contact",
@@ -356,7 +352,8 @@
    "/legal-corporate/corporate",
    "/legal-corporate/legal",
    "/meetings",
-   "/press"
+   "/press",
+   "/your-privacy-choices"
   ],
   "gallery-all": [
    "/arts",
@@ -364,7 +361,7 @@
   ],
   "gallery-mosaic-captioned": [
    "/dining/garden-terrace",
-   "/dining/lobby-bar",
+   "/dining/lobbybar",
    "/history",
    "/legal-corporate/corporate",
    "/legal-corporate/legal",
@@ -381,9 +378,8 @@
    "/blog",
    "/dining",
    "/dining/garden-terrace",
-   "/dining/lobby-bar",
+   "/dining/lobbybar",
    "/dining/pool-lounge",
-   "/dining/solana-coffee",
    "/dining/zuma",
    "/gallery",
    "/guidelines",
@@ -431,17 +427,15 @@
   ],
   "image-pair-text": [
    "/dining/garden-terrace",
-   "/dining/lobby-bar",
+   "/dining/lobbybar",
    "/dining/pool-lounge",
-   "/dining/solana-coffee",
    "/dining/zuma"
   ],
   "image-trio-text": [
    "/",
    "/dining/garden-terrace",
-   "/dining/lobby-bar",
+   "/dining/lobbybar",
    "/dining/pool-lounge",
-   "/dining/solana-coffee",
    "/dining/zuma",
    "/legal-corporate/corporate",
    "/legal-corporate/legal"
@@ -517,9 +511,8 @@
    "/contact",
    "/dining",
    "/dining/garden-terrace",
-   "/dining/lobby-bar",
+   "/dining/lobbybar",
    "/dining/pool-lounge",
-   "/dining/solana-coffee",
    "/dining/zuma",
    "/faq",
    "/gallery",
@@ -634,9 +627,8 @@
    "/contact",
    "/dining",
    "/dining/garden-terrace",
-   "/dining/lobby-bar",
+   "/dining/lobbybar",
    "/dining/pool-lounge",
-   "/dining/solana-coffee",
    "/dining/zuma",
    "/faq",
    "/gallery",
@@ -679,9 +671,8 @@
    "/",
    "/arts",
    "/dining/garden-terrace",
-   "/dining/lobby-bar",
+   "/dining/lobbybar",
    "/dining/pool-lounge",
-   "/dining/solana-coffee",
    "/dining/zuma",
    "/history",
    "/neighborhood",
@@ -715,9 +706,8 @@
    "/contact",
    "/dining",
    "/dining/garden-terrace",
-   "/dining/lobby-bar",
+   "/dining/lobbybar",
    "/dining/pool-lounge",
-   "/dining/solana-coffee",
    "/dining/zuma",
    "/gallery",
    "/happenings",
@@ -759,9 +749,8 @@
   ],
   "text-columns-info": [
    "/dining/garden-terrace",
-   "/dining/lobby-bar",
+   "/dining/lobbybar",
    "/dining/pool-lounge",
-   "/dining/solana-coffee",
    "/dining/zuma"
   ],
   "timeline-scatter-images": [
@@ -821,7 +810,8 @@
   "data-booking-link": {
    "pages": [
     "/",
-    "/dining",
+    "/dining/garden-terrace",
+    "/dining/lobbybar",
     "/dining/zuma",
     "/rooms/apprentice-king-ada",
     "/rooms/apprentice-queen-ada",
@@ -849,9 +839,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -893,9 +882,8 @@
     "/blog",
     "/contact",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/gallery",
     "/happenings",
@@ -919,7 +907,8 @@
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
-    "/rooms/two-bedroom-loft-suite"
+    "/rooms/two-bedroom-loft-suite",
+    "/wellness"
    ],
    "readBy": [
     "cardCarouselHeaderLeft"
@@ -931,9 +920,8 @@
     "/blog",
     "/contact",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/gallery",
     "/happenings",
@@ -957,7 +945,8 @@
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
-    "/rooms/two-bedroom-loft-suite"
+    "/rooms/two-bedroom-loft-suite",
+    "/wellness"
    ],
    "readBy": []
   },
@@ -967,9 +956,8 @@
     "/blog",
     "/contact",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/gallery",
     "/happenings",
@@ -993,7 +981,8 @@
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
-    "/rooms/two-bedroom-loft-suite"
+    "/rooms/two-bedroom-loft-suite",
+    "/wellness"
    ],
    "readBy": [
     "cardCarouselHeaderLeft"
@@ -1005,9 +994,8 @@
     "/blog",
     "/contact",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/gallery",
     "/happenings",
@@ -1031,7 +1019,8 @@
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
-    "/rooms/two-bedroom-loft-suite"
+    "/rooms/two-bedroom-loft-suite",
+    "/wellness"
    ],
    "readBy": [
     "cardCarouselHeaderLeft"
@@ -1064,7 +1053,8 @@
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
     "/rooms/society-king-ada",
-    "/rooms/two-bedroom-loft-suite"
+    "/rooms/two-bedroom-loft-suite",
+    "/wellness"
    ],
    "readBy": []
   },
@@ -1154,9 +1144,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -1204,9 +1193,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -1260,9 +1248,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -1309,9 +1296,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -1359,9 +1345,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -1415,9 +1400,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -1465,9 +1449,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -1512,12 +1495,6 @@
    ],
    "readBy": []
   },
-  "data-external-booking": {
-   "pages": [
-    "/dining/zuma"
-   ],
-   "readBy": []
-  },
   "data-external-link": {
    "pages": [
     "/wellness"
@@ -1533,9 +1510,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -1661,7 +1637,7 @@
   "data-gallery-mosaic-layout": {
    "pages": [
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/history",
     "/legal-corporate/corporate",
     "/legal-corporate/legal",
@@ -1681,6 +1657,8 @@
   },
   "data-hide-discover": {
    "pages": [
+    "/",
+    "/dining",
     "/wellness"
    ],
    "readBy": []
@@ -1832,9 +1810,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -1881,9 +1858,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -1930,9 +1906,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -1979,9 +1954,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -2036,9 +2010,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -2078,9 +2051,8 @@
    "pages": [
     "/",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma"
    ],
    "readBy": [
@@ -2092,9 +2064,8 @@
    "pages": [
     "/",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma"
    ],
    "readBy": [
@@ -2105,9 +2076,8 @@
    "pages": [
     "/",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma"
    ],
    "readBy": [
@@ -2145,9 +2115,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -2209,9 +2178,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -2551,9 +2519,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -2601,9 +2568,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -2650,9 +2616,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -2703,9 +2668,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -2753,9 +2717,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -2809,9 +2772,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -2856,9 +2818,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -2905,9 +2866,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -2952,9 +2912,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -3001,9 +2960,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -3049,9 +3007,8 @@
     "/blog",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/gallery",
     "/guidelines",
@@ -3095,9 +3052,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -3143,9 +3099,8 @@
     "/blog",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/gallery",
     "/guidelines",
@@ -3438,6 +3393,14 @@
     "pressCategories"
    ]
   },
+  "data-privacy-settings": {
+   "pages": [
+    "/your-privacy-choices"
+   ],
+   "readBy": [
+    "privacyChoices"
+   ]
+  },
   "data-pv-venue-contact-form-id": {
    "pages": [
     "/legal-corporate/corporate",
@@ -3455,9 +3418,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -3506,9 +3468,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -3634,12 +3595,6 @@
     "roomsQuiz"
    ]
   },
-  "data-rooms-quiz-group": {
-   "pages": [
-    "/rooms"
-   ],
-   "readBy": []
-  },
   "data-rooms-quiz-loading": {
    "pages": [
     "/rooms"
@@ -3702,9 +3657,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -3964,9 +3918,8 @@
   "data-section-video": {
    "pages": [
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma"
    ],
    "readBy": [
@@ -3982,9 +3935,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -4056,9 +4008,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -4103,9 +4054,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -4150,9 +4100,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",
@@ -4188,6 +4137,14 @@
    ],
    "readBy": []
   },
+  "data-venue-modal-empty-layouts": {
+   "pages": [
+    "/legal-corporate/corporate",
+    "/legal-corporate/legal",
+    "/meetings"
+   ],
+   "readBy": []
+  },
   "data-venue-modal-feature-numbers": {
    "pages": [
     "/legal-corporate/corporate",
@@ -4203,9 +4160,8 @@
     "/blog",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/gallery",
     "/guidelines",
@@ -4250,9 +4206,8 @@
     "/blog",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/gallery",
     "/guidelines",
@@ -4308,9 +4263,8 @@
     "/contact",
     "/dining",
     "/dining/garden-terrace",
-    "/dining/lobby-bar",
+    "/dining/lobbybar",
     "/dining/pool-lounge",
-    "/dining/solana-coffee",
     "/dining/zuma",
     "/faq",
     "/gallery",

@@ -7,7 +7,7 @@
  * Links made here carry data-email-link (underline, site-head press.css) and
  * the site's text-style-link class.
  *
- * The three kept forms (Contact, Press, Photoshoot) also get hidden
+ * The kept forms (Contact, Press, Photoshoot, Privacy Request) also get hidden
  * "Page URL" and utm_source / utm_medium / utm_campaign inputs, and their
  * success text shows the visitor's first name. The footer newsletter and any
  * other form are left alone.
@@ -27,6 +27,7 @@ const KEPT_FORM_NAMES = new Set([
   'Press Enquiry',
   'Photoshoot Request',
   ...Object.values(SUBJECTS),
+  'Guild Privacy Request', // PC1 (#832), /your-privacy-choices
 ])
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign'] as const
 const UTM_STORAGE_KEY = 'guild-visit-utms'

@@ -1580,3 +1580,7 @@ a thin wrapper over the same code.
 ### backgroundVideo choice of platform
 
 Recommend Vimeo (`background=1` has no chrome at any point) and tell the client to paste an unlisted Vimeo URL. YouTube flashes its tap controls on init and on every loop; the poster hides only the first. For zero compromise use a self-hosted MP4 in a `<video>` with `poster`. Interactive video is a different tool (Plyr).
+
+## privacyChoices (PC1, #832, 23 Dec)
+
+`[data-privacy-settings]` (the opt-out button on /your-privacy-choices) opens the Usercentrics settings layer through `window.__ucCmp.showSecondLayer()`. Before Usercentrics has loaded the click does nothing. The privacy request form "Guild Privacy Request" is a kept form in `emailLinks` (page URL and UTM fields, first name thanks).
