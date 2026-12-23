@@ -4,8 +4,12 @@
  * Below 768px a tab pill bar collapses into a compact selector: a 220x40
  * chamfered pill with the active label and a menu icon. Tapping it opens the
  * full tab list upward from the pill, with a close X in the pill row
- * (Figma "selector open", dining-collection). Desktop is unchanged: the panel
- * is `display: contents` and the toggle is hidden at 768px and up.
+ * (Figma "selector open", dining-collection). At 768px and up a bar keeps its
+ * full row (the panel is `display: contents`, the toggle hidden) unless that
+ * row is wider than 800px, which uses the compact selector at every width
+ * (V16, Stephen 23 Dec: width decides, not tab count; today the 7 venue bar on
+ * /meetings, legal and corporate). The row is re-measured on resize, so a bar
+ * that gains a tab later switches by itself.
  *
  * DOM contract (existing markup, no Designer change):
  *   .tab-pills-intro_tabs | .venue-card-fullbleed_tabs   the bar
@@ -18,8 +22,9 @@
  * before the menu icon (gallery and arts filter).
  *
  * The module wraps the tabs in [data-tab-dropdown-panel], appends a
- * button[data-tab-dropdown-toggle] and marks the bar [data-tab-dropdown];
- * the stylesheet below is keyed off those attributes, so without the bundle
+ * button[data-tab-dropdown-toggle] and marks the bar [data-tab-dropdown]
+ * (value `compact` while the selector shows); the stylesheet below is keyed
+ * off those attributes, so without the bundle
  * the bar falls back to the full pill row. `is-open` on the bar shows the
  * list. The bar keeps a fixed 40px box and the panel grows upward out of it,
  * so a ScrollTrigger pin (stickyTabs) and the following layout never move.
@@ -43,6 +48,9 @@ const BARS = '.tab-pills-intro_tabs:not(.is-canvas-controls), .venue-card-fullbl
 const OPEN_CLASS = 'is-open'
 const CLOSING_CLASS = 'is-closing'
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
+const PHONE_QUERY = '(max-width: 767px)'
+/** A full row wider than this uses the compact selector at every width (V16). */
+const MAX_ROW_WIDTH = 800
 const OPEN_SECONDS = 0.45
 const CLOSE_SECONDS = 0.3
 const LINK_SECONDS = 0.35
@@ -56,6 +64,9 @@ const MENU_ICON =
 const CLOSE_ICON =
   '<svg data-tab-dropdown-close width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width=".8"/></svg>'
 
+// Compact rules are keyed off `[data-tab-dropdown=compact]`, which the module sets
+// below 768px and on rows wider than 800px; `:where()` keeps each rule's
+// specificity what it was under the old phone media query.
 // shortcut: CSS ships in the bundle instead of the Designer because the open
 // state styles children of a JS-built panel, which Designer classes cannot
 // express; move it to the site head block if the head ever gets a CSS file.
@@ -73,24 +84,24 @@ const CLOSE_ICON =
 const STYLES = `
 [data-tab-dropdown-panel]{display:contents}
 [data-tab-dropdown-toggle]{display:none}
-@media (max-width:767px){
- :is(.tab-pills-intro_tabs,.venue-card-fullbleed_tabs)[data-tab-dropdown]{display:block;width:13.75rem;max-width:none;height:2.5rem;padding:0;overflow:visible;background:none;clip-path:none}
- :is(.venue-card-fullbleed_tabs,.tab-pills-intro_tabs.is-media)[data-tab-dropdown]{left:50%;right:auto;bottom:calc(1.25rem + 100lvh - 100svh);transform:translateX(-50%)}
- [data-tab-dropdown-panel]{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:max-content;min-width:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 1.5rem;background-color:var(--_primitives---colors--burgundy);color:var(--_primitives---colors--neutral-lightest);clip-path:polygon(.4375rem 0,calc(100% - .4375rem) 0,100% .4375rem,100% calc(100% - .4375rem),calc(100% - .4375rem) 100%,.4375rem 100%,0 calc(100% - .4375rem),0 .4375rem)}
- [data-tab-dropdown-panel]>*{flex-shrink:0;font-size:.875rem;line-height:1.125rem;letter-spacing:-.05em}
- [data-tab-dropdown-panel]>a{display:none;white-space:nowrap;padding:.8125rem 0 1rem;border:0;opacity:.62;text-box:trim-both cap alphabetic}
- [data-tab-dropdown-panel]>a.is-active{opacity:1}
- [data-tab-dropdown].is-open [data-tab-dropdown-panel]{padding-top:.625rem;overflow:hidden}
- [data-tab-dropdown].is-open [data-tab-dropdown-panel]>a{display:block}
- [data-tab-dropdown].is-open [data-tab-dropdown-panel]>a:nth-last-child(2){margin-bottom:.1875rem}
- [data-tab-dropdown-toggle]{display:flex;align-items:center;justify-content:space-between;gap:2.5rem;height:2.5rem;margin:0;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
- [data-tab-dropdown-label]{white-space:nowrap;margin-top:-.1875rem;padding-bottom:.25rem;border-bottom:1px solid currentColor;text-box:trim-both cap alphabetic}
- [data-tab-dropdown-menu],[data-tab-dropdown-close]{flex-shrink:0}
- /* Canvas filter (gallery, arts): the header row is first (order -1), so pack from the top; flex-end pushed it above the panel's clipped top edge while the height grew or shrank, and "All" and "Filter by" popped in late and out early (D2). */
- [data-gallery-canvas] [data-tab-dropdown-panel]{justify-content:flex-start}
- [data-tab-dropdown-close],[data-tab-dropdown].is-open:not(.is-closing) [data-tab-dropdown-menu]{display:none}
- [data-tab-dropdown].is-open:not(.is-closing) [data-tab-dropdown-close]{display:block}
-}`
+:is(.tab-pills-intro_tabs,.venue-card-fullbleed_tabs)[data-tab-dropdown=compact]{display:block;width:13.75rem;max-width:none;height:2.5rem;padding:0;overflow:visible;background:none;clip-path:none}
+:is(.venue-card-fullbleed_tabs,.tab-pills-intro_tabs.is-media)[data-tab-dropdown=compact]{left:50%;right:auto;bottom:calc(1.25rem + 100lvh - 100svh);transform:translateX(-50%)}
+:where([data-tab-dropdown=compact]) [data-tab-dropdown-panel]{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:max-content;min-width:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 1.5rem;background-color:var(--_primitives---colors--burgundy);color:var(--_primitives---colors--neutral-lightest);clip-path:polygon(.4375rem 0,calc(100% - .4375rem) 0,100% .4375rem,100% calc(100% - .4375rem),calc(100% - .4375rem) 100%,.4375rem 100%,0 calc(100% - .4375rem),0 .4375rem)}
+:where([data-tab-dropdown=compact]) [data-tab-dropdown-panel]>*{flex-shrink:0;font-size:.875rem;line-height:1.125rem;letter-spacing:-.05em}
+:where([data-tab-dropdown=compact]) [data-tab-dropdown-panel]>a{display:none;white-space:nowrap;padding:.8125rem 0 1rem;border:0;opacity:.62;text-box:trim-both cap alphabetic}
+:where([data-tab-dropdown=compact]) [data-tab-dropdown-panel]>a.is-active{opacity:1}
+[data-tab-dropdown=compact].is-open [data-tab-dropdown-panel]{padding-top:.625rem;overflow:hidden}
+[data-tab-dropdown=compact].is-open [data-tab-dropdown-panel]>a{display:block}
+[data-tab-dropdown=compact].is-open [data-tab-dropdown-panel]>a:nth-last-child(2){margin-bottom:.1875rem}
+:where([data-tab-dropdown=compact]) [data-tab-dropdown-toggle]{display:flex;align-items:center;justify-content:space-between;gap:2.5rem;height:2.5rem;margin:0;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+:where([data-tab-dropdown=compact]) [data-tab-dropdown-label]{white-space:nowrap;margin-top:-.1875rem;padding-bottom:.25rem;border-bottom:1px solid currentColor;text-box:trim-both cap alphabetic}
+:where([data-tab-dropdown=compact]) [data-tab-dropdown-menu],:where([data-tab-dropdown=compact]) [data-tab-dropdown-close]{flex-shrink:0}
+/* Canvas filter (gallery, arts): the header row is first (order -1), so pack from the top; flex-end pushed it above the panel's clipped top edge while the height grew or shrank, and "All" and "Filter by" popped in late and out early (D2). */
+[data-gallery-canvas] [data-tab-dropdown-panel]{justify-content:flex-start}
+:where([data-tab-dropdown=compact]) [data-tab-dropdown-close],[data-tab-dropdown=compact].is-open:not(.is-closing) [data-tab-dropdown-menu]{display:none}
+[data-tab-dropdown=compact].is-open:not(.is-closing) [data-tab-dropdown-close]{display:block}
+`
+
 
 export const tabDropdown = () => {
   const bars = document.querySelectorAll<HTMLElement>(BARS)
@@ -248,6 +259,39 @@ export const tabDropdown = () => {
         })
         .to(panel, { height: toggle.offsetHeight, paddingTop: 0, duration: CLOSE_SECONDS, ease: 'power2.inOut' }, '>-0.1')
     }
+
+    // Natural width of the full row, read with the compact rules off and the bar
+    // sized to its content, so the collapsed pill never feeds back into the decision.
+    const rowWidth = () => {
+      const state = bar.getAttribute('data-tab-dropdown')
+      const inline = bar.style.cssText
+      bar.setAttribute('data-tab-dropdown', '')
+      bar.style.width = 'max-content'
+      bar.style.maxWidth = 'none'
+      const width = bar.offsetWidth
+      bar.style.cssText = inline
+      bar.setAttribute('data-tab-dropdown', state ?? '')
+      return width
+    }
+
+    const phone = window.matchMedia(PHONE_QUERY)
+    const updateCompact = () => {
+      const compact = phone.matches || rowWidth() > MAX_ROW_WIDTH
+      if (compact === (bar.getAttribute('data-tab-dropdown') === 'compact')) return
+      setOpen(false, true)
+      widthTween?.kill()
+      gsap.set(panel, { clearProps: 'width' })
+      bar.setAttribute('data-tab-dropdown', compact ? 'compact' : '')
+    }
+    updateCompact()
+    phone.addEventListener('change', updateCompact)
+    let resizeFrame = 0
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(resizeFrame)
+      resizeFrame = requestAnimationFrame(updateCompact)
+    })
+    // Web fonts change the row's width after init.
+    document.fonts?.ready.then(updateCompact)
 
     toggle.addEventListener('click', () => setOpen(!expanded))
     // Capture phase: stickyTabs stops tab clicks from propagating past the bar.

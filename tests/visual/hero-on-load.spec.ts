@@ -8,7 +8,8 @@ import * as esbuild from 'esbuild'
  * - the hero photo is already zoomed and clipped before the bundle runs, so
  *   it never shows at full size first;
  * - the hero copy plays on load with no scroll, even low on a phone screen;
- * - the photo dissolves in (opacity 0 to 1, N33) while the zoom settles to normal;
+ * - the photo shows from the first paint (opacity 1 throughout, V9 overrides N33
+ *   for the photo) while the zoom settles to normal; the nav still fades in after it;
  * - reduced motion shows copy and photo still;
  * - if the bundle never loads, the CSS fail-safe clears the zoom and shows the copy.
  * Stephen's later words (17 Nov) override the feedback doc: on load, never on scroll.
@@ -40,6 +41,7 @@ const open = async (page: Page, query = '') => {
   await page.addInitScript((css) => {
     document.addEventListener('DOMContentLoaded', () => {
       const style = document.createElement('style')
+      style.dataset.prehide = ''
       style.textContent = css
       document.head.append(style)
     })
@@ -53,11 +55,11 @@ const imageScale = (page: Page) =>
     return { ratio: image.getBoundingClientRect().width / frame.width, opacity: Number(getComputedStyle(image).opacity) }
   })
 
-test('the photo is zoomed and clipped before the bundle runs, then settles to 1 and dissolves to opacity 1 (N33)', async ({ page }) => {
+test('the photo is zoomed, clipped and fully visible before the bundle runs, then settles to 1 at opacity 1 (V9)', async ({ page }) => {
   await open(page, '?bundle=0')
   const before = await imageScale(page)
   expect(before.ratio).toBeCloseTo(1.12, 2)
-  expect(before.opacity).toBe(0)
+  expect(before.opacity).toBe(1)
   expect(await page.locator('.hero-fullbleed-centered_figure').evaluate((frame) => getComputedStyle(frame).overflow)).toBe('hidden')
 
   await page.goto(`${origin}${FIXTURE_PATH}`, { waitUntil: 'domcontentloaded' })
@@ -90,5 +92,45 @@ test('reduced motion: copy and photo show still', async ({ page }) => {
 test('fail-safe: with no bundle the zoom clears and the copy shows after about 3s', async ({ page }) => {
   await open(page, '?bundle=0')
   await expect.poll(async () => (await imageScale(page)).ratio, { timeout: 5000 }).toBeCloseTo(1, 2)
+  expect((await imageScale(page)).opacity).toBe(1)
   expect(await page.locator('.hero-fullbleed-centered_component').evaluate((el) => getComputedStyle(el).visibility)).toBe('visible')
 })
+
+// V9 (23 Dec): the photo never fades from blank, so the grey overlay is never shown alone; the nav keeps its fade after the photo starts.
+for (const viewport of [
+  { width: 390, height: 844 },
+  { width: 1440, height: 900 },
+]) {
+  test(`${viewport.width}: the photo stays at opacity 1 from the first paint while it zooms, and the nav still fades in after it (V9)`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await page.addInitScript(() => {
+      const samples: { photo: number; nav: number; ratio: number; ready: boolean }[] = []
+      ;(window as unknown as { heroSamples: typeof samples }).heroSamples = samples
+      const sample = () => {
+        const photo = document.querySelector<HTMLElement>('.hero-fullbleed-centered_image')
+        const nav = document.querySelector<HTMLElement>('[data-nav="header"]')
+        if (photo && nav && document.querySelector('style[data-prehide]')) {
+          const frameWidth = photo.parentElement!.getBoundingClientRect().width
+          samples.push({
+            photo: Number(getComputedStyle(photo).opacity),
+            nav: Number(getComputedStyle(nav).opacity),
+            ratio: photo.getBoundingClientRect().width / frameWidth,
+            ready: document.documentElement.classList.contains('reveal-ready'),
+          })
+        }
+        if (samples.length < 400) requestAnimationFrame(sample)
+      }
+      requestAnimationFrame(sample)
+    })
+    await open(page)
+    await page.waitForFunction(() => (window as unknown as { fixtureReady?: boolean }).fixtureReady === true)
+    await expect.poll(async () => (await imageScale(page)).ratio, { timeout: 5000 }).toBeCloseTo(1, 2)
+    await page.waitForTimeout(800)
+    const samples = await page.evaluate(() => (window as unknown as { heroSamples: { photo: number; nav: number; ratio: number; ready: boolean }[] }).heroSamples)
+    expect(samples.length).toBeGreaterThan(5)
+    expect(Math.min(...samples.map((sample) => sample.photo))).toBe(1)
+    expect(Math.max(...samples.map((sample) => sample.ratio))).toBeGreaterThan(1.05)
+    expect(samples[0].nav).toBeLessThan(0.5)
+    expect(samples.at(-1)!.nav).toBe(1)
+  })
+}

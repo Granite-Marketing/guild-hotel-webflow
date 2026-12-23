@@ -1,0 +1,132 @@
+[
+ {
+  "kind": "assumption",
+  "title": "Hero zoom keeps opacity 1 keyframes",
+  "detail": "The hero photo zoom still lists opacity 1 in both keyframes.",
+  "why": "It keeps the photo visible even with an old cached stylesheet.",
+  "question": "OK to keep, or tidy up later?",
+  "path": "src/utils/heroImageScale.ts",
+  "line": 106
+ },
+ {
+  "kind": "assumption",
+  "title": "Caption waits only with a docked button",
+  "detail": "The room caption waits for a little scroll only when a floating button is docked.",
+  "why": "With no button nothing can cover it, and the /arts test pins that.",
+  "question": "Should /arts on desktop also wait for the scroll?",
+  "path": "src/utils/scrollEnlargeSnap.ts",
+  "line": 225
+ },
+ {
+  "kind": "assumption",
+  "title": "Short scroll means 16px above button",
+  "detail": "The caption shows once its bottom is 16px above the docked button.",
+  "why": "It matches the target motion and never shows under the button.",
+  "question": "Does that feel right live?",
+  "path": "src/utils/scrollEnlargeSnap.ts",
+  "line": 88
+ },
+ {
+  "kind": "assumption",
+  "title": "Compact selector placement on desktop",
+  "detail": "Wide tab bars use the phone selector, centred near the bottom; exactly 800px keeps the row.",
+  "why": "It reuses the existing selector unchanged.",
+  "question": "Happy with the phone placement on desktop?",
+  "path": "src/utils/tabDropdown.ts",
+  "line": 53
+ },
+ {
+  "kind": "assumption",
+  "title": "Pin ends at last tab's section",
+  "detail": "The pin ends at the section around the last tab's target.",
+  "why": "Blog, press and offers tabs point at headings inside one card section.",
+  "question": "None expected.",
+  "path": "src/utils/stickyTabs.ts",
+  "line": 100
+ },
+ {
+  "kind": "assumption",
+  "title": "Gallery shuffles on every visit",
+  "detail": "Photos shuffle each visit, at most three of one category in a row.",
+  "why": "Spec default; no answer yet on shuffle versus CMS order.",
+  "question": "Keep the shuffle on every visit?",
+  "path": "src/utils/galleryCanvas.ts",
+  "line": 119
+ },
+ {
+  "kind": "assumption",
+  "title": "Furthest zoom is called wide",
+  "detail": "The new 0.33 zoom step is labelled wide.",
+  "why": "The label needed a name.",
+  "question": "Is wide the right word?",
+  "path": "src/utils/galleryCanvas.ts",
+  "line": 38
+ },
+ {
+  "kind": "assumption",
+  "title": "Board rests centred on load",
+  "detail": "Edge space is one row gap, but a 700 to 900px board can rest with its last row under the bars until dragged.",
+  "why": "Normal view stays unchanged and the pinned test expects the centred rest.",
+  "question": "OK, or should the board rest clear of the bars too?",
+  "path": "src/utils/galleryCanvas.ts",
+  "line": 227
+ },
+ {
+  "kind": "assumption",
+  "title": "Floating photo frame size and tint",
+  "detail": "The hover photo is the item's first image in a 377 by 486 frame, 50% tint, from 768px up.",
+  "why": "It matches the old figure's size and breakpoint.",
+  "question": "None expected.",
+  "path": "src/utils/hoverFollowImage.ts",
+  "line": 72
+ },
+ {
+  "kind": "assumption",
+  "title": "Reduced motion hover not exercised",
+  "detail": "Reduced motion and touch skip the floating photo, checked by reading the code only.",
+  "why": "No test covers it.",
+  "question": "Is a quick check on a real device enough?",
+  "path": "src/utils/hoverFollowImage.ts",
+  "line": 19
+ },
+ {
+  "kind": "leftover",
+  "title": "Orphaned doc comment on hero load order",
+  "detail": "Two stacked doc comments leave the load order block orphaned.",
+  "severity": "P3",
+  "path": "src/utils/heroImageScale.ts",
+  "line": 35
+ },
+ {
+  "kind": "leftover",
+  "title": "Comment mentions removed photo dissolve",
+  "detail": "A comment still says the copy follows the photo dissolve.",
+  "severity": "P3",
+  "path": "src/utils/scrollReveal.ts",
+  "line": 284
+ },
+ {
+  "kind": "leftover",
+  "title": "Reference docs list retired attributes",
+  "detail": "Reference docs still describe retired hover attributes and the old lift.",
+  "severity": "P3",
+  "path": "docs/reference/site-head/floating-bar-clearance.css",
+  "line": 1
+ },
+ {
+  "kind": "leftover",
+  "title": "Only one change has a changeset",
+  "detail": "Only the tab bar change has a changeset; other module changes do not.",
+  "severity": "P3",
+  "path": "src/utils/tabDropdown.ts",
+  "line": 9
+ },
+ {
+  "kind": "leftover",
+  "title": "Multi-category photos break run check",
+  "detail": "The run check compares the whole category string, so multi-category photos never count as a run.",
+  "severity": "P3",
+  "path": "src/utils/galleryCanvas.ts",
+  "line": 121
+ }
+]

@@ -494,17 +494,18 @@ On-load word reveal for the hero heading.
 
 ### heroImageScale
 
-On-load hero order (M23, N33): the photo dissolves in while it scales, then the
-nav fades in (`HERO_NAV_DELAY` 0.7s), then the hero copy starts
-(`HERO_TEXT_DELAY` 1.1s, read by scrollReveal). Photo and nav are pre-hidden in
-`reveal-prehide.css` (the nav only on pages with a hero photo) with the same 3s
-fail-safe. Wired in `src/index.ts` right after `scrollReveal()`.
+On-load hero order (M23, N33, V9): the photo scales, then the nav fades in
+(`HERO_NAV_DELAY` 0.7s), then the hero copy starts (`HERO_TEXT_DELAY` 1.1s, read
+by scrollReveal). The photo no longer fades: it is visible from the first paint,
+zoomed (V9, 23 Dec, overrides N33 for the photo only). `reveal-prehide.css`
+holds the photo zoomed and the nav hidden (the nav only on pages with a hero
+photo) with the same 3s fail-safe. Wired in `src/index.ts` right after `scrollReveal()`.
 
 - `.hero-fullbleed-centered_image` inside `.hero-fullbleed-centered_figure`
   (every Hero Fullbleed Centered instance). The figure gets `overflow: hidden`
   from code.
-- Scale 1.12 to 1 over 1.8s, `power2.out`; opacity 0 to 1 over 0.9s. Both are
-  Web Animations with no fill, so nothing is left on the photo. Reduced motion: nothing runs.
+- Scale 1.12 to 1 over 1.8s, `power2.out`, opacity held at 1. A Web Animation
+  with no fill, so nothing is left on the photo. Reduced motion: nothing runs.
 - D6 video heroes (frame carries `data-video-hero`, set by `mediaVideo`): photo,
   poster and video zoom together and the photo never dissolves (it stays
   hidden by `reveal-prehide.css`). The nav and the hero copy both wait on
@@ -882,7 +883,7 @@ Category filter for a gallery grid, driven by the sticky subnav tag pill
 - Root `[data-gallery-canvas]` on the `[data-gallery-filter]` section. The items' common parent is the board (`.gallery-all_grid`), its parent the window (`.gallery-all_scroller`); layout CSS in `docs/reference/site-head/gallery-canvas.css` (bundled into `site.css`), scoped to the attribute so venue galleries keep their grid.
 - Controls: `[data-gallery-canvas-zoom="out|reset|in"]` links (out and in drawn as circled minus and plus, `aria-disabled` at the ends; the reset link reads "zoom" and resets to Normal, its aria-label names the level).
 - Touch (Figma 19 Nov): the root gets `is-gated`; the board is still and a swipe scrolls the page until the visitor taps the window or `[data-gallery-canvas-enter]` ("tap to enter gallery", in `.gallery-all_enter`). Then `is-entered`: the window is fixed full screen over the nav, page scroll stops, a finger drags the board, and the filter bar (full width, `data-tab-dropdown-hint="filter by"`) sits above zoom (left) and `[data-gallery-canvas-exit]` (right, in `.gallery-all_exit` inside `.gallery-all_controls`). Exit or Escape leaves. The joystick is retired (hidden).
-- Rows: fixed height (414 / 320 / 224px), photos at their natural aspect, never stretched or cropped, each row centred (rows may differ in width; Stephen 9 Dec), never repeated. No row holds a single photo while two or more are shown. Board width follows the photo count: about the window's shape, at least 1.5 window widths (2.5 on phones); `data-gallery-canvas-width="<n>"` on the root fixes it at n window widths. Edges fade into the section colour (`::after` on the window). Zoom steps 0.5, 1, 1.6.
+- Rows: fixed height (414 / 320 / 224px), photos at their natural aspect, never stretched or cropped, each row centred (rows may differ in width; Stephen 9 Dec), never repeated. No row holds a single photo while two or more are shown. Board width follows the photo count: about the window's shape, at least 1.5 window widths (2.5 on phones); `data-gallery-canvas-width="<n>"` on the root fixes it at n window widths. Edges fade into the section colour (`::after` on the window). Zoom steps 0.33 (wide), 0.5 (overview), 1 (normal), 1.6 (close up); rows are packed so the board fits across at the overview (V29, #661). Photos take a new mixed order on every visit, no category more than three in a row, moved in the page so the lightbox follows it (V27). Dragged to its ends, the board's first row rests below the fixed nav and its last row above the zoom and category bars, both measured live (V28).
 - Mouse: GSAP Draggable + InertiaPlugin (Webflow GSAP 3.15.0 plugins, must be loaded on the site). The wheel always scrolls the page; zoom is the three buttons only. Touch: the board is still until the visitor taps to enter (see above).
 - Listens for `gallery-filter:change` (dispatched by galleryFilter) to re-lay out and glide back to centre at Normal.
 
@@ -1124,27 +1125,39 @@ Ids: `docs/reference/webflow-ids.md` "F26 Rooms quiz CMS".
 
 ### hoverFollowImage
 
-One photo that follows the pointer while an item in a grid is hovered
-(legal/04 "why teams choose the guild" on the Legal Corporates template).
+Each item's own photo follows the pointer while that item in a grid is
+hovered (legal/04 "why teams choose the guild" on the Legal Corporates
+template). V21 and V22 (23 Dec): the photo is the item's own image and the
+module makes the floating frame itself.
 
 | Attribute | On | Value |
 |---|---|---|
 | `data-hover-image` | zone (list or grid wrapper) | none |
-| `data-hover-image-item` | each hover target | none |
-| `data-hover-image-src` | item, optional | photo URL to swap in for that item (srcset and sizes are dropped) |
-| `data-hover-image-alt` | item, optional | alt text set on the photo when that item is hovered |
-| `data-hover-image-media` | figure holding one `img`, inside the zone | none |
+| `data-hover-image-item` | each hover target | none; its first `img` is the photo its hover shows |
 
-- The module makes the zone `position: relative` (if static), positions the
-  media absolutely, centres it on the pointer with `gsap.quickTo`, and fades
-  it with `autoAlpha`. Set the media width in its class (Figma 377 x 486).
-- The photo renders behind the text (media `z-index: 0`) at 0.55 opacity
-  (`HOVER_OPACITY` in the module). The grid, header and footer wrappers need
-  `position: relative; z-index: 1` in Webflow so rules, text and logo paint
-  over it.
-- On the first pointer entry into the zone every item photo is preloaded.
-- The hovered item and the visible media get `is-active`.
-- Touch devices and `prefers-reduced-motion: reduce`: the media stays hidden.
+- The photo is the item's first `img`: today the phone photo
+  (`feature-grid-dark-eyebrow_item-figure`, shown under the item below
+  768px), on the V20 component its Photo prop. It is read on every hover, so
+  replacing an item's photo in the Designer changes its hover. `src`,
+  `srcset` and `alt` are copied; `sizes` is set to the frame width (377px).
+- `data-hover-image-src` and `data-hover-image-alt` are no longer read
+  (leftover attributes are harmless; remove them in the Designer).
+- The module appends `figure[data-hover-image-frame]` to the zone
+  (`aria-hidden`, 23.5625rem wide, aspect 377/486, 50% black tint, z-index
+  10, inline styles), makes the zone `position: relative` if static, centres
+  the frame on the pointer with `gsap.quickTo` and fades it with
+  `autoAlpha`. Nothing for it sits in the Designer.
+- An old shared `[data-hover-image-media]` figure left in the zone is
+  removed at init and never shown; delete it in the Designer (V22).
+- The hovered item's text rises above the frame (`hover-follow-text.css`,
+  `.feature-grid-dark-eyebrow_item.is-active > *` at z-index 12).
+- On the first pointer entry into the zone every item photo is preloaded at
+  the frame size.
+- The hovered item and the visible frame get `is-active`.
+- Below 768px, on touch devices and with `prefers-reduced-motion: reduce`
+  nothing follows the pointer (touch and reduced motion get no frame at
+  all); the phone photos show under their items as the Designer sets them.
+- Fixture test: `tests/visual/hover-follow-image.spec.ts`.
 
 ### historyStickyYear
 
@@ -1328,6 +1341,14 @@ new JS: the guard is attribute-based and the bundle loads site wide. The old
 image-inset-single and Hero Fullbleed Centered Left instances are hidden, not
 removed.
 
+V6 (Stephen, 23 Dec 2026, replaces the 16 Dec 3.25rem caption lift in
+`site-head/floating-bar-clearance.css`): on a single panel with no tabs (rooms,
+/arts) while a `[data-sticky-cta-docked]` button exists, the caption stays
+hidden at full size and line-masks in once the page has scrolled past the pin
+far enough that the caption sits 16px above the button. Multi-panel venue
+sections and pages without a docked button reveal at full size as before.
+Check: `npx playwright test tests/visual/room-caption.spec.ts`.
+
 ### lineMaskReveal (helper)
 
 `createLineMaskTimeline(container)` hides a container's headings,
@@ -1414,7 +1435,7 @@ Mobile standard (2026-11-03): below 768px every `.tab-pills-intro_tabs` with in-
 Feedback F36. Pins `nav.tab-pills-intro_tabs[data-sticky-tabs="true"]` to the bottom of
 the viewport, 2rem above the bottom edge (same offset as the gallery/arts
 sticky tag bar, F44), from the moment its natural position reaches that line
-until the last rendered `.section_article-card-staggered` after it ends, with a ScrollTrigger pin and `pinSpacing: false`. CSS sticky cannot
+until the section the last rendered tab target sits in ends (V15, 23 Dec: the target itself when it is a `section_*` element, as `#map` on /neighborhood, else the `section_*` element around it, as the category headings on /blog, /press and /offers), with a ScrollTrigger pin and `pinSpacing: false`; the bar then fades once the next section comes into view. CSS sticky cannot
 work: the nav sits six wrappers deep in the component instance and its
 containing block is the 56px frame. Scrollspy moves `is-active` and
 `aria-current` across the tab links; clicks scroll through Lenis with an
@@ -1423,7 +1444,7 @@ scroll does not run too) and update the hash. Tab targets are element ids
 (`#dining`, `#culture`, `#conferences`; `#press`, `#design`, `#community`).
 Only bars with `data-sticky-tabs="true"` pin; the value is bound to the tab-pills-intro "Sticky tabs" prop (empty by default). Order: after `staggerCards()`,
 `scrollEnlargeSnap()`, `swiperSliders()`, `gsapBasicAnimations()`, next to
-`imageStackCollapse()`.
+`imageStackCollapse()`. Test: `npx playwright test tests/visual/sticky-tabs.spec.ts` (fixtures shaped like /neighborhood, /happenings, /blog and /press).
 
 ### pressCategories
 
@@ -1535,6 +1556,8 @@ Free-width card slider for the Card Carousel Header Left component. Needs the Sw
 ## tabDropdown (M6)
 
 Below 768px every `.tab-pills-intro_tabs` (Wellness `is-media` included, centred at the frame bottom) and `.venue-card-fullbleed_tabs` becomes the Figma mobile selector: a 220x40 burgundy pill with the active label underlined and a menu icon; tapping it opens the full tab list upward with a close X. The module wraps the tabs in `[data-tab-dropdown-panel]`, appends `button[data-tab-dropdown-toggle]` (aria-expanded) and marks the bar `[data-tab-dropdown]`; its stylesheet is injected by the bundle and keyed off those attributes, so the Designer classes are unchanged and desktop renders `display: contents`. The owning module (stickyTabs, galleryFilter, scrollEnlargeSnap) still toggles `is-active`; a MutationObserver copies the active label into the pill. Tab clicks (capture phase), Escape and outside clicks close it. The bar keeps its 40px box and the panel grows out of it, so the stickyTabs pin and following layout never move. Runs before the scroll engine because it shortens the bars on mobile.
+
+V16 (Stephen, 23 Dec): a bar whose full row is wider than 800px uses the same selector at every width (width decides, not tab count; today the 7 venue bar on /meetings, legal and corporate). The module sets `data-tab-dropdown="compact"` below 768px or on such a row, and the stylesheet keys every selector rule off that value (`:where()` keeps the old specificity). The row is measured at its natural width (compact rules off, bar at `max-content`) so the collapsed pill never feeds back, and re-measured on resize and when fonts load. Test: the V16 cases in `tests/visual/tab-dropdown.spec.ts` on `tab-dropdown-widths.html`.
 
 M19: open and close are animated with GSAP. The panel's height eases from the pill row to full height (0.45s power3.out), then the links stagger in (fade plus a short rise, 0.06s apart); closing reverses it. `aria-expanded` flips immediately, `is-open` stays until the close tween ends (`is-closing` marks that window), links are clickable as soon as they are visible, and `prefers-reduced-motion` opens and closes instantly. The bar stays 40px and the panel is absolute, so page height never changes and no ScrollTrigger refresh is needed. Test: `npx playwright test tests/visual/tab-dropdown.spec.ts`.
 

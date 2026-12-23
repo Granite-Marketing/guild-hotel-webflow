@@ -12,9 +12,11 @@
       /* Copy sits below the first screen, past any scroll-reveal start line, so only an on-load play can show it without scrolling. */
       .hero-fullbleed-centered_component { position: absolute; left: 0; right: 0; bottom: 4px; padding: 0 1rem; color: #fff; }
       .spacer { height: 150vh; }
+      [data-nav="header"] { position: fixed; top: 0; left: 0; right: 0; z-index: 2; padding: 1rem; color: #fff; }
     </style>
   </head>
   <body>
+    <header data-nav="header">The Guild Hotel</header>
     <main>
       <section class="section_hero-fullbleed-centered">
         <figure class="hero-fullbleed-centered_figure">

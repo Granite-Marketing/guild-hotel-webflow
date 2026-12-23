@@ -27,12 +27,18 @@ const GALLERY_CATEGORIES = ['design', 'wellness', 'dining', 'rooms', 'guests']
 const ARTS_CATEGORIES = ['painting', 'photography', 'sculpture']
 
 const galleryGrid = document.querySelector('[data-photos="gallery"]')
+const fixtureOptions = new URLSearchParams(location.search)
 // `?photos=N` shows N gallery photos instead of 24 (same shapes, same order).
-const photoCount = Number(new URLSearchParams(location.search).get('photos')) || 24
+const photoCount = Number(fixtureOptions.get('photos')) || 24
+// `?order=grouped` gives each category a block of five in a row, like the live
+// Sort Order (V27); by default categories alternate.
+const grouped = fixtureOptions.get('order') === 'grouped'
+const categoryFor = (index: number) =>
+  GALLERY_CATEGORIES[(grouped ? Math.floor(index / 5) : index) % GALLERY_CATEGORIES.length]
 for (let index = 0; index < photoCount; index += 1) {
   const figure = document.createElement('figure')
   figure.className = 'gallery-all_item'
-  figure.setAttribute('data-gallery-filter-item', GALLERY_CATEGORIES[index % GALLERY_CATEGORIES.length])
+  figure.setAttribute('data-gallery-filter-item', categoryFor(index))
   figure.innerHTML = `<img src="${placeholder(index)}" alt="Gallery photo ${index + 1}" />`
   galleryGrid?.append(figure)
 }
@@ -45,6 +51,16 @@ for (let index = 0; index < 10; index += 1) {
   item.setAttribute('data-gallery-filter-item', ARTS_CATEGORIES[index % ARTS_CATEGORIES.length])
   item.innerHTML = `<a href="#" class="gallery-all_link" data-modal-open="art-1" aria-haspopup="dialog" aria-label="Art piece ${index + 1}"><img src="${placeholder(index + 3)}" alt="" /></a>`
   artsGrid?.append(item)
+}
+
+// `?nav` adds the site's fixed nav (V28): taller on desktop than on phones,
+// so the space the board keeps below it has to be read from the nav itself.
+if (fixtureOptions.has('nav')) {
+  const header = document.createElement('div')
+  header.setAttribute('data-nav', 'header')
+  header.className = 'site-nav_component'
+  header.innerHTML = '<div class="site-nav_bar">Guild</div>'
+  document.body.prepend(header)
 }
 
 gsap.registerPlugin(ScrollTrigger)
