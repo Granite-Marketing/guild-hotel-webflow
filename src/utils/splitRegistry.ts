@@ -37,6 +37,8 @@ export const trackSplit = (element: HTMLElement, options: SplitTextOptions): Spl
   let lastAnimation: unknown = null
 
   const instance = new SplitText(element, {
+    // V37: keeps removeOrphans' no-break space inside one word; the default turns it into a breakable gap.
+    reduceWhiteSpace: false,
     ...options,
     onRevert: (self: SplitTypeInstance) => {
       // Runs after SplitText has put its stored markup back and before it reads the element again.

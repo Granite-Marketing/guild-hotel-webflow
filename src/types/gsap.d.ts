@@ -252,6 +252,7 @@ interface SplitTextOptions {
   wordsClass?: string;
   linesClass?: string;
   charsClass?: string;
+  reduceWhiteSpace?: boolean;
   onSplit?: (self: SplitTypeInstance) => unknown;
   onRevert?: (self: SplitTypeInstance) => unknown;
 }

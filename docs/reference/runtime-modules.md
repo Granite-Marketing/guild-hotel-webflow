@@ -15,6 +15,7 @@ Every module is called once from `src/index.ts` inside `Webflow.push`.
 | Module | File | Default | Slot in `src/index.ts` |
 |---|---|---|---|
 | eagerImages | `eagerImages.ts` | wired | first |
+| removeOrphans | `removeOrphans.ts` | wired (V37, next release) | directly after dayNight, before buttonHover, opticalAlign and every line mask or SplitText module; joins the last two words of `p`, `h1` to `h6`, `.orphan-free`, `[orphan-free]` with a no-break space; skips elements with child elements and anything inside `[ignore-orphan]`. `trackSplit` sets `reduceWhiteSpace: false` so the join survives the split |
 | formPlaceholders | `formPlaceholders.ts` | wired (F24, next release) | directly after eagerImages |
 | buttonHover | `buttonHover.ts` | wired (F34, next release) | directly after formPlaceholders, before the scroll engine and swiperSliders |
 | smoothScroll (engine) | `smoothScroll.ts` + `lenisGsap.ts` | wired | after eagerImages |
@@ -1527,6 +1528,7 @@ Test: `tests/visual/day-night.spec.ts` (two fixture pages, at 390 and 1440).
 - Each feature is `src/utils/<name>.ts` with one named export that returns early when its selector is absent (the only guard needed). `src/index.ts` calls every module once inside `window.Webflow.push(() => {...})`, which fires after DOMContentLoaded and Webflow.js init, so every CDN global (`gsap`, `ScrollTrigger`, `Lenis`, `SplitText`, `Swiper`) is ambient and resolved. No polling loaders, dedup guards, readyState checks or layout-invalidation helpers; cross-module calls are TypeScript imports, never helpers on `window`.
 - Use full descriptive identifiers (`listWrapper`, not `l`); minification compresses.
 - SplitText: `new SplitText(el, { autoSplit: true, onSplit: (self) => <animation> })`. Never call `.revert()` by hand with `autoSplit`; never use `mask: 'lines'` (set `overflow: hidden` on `self.lines`); the option is `type` with plural values (`'lines,words'`).
+- Every `new SplitText` must pass `reduceWhiteSpace: false`, or the no-break space `removeOrphans` writes turns back into a breakable gap and a line ends on one word (GSAP collapses U+00A0 by default). `scrollTextReveal.ts`, `hoverFollowImage.ts` and `swiperSliders.ts` do not pass it yet: route splits through `trackSplit` in `splitRegistry.ts` or add the option (#876).
 - GSAP: `autoAlpha` not `opacity: 0`; toggle only the non-default class; target `.footer`, never the `footer` tag; prefer `yPercent` over CSS `translate` on one element. Rules also in `src/utils/CLAUDE.md`, checked by `tests/factory/gsap-module-rules.test.mjs`.
 - Visibility is an `is-active` style class, never inline `display: none` from JS.
 - `ScrollTrigger.refresh()` never runs from a scroll handler, `gsap.ticker` callback or `lenis.on('scroll')` (scroll lock). For a deliberate content-size change (CMS filter, accordion) call `ScrollTrigger.refresh(true)` inline.
