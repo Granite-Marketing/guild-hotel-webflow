@@ -16,7 +16,7 @@ supervisor: on   runs: 0   skipped: 0   unusable: 0   notes: 0   routine: 0   as
 - scope: everywhere | promote-to: hook | When a spec lists approved pinned test changes, a check should diff each pinned test file against the approved lines and fail on any other changed assertion (round 1 P1 on hero-load-order.test.mjs:11 was caught only by the reviewer).
 - scope: everywhere | promote-to: skill | A ticket that removes a motion-based offset must name the reduced-motion path in its Done-when and ship a `reducedMotion: 'reduce'` case; round 1 P2 on scrollEnlargeSnap.ts was found only in review.
 - scope: this-repo | landed: test tests/factory/hero-photo-no-fade-wording.test.mjs | When a spec removes a visual behaviour, comments describing it linger (scrollReveal.ts:284 still said "photo dissolve", residual in #893); the test fails on the old comment.
-- scope: this-repo | landed: suggested src/utils/CLAUDE.md | The area notes file is already over its 4,000 byte limit (the known red test), so no line was added; a suggested line is in the PR.
+- scope: this-repo | landed: note src/utils/CLAUDE.md | Removing a motion-based offset needs a reduced-motion case; one line added to the area notes (the file was already over the 4,000 byte limit, the known red test).
 
 ## What worked and should stay
 - Per-ticket branches merged into the build branch, with new specs that fail on the old code.
