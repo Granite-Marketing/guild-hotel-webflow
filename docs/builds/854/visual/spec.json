@@ -1,0 +1,103 @@
+{
+ "routes": [
+  {
+   "path": "/history",
+   "frames": [
+    {
+     "at_ms": [
+      0,
+      400,
+      1000,
+      2000
+     ],
+     "measure": [
+      "[data-nav=\"header\"]",
+      ".hero-fullbleed-centered_figure img",
+      "h1"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "/rooms/guild-city-level-loft",
+   "frames": [
+    {
+     "at_ms": [
+      0,
+      1200,
+      2500,
+      4000
+     ],
+     "scroll_to": "[data-scroll-enlarge-snap]",
+     "measure": [
+      "[data-scroll-enlarge-snap-media]",
+      "[data-scroll-enlarge-snap-content]",
+      "[data-sticky-cta-docked]"
+     ]
+    },
+    {
+     "at_ms": [
+      0,
+      1200,
+      2500
+     ],
+     "scroll_to": "[data-scroll-enlarge-snap-stage]",
+     "measure": [
+      "[data-scroll-enlarge-snap-content]",
+      "[data-scroll-enlarge-snap-content] *"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "/neighborhood",
+   "frames": [
+    {
+     "at_ms": [
+      0,
+      600
+     ],
+     "scroll_to": "#map",
+     "measure": [
+      "#map"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "/meetings",
+   "focus": [
+    "[data-tab-dropdown-toggle]"
+   ]
+  },
+  {
+   "path": "/gallery",
+   "focus": [
+    "[data-gallery-canvas-enter]",
+    "[data-gallery-canvas-zoom]"
+   ],
+   "frames": [
+    {
+     "at_ms": [
+      0,
+      800
+     ],
+     "measure": [
+      "[data-gallery-canvas]",
+      "[data-gallery-filter-item]"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "/dining",
+   "focus": [
+    "[data-tab-dropdown-toggle]"
+   ]
+  },
+  {
+   "path": "/",
+   "not_captured": "home hexagon reveal reuses the scroll module; covered by rooms and meetings captures"
+  }
+ ]
+}
