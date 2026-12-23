@@ -1,0 +1,27 @@
+{
+  "tier": "fix-cms",
+  "collection": "🛏️ Rooms",
+  "collectionId": "6adf8f780ea92c0983eddaac",
+  "itemId": "6b099e611650bcdab99861e3",
+  "itemName": "Apprentice King ADA",
+  "pageUrl": "https://the-guild-hotel-c34e71.webflow.io/rooms/apprentice-king-ada",
+  "liveBefore": {
+    "images": 54,
+    "withSrcset": 32,
+    "withAlt": 34,
+    "bytesOfHtml": 148746
+  },
+  "reimportedFields": [
+    "photo---image"
+  ],
+  "problems": [],
+  "fieldDataAfter": {
+    "photo---image": {
+      "fileId": "6b2c5b7e565eec79c3d42366",
+      "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b2c5b7e565eec79c3d42366_6b099e601650bcdab99861c9_6adf8fe7fcc9cfc8092476cf_6ad66feb58367429abb4835f_0c5cb498b7eacbe1174374b129d91e21a3a9ddcd.avif",
+      "alt": "Apprentice King ADA room with a guest in a white robe and towel turban reading a San Diego magazine in bed, dessert on a tray"
+    }
+  },
+  "published": false,
+  "writtenAt": "2026-12-23T23:38:39.469Z"
+}

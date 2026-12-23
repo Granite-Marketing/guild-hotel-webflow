@@ -123,9 +123,12 @@ Rules that follow:
 - Alt lives on the image. Never add "Image Alt" PlainText fields; bind
   elements to the image's own alt (Stephen, 2026-12-01).
 - Check the live HTML for `srcset` on CMS images first. API-imported images
-  have none, so a CMS alt write costs nothing and needs no decision (The
-  Guild: none, 49 items migrated 2026-12-01). Only images with `srcset` need
-  an explicit decision to trade variants for alt (or set alt in the Editor).
+  have none, so a CMS alt write costs nothing and needs no decision. Only
+  images with `srcset` need an explicit decision to trade variants for alt
+  (or set alt in the Editor). The Guild, 23 Dec 2026: 110 of the 124 CMS
+  items missing alt hold Designer or Editor uploads (`<id>_name.jpg`) with
+  live `srcset` (e.g. /gallery), so the 1 Dec "none have srcset" note no
+  longer holds; tell them apart by filename before any bulk write.
 - If re-import is accepted, send the original file untouched (no resizing),
   so the only loss is the variants.
 - Probe one item, publish it, compare the live page against the baseline,

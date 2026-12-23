@@ -1,0 +1,322 @@
+{
+  "brand": {
+    "name": "The Guild Hotel",
+    "description": "a boutique hotel in a historic building in downtown San Diego"
+  },
+  "siteUrl": "https://the-guild-hotel-c34e71.webflow.io",
+  "staticPages": [
+    "/",
+    "/accessibility",
+    "/arts",
+    "/blog",
+    "/contact",
+    "/dining",
+    "/dining/garden-terrace",
+    "/dining/lobbybar",
+    "/dining/pool-lounge",
+    "/dining/zuma",
+    "/faq",
+    "/gallery",
+    "/guidelines",
+    "/happenings",
+    "/history",
+    "/legal-corporate/corporate",
+    "/legal-corporate/legal",
+    "/meetings",
+    "/neighborhood",
+    "/offers",
+    "/offers/fly-in-unwind",
+    "/offers/stay-for-breakfast",
+    "/offers/valet-stay",
+    "/press",
+    "/privacy-policy",
+    "/quiz-options/3-4-guests",
+    "/quiz-options/5-plus-guests",
+    "/quiz-options/best-value",
+    "/quiz-options/business-trip",
+    "/quiz-options/celebration",
+    "/quiz-options/couples-getaway",
+    "/quiz-options/courtyard-view",
+    "/quiz-options/extended-stay",
+    "/quiz-options/family-and-friends",
+    "/quiz-options/just-me",
+    "/quiz-options/quiet",
+    "/quiz-options/spaciousness",
+    "/quiz-options/street-view",
+    "/quiz-options/two-guests",
+    "/rooms",
+    "/rooms/apprentice-king-ada",
+    "/rooms/apprentice-queen-ada",
+    "/rooms/city-level-below-ground",
+    "/rooms/cozy-courtyard-king",
+    "/rooms/cozy-courtyard-queen",
+    "/rooms/cozy-king",
+    "/rooms/cozy-queen",
+    "/rooms/guild-city-level-loft",
+    "/rooms/guild-corner-loft-suite",
+    "/rooms/guild-double",
+    "/rooms/guild-loft-suite",
+    "/rooms/society-king-ada",
+    "/rooms/two-bedroom-loft-suite",
+    "/wellness",
+    "/your-privacy-choices"
+  ],
+  "model": "claude-haiku-5-5",
+  "maxChars": 125,
+  "collections": {
+    "🍴 Dinings": {
+      "collectionId": "6ad67d7316e13e66c2b760d7",
+      "tier": "cms",
+      "entity": "restaurant or bar",
+      "pagePath": "/dining/{slug}",
+      "namingRule": "name the restaurant or bar only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🧑‍⚖️ Legal Corporates": {
+      "collectionId": "6ad67d74943352af06e37843",
+      "tier": "cms",
+      "entity": "meetings and events page",
+      "pagePath": "/legal-corporate/{slug}",
+      "namingRule": "name the meetings and events page only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "📰 Happenings": {
+      "collectionId": "6ad67d759914af41be21de7e",
+      "tier": "cms",
+      "entity": "hotel event or story",
+      "namingRule": "name the hotel event or story only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "📍 Map Places": {
+      "collectionId": "6adf73e0711cfc5e16f51bb5",
+      "tier": "cms",
+      "entity": "nearby place",
+      "namingRule": "name the nearby place only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🛏️ Rooms": {
+      "collectionId": "6adf8f780ea92c0983eddaac",
+      "tier": "cms",
+      "entity": "hotel room type",
+      "pagePath": "/rooms/{slug}",
+      "namingRule": "name the hotel room type only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🧭 Quiz Options": {
+      "collectionId": "6ae08d40ba5f0d2f0a4a2720",
+      "tier": "cms",
+      "entity": "room quiz option",
+      "pagePath": "/quiz-options/{slug}",
+      "namingRule": "name the room quiz option only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🖼️ Art Collection": {
+      "collectionId": "6aea1e6d64c7d7b0d10c4012",
+      "tier": "cms",
+      "entity": "artwork in the hotel collection",
+      "namingRule": "name the artwork in the hotel collection only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "📸 Gallery Photos": {
+      "collectionId": "6af3531acf4b88863f651db9",
+      "tier": "cms",
+      "entity": "hotel gallery photo",
+      "namingRule": "name the hotel gallery photo only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "📰 Press": {
+      "collectionId": "6afb2abe0f4d8650f6774820",
+      "tier": "cms",
+      "entity": "press article",
+      "namingRule": "name the press article only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🏷️ Press Categories": {
+      "collectionId": "6afb3561e46519364ff54c39",
+      "tier": "cms",
+      "entity": "press category",
+      "namingRule": "name the press category only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🎁 Offers": {
+      "collectionId": "6afc5ac0f547318572484bb6",
+      "tier": "cms",
+      "entity": "hotel offer",
+      "pagePath": "/offers/{slug}",
+      "namingRule": "name the hotel offer only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "❓ FAQs": {
+      "collectionId": "6b00284dcf7ddb2b615e8b7c",
+      "tier": "cms",
+      "entity": "FAQ",
+      "namingRule": "name the FAQ only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🏛️ Meeting Venues": {
+      "collectionId": "6b0036f73a65bcfa50f491e9",
+      "tier": "cms",
+      "entity": "meeting venue",
+      "namingRule": "name the meeting venue only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🏖️ Landmarks": {
+      "collectionId": "6b003ce85ffdb768a6e73915",
+      "tier": "cms",
+      "entity": "San Diego landmark",
+      "namingRule": "name the San Diego landmark only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🛎️ Amenities": {
+      "collectionId": "6b0041e06d88d6d2996cc777",
+      "tier": "cms",
+      "entity": "hotel amenity",
+      "namingRule": "name the hotel amenity only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🖼️ Individual Page Media": {
+      "collectionId": "6b00441f4488d60a1aa27565",
+      "tier": "cms",
+      "entity": "page media item",
+      "namingRule": "name the page media item only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🔖 Topics": {
+      "collectionId": "6b004916ae933f3d6c917f37",
+      "tier": "cms",
+      "entity": "topic",
+      "namingRule": "name the topic only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🏷️ Art Categories": {
+      "collectionId": "6b004a9fa6412b2e1b0da166",
+      "tier": "cms",
+      "entity": "art category",
+      "namingRule": "name the art category only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🏷️ Gallery Categories": {
+      "collectionId": "6b004aa45539170e389006b5",
+      "tier": "cms",
+      "entity": "gallery category",
+      "namingRule": "name the gallery category only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🧘 Wellness Experiences": {
+      "collectionId": "6b088e0600f5e40ccd06696b",
+      "tier": "cms",
+      "entity": "wellness experience",
+      "namingRule": "name the wellness experience only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "✨ Venue Features": {
+      "collectionId": "6b0f4c7bab3383b23988e9c5",
+      "tier": "cms",
+      "entity": "venue feature",
+      "namingRule": "name the venue feature only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🧘 Wellness Events": {
+      "collectionId": "6b10020ab4b5811288e040b6",
+      "tier": "cms",
+      "entity": "wellness event",
+      "namingRule": "name the wellness event only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "📝 Blog Posts": {
+      "collectionId": "6b1002a1742edded180d7033",
+      "tier": "cms",
+      "entity": "blog post",
+      "namingRule": "name the blog post only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🎨 Artists": {
+      "collectionId": "6b1809349ec99832cad5223e",
+      "tier": "cms",
+      "entity": "artist",
+      "namingRule": "name the artist only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "📄 Site Pages": {
+      "collectionId": "6b181ea528f4ef762d212a04",
+      "tier": "cms",
+      "entity": "site page",
+      "namingRule": "name the site page only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🛍️ Retail": {
+      "collectionId": "6b181ed0096ba433796674e9",
+      "tier": "cms",
+      "entity": "retail shop",
+      "namingRule": "name the retail shop only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    },
+    "🎭 Neighbourhood Arts & Cultures": {
+      "collectionId": "6b181edc6b5048484f1d8d85",
+      "tier": "cms",
+      "entity": "neighbourhood arts and culture spot",
+      "namingRule": "name the neighbourhood arts and culture spot only when the image clearly shows it; otherwise describe what is shown",
+      "context": {
+        "name": "name"
+      }
+    }
+  },
+  "promptExamples": [
+    "Room (Guild Loft Suite): Guild Loft Suite with a king bed under exposed brick and tall arched windows",
+    "Restaurant (Zuma): Bar counter at Zuma lined with brass stools under low pendant lights",
+    "No entity (static image on the History page): Black and white street view of the brick building in the early 1900s",
+    "No entity (static image on the Wellness page): Rolled yoga mats and towels stacked on a wooden bench beside a window"
+  ]
+}

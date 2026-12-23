@@ -1,0 +1,541 @@
+[
+  {
+    "key": "library:6b2b8543deacabf2aa8c2c0d",
+    "name": "ymca-servicemen.jpg",
+    "from": "Black and white photo of two men before a multi-story building, one in a white naval cap studying a printed schedule",
+    "to": "Black and white view of two men before a multi-story building, one in a white naval cap studying a printed schedule",
+    "why": "no \"photo of\""
+  },
+  {
+    "key": "library:6b2b7cf99a88ee185854ffb2",
+    "name": "GH-ICON-DARK.png",
+    "from": "Dark green shield-shaped logo with the letters G, H, and a gold crest-style emblem",
+    "to": "The Guild Hotel GH crest logo",
+    "why": "Haiku invented emblems (maple leaf, rabbit, sailboat)"
+  },
+  {
+    "key": "library:6b2b7ceed1feea7c4d3bf969",
+    "name": "GH-ICON-LIGHT.png",
+    "from": "Dark green shield logo with the letters G and H, a maple leaf, and a fox or animal silhouette on striped panels",
+    "to": "The Guild Hotel GH crest logo",
+    "why": "Haiku invented emblems (maple leaf, rabbit, sailboat)"
+  },
+  {
+    "key": "library:6b2b7ceeebd7f5a8fbf1d7c1",
+    "name": "GH-ICON-LIGHT.png",
+    "from": "Logo of The Guild Hotel: a green shield with the letters G and H above a stylized building or bridge",
+    "to": "The Guild Hotel GH crest logo",
+    "why": "Haiku invented emblems (maple leaf, rabbit, sailboat)"
+  },
+  {
+    "key": "library:6b2b7ceeebd7f5a8fbf1d7be",
+    "name": "GH-ICON-LIGHT.png",
+    "from": "Dark green shield-shaped logo with the letters G and H, a sailboat, and a star on a cream background",
+    "to": "The Guild Hotel GH crest logo",
+    "why": "Haiku invented emblems (maple leaf, rabbit, sailboat)"
+  },
+  {
+    "key": "library:6b2b7cee32138523589a6110",
+    "name": "GH-ICON-LIGHT.png",
+    "from": "Dark green shield logo with the letters G and H, a compass star, and a sailing ship on cream background",
+    "to": "The Guild Hotel GH crest logo",
+    "why": "Haiku invented emblems (maple leaf, rabbit, sailboat)"
+  },
+  {
+    "key": "library:6b2b7cee253a834da16ae4f3",
+    "name": "GH-ICON-LIGHT.png",
+    "from": "Logo of The Guild Hotel: white G, H, and monogram letters on a dark green shield",
+    "to": "The Guild Hotel GH crest logo",
+    "why": "Haiku invented emblems (maple leaf, rabbit, sailboat)"
+  },
+  {
+    "key": "library:6b26859bd86b29814645901d",
+    "name": "TR_SANTX_Courtyard_2.jpg",
+    "from": "Courtyard seating with two tan cushioned armchairs, a round stone coffee table on a checkered rug, and large potted palms beside an arched black-framed glass door",
+    "to": "Courtyard seating with tan armchairs around a round stone table, potted palms and an arched glass door",
+    "why": "over 125 chars"
+  },
+  {
+    "key": "library:6b25455cf8edc99428369253",
+    "name": "TR_SANTX_Fitness_2.jpg",
+    "from": "Hotel fitness room with a cable crossover machine, adjustable bench, stacked dumbbells, stability balls, and vintage leather boxing gloves on the wall",
+    "to": "Hotel fitness room with a cable machine, bench, dumbbells, exercise balls and vintage boxing gloves on the wall",
+    "why": "over 125 chars"
+  },
+  {
+    "key": "library:6b25452035537f87c542eb79",
+    "name": "_DSC0651.jpg",
+    "from": "Overhead view of a bowl with seared salmon, sliced avocado, cucumber, cherry tomatoes and greens over hummus, beside a glass of wine on a tiled table",
+    "to": "Overhead view of a salmon, avocado and hummus bowl beside a glass of wine on a tiled table",
+    "why": "over 125 chars"
+  },
+  {
+    "key": "library:6b2435a3b74eaa5272c044a1",
+    "name": "_DSC0199.avif",
+    "from": "A woman in black kneeling beside a massage table, with folded white robes and a grey sheet in the foreground",
+    "to": "Therapist in black kneeling on a massage table beside folded white robes",
+    "why": "she kneels on the table, not beside it"
+  },
+  {
+    "key": "library:6b198b7c275fed52794c3f95",
+    "name": "press-logo-brides.svg",
+    "from": "Brides magazine logo in cream serif capital letters",
+    "to": "Brides logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b198b7cd22f8da3c5d4322a",
+    "name": "press-logo-thrillist.svg",
+    "from": "Thrillist logo in cream lettering with a bold, shadowed wordmark",
+    "to": "Thrillist logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b1148a0cd184de9dfd43576",
+    "name": "forbes.svg",
+    "from": "Forbes logo in cream lettering on a transparent background",
+    "to": "Forbes logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b1148a02f75010ab102a80d",
+    "name": "sportsnaut.svg",
+    "from": "Sportsnaut logo: cream-colored geometric emblem beside the word SPORTSNAUT in wide block letters",
+    "to": "Sportsnaut logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b1148a075bcef64af09a4f5",
+    "name": "smartertravel.svg",
+    "from": "SMARTERTRAVEL logo in cream letters on a transparent background",
+    "to": "SmarterTravel logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b11489fa079a962be9b008d",
+    "name": "eater.svg",
+    "from": "Eater logo in cream lettering on a white background",
+    "to": "Eater logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b11489fa079a962be9b007d",
+    "name": "bostonglobe.svg",
+    "from": "Logo of The Boston Globe in cream blackletter lettering on a dark background",
+    "to": "The Boston Globe logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b11489fc8a190932f717669",
+    "name": "vinepair.svg",
+    "from": "VinePair logo: the word VINEPAIR in cream-colored geometric letters inside a rectangular border",
+    "to": "VinePair logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b11489ecc6d75ec153c73ff",
+    "name": "theaisle.svg",
+    "from": "Logo reading \"THE AISLE\" in cream capital letters on a transparent background",
+    "to": "The Aisle logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b11489ecc6d75ec153c73ed",
+    "name": "sandiegomag.svg",
+    "from": "San Diego Magazine logo in cream serif capitals with \"MAGAZINE\" in smaller letters beneath",
+    "to": "San Diego Magazine logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b11489d59303e3aad3518c1",
+    "name": "theresandiego.svg",
+    "from": "Logo of ThereSanDiego, with \"THERE\" in white inside a speech-bubble shape beside \"SANDIEGO\" in cream lettering",
+    "to": "There San Diego logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b11489df043d4c4d56ec1cc",
+    "name": "vogue.svg",
+    "from": "Vogue logo in cream-colored serif capitals",
+    "to": "Vogue logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b11489d5538408b0b0320d2",
+    "name": "businessinsider.svg",
+    "from": "Business Insider logo in cream letters on a white background",
+    "to": "Business Insider logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b11489c8083525da0fc8e80",
+    "name": "hospitalityinteriors.svg",
+    "from": "Hospitality Interiors logo in cream serif lettering on a dark background",
+    "to": "Hospitality Interiors logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b11489c59303e3aad35187a",
+    "name": "moneyinc.svg",
+    "from": "MONEY INC logo in cream letters on a transparent background",
+    "to": "Money Inc logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b11489c0a6ecbd026b4101b",
+    "name": "elledecor.svg",
+    "from": "ELLE DECOR logo in cream lettering on a transparent background",
+    "to": "Elle Decor logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b11489b9f0ddfcac32be35e",
+    "name": "interiordesign.svg",
+    "from": "Interior Design magazine logo in cream serif capital letters",
+    "to": "Interior Design logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b11489bd406149d9ae8a2e0",
+    "name": "travelocity.svg",
+    "from": "Travelocity logo with three star-shaped sparkles above and to the left of the brand name, in cream on a white background",
+    "to": "Travelocity logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6b11489aa8a19ff8c4228d7b",
+    "name": "condenasttraveller.svg",
+    "from": "Condé Nast Traveler logo in cream lettering on a light background",
+    "to": "Condé Nast Traveler logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6ad74d3052f189f238b78a70",
+    "name": "pool-lounge-wordmark.svg",
+    "from": "Pool Lounge wordmark in cream letters with a stylized, looping typeface",
+    "to": "Pool Lounge logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6ad74d2f5fbf02cd56e2df7e",
+    "name": "lobby-bar-wordmark.svg",
+    "from": "Logo reading \"the Lobby Bar\" in a cream elegant script on a transparent background",
+    "to": "The Lobby Bar logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6ad74d2ed0e5a6a8fc1be09e",
+    "name": "zuma-wordmark.svg",
+    "from": "Zuma wordmark in cream-coloured blocky lettering on a transparent background",
+    "to": "Zuma logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6ad74983c0f141bdb6fd4115",
+    "name": "neighborhood-map.svg",
+    "from": "Hand-drawn map of Hotel Clermont at Ponce de Leon Avenue and Ponce de Leon Court, Eastside Beltline Trail west",
+    "to": null,
+    "why": "left over: map of another hotel (Hotel Clermont), not used on any page"
+  },
+  {
+    "key": "library:6ad744318e4b52f5c4d49ec6",
+    "name": "bonvoy.svg",
+    "from": "Marriott Bonvoy logo in cream lettering",
+    "to": "Marriott Bonvoy logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "library:6ad64060ae8eac6d7b7c42d1",
+    "name": "Logo-wide.svg",
+    "from": "Black handwritten script logo reading \"Logo",
+    "to": null,
+    "why": "Relume starter placeholder, not used on any page: keep empty"
+  },
+  {
+    "key": "library:6ad64060ae8eac6d7b7c42d0",
+    "name": "0.0-Cover.jpg",
+    "from": "Relume Official Starter Project for Webflow cover with left text panel and right website template previews",
+    "to": null,
+    "why": "Relume starter placeholder, not used on any page: keep empty"
+  },
+  {
+    "key": "library:6ad64060ae8eac6d7b7c42ac",
+    "name": "Logo.svg",
+    "from": "Black cursive script logo reading \"Logo\" on a white background",
+    "to": null,
+    "why": "Relume starter placeholder, not used on any page: keep empty"
+  },
+  {
+    "key": "cms:🍴 Dinings:6ae0b8acc0da5ad663ec3476:home-card-logo",
+    "name": "Solana Coffee / home-card-logo",
+    "from": "Solana wordmark in cream script on a transparent background",
+    "to": "Solana Coffee logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:🍴 Dinings:6ad67dd4bf36da0c182e52b5:home-card-logo",
+    "name": "Garden Terrace / home-card-logo",
+    "from": "Garden Terrace logo in cream elegant script on a white background",
+    "to": "Garden Terrace logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a8282c53710d0a7f76f:logo",
+    "name": "This Yahtzee-Inspired Wedding’s True Theme Was Centered Around Togetherness / logo",
+    "from": "Martha Stewart logo in cream lettering on a white background",
+    "to": "Martha Stewart logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a80aa9536db62238ef3:logo",
+    "name": "The 10 Best Hotels In San Diego / logo",
+    "from": "Forbes logo in cream lettering, from a press article on The 10 Best Hotels In San Diego",
+    "to": "Forbes logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a7b6c28dfd9ccd7846d:logo",
+    "name": "San Diego Welcomes Fall 2026 with New Restaurants, Festivals and Experiences / logo",
+    "from": "San Diego logo, cream script with sun rising behind lettering, Fall 2026 openings press article",
+    "to": "San Diego logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a7aeb515917eb0cc37d:logo",
+    "name": "New & Notable Fall 2026 in San Diego: Events & Openings / logo",
+    "from": "San Diego tourism logo in cream script with sunburst above lettering",
+    "to": "San Diego tourism logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a7a1a431d52b3e3c169:logo",
+    "name": "San Diego invites you to the Bright Side in 2027 / logo",
+    "from": "San Diego logo with a sun and rays in cream script, from the press article San Diego invites you to the Bright Side in 2027",
+    "to": "San Diego logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a7924dcf9c11a209f77:logo",
+    "name": "Holiday and Christmas Pop-Up Bars in San Diego / logo",
+    "from": "San Diego logo in cream script with a sun rising behind the letters, for the Holiday and Christmas Pop-Up Bars press article",
+    "to": "San Diego logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a78906de5b2d7b86470:logo",
+    "name": "UCSD's Stuart Collection Launches Arts-in-Residence Program / logo",
+    "from": "San Diego Magazine logo in cream lettering on a dark background",
+    "to": "San Diego Magazine logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a7724dcf9c11a209ece:logo",
+    "name": "David Mont Virgen's \"For the Love of Self\" Opens at The Guild Hotel / logo",
+    "from": "The There San Diego logo in cream and white, with \"THERE\" in a speech-bubble shape beside \"SANDIEGO",
+    "to": "There San Diego logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a7720e77f042f20d555:logo",
+    "name": "Art is Everywhere in San Diego, If You Know Where to Look / logo",
+    "from": "San Diego logo, cream script, sun rising behind letters",
+    "to": "San Diego logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a76e4c6396f817890a9:logo",
+    "name": "Restaurant Review: Zuma / logo",
+    "from": "San Diego Magazine logo in cream lettering on a transparent background",
+    "to": "San Diego Magazine logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a7524dcf9c11a209e08:logo",
+    "name": "Global Brand Zuma Opening First California Outpost at The Guild Hotel / logo",
+    "from": "San Diego Magazine logo in cream lettering on a dark background",
+    "to": "San Diego Magazine logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a75d33a4501190deefe:logo",
+    "name": "Grab a Seat at Zuma, the Global Izakaya Brand Making Its California Debut at the Guild Hotel / logo",
+    "from": "THERE SanDiego logo in cream lettering on a cream speech-bubble shape, linked to the press article on Zuma at the Guild Hotel",
+    "to": "There San Diego logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a73d33a4501190dee52:logo",
+    "name": "First Look: Zuma San Diego / logo",
+    "from": "San Diego Magazine logo in cream lettering on a dark background, from the press article First Look: Zuma San Diego",
+    "to": "San Diego Magazine logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a734a346cac9c307da8:logo",
+    "name": "Global Japanese Izakaya Chain Zuma Debuts Its First California Location in San Diego / logo",
+    "from": "The Eater logo in cream lettering on a white background, shown above the press article on Zuma's San Diego opening",
+    "to": "Eater logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a7124dcf9c11a209ca2:logo",
+    "name": "San Diego's Best New Restaurants and Bars to Try / logo",
+    "from": "Modern Luxury logo",
+    "to": "Modern Luxury logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a7099ee1641980d5824:logo",
+    "name": "The Best Bars in San Diego Right Now (2026 Guide) / logo",
+    "from": "The THERE SanDiego logo, a speech-bubble wordmark in cream and white",
+    "to": "There San Diego logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6b169a706c28dfd9ccd77f54:logo",
+    "name": "The Best New Restaurants in and Around San Diego, November 2026 / logo",
+    "from": "Eater logo, cream lettering on white, with article The Best New Restaurants in and Around San Diego, November 2026",
+    "to": "Eater logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6aff6951379b38e2c2612ccb:logo",
+    "name": "Here Are the Must-See San Diego Hotels on Our Radar / logo",
+    "from": "Architectural Digest logo in cream lettering on a white background, from the press article on must-see San Diego hotels",
+    "to": "Architectural Digest logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6aff688be63bd75f23860f61:logo",
+    "name": "The 15 Best Cocktail Lounges in San Diego / logo",
+    "from": "Modern Luxury logo, publication that featured The Guild Hotel in The 15 Best Cocktail Lounges in San Diego",
+    "to": "Modern Luxury logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:📰 Press:6aff684737d39e7a0321acbf:logo",
+    "name": "13 Ways To Celebrate National Tequila Day At Houston's Top Bars & Restaurants / logo",
+    "from": "Modern Luxury logo in cream lettering on a dark background",
+    "to": "Modern Luxury logo",
+    "why": "logo: name only"
+  },
+  {
+    "key": "cms:🧑‍⚖️ Legal Corporates:6ad67dd58726a8a44534c1e8:hero-image",
+    "name": "Corporate / hero-image",
+    "from": "Speaker with a handheld microphone addresses an audience at a Stuart Collection Emerging Artists event in the hotel lounge",
+    "to": "Speaker with a handheld microphone addresses guests at a Stuart Collection event in the hotel courtyard",
+    "why": "it is the courtyard, not a lounge"
+  },
+  {
+    "key": "cms:🛏️ Rooms:6adf8febfcc9cfc8092476fa:feature---second-image",
+    "name": "City Level Below Ground / feature---second-image",
+    "from": "Bathroom at City Level Below Ground with a white vessel sink on a black metal stand, white tiled walls, and a window overlooking the city",
+    "to": "City Level Below Ground bathroom with a white vessel sink on a black metal stand and a window over the city",
+    "why": "over 125 chars"
+  },
+  {
+    "key": "cms:🛏️ Rooms:6adf8febfcc9cfc8092476fa:lower-feature---image",
+    "name": "City Level Below Ground / lower-feature---image",
+    "from": "Bathroom in the City Level Below Ground room with a glass-walled walk-in shower, white tiled walls, and a black-framed vanity with a lit mirror",
+    "to": "City Level Below Ground bathroom with a glass walk-in shower, white tile and a black-framed vanity",
+    "why": "over 125 chars"
+  },
+  {
+    "key": "cms:🛏️ Rooms:6adf8febfcc9cfc8092476fa:lower-feature---second-image",
+    "name": "City Level Below Ground / lower-feature---second-image",
+    "from": "Pool deck with cream lounge chairs, rolled white towels and beige umbrellas beside a turquoise pool",
+    "to": "Pool deck at The Guild Hotel with cream loungers, rolled white towels and beige umbrellas beside the pool",
+    "why": "name the hotel"
+  },
+  {
+    "key": "cms:🧭 Quiz Options:6ae08d4ebd513d73ad401b9c:image",
+    "name": "Street view / image",
+    "from": "The Guild Hotel room quiz option: king bed with tan headboard between two tall arched windows overlooking the street",
+    "to": "Room with a king bed and tan headboard between two tall arched windows overlooking the street",
+    "why": "drop \"quiz option\" label"
+  },
+  {
+    "key": "cms:🧭 Quiz Options:6ae08d4d1a8a089e0f1cd564:image",
+    "name": "Courtyard view / image",
+    "from": "Courtyard view option: two rust-colored armchairs flank a small marble table by a window overlooking a palm-filled courtyard",
+    "to": "Two rust-colored armchairs at a small marble table by a window overlooking a palm-filled courtyard",
+    "why": "drop \"option\" label"
+  },
+  {
+    "key": "cms:🧭 Quiz Options:6ae08d4b1a8a089e0f1cd45d:image",
+    "name": "Spaciousness / image",
+    "from": "Spaciousness room with a king bed, tan tufted headboard, striped window seat, and teal curtains overlooking palm trees",
+    "to": "Room with a king bed, tan tufted headboard, striped window seat and teal curtains overlooking palm trees",
+    "why": "drop quiz label"
+  },
+  {
+    "key": "cms:🧭 Quiz Options:6ae08d4a23c5bb5e2a1bc008:image",
+    "name": "Extended stay / image",
+    "from": "Kitchenette in the Extended Stay room option with marble counters, a coffee machine, dishwasher, and open wood shelving",
+    "to": "Suite kitchenette with marble counters, a coffee machine, dishwasher and open wood shelving",
+    "why": "drop quiz label"
+  },
+  {
+    "key": "cms:🧭 Quiz Options:6ae08d49d10e48eb412d64b7:image",
+    "name": "Celebration / image",
+    "from": "Guests gathered at a warmly lit bar and lounge in the Celebration room, with a curtained doorway framing the bar counter",
+    "to": "Guests gathered at a warmly lit bar and lounge, with a curtained doorway framing the bar counter",
+    "why": "not a room"
+  },
+  {
+    "key": "cms:🧭 Quiz Options:6ae08d4708ed329144e52816:image",
+    "name": "Business trip / image",
+    "from": "Business trip room quiz option: aerial view of white stone office towers, tree-lined street and crosswalk below",
+    "to": "Aerial view of white stone office towers above a tree-lined street and crosswalk",
+    "why": "drop quiz label"
+  },
+  {
+    "key": "cms:🧭 Quiz Options:6ae08d45464dcf3894123f55:image",
+    "name": "5+ guests / image",
+    "from": "Dining area in the 5+ guests room option with a long wooden table, six velvet chairs, and a wall-mounted television",
+    "to": "Suite dining area with a long wooden table, six velvet chairs and a wall-mounted TV",
+    "why": "drop quiz label"
+  },
+  {
+    "key": "cms:📸 Gallery Photos:6b269ea15c2cf7397663b797:image",
+    "name": "pool-2 / image",
+    "from": "Woman relaxing poolside on a lounger with a cocktail, a backgammon set, tacos, and chips with guacamole on a side table, in the hotel gallery photo pool-2",
+    "to": "Woman on a poolside lounger with a cocktail, a backgammon set, tacos and chips with guacamole",
+    "why": "drop \"gallery photo pool-2\""
+  },
+  {
+    "key": "cms:📸 Gallery Photos:6b269e371ec226813a007ca8:image",
+    "name": "dining-1 / image",
+    "from": "Assorted sushi, sashimi, and caviler-topped rolls arranged on ice and a bamboo mat on a rustic wooden platter",
+    "to": "Assorted sushi, sashimi and caviar-topped rolls on ice and a bamboo mat on a wooden platter",
+    "why": "typo caviler"
+  },
+  {
+    "key": "cms:📸 Gallery Photos:6b269d8979f5697f9df77c68:image",
+    "name": "rooms-7 / image",
+    "from": "Bathroom in a hotel gallery photo with white tile, a black-framed vanity, a vessel sink, and a window overlooking city towers",
+    "to": "Hotel bathroom with white tile, a black-framed vanity, a vessel sink and a window overlooking city towers",
+    "why": "drop \"gallery photo\""
+  },
+  {
+    "key": "cms:🧘 Wellness Experiences:6b088e1ee965ea3c8c0b1f12:card---image",
+    "name": "mindful dining / card---image",
+    "from": "Overhead view of mindful dining plates on a tiled table: peach and greens salad, ceviche, chips, and fried bites",
+    "to": "Overhead view of shared plates on a tiled table: peach and greens salad, ceviche, chips and fried bites",
+    "why": "wording"
+  },
+  {
+    "key": "cms:🧘 Wellness Experiences:6b088e1ee965ea3c8c0b1f0e:card---image",
+    "name": "in-room wellness / card---image",
+    "from": "Staff member in black uniform folding a white robe with gold crest beside rolled white towels on a bed, in-room wellness",
+    "to": "Staff member in a black uniform folding a white robe with a gold crest beside rolled towels on a bed",
+    "why": "drop trailing label"
+  },
+  {
+    "key": "cms:🎭 Neighbourhood Arts & Cultures:6b2a8a67649b318e8dee389b:slide---image",
+    "name": "the old globe theatre / slide---image",
+    "from": "Exterior of the Old Globe Theatre with a banner for A Gentleman's Guide to Love and Murder, March 8 to April 11",
+    "to": "Exterior of the Old Globe Theatre with a show banner above the entrance",
+    "why": "drop show dates"
+  }
+]
