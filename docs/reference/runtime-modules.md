@@ -490,17 +490,18 @@ On-load word reveal for the hero heading.
 
 ### heroImageScale
 
-On-load hero order (M23, N33): the photo dissolves in while it scales, then the
-nav fades in (`HERO_NAV_DELAY` 0.7s), then the hero copy starts
-(`HERO_TEXT_DELAY` 1.1s, read by scrollReveal). Photo and nav are pre-hidden in
-`reveal-prehide.css` (the nav only on pages with a hero photo) with the same 3s
-fail-safe. Wired in `src/index.ts` right after `scrollReveal()`.
+On-load hero order (M23, N33, V9): the photo scales, then the nav fades in
+(`HERO_NAV_DELAY` 0.7s), then the hero copy starts (`HERO_TEXT_DELAY` 1.1s, read
+by scrollReveal). The photo no longer fades: it is visible from the first paint,
+zoomed (V9, 23 Dec, overrides N33 for the photo only). `reveal-prehide.css`
+holds the photo zoomed and the nav hidden (the nav only on pages with a hero
+photo) with the same 3s fail-safe. Wired in `src/index.ts` right after `scrollReveal()`.
 
 - `.hero-fullbleed-centered_image` inside `.hero-fullbleed-centered_figure`
   (every Hero Fullbleed Centered instance). The figure gets `overflow: hidden`
   from code.
-- Scale 1.12 to 1 over 1.8s, `power2.out`; opacity 0 to 1 over 0.9s. Both are
-  Web Animations with no fill, so nothing is left on the photo. Reduced motion: nothing runs.
+- Scale 1.12 to 1 over 1.8s, `power2.out`, opacity held at 1. A Web Animation
+  with no fill, so nothing is left on the photo. Reduced motion: nothing runs.
 - D6 video heroes (frame carries `data-video-hero`, set by `mediaVideo`): photo,
   poster and video zoom together and the photo never dissolves (it stays
   hidden by `reveal-prehide.css`). The nav and the hero copy both wait on
