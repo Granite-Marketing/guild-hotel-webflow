@@ -1,0 +1,947 @@
+{
+  "archivedOn": "2026-12-24",
+  "why": "Venue pop-up features moved to the Rich Text field \"Pop-up - Features List\" on Meeting Venues; the Venue Features collection and the pop-up---features field were deleted.",
+  "venueFeaturesCollection": {
+    "id": "6b0f4c7bab3383b23988e9c5",
+    "displayName": "✨ Venue Features",
+    "slug": "venue-feature",
+    "fields": [
+      {
+        "id": "2fb5af5430c160882aefdaaa83101b04",
+        "isEditable": true,
+        "isRequired": false,
+        "type": "PlainText",
+        "slug": "text",
+        "displayName": "Text",
+        "helpText": "Short line under the feature title in the venue pop-up.",
+        "validations": {
+          "singleLine": false
+        }
+      },
+      {
+        "id": "744e75a5d785c977b105ef129467018f",
+        "isEditable": true,
+        "isRequired": false,
+        "type": "Image",
+        "slug": "image",
+        "displayName": "Image",
+        "helpText": "Photo for this feature. Set its alt text on the image itself.",
+        "validations": null
+      },
+      {
+        "id": "779ff94650ebe46daaf21a331269f563",
+        "isEditable": true,
+        "isRequired": false,
+        "type": "Number",
+        "slug": "sort-order",
+        "displayName": "Sort Order",
+        "helpText": "Order within the venue pop-up, lowest first.",
+        "validations": {
+          "format": "integer",
+          "allowNegative": true,
+          "precision": 1
+        }
+      },
+      {
+        "id": "6061f9c3451bea967bf7d1c3a071ebbd",
+        "isEditable": true,
+        "isRequired": true,
+        "type": "PlainText",
+        "slug": "name",
+        "displayName": "Name",
+        "helpText": null,
+        "validations": {
+          "maxLength": 256
+        }
+      },
+      {
+        "id": "2a942d74170f50d9b92431c7a5afd772",
+        "isEditable": true,
+        "isRequired": true,
+        "type": "PlainText",
+        "slug": "slug",
+        "displayName": "Slug",
+        "helpText": null,
+        "validations": {
+          "maxLength": 256,
+          "messages": {
+            "pattern": "Must be alphanumerical and not contain any spaces or special characters",
+            "maxLength": "Must be less than 256 characters"
+          }
+        }
+      }
+    ]
+  },
+  "venueFeatureItems": [
+    {
+      "id": "6b2a8c1ae8d28fb1a23692da",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-22T14:41:30.082Z",
+      "lastUpdated": "2026-12-22T14:41:30.082Z",
+      "createdOn": "2026-12-22T14:41:30.082Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "1780 SQ FT",
+        "image": null,
+        "sort-order": null,
+        "name": "1780 SQ FT",
+        "slug": "1780-sq-ft"
+      }
+    },
+    {
+      "id": "6b26716f06135c84c00095ef",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-19T11:58:53.238Z",
+      "lastUpdated": "2026-12-19T11:58:53.238Z",
+      "createdOn": "2026-12-19T11:58:39.213Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Capacity: 140+",
+        "image": null,
+        "sort-order": null,
+        "name": "Capacity: 140+",
+        "slug": "capacity-140"
+      }
+    },
+    {
+      "id": "6b26715be77c824789338393",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-19T13:17:59.710Z",
+      "lastUpdated": "2026-12-19T11:58:23.895Z",
+      "createdOn": "2026-12-19T11:58:19.385Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Inspired decor mixed with lush greenery",
+        "image": null,
+        "sort-order": null,
+        "name": "Inspired decor mixed with lush greenery",
+        "slug": "inspired-decor-mixed-with-lush-greenery"
+      }
+    },
+    {
+      "id": "6b26714e823d3e78abf2a5a7",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-19T13:17:59.710Z",
+      "lastUpdated": "2026-12-19T11:58:59.367Z",
+      "createdOn": "2026-12-19T11:58:06.611Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Upscale mix of lounge and table seating",
+        "image": null,
+        "sort-order": null,
+        "name": "Upscale mix of lounge and table seating",
+        "slug": "upscale-mix-of-lounge-and-table-seating"
+      }
+    },
+    {
+      "id": "6b26713f0ca4c0c5f5fab1bc",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-19T13:17:59.710Z",
+      "lastUpdated": "2026-12-19T11:58:59.161Z",
+      "createdOn": "2026-12-19T11:57:51.583Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Distinctive outdoor space",
+        "image": null,
+        "sort-order": null,
+        "name": "Distinctive outdoor space",
+        "slug": "distinctive-outdoor-space"
+      }
+    },
+    {
+      "id": "6b2670064f41bb251458734a",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-19T13:17:59.710Z",
+      "lastUpdated": "2026-12-19T11:55:31.894Z",
+      "createdOn": "2026-12-19T11:52:38.303Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Located at One America Plaza",
+        "image": null,
+        "sort-order": null,
+        "name": "Located at One America Plaza",
+        "slug": "america-plaza"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c351",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b099e601650bcdab99861c9",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e601650bcdab99861c9_6adf8fe7fcc9cfc8092476cf_6ad66feb58367429abb4835f_0c5cb498b7eacbe1174374b129d91e21a3a9ddcd.jpeg",
+          "alt": "Guest relaxing in bed in a robe with a tan channel headboard and breakfast tray"
+        },
+        "sort-order": 5,
+        "name": "Capacity: 50+",
+        "slug": "council-boardroom-5"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c34f",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b0ee552f6d40c924e6d62c4",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b0ee552f6d40c924e6d62c4_6b003769be72742d45f173c3_6ad67017fb3a14e0db41143b_cec4b89085ea09ad21eb68b7b11a462e95e59cfa.png",
+          "alt": "Bright guest room with white beams, a striped sofa, garment rail and a king bed"
+        },
+        "sort-order": 4,
+        "name": "Oversized, built-in hi-res TV",
+        "slug": "council-boardroom-4"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c34d",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b0f4c8725f46f4edaf1c2f0",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b0f4c8725f46f4edaf1c2f0_6b003768be72742d45f173b6_6ad66ff96684c3e22ea4e1af_3a8a13fffa6bb106dd00f736e22e0aae384f5bda.png",
+          "alt": "Guild Hotel suite with a king bed, upholstered bench, green walls and a mirrored panel"
+        },
+        "sort-order": 3,
+        "name": "Premium conference table with ultra connectivity",
+        "slug": "council-boardroom-3"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c34b",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Ergonomic chairs around one shared table.",
+        "image": {
+          "fileId": "6b099e601650bcdab99861c5",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e601650bcdab99861c5_6adf8fe7fcc9cfc8092476ca_6ad67004134731ad1b927d6c_8303f7c977cff864b2b171528b08d4a7957b69c6.png",
+          "alt": "King bed with a tufted headboard beside a tall arched window in a Guild Hotel room"
+        },
+        "sort-order": 2,
+        "name": "Modern executive seating for 12",
+        "slug": "council-boardroom-2"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c349",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "A private room for focused sessions.",
+        "image": {
+          "fileId": "6b099e7f4e939573c26c7a49",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e7f4e939573c26c7a49_6b003769be72742d45f173ce_6ad66ff0f8bf4846e809ead6_27f6840ca839b9675c82ed8eb521abfc5f478c78.png",
+          "alt": "Guild Hotel room with two double beds, an arched mirror, a wall mounted TV and orange armchairs"
+        },
+        "sort-order": 1,
+        "name": "510 SQ FT",
+        "slug": "council-boardroom-1"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c347",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b099e601650bcdab99861c9",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e601650bcdab99861c9_6adf8fe7fcc9cfc8092476cf_6ad66feb58367429abb4835f_0c5cb498b7eacbe1174374b129d91e21a3a9ddcd.jpeg",
+          "alt": "Guest relaxing in bed in a robe with a tan channel headboard and breakfast tray"
+        },
+        "sort-order": 5,
+        "name": "Capacity: 50+",
+        "slug": "lobby-terrace-5"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c345",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b0ee552f6d40c924e6d62c4",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b0ee552f6d40c924e6d62c4_6b003769be72742d45f173c3_6ad67017fb3a14e0db41143b_cec4b89085ea09ad21eb68b7b11a462e95e59cfa.png",
+          "alt": "Bright guest room with white beams, a striped sofa, garment rail and a king bed"
+        },
+        "sort-order": 4,
+        "name": "Oversized, built-in hi-res TV",
+        "slug": "lobby-terrace-4"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c343",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b0f4c8725f46f4edaf1c2f0",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b0f4c8725f46f4edaf1c2f0_6b003768be72742d45f173b6_6ad66ff96684c3e22ea4e1af_3a8a13fffa6bb106dd00f736e22e0aae384f5bda.png",
+          "alt": "Guild Hotel suite with a king bed, upholstered bench, green walls and a mirrored panel"
+        },
+        "sort-order": 3,
+        "name": "Premium conference table with ultra connectivity",
+        "slug": "lobby-terrace-3"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c341",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Ergonomic chairs around one shared table.",
+        "image": {
+          "fileId": "6b099e601650bcdab99861c5",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e601650bcdab99861c5_6adf8fe7fcc9cfc8092476ca_6ad67004134731ad1b927d6c_8303f7c977cff864b2b171528b08d4a7957b69c6.png",
+          "alt": "King bed with a tufted headboard beside a tall arched window in a Guild Hotel room"
+        },
+        "sort-order": 2,
+        "name": "Modern executive seating for 12",
+        "slug": "lobby-terrace-2"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c33f",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "A private room for focused sessions.",
+        "image": {
+          "fileId": "6b099e7f4e939573c26c7a49",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e7f4e939573c26c7a49_6b003769be72742d45f173ce_6ad66ff0f8bf4846e809ead6_27f6840ca839b9675c82ed8eb521abfc5f478c78.png",
+          "alt": "Guild Hotel room with two double beds, an arched mirror, a wall mounted TV and orange armchairs"
+        },
+        "sort-order": 1,
+        "name": "1396 SQ FT",
+        "slug": "lobby-terrace-1"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c33d",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b099e601650bcdab99861c9",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e601650bcdab99861c9_6adf8fe7fcc9cfc8092476cf_6ad66feb58367429abb4835f_0c5cb498b7eacbe1174374b129d91e21a3a9ddcd.jpeg",
+          "alt": "Guest relaxing in bed in a robe with a tan channel headboard and breakfast tray"
+        },
+        "sort-order": 5,
+        "name": "Capacity: 50+",
+        "slug": "one-america-plaza-5"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c33b",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b0ee552f6d40c924e6d62c4",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b0ee552f6d40c924e6d62c4_6b003769be72742d45f173c3_6ad67017fb3a14e0db41143b_cec4b89085ea09ad21eb68b7b11a462e95e59cfa.png",
+          "alt": "Bright guest room with white beams, a striped sofa, garment rail and a king bed"
+        },
+        "sort-order": 4,
+        "name": "Oversized, built-in hi-res TV",
+        "slug": "one-america-plaza-4"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c339",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b0f4c8725f46f4edaf1c2f0",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b0f4c8725f46f4edaf1c2f0_6b003768be72742d45f173b6_6ad66ff96684c3e22ea4e1af_3a8a13fffa6bb106dd00f736e22e0aae384f5bda.png",
+          "alt": "Guild Hotel suite with a king bed, upholstered bench, green walls and a mirrored panel"
+        },
+        "sort-order": 3,
+        "name": "Premium conference table with ultra connectivity",
+        "slug": "one-america-plaza-3"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c337",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Ergonomic chairs around one shared table.",
+        "image": {
+          "fileId": "6b099e601650bcdab99861c5",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e601650bcdab99861c5_6adf8fe7fcc9cfc8092476ca_6ad67004134731ad1b927d6c_8303f7c977cff864b2b171528b08d4a7957b69c6.png",
+          "alt": "King bed with a tufted headboard beside a tall arched window in a Guild Hotel room"
+        },
+        "sort-order": 2,
+        "name": "Modern executive seating for 12",
+        "slug": "one-america-plaza-2"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c335",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "A private room for focused sessions.",
+        "image": {
+          "fileId": "6b099e7f4e939573c26c7a49",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e7f4e939573c26c7a49_6b003769be72742d45f173ce_6ad66ff0f8bf4846e809ead6_27f6840ca839b9675c82ed8eb521abfc5f478c78.png",
+          "alt": "Guild Hotel room with two double beds, an arched mirror, a wall mounted TV and orange armchairs"
+        },
+        "sort-order": 1,
+        "name": "510 SQ FT",
+        "slug": "one-america-plaza-1"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c333",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b099e601650bcdab99861c9",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e601650bcdab99861c9_6adf8fe7fcc9cfc8092476cf_6ad66feb58367429abb4835f_0c5cb498b7eacbe1174374b129d91e21a3a9ddcd.jpeg",
+          "alt": "Guest relaxing in bed in a robe with a tan channel headboard and breakfast tray"
+        },
+        "sort-order": 5,
+        "name": "Capacity: 70",
+        "slug": "small-conference-center-5"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c331",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b0ee552f6d40c924e6d62c4",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b0ee552f6d40c924e6d62c4_6b003769be72742d45f173c3_6ad67017fb3a14e0db41143b_cec4b89085ea09ad21eb68b7b11a462e95e59cfa.png",
+          "alt": "Bright guest room with white beams, a striped sofa, garment rail and a king bed"
+        },
+        "sort-order": 4,
+        "name": "Ideal for focused, interactive sessions",
+        "slug": "small-conference-center-4"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c32f",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b0f4c8725f46f4edaf1c2f0",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b0f4c8725f46f4edaf1c2f0_6b003768be72742d45f173b6_6ad66ff96684c3e22ea4e1af_3a8a13fffa6bb106dd00f736e22e0aae384f5bda.png",
+          "alt": "Guild Hotel suite with a king bed, upholstered bench, green walls and a mirrored panel"
+        },
+        "sort-order": 3,
+        "name": "Modern audiovisual system",
+        "slug": "small-conference-center-3"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c32d",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Ergonomic chairs around one shared table.",
+        "image": {
+          "fileId": "6b099e601650bcdab99861c5",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e601650bcdab99861c5_6adf8fe7fcc9cfc8092476ca_6ad67004134731ad1b927d6c_8303f7c977cff864b2b171528b08d4a7957b69c6.png",
+          "alt": "King bed with a tufted headboard beside a tall arched window in a Guild Hotel room"
+        },
+        "sort-order": 2,
+        "name": "Flexible seating configurations (boardroom, classroom, U-shape)",
+        "slug": "small-conference-center-2"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c32b",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "A private room for focused sessions.",
+        "image": {
+          "fileId": "6b099e7f4e939573c26c7a49",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e7f4e939573c26c7a49_6b003769be72742d45f173ce_6ad66ff0f8bf4846e809ead6_27f6840ca839b9675c82ed8eb521abfc5f478c78.png",
+          "alt": "Guild Hotel room with two double beds, an arched mirror, a wall mounted TV and orange armchairs"
+        },
+        "sort-order": 1,
+        "name": "1000 SQ FT",
+        "slug": "small-conference-center-1"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c329",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.101Z",
+      "createdOn": "2026-12-01T22:39:04.101Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b099e601650bcdab99861c9",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e601650bcdab99861c9_6adf8fe7fcc9cfc8092476cf_6ad66feb58367429abb4835f_0c5cb498b7eacbe1174374b129d91e21a3a9ddcd.jpeg",
+          "alt": "Guest relaxing in bed in a robe with a tan channel headboard and breakfast tray"
+        },
+        "sort-order": 5,
+        "name": "Capacity: 150",
+        "slug": "large-conference-center-5"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c327",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.100Z",
+      "createdOn": "2026-12-01T22:39:04.100Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b0ee552f6d40c924e6d62c4",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b0ee552f6d40c924e6d62c4_6b003769be72742d45f173c3_6ad67017fb3a14e0db41143b_cec4b89085ea09ad21eb68b7b11a462e95e59cfa.png",
+          "alt": "Bright guest room with white beams, a striped sofa, garment rail and a king bed"
+        },
+        "sort-order": 4,
+        "name": "Professional environment for impactful presentations",
+        "slug": "large-conference-center-4"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c325",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.100Z",
+      "createdOn": "2026-12-01T22:39:04.100Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b0f4c8725f46f4edaf1c2f0",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b0f4c8725f46f4edaf1c2f0_6b003768be72742d45f173b6_6ad66ff96684c3e22ea4e1af_3a8a13fffa6bb106dd00f736e22e0aae384f5bda.png",
+          "alt": "Guild Hotel suite with a king bed, upholstered bench, green walls and a mirrored panel"
+        },
+        "sort-order": 3,
+        "name": "Catering services available",
+        "slug": "large-conference-center-3"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c323",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.100Z",
+      "createdOn": "2026-12-01T22:39:04.100Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Ergonomic chairs around one shared table.",
+        "image": {
+          "fileId": "6b099e601650bcdab99861c5",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e601650bcdab99861c5_6adf8fe7fcc9cfc8092476ca_6ad67004134731ad1b927d6c_8303f7c977cff864b2b171528b08d4a7957b69c6.png",
+          "alt": "King bed with a tufted headboard beside a tall arched window in a Guild Hotel room"
+        },
+        "sort-order": 2,
+        "name": "Spacious layout with adaptable seating",
+        "slug": "large-conference-center-2"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c321",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.100Z",
+      "createdOn": "2026-12-01T22:39:04.100Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "A private room for focused sessions.",
+        "image": {
+          "fileId": "6b099e7f4e939573c26c7a49",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e7f4e939573c26c7a49_6b003769be72742d45f173ce_6ad66ff0f8bf4846e809ead6_27f6840ca839b9675c82ed8eb521abfc5f478c78.png",
+          "alt": "Guild Hotel room with two double beds, an arched mirror, a wall mounted TV and orange armchairs"
+        },
+        "sort-order": 1,
+        "name": "2227 SQ FT",
+        "slug": "large-conference-center-1"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c31f",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.100Z",
+      "createdOn": "2026-12-01T22:39:04.100Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b099e601650bcdab99861c9",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e601650bcdab99861c9_6adf8fe7fcc9cfc8092476cf_6ad66feb58367429abb4835f_0c5cb498b7eacbe1174374b129d91e21a3a9ddcd.jpeg",
+          "alt": "Guest relaxing in bed in a robe with a tan channel headboard and breakfast tray"
+        },
+        "sort-order": 5,
+        "name": "Capacity: 50+",
+        "slug": "one-columbia-place-5"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c31d",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.100Z",
+      "createdOn": "2026-12-01T22:39:04.100Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b0ee552f6d40c924e6d62c4",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b0ee552f6d40c924e6d62c4_6b003769be72742d45f173c3_6ad67017fb3a14e0db41143b_cec4b89085ea09ad21eb68b7b11a462e95e59cfa.png",
+          "alt": "Bright guest room with white beams, a striped sofa, garment rail and a king bed"
+        },
+        "sort-order": 4,
+        "name": "Oversized, built-in hi-res TV",
+        "slug": "one-columbia-place-4"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c31b",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.100Z",
+      "createdOn": "2026-12-01T22:39:04.100Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Flexible spaces for meetings, celebrations, and everything worth gathering for.",
+        "image": {
+          "fileId": "6b0f4c8725f46f4edaf1c2f0",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b0f4c8725f46f4edaf1c2f0_6b003768be72742d45f173b6_6ad66ff96684c3e22ea4e1af_3a8a13fffa6bb106dd00f736e22e0aae384f5bda.png",
+          "alt": "Guild Hotel suite with a king bed, upholstered bench, green walls and a mirrored panel"
+        },
+        "sort-order": 3,
+        "name": "Premium conference table with ultra connectivity",
+        "slug": "one-columbia-place-3"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c319",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.100Z",
+      "createdOn": "2026-12-01T22:39:04.100Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Ergonomic chairs around one shared table.",
+        "image": {
+          "fileId": "6b099e601650bcdab99861c5",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e601650bcdab99861c5_6adf8fe7fcc9cfc8092476ca_6ad67004134731ad1b927d6c_8303f7c977cff864b2b171528b08d4a7957b69c6.png",
+          "alt": "King bed with a tufted headboard beside a tall arched window in a Guild Hotel room"
+        },
+        "sort-order": 2,
+        "name": "Modern executive seating for 12",
+        "slug": "one-columbia-place-2"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c317",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.100Z",
+      "createdOn": "2026-12-01T22:39:04.100Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "A private room for focused sessions.",
+        "image": {
+          "fileId": "6b099e7f4e939573c26c7a49",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e7f4e939573c26c7a49_6b003769be72742d45f173ce_6ad66ff0f8bf4846e809ead6_27f6840ca839b9675c82ed8eb521abfc5f478c78.png",
+          "alt": "Guild Hotel room with two double beds, an arched mirror, a wall mounted TV and orange armchairs"
+        },
+        "sort-order": 1,
+        "name": "510 SQ FT",
+        "slug": "one-columbia-place-1"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c315",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.100Z",
+      "createdOn": "2026-12-01T22:39:04.100Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": "Events booked at the venue have access to dedicated event planners, high-end restaurant-style banquet menus, and professional audiovisual setups.",
+        "image": {
+          "fileId": "6b099e601650bcdab99861c5",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e601650bcdab99861c5_6adf8fe7fcc9cfc8092476ca_6ad67004134731ad1b927d6c_8303f7c977cff864b2b171528b08d4a7957b69c6.png",
+          "alt": "King bed with a tufted headboard beside a tall arched window in a Guild Hotel room"
+        },
+        "sort-order": 2,
+        "name": "Dedicated Amenities",
+        "slug": "lobby-bar-2"
+      }
+    },
+    {
+      "id": "6b0f4c8825f46f4edaf1c313",
+      "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+      "lastPublished": "2026-12-01T22:43:29.185Z",
+      "lastUpdated": "2026-12-01T22:39:04.100Z",
+      "createdOn": "2026-12-01T22:39:04.100Z",
+      "isArchived": false,
+      "isDraft": false,
+      "fieldData": {
+        "text": null,
+        "image": {
+          "fileId": "6b099e7f4e939573c26c7a49",
+          "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b099e7f4e939573c26c7a49_6b003769be72742d45f173ce_6ad66ff0f8bf4846e809ead6_27f6840ca839b9675c82ed8eb521abfc5f478c78.png",
+          "alt": "Guild Hotel room with two double beds, an arched mirror, a wall mounted TV and orange armchairs"
+        },
+        "sort-order": 1,
+        "name": "510 SQ FT",
+        "slug": "lobby-bar-1"
+      }
+    }
+  ],
+  "meetingVenues": [
+    {
+      "id": "6b2cdd215642432478688fc2",
+      "name": "courtyard",
+      "slug": "courtyard",
+      "isDraft": false,
+      "pop-up---features": [],
+      "featureNamesInOrder": []
+    },
+    {
+      "id": "6b265bbf5c2cf739765d1fd5",
+      "name": "zuma san diego",
+      "slug": "zuma-san-diego",
+      "isDraft": false,
+      "pop-up---features": [],
+      "featureNamesInOrder": []
+    },
+    {
+      "id": "6b265b7569602d3d46bd4864",
+      "name": "pool lounge",
+      "slug": "pool-lounge",
+      "isDraft": false,
+      "pop-up---features": [
+        "6b2a8c1ae8d28fb1a23692da",
+        "6b0f4c8825f46f4edaf1c33d",
+        "6b26713f0ca4c0c5f5fab1bc",
+        "6b0f4c8825f46f4edaf1c325"
+      ],
+      "featureNamesInOrder": [
+        "1780 SQ FT",
+        "Capacity: 50+",
+        "Distinctive outdoor space",
+        "Catering services available"
+      ]
+    },
+    {
+      "id": "6b265aee79f5697f9df139ba",
+      "name": "garden terrace",
+      "slug": "garden-terrace-2",
+      "isDraft": false,
+      "pop-up---features": [
+        "6b0f4c8825f46f4edaf1c33f",
+        "6b26713f0ca4c0c5f5fab1bc",
+        "6b26714e823d3e78abf2a5a7",
+        "6b26715be77c824789338393",
+        "6b26716f06135c84c00095ef"
+      ],
+      "featureNamesInOrder": [
+        "1396 SQ FT",
+        "Distinctive outdoor space",
+        "Upscale mix of lounge and table seating",
+        "Inspired decor mixed with lush greenery",
+        "Capacity: 140+"
+      ]
+    },
+    {
+      "id": "6b099e7f4e939573c26c7a50",
+      "name": "the lobby bar",
+      "slug": "lobby-bar",
+      "isDraft": false,
+      "pop-up---features": [
+        "6b0f4c8825f46f4edaf1c313",
+        "6b0f4c8825f46f4edaf1c315"
+      ],
+      "featureNamesInOrder": [
+        "510 SQ FT",
+        "Dedicated Amenities"
+      ]
+    },
+    {
+      "id": "6b003785c41310ab7e29082d",
+      "name": "large conference center",
+      "slug": "large-conference-center",
+      "isDraft": true,
+      "pop-up---features": [
+        "6b0f4c8825f46f4edaf1c321",
+        "6b0f4c8825f46f4edaf1c323",
+        "6b0f4c8825f46f4edaf1c325",
+        "6b0f4c8825f46f4edaf1c327",
+        "6b0f4c8825f46f4edaf1c329",
+        "6b2670064f41bb251458734a"
+      ],
+      "featureNamesInOrder": [
+        "2227 SQ FT",
+        "Spacious layout with adaptable seating",
+        "Catering services available",
+        "Professional environment for impactful presentations",
+        "Capacity: 150",
+        "Located at One America Plaza"
+      ]
+    },
+    {
+      "id": "6b003785c41310ab7e29082b",
+      "name": "small conference center",
+      "slug": "small-conference-center",
+      "isDraft": false,
+      "pop-up---features": [
+        "6b2670064f41bb251458734a",
+        "6b0f4c8825f46f4edaf1c32b",
+        "6b0f4c8825f46f4edaf1c32d",
+        "6b0f4c8825f46f4edaf1c32f",
+        "6b0f4c8825f46f4edaf1c331",
+        "6b0f4c8825f46f4edaf1c333"
+      ],
+      "featureNamesInOrder": [
+        "Located at One America Plaza",
+        "1000 SQ FT",
+        "Flexible seating configurations (boardroom, classroom, U-shape)",
+        "Modern audiovisual system",
+        "Ideal for focused, interactive sessions",
+        "Capacity: 70"
+      ]
+    },
+    {
+      "id": "6b00376bbe72742d45f173f8",
+      "name": "council boardroom",
+      "slug": "council-boardroom",
+      "isDraft": false,
+      "pop-up---features": [
+        "6b0f4c8825f46f4edaf1c349",
+        "6b0f4c8825f46f4edaf1c34b",
+        "6b0f4c8825f46f4edaf1c34d",
+        "6b0f4c8825f46f4edaf1c34f",
+        "6b0f4c8825f46f4edaf1c351"
+      ],
+      "featureNamesInOrder": [
+        "510 SQ FT",
+        "Modern executive seating for 12",
+        "Premium conference table with ultra connectivity",
+        "Oversized, built-in hi-res TV",
+        "Capacity: 50+"
+      ]
+    }
+  ]
+}

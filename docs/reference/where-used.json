@@ -1,6 +1,6 @@
 {
  "base": "https://the-guild-hotel-c34e71.webflow.io",
- "generated": "2026-12-23T23:03:07.722Z",
+ "generated": "2026-12-24T12:14:55.112Z",
  "pages": [
   "/",
   "/accessibility",
@@ -28,8 +28,6 @@
   "/press",
   "/privacy-policy",
   "/rooms",
-  "/rooms/apprentice-king-ada",
-  "/rooms/apprentice-queen-ada",
   "/rooms/city-level-below-ground",
   "/rooms/cozy-courtyard-king",
   "/rooms/cozy-courtyard-queen",
@@ -39,9 +37,9 @@
   "/rooms/guild-corner-loft-suite",
   "/rooms/guild-double",
   "/rooms/guild-loft-suite",
-  "/rooms/society-king-ada",
   "/rooms/two-bedroom-loft-suite",
   "/wellness",
+  "/wellness-events",
   "/your-privacy-choices"
  ],
  "families": {
@@ -84,7 +82,8 @@
    "/happenings",
    "/neighborhood",
    "/offers",
-   "/press"
+   "/press",
+   "/wellness-events"
   ],
   "booking-embed": [
    "/dining/garden-terrace",
@@ -117,8 +116,6 @@
    "/press",
    "/privacy-policy",
    "/rooms",
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -128,9 +125,9 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
    "/wellness",
+   "/wellness-events",
    "/your-privacy-choices"
   ],
   "card-carousel-header-left": [
@@ -151,8 +148,6 @@
    "/offers/stay-for-breakfast",
    "/offers/valet-stay",
    "/press",
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -162,9 +157,9 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
-   "/wellness"
+   "/wellness",
+   "/wellness-events"
   ],
   "cta-booking-newsletter": [
    "/",
@@ -193,8 +188,6 @@
    "/press",
    "/privacy-policy",
    "/rooms",
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -204,9 +197,9 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
    "/wellness",
+   "/wellness-events",
    "/your-privacy-choices"
   ],
   "cta-script-centered-dark": [
@@ -239,8 +232,6 @@
    "/press",
    "/privacy-policy",
    "/rooms",
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -250,9 +241,9 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
    "/wellness",
+   "/wellness-events",
    "/your-privacy-choices"
   ],
   "faq-accordion": [
@@ -278,8 +269,6 @@
    "/offers",
    "/press",
    "/rooms",
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -289,9 +278,9 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
-   "/wellness"
+   "/wellness",
+   "/wellness-events"
   ],
   "feature-grid-dark-eyebrow": [
    "/legal-corporate/corporate",
@@ -324,8 +313,6 @@
    "/press",
    "/privacy-policy",
    "/rooms",
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -335,9 +322,9 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
    "/wellness",
+   "/wellness-events",
    "/your-privacy-choices"
   ],
   "form-contact-fields": [
@@ -395,8 +382,6 @@
    "/offers/valet-stay",
    "/press",
    "/rooms",
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -406,9 +391,9 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
-   "/wellness"
+   "/wellness",
+   "/wellness-events"
   ],
   "history-landmark": [
    "/history"
@@ -449,8 +434,6 @@
    "/meetings",
    "/neighborhood",
    "/rooms",
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -460,7 +443,6 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite"
   ],
   "meetings-collection-features": [
@@ -488,8 +470,6 @@
    "/offers/stay-for-breakfast",
    "/offers/valet-stay",
    "/rooms",
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -499,9 +479,9 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
-   "/wellness"
+   "/wellness",
+   "/wellness-events"
   ],
   "overlay-detail-panel-modal": [
    "/",
@@ -530,8 +510,6 @@
    "/press",
    "/privacy-policy",
    "/rooms",
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -541,10 +519,13 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
    "/wellness",
+   "/wellness-events",
    "/your-privacy-choices"
+  ],
+  "property-map": [
+   "/history"
   ],
   "quote-band-dark": [
    "/dining/zuma"
@@ -565,8 +546,6 @@
    "/rooms"
   ],
   "rooms-individual-amenities": [
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -576,12 +555,9 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite"
   ],
   "rooms-individual-description": [
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -591,7 +567,6 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite"
   ],
   "script-intro-centered": [
@@ -605,8 +580,6 @@
    "/legal-corporate/legal",
    "/neighborhood",
    "/rooms",
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -616,8 +589,8 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
-   "/rooms/two-bedroom-loft-suite"
+   "/rooms/two-bedroom-loft-suite",
+   "/wellness-events"
   ],
   "site-nav": [
    "/",
@@ -646,8 +619,6 @@
    "/press",
    "/privacy-policy",
    "/rooms",
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -657,9 +628,9 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
    "/wellness",
+   "/wellness-events",
    "/your-privacy-choices"
   ],
   "split-card-pair-captioned": [
@@ -676,8 +647,6 @@
    "/dining/zuma",
    "/history",
    "/neighborhood",
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -687,7 +656,6 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite"
   ],
   "split-sticky-text-stacked-images": [
@@ -722,8 +690,6 @@
    "/offers/valet-stay",
    "/press",
    "/rooms",
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -733,9 +699,9 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
-   "/wellness"
+   "/wellness",
+   "/wellness-events"
   ],
   "tab-pills-intro": [
    "/arts",
@@ -763,8 +729,6 @@
    "/legal-corporate/corporate",
    "/legal-corporate/legal",
    "/meetings",
-   "/rooms/apprentice-king-ada",
-   "/rooms/apprentice-queen-ada",
    "/rooms/city-level-below-ground",
    "/rooms/cozy-courtyard-king",
    "/rooms/cozy-courtyard-queen",
@@ -774,7 +738,6 @@
    "/rooms/guild-corner-loft-suite",
    "/rooms/guild-double",
    "/rooms/guild-loft-suite",
-   "/rooms/society-king-ada",
    "/rooms/two-bedroom-loft-suite",
    "/wellness"
   ]
@@ -785,7 +748,8 @@
     "/blog",
     "/contact",
     "/happenings",
-    "/offers"
+    "/offers",
+    "/wellness-events"
    ],
    "readBy": []
   },
@@ -795,11 +759,27 @@
    ],
    "readBy": []
   },
+  "data-animation-type": {
+   "pages": [
+    "/"
+   ],
+   "readBy": [
+    "lottieOnScroll"
+   ]
+  },
   "data-article-card-slot": {
    "pages": [
     "/neighborhood"
    ],
    "readBy": []
+  },
+  "data-autoplay": {
+   "pages": [
+    "/"
+   ],
+   "readBy": [
+    "lottieOnScroll"
+   ]
   },
   "data-beyond-downtown": {
    "pages": [
@@ -809,23 +789,6 @@
   },
   "data-booking-link": {
    "pages": [
-    "/",
-    "/dining/garden-terrace",
-    "/dining/lobbybar",
-    "/dining/zuma",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
-    "/rooms/city-level-below-ground",
-    "/rooms/cozy-courtyard-king",
-    "/rooms/cozy-courtyard-queen",
-    "/rooms/cozy-king",
-    "/rooms/cozy-queen",
-    "/rooms/guild-city-level-loft",
-    "/rooms/guild-corner-loft-suite",
-    "/rooms/guild-double",
-    "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
-    "/rooms/two-bedroom-loft-suite",
     "/wellness"
    ],
    "readBy": []
@@ -858,8 +821,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -869,9 +830,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": []
@@ -895,8 +856,6 @@
     "/offers/stay-for-breakfast",
     "/offers/valet-stay",
     "/press",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -906,9 +865,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-events"
    ],
    "readBy": [
     "cardCarouselHeaderLeft"
@@ -933,8 +892,6 @@
     "/offers/stay-for-breakfast",
     "/offers/valet-stay",
     "/press",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -944,9 +901,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-events"
    ],
    "readBy": []
   },
@@ -969,8 +926,6 @@
     "/offers/stay-for-breakfast",
     "/offers/valet-stay",
     "/press",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -980,9 +935,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-events"
    ],
    "readBy": [
     "cardCarouselHeaderLeft"
@@ -1007,8 +962,6 @@
     "/offers/stay-for-breakfast",
     "/offers/valet-stay",
     "/press",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -1018,9 +971,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-events"
    ],
    "readBy": [
     "cardCarouselHeaderLeft"
@@ -1041,8 +994,6 @@
     "/offers/stay-for-breakfast",
     "/offers/valet-stay",
     "/press",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -1052,9 +1003,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-events"
    ],
    "readBy": []
   },
@@ -1062,7 +1013,8 @@
    "pages": [
     "/blog",
     "/happenings",
-    "/offers"
+    "/offers",
+    "/wellness-events"
    ],
    "readBy": [
     "categoryListing",
@@ -1083,7 +1035,8 @@
    "pages": [
     "/blog",
     "/happenings",
-    "/offers"
+    "/offers",
+    "/wellness-events"
    ],
    "readBy": [
     "categoryListing"
@@ -1092,7 +1045,8 @@
   "data-category-list": {
    "pages": [
     "/blog",
-    "/offers"
+    "/offers",
+    "/wellness-events"
    ],
    "readBy": [
     "categoryListing"
@@ -1102,7 +1056,8 @@
    "pages": [
     "/blog",
     "/happenings",
-    "/offers"
+    "/offers",
+    "/wellness-events"
    ],
    "readBy": [
     "categoryListing"
@@ -1163,8 +1118,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -1174,9 +1127,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -1212,8 +1165,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -1223,9 +1174,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -1267,8 +1218,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -1278,9 +1227,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -1315,8 +1264,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -1326,9 +1273,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -1364,8 +1311,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -1375,14 +1320,26 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
     "dayNightPicker"
    ]
+  },
+  "data-default-duration": {
+   "pages": [
+    "/"
+   ],
+   "readBy": []
+  },
+  "data-direction": {
+   "pages": [
+    "/"
+   ],
+   "readBy": []
   },
   "data-divider-list": {
    "pages": [
@@ -1419,8 +1376,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -1430,9 +1385,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -1468,8 +1423,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -1479,9 +1432,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": []
@@ -1492,6 +1445,50 @@
     "/legal-corporate/corporate",
     "/legal-corporate/legal",
     "/meetings"
+   ],
+   "readBy": []
+  },
+  "data-event": {
+   "pages": [
+    "/",
+    "/accessibility",
+    "/arts",
+    "/blog",
+    "/contact",
+    "/dining",
+    "/dining/garden-terrace",
+    "/dining/lobbybar",
+    "/dining/pool-lounge",
+    "/dining/zuma",
+    "/faq",
+    "/gallery",
+    "/guidelines",
+    "/happenings",
+    "/history",
+    "/legal-corporate/corporate",
+    "/legal-corporate/legal",
+    "/meetings",
+    "/neighborhood",
+    "/offers",
+    "/offers/fly-in-unwind",
+    "/offers/stay-for-breakfast",
+    "/offers/valet-stay",
+    "/press",
+    "/privacy-policy",
+    "/rooms",
+    "/rooms/city-level-below-ground",
+    "/rooms/cozy-courtyard-king",
+    "/rooms/cozy-courtyard-queen",
+    "/rooms/cozy-king",
+    "/rooms/cozy-queen",
+    "/rooms/guild-city-level-loft",
+    "/rooms/guild-corner-loft-suite",
+    "/rooms/guild-double",
+    "/rooms/guild-loft-suite",
+    "/rooms/two-bedroom-loft-suite",
+    "/wellness",
+    "/wellness-events",
+    "/your-privacy-choices"
    ],
    "readBy": []
   },
@@ -1529,8 +1526,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -1540,9 +1535,53 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
+    "/your-privacy-choices"
+   ],
+   "readBy": []
+  },
+  "data-form-event": {
+   "pages": [
+    "/",
+    "/accessibility",
+    "/arts",
+    "/blog",
+    "/contact",
+    "/dining",
+    "/dining/garden-terrace",
+    "/dining/lobbybar",
+    "/dining/pool-lounge",
+    "/dining/zuma",
+    "/faq",
+    "/gallery",
+    "/guidelines",
+    "/happenings",
+    "/history",
+    "/legal-corporate/corporate",
+    "/legal-corporate/legal",
+    "/meetings",
+    "/neighborhood",
+    "/offers",
+    "/offers/fly-in-unwind",
+    "/offers/stay-for-breakfast",
+    "/offers/valet-stay",
+    "/press",
+    "/privacy-policy",
+    "/rooms",
+    "/rooms/city-level-below-ground",
+    "/rooms/cozy-courtyard-king",
+    "/rooms/cozy-courtyard-queen",
+    "/rooms/cozy-king",
+    "/rooms/cozy-queen",
+    "/rooms/guild-city-level-loft",
+    "/rooms/guild-corner-loft-suite",
+    "/rooms/guild-double",
+    "/rooms/guild-loft-suite",
+    "/rooms/two-bedroom-loft-suite",
+    "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": []
@@ -1748,15 +1787,6 @@
     "scrollReveal"
    ]
   },
-  "data-hover-image-alt": {
-   "pages": [
-    "/legal-corporate/corporate",
-    "/legal-corporate/legal"
-   ],
-   "readBy": [
-    "hoverFollowImage"
-   ]
-  },
   "data-hover-image-item": {
    "pages": [
     "/legal-corporate/corporate",
@@ -1765,24 +1795,6 @@
    "readBy": [
     "hoverFollowImage",
     "scrollReveal"
-   ]
-  },
-  "data-hover-image-media": {
-   "pages": [
-    "/legal-corporate/corporate",
-    "/legal-corporate/legal"
-   ],
-   "readBy": [
-    "hoverFollowImage"
-   ]
-  },
-  "data-hover-image-src": {
-   "pages": [
-    "/legal-corporate/corporate",
-    "/legal-corporate/legal"
-   ],
-   "readBy": [
-    "hoverFollowImage"
    ]
   },
   "data-hover-scale": {
@@ -1829,8 +1841,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -1840,9 +1850,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -1877,8 +1887,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -1888,9 +1896,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -1925,8 +1933,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -1936,9 +1942,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -1973,8 +1979,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -1984,9 +1988,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -2029,8 +2033,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2040,9 +2042,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": []
@@ -2100,6 +2102,12 @@
     "imageTrailHover"
    ]
   },
+  "data-is-ix2-target": {
+   "pages": [
+    "/"
+   ],
+   "readBy": []
+  },
   "data-key-features-slot": {
    "pages": [
     "/meetings"
@@ -2134,8 +2142,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2145,9 +2151,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": []
@@ -2197,8 +2203,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2208,9 +2212,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -2218,6 +2222,64 @@
     "lineMaskReveal",
     "modalTextMask",
     "scrollReveal"
+   ]
+  },
+  "data-loading": {
+   "pages": [
+    "/"
+   ],
+   "readBy": []
+  },
+  "data-location": {
+   "pages": [
+    "/",
+    "/accessibility",
+    "/arts",
+    "/blog",
+    "/contact",
+    "/dining",
+    "/dining/garden-terrace",
+    "/dining/lobbybar",
+    "/dining/pool-lounge",
+    "/dining/zuma",
+    "/faq",
+    "/gallery",
+    "/guidelines",
+    "/happenings",
+    "/history",
+    "/legal-corporate/corporate",
+    "/legal-corporate/legal",
+    "/meetings",
+    "/neighborhood",
+    "/offers",
+    "/offers/fly-in-unwind",
+    "/offers/stay-for-breakfast",
+    "/offers/valet-stay",
+    "/press",
+    "/privacy-policy",
+    "/rooms",
+    "/rooms/city-level-below-ground",
+    "/rooms/cozy-courtyard-king",
+    "/rooms/cozy-courtyard-queen",
+    "/rooms/cozy-king",
+    "/rooms/cozy-queen",
+    "/rooms/guild-city-level-loft",
+    "/rooms/guild-corner-loft-suite",
+    "/rooms/guild-double",
+    "/rooms/guild-loft-suite",
+    "/rooms/two-bedroom-loft-suite",
+    "/wellness",
+    "/wellness-events",
+    "/your-privacy-choices"
+   ],
+   "readBy": []
+  },
+  "data-loop": {
+   "pages": [
+    "/"
+   ],
+   "readBy": [
+    "lottieOnScroll"
    ]
   },
   "data-map": {
@@ -2229,8 +2291,6 @@
     "/meetings",
     "/neighborhood",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2240,7 +2300,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite"
    ],
    "readBy": [
@@ -2259,8 +2318,6 @@
     "/meetings",
     "/neighborhood",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2270,7 +2327,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite"
    ],
    "readBy": [
@@ -2287,8 +2343,6 @@
     "/meetings",
     "/neighborhood",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2298,7 +2352,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite"
    ],
    "readBy": [
@@ -2314,8 +2367,6 @@
     "/meetings",
     "/neighborhood",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2325,7 +2376,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite"
    ],
    "readBy": [
@@ -2342,8 +2392,6 @@
     "/meetings",
     "/neighborhood",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2353,7 +2401,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite"
    ],
    "readBy": [
@@ -2369,8 +2416,6 @@
     "/meetings",
     "/neighborhood",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2380,7 +2425,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite"
    ],
    "readBy": [
@@ -2396,8 +2440,6 @@
     "/meetings",
     "/neighborhood",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2407,7 +2449,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite"
    ],
    "readBy": [
@@ -2424,8 +2465,6 @@
     "/meetings",
     "/neighborhood",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2435,7 +2474,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite"
    ],
    "readBy": [
@@ -2452,8 +2490,6 @@
     "/meetings",
     "/neighborhood",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2463,7 +2499,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite"
    ],
    "readBy": [
@@ -2538,8 +2573,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2549,9 +2582,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -2587,8 +2620,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2598,9 +2629,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -2635,8 +2666,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2646,9 +2675,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -2687,8 +2716,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2698,9 +2725,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -2736,8 +2763,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2747,14 +2772,15 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
     "anchorScroll",
     "emailLinks",
+    "galleryCanvas",
     "heroImageScale",
     "lenisGsap",
     "navContrast",
@@ -2791,8 +2817,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2802,9 +2826,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": []
@@ -2837,8 +2861,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2848,9 +2870,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -2885,8 +2907,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2896,9 +2916,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": []
@@ -2931,8 +2951,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2942,9 +2960,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -2979,8 +2997,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -2990,9 +3006,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -3024,8 +3040,6 @@
     "/offers/valet-stay",
     "/press",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3035,9 +3049,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-events"
    ],
    "readBy": [
     "dayNight"
@@ -3071,8 +3085,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3082,9 +3094,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -3116,8 +3128,6 @@
     "/offers/valet-stay",
     "/press",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3127,9 +3137,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-events"
    ],
    "readBy": [
     "dayNight"
@@ -3152,8 +3162,6 @@
     "/offers/stay-for-breakfast",
     "/offers/valet-stay",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3163,9 +3171,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-events"
    ],
    "readBy": [
     "offersSliderSplit",
@@ -3189,8 +3197,6 @@
     "/offers/stay-for-breakfast",
     "/offers/valet-stay",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3200,9 +3206,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-events"
    ],
    "readBy": [
     "offersSliderSplit"
@@ -3225,8 +3231,6 @@
     "/offers/stay-for-breakfast",
     "/offers/valet-stay",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3236,9 +3240,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-events"
    ],
    "readBy": [
     "offersSliderSplit"
@@ -3261,8 +3265,6 @@
     "/offers/stay-for-breakfast",
     "/offers/valet-stay",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3272,9 +3274,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-events"
    ],
    "readBy": [
     "offersSliderSplit"
@@ -3297,8 +3299,6 @@
     "/offers/stay-for-breakfast",
     "/offers/valet-stay",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3308,9 +3308,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-events"
    ],
    "readBy": [
     "offersSliderSplit"
@@ -3333,8 +3333,6 @@
     "/offers/stay-for-breakfast",
     "/offers/valet-stay",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3344,13 +3342,20 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-events"
    ],
    "readBy": [
     "offersSliderSplit"
    ]
+  },
+  "data-om2b-cms-lists": {
+   "pages": [
+    "/legal-corporate/corporate",
+    "/legal-corporate/legal"
+   ],
+   "readBy": []
   },
   "data-press-category": {
    "pages": [
@@ -3401,11 +3406,49 @@
     "privacyChoices"
    ]
   },
+  "data-property-map": {
+   "pages": [
+    "/history"
+   ],
+   "readBy": [
+    "propertyMap"
+   ]
+  },
+  "data-property-map-detail": {
+   "pages": [
+    "/history"
+   ],
+   "readBy": [
+    "propertyMap"
+   ]
+  },
+  "data-property-map-layer": {
+   "pages": [
+    "/history"
+   ],
+   "readBy": [
+    "propertyMap"
+   ]
+  },
+  "data-property-map-spot": {
+   "pages": [
+    "/history"
+   ],
+   "readBy": [
+    "propertyMap"
+   ]
+  },
   "data-pv-venue-contact-form-id": {
    "pages": [
     "/legal-corporate/corporate",
     "/legal-corporate/legal",
     "/meetings"
+   ],
+   "readBy": []
+  },
+  "data-renderer": {
+   "pages": [
+    "/"
    ],
    "readBy": []
   },
@@ -3437,8 +3480,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3448,9 +3489,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -3487,8 +3528,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3498,9 +3537,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": [
@@ -3544,8 +3583,6 @@
   },
   "data-room-template-styles": {
    "pages": [
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3555,7 +3592,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite"
    ],
    "readBy": []
@@ -3676,8 +3712,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3687,9 +3721,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": []
@@ -3706,8 +3740,6 @@
     "/meetings",
     "/offers",
     "/press",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3717,7 +3749,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness"
    ],
@@ -3734,8 +3765,6 @@
     "/legal-corporate/corporate",
     "/legal-corporate/legal",
     "/meetings",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3745,7 +3774,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness"
    ],
@@ -3762,8 +3790,6 @@
     "/legal-corporate/corporate",
     "/legal-corporate/legal",
     "/meetings",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3773,7 +3799,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness"
    ],
@@ -3788,8 +3813,6 @@
     "/legal-corporate/corporate",
     "/legal-corporate/legal",
     "/meetings",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3799,7 +3822,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness"
    ],
@@ -3818,8 +3840,6 @@
     "/legal-corporate/legal",
     "/meetings",
     "/press",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3829,7 +3849,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness"
    ],
@@ -3848,8 +3867,6 @@
     "/legal-corporate/legal",
     "/meetings",
     "/press",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3859,7 +3876,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness"
    ],
@@ -3871,8 +3887,6 @@
    "pages": [
     "/",
     "/arts",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3882,7 +3896,6 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite"
    ],
    "readBy": [
@@ -3954,8 +3967,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -3965,10 +3976,16 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
+   ],
+   "readBy": []
+  },
+  "data-src": {
+   "pages": [
+    "/"
    ],
    "readBy": []
   },
@@ -4027,8 +4044,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -4038,9 +4053,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": []
@@ -4073,8 +4088,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -4084,14 +4097,14 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": []
   },
-  "data-unlinked-booking": {
+  "data-venue": {
    "pages": [
     "/",
     "/accessibility",
@@ -4119,8 +4132,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -4130,9 +4141,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": []
@@ -4177,8 +4188,6 @@
     "/offers/valet-stay",
     "/press",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -4188,9 +4197,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-events"
    ],
    "readBy": [
     "carouselVideo",
@@ -4223,8 +4232,6 @@
     "/offers/valet-stay",
     "/press",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -4234,9 +4241,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
-    "/wellness"
+    "/wellness",
+    "/wellness-events"
    ],
    "readBy": [
     "embedVideo",
@@ -4282,8 +4289,6 @@
     "/press",
     "/privacy-policy",
     "/rooms",
-    "/rooms/apprentice-king-ada",
-    "/rooms/apprentice-queen-ada",
     "/rooms/city-level-below-ground",
     "/rooms/cozy-courtyard-king",
     "/rooms/cozy-courtyard-queen",
@@ -4293,9 +4298,9 @@
     "/rooms/guild-corner-loft-suite",
     "/rooms/guild-double",
     "/rooms/guild-loft-suite",
-    "/rooms/society-king-ada",
     "/rooms/two-bedroom-loft-suite",
     "/wellness",
+    "/wellness-events",
     "/your-privacy-choices"
    ],
    "readBy": []

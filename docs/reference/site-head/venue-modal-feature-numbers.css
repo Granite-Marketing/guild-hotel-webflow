@@ -1,7 +1,31 @@
-/* Venue Detail Modal: number each feature row 1..n.
-   The rows come from a nested Collection List (Pop-up - Features), so the number span is empty and a CSS counter fills it.
-   Lives in an HTML embed inside the Venue Detail Modal component (Meetings, Legal and Corporate). Replaced the
-   empty-row stopgap on 2026-12-01. Only empty number spans get the counter, so static numbered rows elsewhere keep their text. */
-.overlay-detail-panel-modal_list { counter-reset: venue-feature; }
-.overlay-detail-panel-modal_item { counter-increment: venue-feature; }
-.overlay-detail-panel-modal_item-number:empty::before { content: counter(venue-feature); }
+/* Venue Detail Modal: features list, numbered 1..n, with a divider under every row but the last.
+   The list is the Rich Text field "Pop-up - Features List" on Meeting Venues (2026-12-24; replaced the nested
+   ✨ Venue Features Collection List, which Webflow capped at 5 items). Each <li> is the title in bold, optionally
+   followed by a line break and a line of detail. Text sizes live on the Webflow class overlay-detail-panel-modal_features;
+   Webflow classes cannot reach the ol, li, strong or a counter, so those rules live here.
+   Lives in the HTML embed `1b566a15-e828-db95-d60d-73e9d0c71876` inside the Venue Detail Modal component
+   (Meetings, Legal and Corporate), as <style data-venue-modal-feature-numbers>. Paste `npx esbuild <file> --minify`. */
+.overlay-detail-panel-modal_features ol { margin: 0; padding: 0; list-style: none; counter-reset: venue-feature; }
+.overlay-detail-panel-modal_features li {
+  counter-increment: venue-feature;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 6px;
+  margin: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(41, 49, 12, 0.4);
+}
+.overlay-detail-panel-modal_features li:last-child { border-bottom-width: 0; }
+/* The number spans the title row and the detail row, top aligned like the old superscript number. */
+.overlay-detail-panel-modal_features li::before { content: counter(venue-feature); grid-row: span 2; font-size: 0.75rem; line-height: 1; font-weight: 400; }
+/* The detail line sits in its own grid row, so the editor's line break is not needed. */
+.overlay-detail-panel-modal_features li br { display: none; }
+.overlay-detail-panel-modal_features strong { font-weight: inherit; }
+@media screen and (max-width: 767px) {
+  .overlay-detail-panel-modal_features li::before { font-size: 1rem; line-height: 1.25; }
+}
+
+/* MM1 (23 Dec): a venue without layout options shows no "layout options" heading, furniture note or empty list.
+   Tools cannot write "is set" visibility, so CSS hides them. Second <style data-venue-modal-empty-layouts> in the same embed. */
+.overlay-detail-panel-modal_extras:has(.overlay-detail-panel-modal_options:empty) { display: none; }
+.overlay-detail-panel-modal_component .w-dyn-list:has(> .w-dyn-empty) { display: none; }
