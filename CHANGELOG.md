@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.95
+
+### Patch Changes
+
+- Menu video: a video link on the Site Nav menu media plays only while the menu is open and pauses when it closes.
+
 ## 1.3.94
 
 ### Patch Changes

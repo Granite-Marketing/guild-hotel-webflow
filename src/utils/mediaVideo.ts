@@ -25,6 +25,8 @@
  * plays only near the viewport and pauses when it leaves; until then its
  * poster (or photo) shows.
  *
+ * The Site Nav menu frame ("Menu Video Link", 24 Dec) is left paused here; navToggle plays it while the menu is open.
+ *
  * An empty or blank link changes nothing. Reduced motion keeps the image.
  * `data-video-src` is an alias (D7, art and gallery items). Links: file (.mp4, .webm, .mov), Dropbox, YouTube, Vimeo (see embedVideo.ts).
  * Inside a hexagon scroll mask panel, scrollEnlargeSnap scales the whole frame
@@ -135,9 +137,13 @@ export const coverFrame = (frame: HTMLElement, image: HTMLImageElement, url: str
   return player
 }
 
+/** The menu is a fixed overlay hidden by visibility, so it always "intersects"; navToggle plays its video on open instead. */
+export const MENU_SELECTOR = '[data-nav="menu"]'
+
 const showVideo = (frame: HTMLElement, image: HTMLImageElement, url: string) => {
   const player = coverFrame(frame, image, url)
   if (!player) return
+  if (frame.closest(MENU_SELECTOR)) return
   if (!frame.matches(HERO_FRAME_SELECTOR)) playNearViewport(frame, player)
   else if (frameVideoPoster(frame)) playOverPoster(player.element, player)
   else dissolveHeroVideo(frame, player.element, player)
