@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.89
+
+### Patch Changes
+
+- Anchor scrolls stop following after their deadline and ease out; the gallery mixed order counts every category a photo carries; a lone room caption starts hidden.
+
 ## 1.3.88
 
 ### Patch Changes
