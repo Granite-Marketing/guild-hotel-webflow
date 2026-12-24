@@ -1,6 +1,0 @@
-[
-{"kind":"assumption","title":"Wait for a stuck video","detail":"A video that is loading or stuck gets 6 seconds without progress before the carousel moves on.","why":"A phone took about 3 seconds to start a placeholder video, so 3 seconds could skip a healthy one.","question":"Is 6 seconds right for a stuck video?","path":"src/utils/carouselVideo.ts","line":32},
-{"kind":"assumption","title":"Section links with tracking tags","detail":"A section link works when the page was opened with tracking tags; a link carrying its own tags must match them exactly.","why":"Newsletter visitors would otherwise get a page reload.","question":"None, unless you want it stricter.","path":"src/utils/sectionLink.ts","line":41},
-{"kind":"assumption","title":"Single room fills the row","detail":"The single recommended room now fills the row on tablet and desktop, where it filled half before.","why":"The ticket asks for one full-width card.","question":"Does the large photo look right to you on desktop?","path":"src/utils/roomsQuiz.ts","line":110},
-{"kind":"leftover","title":"Section link branches untested","detail":"Links with their own different query, download links and trailing-slash paths have no test.","severity":"P3","path":"src/utils/sectionLink.ts","line":41}
-]

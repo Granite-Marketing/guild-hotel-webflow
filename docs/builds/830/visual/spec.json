@@ -1,5 +1,0 @@
-{"routes": [
- {"path": "/rooms", "focus": ["[data-rooms-quiz-option]", "[data-rooms-quiz-back]", "[data-rooms-quiz-restart]"]},
- {"path": "/", "focus": ["a[href^='#']"]},
- {"path": "/dining"}
-]}

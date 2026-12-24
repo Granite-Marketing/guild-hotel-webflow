@@ -1,7 +1,0 @@
-[
-{"kind":"assumption","title":"Rows wrap slightly earlier on desktop","detail":"A row of photos now wraps before it passes the window width limit, so some rows on /gallery and /arts hold one photo fewer than before.","why":"Keeps the zoomed-out view showing the whole board, which an earlier change broke.","question":"Happy for rows to wrap slightly earlier so zoom-out shows everything?","path":"src/utils/galleryCanvas.ts","line":84},
-{"kind":"leftover","title":"Leftover builder note in touch test","detail":"A note starting MUTATION: was left in the touch test.","severity":"P3","path":"tests/visual/gallery-canvas.spec.ts","line":293},
-{"kind":"leftover","title":"Zoom test skips the visible label check","detail":"The zoom test no longer checks the visible reset label still reads zoom.","severity":"P3","path":"tests/visual/gallery-canvas.spec.ts","line":151},
-{"kind":"leftover","title":"Zoom plus button has no focus ring","detail":"The zoom plus button shows no visible focus ring when focused, unlike the reset button. This was already the case before this build.","severity":"P2","path":"src/utils/galleryCanvas.ts","line":1},
-{"kind":"leftover","title":"Intro heading clips its last letter","detail":"The intro heading reads 'through a curator's ey' with the last letter clipped on desktop. This was already the case before this build.","severity":"P3","path":"src/utils/galleryCanvas.ts","line":1}
-]
