@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.84
+
+### Patch Changes
+
+- 767f41a: Gallery: a category tab with no photos is hidden
+
 ## 1.3.83
 
 ### Patch Changes
