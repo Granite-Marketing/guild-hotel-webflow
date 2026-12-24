@@ -37,13 +37,21 @@ export const joinLastTwoWords = (text: string): string => {
 /** Wide-tracked display text (more than 1px letter-spacing) shows the no-break space as a double gap, so it is skipped. */
 export const isWideTracked = (letterSpacing: string): boolean => parseFloat(letterSpacing) > 1
 
+/** First family name, lowercased and unquoted, so a computed font-family compares with the heading font variable. */
+export const firstFamily = (fontFamily: string): string => fontFamily.split(',')[0].trim().replace(/^["']|["']$/g, '').toLowerCase()
+
 export const removeOrphans = () => {
   const elements = document.querySelectorAll<HTMLElement>(ORPHAN_SELECTOR)
   if (!elements.length) return
 
+  // The display (heading) font draws the no-break space as a double gap, so text set in it is skipped.
+  const headingFont = firstFamily(getComputedStyle(document.documentElement).getPropertyValue('--_typography---font-styles--heading'))
+
   elements.forEach((element) => {
     if (element.children.length > 0 || element.closest(IGNORE_SELECTOR)) return
-    if (isWideTracked(getComputedStyle(element).letterSpacing)) return
+    const style = getComputedStyle(element)
+    if (isWideTracked(style.letterSpacing)) return
+    if (headingFont && firstFamily(style.fontFamily) === headingFont) return
     // Adjacent text nodes would hide the last gap between them; merging them leaves the visible text as it is.
     element.normalize()
     const textNode = Array.from(element.childNodes).find((node): node is Text => node.nodeType === Node.TEXT_NODE)

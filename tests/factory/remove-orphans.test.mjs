@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { joinLastTwoWords, ORPHAN_SELECTOR, isWideTracked } from '../../src/utils/removeOrphans.ts'
+import { joinLastTwoWords, ORPHAN_SELECTOR, isWideTracked, firstFamily } from '../../src/utils/removeOrphans.ts'
 
 // V37: no line of copy ends on a single word. The last two words are joined by a no-break space.
 const NBSP = ' '
@@ -64,4 +64,10 @@ test('wide-tracked text is skipped: paragraphs styled as display headings show t
   assert.equal(isWideTracked('normal'), false)
   assert.equal(isWideTracked('0.5px'), false)
   assert.equal(isWideTracked('4.8px'), true)
+})
+
+test('text in the heading font is recognised whatever the quoting: its no-break space shows as a double gap', () => {
+  assert.equal(firstFamily('"Sackers Gothic", sans-serif'), 'sackers gothic')
+  assert.equal(firstFamily(" 'Sackers Gothic' "), 'sackers gothic')
+  assert.equal(firstFamily(''), '')
 })
