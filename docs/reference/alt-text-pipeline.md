@@ -10,7 +10,7 @@ Code session's context.
 
 ## CMS image alt: verified 24 Dec 2026
 
-Writing a CMS image field's alt through the Data API (or the Webflow MCP `update_collection_items`) re-imports the file: `{ fileId, url, alt }` with the item's own fileId and url came back with a new fileId and filename `<newId>_<oldId>_name`, and the published page lost its `srcset`. Omitting `url` is rejected (400, url required). Library alt (`PATCH /assets/{id}`, MCP `update_asset`) keeps the file and its variants. For CMS images, set alt in the Webflow CMS editor (image field menu, Edit Alt Text), which keeps the file.
+Writing a CMS image field's alt through the Data API (or the Webflow MCP `update_collection_items`) re-imports the file: `{ fileId, url, alt }` with the item's own fileId and url came back with a new fileId and filename `<newId>_<oldId>_name`, and the published page lost its `srcset`. Omitting `url` is rejected (400, url required). Library alt (`PATCH /assets/{id}`, MCP `update_asset`) keeps the file and its variants. Not yet tested: whether the CMS editor's "Edit Alt Text" (image field menu) keeps the file and srcset.
 
 ## Setup
 
