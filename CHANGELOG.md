@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.82
+
+### Patch Changes
+
+- Headings no longer get a no-break space between their last two words; it showed as a double gap in the display font.
+
 ## 1.3.81
 
 ### Patch Changes
