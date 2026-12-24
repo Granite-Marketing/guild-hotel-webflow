@@ -26,7 +26,7 @@ Read `docs/reference/hybrid-lane-routing.md` before building.
 - **Record learnings.** A reusable lesson goes where it will be read: the area notes of the folder it is about, the matching `docs/reference/` file, the service notes if the trap is in an outside service, or a test in `tests/factory/` when it can fail automatically. Never a separate lessons folder.
 - **One class family per component.** Similar blocks share one `section_<component>` family; differences are `is-` modifiers or utilities. Check `docs/figma/components.md` and the live styles first; five similar blocks with five unique families is a failed build.
 - **Shared changes reach every page (Stephen, 2026-11-26).** Before changing anything shared (class family, component, data attribute, module, CMS list) run `pnpm where-used` and read `docs/reference/where-used.md`. Every page it lists goes in the plan and the staging check.
-- **Lists of varying length are a multi-reference (Stephen, 2026-12-01),** never numbered field sets. See `docs/reference/component-patterns.md`.
+- **Lists of varying length are a multi-reference (Stephen, 2026-12-01),** never numbered field sets; plain text lists of more than five lines are one Rich Text field (2026-12-24, see CMS fields follow the page). See `docs/reference/component-patterns.md`.
 - **No Custom properties Webflow can set natively (Stephen, 2026-12-02).** Write longhands (`gap` and `inset` shorthands, unitless `0` are out: write `0px` or skip the default). Custom properties only for clamp, calc and CSS variables; check the Designer's Custom properties panel after every style write. See `docs/reference/webflow-capabilities.json` (`nativeStylePropertyNames`).
 - **Reuse styles before creating them** (`get_styles`, all styles); name new shared classes generically.
 - **Mobile heroes use `svh`** (Stephen, 2026-11-17, replaces vh-only). Hexagon scroll masks open to full width and height on every breakpoint (client feedback F55, 2026-11-05, overrides the Figma inset frame).
@@ -38,7 +38,12 @@ Read `docs/reference/hybrid-lane-routing.md` before building.
 - **Desktop fixes cascade.** Webflow is desktop-first: check every fix at 1440, 991, 800, 650 and 390. Desktop-only layout starts at `min-width: 992px`.
 - **"Remove that line" means measure.** Scan each element and its `::before`/`::after` for `border-top`/`border-bottom` or 1 to 2px backgrounds at that width, remove the one found, report its selector.
 - **Animations are `data-reveal` on the element itself,** set in the Designer, with `data-reveal-delay` for staggers. Never on a wrapper, never added in code by class name.
-- **CMS fields follow the page (Stephen, 2026-12-24).** Field groups: SEO first, then one group per page section in the order the sections appear, then "Unused" last. Each field is named "<Group> - <Field>" with the group's exact words, in on-page order inside its group. A repeating set is one multi-reference laid out with grid or flex, never one field per column. Read the groups back against the live page before reporting CMS work done.
+- **CMS fields follow the page (Stephen, 2026-12-24).** Every collection reads like the page, top to bottom:
+  - Folders: SEO first, then one field group per page section in the order the sections appear. Every field sits in a folder; no stray fields, no "Unused" left behind.
+  - Names: "<Group> - <Field>" with the group's exact words, in on-page order inside the group (heading, then text, then button, then photo or cards as they appear).
+  - Field types fit the content: a short title or label is single-line plain text, never multi-line; a document is a File field; never a field that repeats Name.
+  - Lists: a bulleted or numbered list of more than five short lines is one Rich Text field styled as a list; a repeating set of cards (photo, title, text) is one multi-reference laid out with grid or flex, never numbered or per-column fields.
+  - Before reporting CMS work done, read the groups back against the live page.
 - **CMS collection names are client-facing labels** that start with an emoji (`🍜 Dining`); slugs stay plain.
 - **Fix obvious typos in client copy** while uploading, log old and fixed text; only wording choices go to the client.
 - **Links that leave the site open in a new tab (Omar V56, 2026-12-23):** menus, PDFs, Webflow-hosted files, booking sites, social. Links between site pages stay in the same tab. A CMS-bound link has no new-tab flag in the Data API: tick it in the Designer, or bind the component's link-target prop (Hero "Button Link Target") to `_blank`.
