@@ -1,0 +1,127 @@
+{
+ "collection": "Legal Corporates 6ad67d74943352af06e37843",
+ "archived": "2026-12-24",
+ "reason": "Unused page-level copies deleted; the page reads from the card collections",
+ "items": {
+  "corporate": {
+   "features---item-1-heading": "High-Speed Encrypted Wi-Fi",
+   "features---item-1-body": "<p>Fast, secure internet throughout the hotel. Ideal for managing sensitive documents and communications.</p>",
+   "features---item-2-heading": "24/7 Controlled Security",
+   "features---item-2-body": "<p>When you need enhanced security, we have the people and the experience.</p>",
+   "features---item-3-heading": "Elevated Work Spaces",
+   "features---item-3-body": "<p>Our meeting rooms are quiet, efficient and design-forward to ensure successful, productive meetings and satisfied teams.</p>",
+   "features---image-1": {
+    "fileId": "6b2c6d5af65b53a2e4b04d9c",
+    "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b2c6d5af65b53a2e4b04d9c_6b2693f9eb4931a1cfcca37c_charlesdeluvio-DgoyKNgPiFQ-unsplash.jpeg",
+    "alt": "Close-up of a person typing on a silver laptop balanced on their lap, wearing a white shirt and dark trousers"
+   },
+   "features---image-2": {
+    "fileId": "6b2c6d5af65b53a2e4b04d98",
+    "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b2c6d5af65b53a2e4b04d98_6b26838d4476bfd752c494fc_pexels-ron-lach-8591606.jpeg",
+    "alt": "Man in a black jacket and vest speaking into a handheld radio beside a concrete staircase with a metal railing"
+   },
+   "features---image-3": {
+    "fileId": "6b180f048081c3fef53659e0",
+    "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b180f048081c3fef53659e0_6b15add5ae7583ab417347d2_TR_SANTX_CouncilBoardRoom_1.jpeg",
+    "alt": "Meeting room with U-shaped wooden table, upholstered chairs, wall-mounted TV, framed artwork"
+   },
+   "focus---item-1-text": "Entire floor buyouts for larger teams with security needs.",
+   "focus---item-2-text": "Stay the night or even longer. The Guild offers a state-of-the-art gym and in-room wellness services.",
+   "focus---item-3-title": "Inspiring Environments",
+   "focus---item-3-text": "Spaces to concentrate and places to unwind make The Guild ideal for every meeting.",
+   "focus---item-4-text": "24/7 access to printing and scanning for late nights, and safe storage when you need it.",
+   "package-1---image": {
+    "fileId": "6b19aba419e9069cf711a393",
+    "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b19aba419e9069cf711a393_6ad7a967b8da5519e5146c39_6ad66fee735773f253407335_237b8c39fb6d0a4d69aaa3bcad7953ea344d1ea1.avif",
+    "alt": "Courtyard terrace with umbrellas, bistro tables and plants under string lights"
+   },
+   "package-1---title": "Executive Floor Buyout",
+   "package-1---details": "<p>Entire floor reservation for full confidentiality</p><ul><li>Optional private outdoor terrace</li><li>Enhanced security and exclusive guest access</li><li>Custom space layout and meeting room allocation</li></ul>",
+   "package-2---image": {
+    "fileId": "6b2c6aa4019dc9d874441dd0",
+    "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b2c6aa4019dc9d874441dd0_6ad66feb6684c3e22ea4da8d_0f08995c13c13dec8d995c603e13669742ad8753.avif",
+    "alt": "Meeting room with rows of chairs facing a lectern and two screens"
+   },
+   "package-2---title": "War Room Setup",
+   "package-2---details": "<p>Dedicated meeting rooms or suites for legal and corporate teams</p><ul><li>High-speed internet and full AV capabilities</li><li>On-demand printing, copying, and secure storage</li><li>Round-the-clock access to working areas</li></ul>",
+   "package-3---image": {
+    "fileId": "6b1a936d8ad0922ccbc4b3aa",
+    "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b1a936d8ad0922ccbc4b3aa_6ad66ff0f8bf4846e809ead6_27f6840ca839b9675c82ed8eb521abfc5f478c78.avif",
+    "alt": "Light guest room with two beds, a striped sofa, tan chairs and tall windows"
+   },
+   "package-3---title": "Extended Stay Comfort Package",
+   "package-3---details": "<p>Custom in-room amenities</p><ul><li>Daily housekeeping or modified schedules</li><li>Wellness options to support mental clarity and team morale</li><li>Discounted dining packages and meal coordination</li></ul>",
+   "why-choose---rows": [
+    "6b2cf6280e23465d039d7630",
+    "6b2cf6293bd2ba45b4020bb4",
+    "6b2cf62a98c96e3f337f0379",
+    "6b2cf62b14fb50e25bf4eafa",
+    "6b2cf62b56424324786ebfea",
+    "6b2cf62c4db0d4e3f52ee92e",
+    "6b2cf6307152ae01c8bd347e",
+    "6b2cf6316e8864eba7df9cee"
+   ],
+   "why-choose---link-text": "Discover More"
+  },
+  "legal": {
+   "features---item-1-heading": "High-Speed, Encrypted Wi-Fi",
+   "features---item-1-body": "<p>Fast, secure internet throughout the hotel, ideal for managing sensitive documents and conducting virtual proceedings.</p>",
+   "features---item-2-heading": "24/7 Controlled Security",
+   "features---item-2-body": "<p>Professional security protocols maintaining attorney-client privilege standards.</p>",
+   "features---item-3-heading": "Quiet, Professional Workspaces",
+   "features---item-3-body": "<p>Comfortable, dedicated areas designed for quiet focus and productivity, ideal for reviewing case files, preparing witnesses, and conducting confidential team discussions.</p>",
+   "features---image-1": {
+    "fileId": "6b2c6d5af65b53a2e4b04d9c",
+    "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b2c6d5af65b53a2e4b04d9c_6b2693f9eb4931a1cfcca37c_charlesdeluvio-DgoyKNgPiFQ-unsplash.jpeg",
+    "alt": "Close-up of a person typing on a silver laptop balanced on their lap, wearing a white shirt and dark trousers"
+   },
+   "features---image-2": {
+    "fileId": "6b2c6d5af65b53a2e4b04d98",
+    "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b2c6d5af65b53a2e4b04d98_6b26838d4476bfd752c494fc_pexels-ron-lach-8591606.jpeg",
+    "alt": "Man in a black jacket and vest speaking into a handheld radio beside a concrete staircase with a metal railing"
+   },
+   "features---image-3": {
+    "fileId": "6b180f048081c3fef53659e0",
+    "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b180f048081c3fef53659e0_6b15add5ae7583ab417347d2_TR_SANTX_CouncilBoardRoom_1.jpeg",
+    "alt": "Meeting room with U-shaped wooden table, upholstered chairs, wall-mounted TV, framed artwork"
+   },
+   "focus---item-1-text": "Entire floor buyouts available for secure team use and confidential strategy rooms.",
+   "focus---item-2-text": "Customized in-room features and wellness offerings for long-term trial support.",
+   "focus---item-3-title": "Quiet, Professional Environment",
+   "focus---item-3-text": "From soundproof guest rooms to adaptable “war room” setups, every space promotes concentration and comfort.",
+   "focus---item-4-text": "On-site private storage for sensitive materials, with 24/7 access to printing and scanning.",
+   "package-1---image": {
+    "fileId": "6b19aba419e9069cf711a393",
+    "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b19aba419e9069cf711a393_6ad7a967b8da5519e5146c39_6ad66fee735773f253407335_237b8c39fb6d0a4d69aaa3bcad7953ea344d1ea1.avif",
+    "alt": "Courtyard terrace with umbrellas, bistro tables and plants under string lights"
+   },
+   "package-1---title": "Executive Floor Buyout",
+   "package-1---details": "<p>Entire floor reservation for full confidentiality</p><ul><li>Optional private outdoor terrace</li><li>Enhanced security and exclusive guest access</li><li>Custom space layout and meeting room allocation</li></ul>",
+   "package-2---image": {
+    "fileId": "6b2c6aa4019dc9d874441dd0",
+    "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b2c6aa4019dc9d874441dd0_6ad66feb6684c3e22ea4da8d_0f08995c13c13dec8d995c603e13669742ad8753.avif",
+    "alt": "Meeting room with rows of chairs facing a lectern and two screens"
+   },
+   "package-2---title": "War Room Setup",
+   "package-2---details": "<p>Dedicated meeting rooms or suites for legal and corporate teams</p><ul><li>High-speed internet and full AV capabilities</li><li>On-demand printing, copying, and secure storage</li><li>Round-the-clock access to working areas</li></ul>",
+   "package-3---image": {
+    "fileId": "6b1a936d8ad0922ccbc4b3aa",
+    "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b1a936d8ad0922ccbc4b3aa_6ad66ff0f8bf4846e809ead6_27f6840ca839b9675c82ed8eb521abfc5f478c78.avif",
+    "alt": "Light guest room with two beds, a striped sofa, tan chairs and tall windows"
+   },
+   "package-3---title": "Extended Stay Comfort Package",
+   "package-3---details": "<p>Custom in-room amenities</p><ul><li>Daily housekeeping or modified schedules</li><li>Wellness options to support mental clarity and team morale</li><li>Discounted dining packages and meal coordination</li></ul>",
+   "why-choose---rows": [
+    "6b2cf6225f79be3a0769defb",
+    "6b2cf623969e66917cb2395a",
+    "6b2cf62356424324786ebd08",
+    "6b2cf62410e9e7b708363cdb",
+    "6b2cf6252abeb93f41ab6588",
+    "6b2cf626eaecdd949ce80dcc",
+    "6b2cf6272bf2a874f2e05dba",
+    "6b2cf62756424324786ebe59"
+   ],
+   "why-choose---link-text": "Discover More"
+  }
+ }
+}
