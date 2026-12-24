@@ -228,10 +228,11 @@ const findTargets = (container: HTMLElement, exclude?: string) => {
     (candidate) =>
       !isScript(candidate) &&
       !(exclude && candidate.matches(exclude)) &&
-      getComputedStyle(candidate).display !== 'none',
+      getComputedStyle(candidate).display !== 'none' &&
+      !isEmptyText(candidate),
   )
   // A bare paragraph or heading passed as the container is its own target.
-  if (!candidates.length && container.matches(TARGET_SELECTOR) && !isScript(container)) return [container]
+  if (!candidates.length && container.matches(TARGET_SELECTOR) && !isScript(container) && !isEmptyText(container)) return [container]
   return candidates.filter(
     (candidate) =>
       !candidates.some((other) => other !== candidate && other.contains(candidate)),
@@ -240,6 +241,9 @@ const findTargets = (container: HTMLElement, exclude?: string) => {
 
 const isText = (element: HTMLElement) =>
   element.dataset.lineMask === 'text' || TEXT_TAGS.has(element.tagName)
+
+// An empty caption has nothing to reveal; splitting it wrapped the gallery number and showed a stray "1" (24 Dec).
+const isEmptyText = (element: HTMLElement) => isText(element) && !element.textContent?.trim()
 
 /**
  * Builds a paused, reversible reveal for `container`. The timeline is

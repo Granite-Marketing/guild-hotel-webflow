@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.97
+
+### Patch Changes
+
+- Text reveals skip empty captions, so a gallery photo without a caption no longer flashes its number.
+
 ## 1.3.96
 
 ### Patch Changes

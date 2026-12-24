@@ -67,6 +67,14 @@ test('only text near the first screen is split at load', async ({ page }) => {
   expect(await isSplit(page, 'p30')).toBe(false)
 })
 
+test('an empty caption is never split or animated (stray gallery number, 24 Dec)', async ({ page }) => {
+  await holdImageOpen(page)
+  await page.goto(`${origin}${FIXTURE_PATH}`, { waitUntil: 'domcontentloaded' })
+  await page.waitForFunction(() => window.fixtureReady === true)
+  await expect.poll(() => isSplit(page, 'p1')).toBe(true)
+  expect(await isSplit(page, 'empty')).toBe(false)
+})
+
 test('a block is split before it scrolls into view, and each reveal plays once', async ({ page }) => {
   await holdImageOpen(page)
   await page.goto(`${origin}${FIXTURE_PATH}`, { waitUntil: 'domcontentloaded' })
