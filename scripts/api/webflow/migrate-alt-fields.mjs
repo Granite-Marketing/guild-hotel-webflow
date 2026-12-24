@@ -1,5 +1,7 @@
-// Copies each CMS "... Alt" text field into the alt of the image it describes,
-// keeping the same fileId (no re-import). Default is a dry run; --apply writes.
+// Copies each CMS "... Alt" text field into the alt of the image it describes.
+// WARNING (verified 24 Dec 2026): the Data API re-imports the image on every write, even with the
+// same fileId and url (url is required), so the new file loses its responsive srcset. See
+// docs/reference/alt-text-pipeline.md. Default is a dry run; --apply writes.
 // Backs up every item it touches to --backup <dir> before writing.
 // shortcut: the field pairs are hard-coded for The Guild (2026-12-01); edit PAIRS to reuse.
 import fs from 'node:fs'
