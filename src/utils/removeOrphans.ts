@@ -8,7 +8,8 @@
  * as a double gap (Stephen, 24 Dec). `[data-scroll-text-reveal]` elements stay
  * plain, because that module reveals each child element on its own.
  *
- * Skipped: elements with child elements (rich text, links, buttons keep their
+ * Skipped: flex and grid elements (each child becomes its own item),
+ * elements with child elements (rich text, links, buttons keep their
  * markup), and any element that carries `[ignore-orphan]` or sits inside one.
  * Text is written through the text node, never `innerHTML`, so copy that
  * looks like markup stays text. A second run changes nothing.
@@ -48,6 +49,9 @@ export const splitLastTwoWords = (text: string): { head: string; tail: string; t
 /** Wide-tracked display text (more than 1px letter-spacing) shows the no-break space as a double gap, so it is skipped. */
 export const isWideTracked = (letterSpacing: string): boolean => parseFloat(letterSpacing) > 1
 
+/** Flex and grid lay out each child as its own item, so a nowrap span becomes a separate column and the space before it collapses. */
+export const laysOutChildrenAsItems = (display: string): boolean => /(^|-)(flex|grid)$/.test(display)
+
 /** First family name, lowercased and unquoted, so a computed font-family compares with the heading font variable. */
 export const firstFamily = (fontFamily: string): string => fontFamily.split(',')[0].trim().replace(/^["']|["']$/g, '').toLowerCase()
 
@@ -58,6 +62,7 @@ const headingFontFamily = () =>
 export const joinOrphan = (element: HTMLElement, headingFont = headingFontFamily()) => {
   if (element.children.length > 0 || element.closest(IGNORE_SELECTOR)) return
   const style = getComputedStyle(element)
+  if (laysOutChildrenAsItems(style.display)) return
   // The display (heading) font draws the no-break space as a double gap, so it takes the nowrap span path.
   const display =
     HEADING_TAGS.has(element.tagName) || isWideTracked(style.letterSpacing) || (!!headingFont && firstFamily(style.fontFamily) === headingFont)

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { joinLastTwoWords, ORPHAN_SELECTOR, isWideTracked, firstFamily, splitLastTwoWords } from '../../src/utils/removeOrphans.ts'
+import { joinLastTwoWords, ORPHAN_SELECTOR, isWideTracked, firstFamily, splitLastTwoWords, laysOutChildrenAsItems } from '../../src/utils/removeOrphans.ts'
 
 // V37: no line of copy ends on a single word. The last two words are joined by a no-break space.
 const NBSP = ' '
@@ -77,4 +77,9 @@ test('heading-font text keeps a normal space: the last two words go in a nowrap 
   assert.deepEqual(splitLastTwoWords('Garden Terrace'), { head: '', tail: 'Garden Terrace', trailing: '' })
   assert.equal(splitLastTwoWords('Dining'), null)
   assert.equal(splitLastTwoWords('  '), null)
+})
+
+test('flex and grid text is left alone: a nowrap span there becomes its own column and the space before it collapses', () => {
+  for (const display of ['flex', 'inline-flex', 'grid', 'inline-grid']) assert.equal(laysOutChildrenAsItems(display), true, display)
+  for (const display of ['block', 'inline', 'inline-block', 'list-item']) assert.equal(laysOutChildrenAsItems(display), false, display)
 })
