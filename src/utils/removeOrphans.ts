@@ -2,7 +2,7 @@
  * Remove Orphans (V37, ported from Pier Point's removeOrphans)
  *
  * No paragraph or heading ends its last line on a single word: the last two
- * words of every `p`, `h1` to `h6`, `.orphan-free` and `[orphan-free]`
+ * words of every `p`, `.orphan-free` and `[orphan-free]` (not headings)
  * element are joined by a no-break space, so they wrap together.
  *
  * Skipped: elements with child elements (rich text, links, buttons keep their
@@ -15,7 +15,8 @@
  * SplitText), so their split sees the joined words.
  */
 
-const SELECTOR = 'p, h1, h2, h3, h4, h5, h6, .orphan-free, [orphan-free]'
+// Headings are left out: in the wide-tracked display font the no-break space renders as a double gap (Stephen, 24 Dec).
+export const ORPHAN_SELECTOR = 'p, .orphan-free, [orphan-free]'
 const IGNORE_SELECTOR = '[ignore-orphan]'
 const NO_BREAK_SPACE = ' '
 /** Breakable whitespace only: `\s` also matches the no-break space, which must count as part of a word. */
@@ -34,7 +35,7 @@ export const joinLastTwoWords = (text: string): string => {
 }
 
 export const removeOrphans = () => {
-  const elements = document.querySelectorAll<HTMLElement>(SELECTOR)
+  const elements = document.querySelectorAll<HTMLElement>(ORPHAN_SELECTOR)
   if (!elements.length) return
 
   elements.forEach((element) => {

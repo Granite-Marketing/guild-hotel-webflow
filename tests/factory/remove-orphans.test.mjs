@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { joinLastTwoWords } from '../../src/utils/removeOrphans.ts'
+import { joinLastTwoWords, ORPHAN_SELECTOR } from '../../src/utils/removeOrphans.ts'
 
 // V37: no line of copy ends on a single word. The last two words are joined by a no-break space.
 const NBSP = ' '
@@ -53,4 +53,9 @@ test('the entry calls removeOrphans once, after dayNight and before every module
   for (const later of ['buttonHover', 'opticalAlign', 'swiperSliders', 'offersSliderSplit', 'scriptReveal', 'scrollReveal', 'scrollEnlargeSnap', 'hoverFollowImage', 'historyStickyYear']) {
     assert.ok(orphans < position(later), `before ${later}`)
   }
+})
+
+test('headings are not joined: the no-break space shows as a double gap in the display font', () => {
+  assert.doesNotMatch(ORPHAN_SELECTOR, /\bh[1-6]\b/)
+  assert.match(ORPHAN_SELECTOR, /\bp\b/)
 })
