@@ -91,9 +91,9 @@ test('gallery filter: tag click reaches the filtered end state', async ({ page }
   await tag(page, 'design').click()
   await expectEndState(page, 'design', 3)
 
-  await tag(page, 'events').click()
-  await expectEndState(page, 'events', 0)
-  await expect(page.locator('[data-gallery-filter-empty]')).toHaveClass(/is-active/)
+  // Stephen, 24 Dec: a tag with no items (events) is hidden, so the board never empties.
+  await expect(tag(page, 'events')).toBeHidden()
+  await expect(tag(page, 'design')).toBeVisible()
 
   await tag(page, 'all').click()
   await expectEndState(page, 'all', 12)
