@@ -276,8 +276,11 @@ export const galleryCanvas = () => {
       const { gap } = rowMetrics()
       const navBox = navBar()?.getBoundingClientRect()
       // A nav slid up out of sight still comes back, so it keeps its full height.
-      const navCover = navBox ? Math.max(navBox.bottom, navBox.height) : 0
-      const windowBottom = windowElement.getBoundingClientRect().bottom
+      const windowBox = windowElement.getBoundingClientRect()
+      // The nav's bottom is in page coordinates; the inset is from the window's
+      // top, which sits above the screen when the page is scrolled past it.
+      const navCover = navBox ? Math.max(0, Math.max(navBox.bottom, navBox.height) - windowBox.top) : 0
+      const windowBottom = windowBox.bottom
       const barTops = bars
         .map((bar) => bar.getBoundingClientRect())
         .filter((box) => box.height > 0)
