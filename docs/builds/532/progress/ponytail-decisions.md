@@ -1,1 +1,0 @@
-- verdict ship; alternatives: fix first; why: no must-fix found; landed: docs/builds/532/ponytail.md

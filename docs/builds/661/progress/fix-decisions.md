@@ -1,3 +1,0 @@
-## Round 1
-- Test packRows by slicing its source from galleryCanvas.ts and stripping types in tests/factory; alternatives: export packRows (breaks one-named-export module rule), Playwright fixture with tuned image sizes (slow, indirect); why: deterministic and keeps the module shape; landed: tests/factory/gallery-canvas-pack-rows.test.mjs
-- When a lone photo cannot join or borrow without passing maxWidth, it stays alone (fit beats no-lone); alternatives: merge anyway (old behaviour, breaks overview fit); why: the overview fit is what the zoom test and Done-when guard, a lone photo is cosmetic; landed: src/utils/galleryCanvas.ts packRows

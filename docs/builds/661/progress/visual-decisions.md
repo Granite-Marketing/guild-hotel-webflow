@@ -1,1 +1,0 @@
-- spec lists /gallery and /arts instead of the unserved fixture; alternatives: keep not_captured; why: the gate needs real screenshots and staging swaps in the build bundle; landed: docs/builds/661/visual/spec.json
