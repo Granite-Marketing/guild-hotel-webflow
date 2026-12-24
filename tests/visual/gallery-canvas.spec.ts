@@ -490,3 +490,28 @@ for (const { name, width, height } of [
     }
   })
 }
+
+// Stephen, 24 Dec: with the page scrolled so the gallery's top sits above the
+// screen (its bottom and the footer in view), the top row still has to clear the nav.
+test('edges: at 1440 with the gallery top scrolled above the screen, the first row clears the nav', async ({ page }) => {
+  test.setTimeout(60_000)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await openFixture(page, 'gallery', '?nav')
+  await page.evaluate(() => {
+    document.body.style.paddingBottom = '400px'
+    const top = document.querySelector<HTMLElement>('#gallery')!.getBoundingClientRect().top + window.scrollY
+    window.scrollTo(0, top + 80)
+  })
+  const zoomOut = page.locator('#gallery [data-gallery-canvas-zoom="out"]')
+  await zoomOut.click()
+  await zoomOut.click()
+  await settle(page)
+  await page.evaluate(() => {
+    const top = document.querySelector<HTMLElement>('#gallery')!.getBoundingClientRect().top + window.scrollY
+    window.scrollTo(0, top + 80)
+  })
+  expect(await page.evaluate(() => document.querySelector<HTMLElement>('#gallery')!.getBoundingClientRect().top)).toBeLessThan(0)
+  await dragBoard(page, 1440, 900, 1)
+  const atTop = await clearances(page)
+  expect(atTop.firstRowTop).toBeGreaterThanOrEqual(atTop.navBottom)
+})
