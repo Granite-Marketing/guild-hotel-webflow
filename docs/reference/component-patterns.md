@@ -378,3 +378,19 @@ the module reads `offsetHeight` from it to compute the open height.
 - Keep a proper heading hierarchy (`h1`, `h2`, ...). Put `aria-label` with the full readable text on headings and text elements; GSAP SplitText splits words at runtime, so the build never creates split divs.
 - Variants use `is-` modifier classes on one component, not separate components.
 - Custom attributes the runtime reads: `data-animation-general` (section trigger), `data-animation-order` (sequence 0, 1, 2...), `mq="mob"` or `mq="desk"` (visibility), `button-function`, `button-function-arg1`, `button-function-arg2` (button behaviour), `data-eapps-font-size` and `data-eapps-line-height` (responsive scaling).
+
+## Split image text light props (V51, 24 Dec 2026)
+
+Every prop carries a Designer tooltip. No variant hides any part: the Visibility switches decide what shows, and variants only change size, colour and position (checked against the published site CSS).
+
+| Group | Prop | What it changes | Variants |
+| --- | --- | --- | --- |
+| Content | Heading | Section heading | All |
+| Content | Body | Paragraph under the heading; hides when empty | All |
+| Content | CTA, CTA label | Text button link and text; needs Footer visible | All |
+| Content | Caption | Paragraph under the section; needs Caption visible | All |
+| Images | Image | Main photo | All |
+| Images | Second image | Smaller second photo; needs Second image visible | All (size and position differ) |
+| Night | Heading, Body, CTA label, CTA (Night) | Replace the day text when the page is switched to night; empty keeps the day value | All |
+| Night | Image (Night), Video (Night) | Night photo or video in place of the main photo | All |
+| Visibility | Header, Footer, Second image, Caption visible | Show or hide those parts | All |
