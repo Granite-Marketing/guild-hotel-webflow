@@ -3,7 +3,8 @@ import * as esbuild from 'esbuild'
 
 /**
  * V37 orphan script (ticket #877), offline fixture:
- * - p, h1 to h6, .orphan-free and [orphan-free] end on two words joined by a no-break space;
+ * - p, .orphan-free and [orphan-free] end on two words joined by a no-break space; h1 to h6 (and display-font
+ *   text) put the last two words, with a normal space, in a nowrap span (24 Dec: the display font draws U+00A0 wide);
  * - elements with child elements and [ignore-orphan] are untouched;
  * - text that looks like markup stays text, and a second run changes nothing;
  * - a page with nothing to join does not throw;
@@ -58,7 +59,8 @@ test('paragraphs, headings and orphan-free elements end on two joined words', as
   await page.evaluate(() => window.fixtureRemoveOrphans!())
   const cases = await snapshot(page)
   expect(cases.paragraph.text).toBe(`Spacious rooms with refined layouts and luxe${NBSP}details.`)
-  expect(cases.heading.text).toBe(`Group dining for up to 200${NBSP}guests`)
+  expect(cases.heading.text).toBe('Group dining for up to 200 guests')
+  expect(cases.heading.html).toBe('Group dining for up to <span data-orphan-join="" style="white-space: nowrap;">200 guests</span>')
   expect(cases.class.text).toBe(`Book your stay in one${NBSP}booking.`)
   expect(cases.attribute.text).toBe(`Garden Terrace${NBSP}evenings`)
 })
@@ -150,7 +152,7 @@ test.describe('line-masked heading', () => {
     await page.evaluate(() => window.fixtureStart!())
     await expect.poll(async () => (await lines(page)).length).toBeGreaterThan(1)
     const hidden = await lines(page)
-    expect(hidden.at(-1)!.text!.trim()).toBe(`luxe${NBSP}details.`)
+    expect(hidden.at(-1)!.text!.trim()).toBe('luxe details.')
     // Before the reveal every line's words sit below their clip.
     expect(hidden.every(({ risen }) => !risen)).toBe(true)
 
@@ -159,4 +161,46 @@ test.describe('line-masked heading', () => {
     expect((await lines(page)).length).toBeGreaterThan(1)
     expect(errors).toEqual([])
   })
+})
+
+test('a heading with a newline and a double space splits into the same four words (#897)', async ({ page }) => {
+  const errors = await open(page)
+  await page.evaluate(() => window.fixtureNewline!())
+  const words = await page
+    .locator('#newline')
+    .evaluate((heading) =>
+      Array.from(heading.querySelectorAll('div'))
+        .filter((div) => !div.querySelector('div'))
+        .map((div) => div.textContent!.trim())
+        .filter(Boolean),
+    )
+  expect(words).toEqual(['Rooms', 'with', 'luxe', 'details.'])
+  expect(errors).toEqual([])
+})
+
+test('a day/night toggle keeps the join on the new text and on the restored day text (#897)', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const errors = await open(page)
+  await page.evaluate(() => window.fixtureDayNight!())
+  const read = () =>
+    page.evaluate(() => ({
+      paragraph: document.querySelector('#night-paragraph')!.textContent,
+      heading: document.querySelector('#night-heading')!.innerHTML,
+    }))
+  expect(await read()).toEqual({
+    paragraph: `Mornings in the sunny courtyard${NBSP}garden`,
+    heading: 'Cozy king <span data-orphan-join="" style="white-space: nowrap;">room upstairs</span>',
+  })
+  await page.locator('[data-day-night="night"]').click()
+  expect(await read()).toEqual({
+    paragraph: `Evenings by lamplight in the${NBSP}courtyard`,
+    heading: 'Cozy king <span data-orphan-join="" style="white-space: nowrap;">by lamplight</span>',
+  })
+  await page.locator('[data-day-night="day"]').click()
+  expect((await read()).paragraph).toBe(`Mornings in the sunny courtyard${NBSP}garden`)
+  expect((await read()).heading).toContain('<span data-orphan-join="" style="white-space: nowrap;">room upstairs</span>')
+  // A two-word heading is all span: night text must replace the whole heading, not land inside the nowrap span.
+  await page.locator('[data-day-night="night"]').click()
+  expect(await page.locator('#two-word').innerHTML()).toBe('Night owls <span data-orphan-join="" style="white-space: nowrap;">welcome here</span>')
+  expect(errors).toEqual([])
 })

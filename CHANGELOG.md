@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.91
+
+### Patch Changes
+
+- Headings and heading-font text keep their last two words together with a nowrap span and a normal space, so no line ends on one word and Sackers Gothic shows no wide gap. Night text is joined too, and every SplitText keeps the join (#897).
+
 ## 1.3.90
 
 ### Patch Changes
