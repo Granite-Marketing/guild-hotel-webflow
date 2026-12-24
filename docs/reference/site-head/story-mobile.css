@@ -1,5 +1,0 @@
-/* Story template (happenings and blog posts) below 768px, as in Figma mobile. The Compact split rules moved to Designer classes on Split Image Text Compact (X1, 2026-11-20). Rules here target component variant classes and a sibling selector that Webflow classes cannot express. */
-@media (max-width:767px){
-.section_hero-fullbleed-centered:has(+.section_article-body) .hero-fullbleed-centered_header>.text-style-eyebrow-caps{display:none}
-.image-inset-single_figure.w-variant-ed48680f-16db-4226-7dda-8e89d4535148{width:15.25rem;aspect-ratio:244/200}
-}
