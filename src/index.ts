@@ -40,6 +40,7 @@ import { hoverImageSwap } from '$utils/hoverImageSwap'
 import { imageHoverScale } from '$utils/imageHoverScale'
 import { imageStackCollapse } from '$utils/imageStackCollapse'
 import { imageTrailHover } from '$utils/imageTrailHover'
+import { lottieOnScroll } from '$utils/lottieOnScroll'
 import { map } from '$utils/map'
 import { mapAccordion } from '$utils/mapAccordion'
 import { mediaTabs } from '$utils/mediaTabs'
@@ -198,6 +199,8 @@ window.Webflow.push(() => {
   // Desktop feedback: data-reveal="fade|text-mask|image-mask" opt-in scroll reveals.
   scriptReveal()
   scrollReveal()
+  // Building animation: native Lottie drawings play when scrolled to, not on lazy load; reduced motion shows the finished frame.
+  lottieOnScroll()
   // M23: hero photo settles from a slight zoom on load (the text mask above is unchanged).
   heroImageScale()
   // M8: the footer photo is one plain, static image on phones (no zoom, no parallax).

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.92
+
+### Patch Changes
+
+- a4cb072: The home hotel drawing (native Webflow Lottie) now draws once when it scrolls into view instead of while the page loads, and with reduced motion it shows the finished drawing with no animation.
+
 ## 1.3.91
 
 ### Patch Changes
