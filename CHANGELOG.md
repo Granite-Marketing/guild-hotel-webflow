@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.85
+
+### Patch Changes
+
+- Wide-tracked text (paragraphs styled as display headings) no longer gets a no-break space between its last two words.
+
 ## 1.3.84
 
 ### Patch Changes

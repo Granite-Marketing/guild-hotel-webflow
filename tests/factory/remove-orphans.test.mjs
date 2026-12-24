@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { joinLastTwoWords, ORPHAN_SELECTOR } from '../../src/utils/removeOrphans.ts'
+import { joinLastTwoWords, ORPHAN_SELECTOR, isWideTracked } from '../../src/utils/removeOrphans.ts'
 
 // V37: no line of copy ends on a single word. The last two words are joined by a no-break space.
 const NBSP = ' '
@@ -58,4 +58,10 @@ test('the entry calls removeOrphans once, after dayNight and before every module
 test('headings are not joined: the no-break space shows as a double gap in the display font', () => {
   assert.doesNotMatch(ORPHAN_SELECTOR, /\bh[1-6]\b/)
   assert.match(ORPHAN_SELECTOR, /\bp\b/)
+})
+
+test('wide-tracked text is skipped: paragraphs styled as display headings show the no-break space as a double gap', () => {
+  assert.equal(isWideTracked('normal'), false)
+  assert.equal(isWideTracked('0.5px'), false)
+  assert.equal(isWideTracked('4.8px'), true)
 })
