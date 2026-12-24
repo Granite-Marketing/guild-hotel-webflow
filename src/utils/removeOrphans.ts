@@ -1,9 +1,12 @@
 /**
  * Remove Orphans (V37, ported from Pier Point's removeOrphans)
  *
- * No paragraph or heading ends its last line on a single word: the last two
- * words of every `p`, `.orphan-free` and `[orphan-free]` (not headings)
- * element are joined by a no-break space, so they wrap together.
+ * No paragraph or heading ends its last line on a single word. Body copy joins
+ * its last two words with a no-break space. Headings and text set in the
+ * display font (or wide-tracked) put the last two words, with a normal space,
+ * in a `white-space: nowrap` span instead: that font draws the no-break space
+ * as a double gap (Stephen, 24 Dec). `[data-scroll-text-reveal]` elements stay
+ * plain, because that module reveals each child element on its own.
  *
  * Skipped: elements with child elements (rich text, links, buttons keep their
  * markup), and any element that carries `[ignore-orphan]` or sits inside one.
@@ -15,9 +18,9 @@
  * SplitText), so their split sees the joined words.
  */
 
-// Headings are left out: in the wide-tracked display font the no-break space renders as a double gap (Stephen, 24 Dec).
-export const ORPHAN_SELECTOR = 'p, .orphan-free, [orphan-free]'
+export const ORPHAN_SELECTOR = 'h1, h2, h3, h4, h5, h6, p, .orphan-free, [orphan-free]'
 const IGNORE_SELECTOR = '[ignore-orphan]'
+const HEADING_TAGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6'])
 const NO_BREAK_SPACE = ' '
 /** Breakable whitespace only: `\s` also matches the no-break space, which must count as part of a word. */
 const SURROUNDING_SPACE = /^([ \t\n\r\f]*)([\s\S]*?)([ \t\n\r\f]*)$/
@@ -34,29 +37,53 @@ export const joinLastTwoWords = (text: string): string => {
   return `${leading}${words.slice(0, lastGap.index)}${NO_BREAK_SPACE}${lastWord}${trailing}`
 }
 
+/** Splits `text` before its last two words; `tail` keeps their normal space. Null when there are fewer than two words. */
+export const splitLastTwoWords = (text: string): { head: string; tail: string; trailing: string } | null => {
+  const [, leading = '', words = '', trailing = ''] = SURROUNDING_SPACE.exec(text) ?? []
+  const match = /^([\s\S]*?)([^ \t\n\r\f]+[ \t\n\r\f]+[^ \t\n\r\f]+)$/.exec(words)
+  if (!match) return null
+  return { head: `${leading}${match[1]}`, tail: match[2], trailing }
+}
+
 /** Wide-tracked display text (more than 1px letter-spacing) shows the no-break space as a double gap, so it is skipped. */
 export const isWideTracked = (letterSpacing: string): boolean => parseFloat(letterSpacing) > 1
 
 /** First family name, lowercased and unquoted, so a computed font-family compares with the heading font variable. */
 export const firstFamily = (fontFamily: string): string => fontFamily.split(',')[0].trim().replace(/^["']|["']$/g, '').toLowerCase()
 
+const headingFontFamily = () =>
+  firstFamily(getComputedStyle(document.documentElement).getPropertyValue('--_typography---font-styles--heading'))
+
+/** Joins one element's last two words (see the header); dayNight calls it again after a toggle writes new text. */
+export const joinOrphan = (element: HTMLElement, headingFont = headingFontFamily()) => {
+  if (element.children.length > 0 || element.closest(IGNORE_SELECTOR)) return
+  const style = getComputedStyle(element)
+  // The display (heading) font draws the no-break space as a double gap, so it takes the nowrap span path.
+  const display =
+    HEADING_TAGS.has(element.tagName) || isWideTracked(style.letterSpacing) || (!!headingFont && firstFamily(style.fontFamily) === headingFont)
+  // Adjacent text nodes would hide the last gap between them; merging them leaves the visible text as it is.
+  element.normalize()
+  if (display) {
+    if (element.hasAttribute('data-scroll-text-reveal')) return
+    const parts = splitLastTwoWords(element.textContent ?? '')
+    if (!parts) return
+    const span = document.createElement('span')
+    span.style.whiteSpace = 'nowrap'
+    // dayNight's textHost must not take this span for the element's only text holder.
+    span.setAttribute('data-orphan-join', '')
+    span.textContent = parts.tail
+    element.replaceChildren(document.createTextNode(parts.head), span, document.createTextNode(parts.trailing))
+    return
+  }
+  const textNode = Array.from(element.childNodes).find((node): node is Text => node.nodeType === Node.TEXT_NODE)
+  if (!textNode?.nodeValue) return
+  const joined = joinLastTwoWords(textNode.nodeValue)
+  if (joined !== textNode.nodeValue) textNode.nodeValue = joined
+}
+
 export const removeOrphans = () => {
   const elements = document.querySelectorAll<HTMLElement>(ORPHAN_SELECTOR)
   if (!elements.length) return
-
-  // The display (heading) font draws the no-break space as a double gap, so text set in it is skipped.
-  const headingFont = firstFamily(getComputedStyle(document.documentElement).getPropertyValue('--_typography---font-styles--heading'))
-
-  elements.forEach((element) => {
-    if (element.children.length > 0 || element.closest(IGNORE_SELECTOR)) return
-    const style = getComputedStyle(element)
-    if (isWideTracked(style.letterSpacing)) return
-    if (headingFont && firstFamily(style.fontFamily) === headingFont) return
-    // Adjacent text nodes would hide the last gap between them; merging them leaves the visible text as it is.
-    element.normalize()
-    const textNode = Array.from(element.childNodes).find((node): node is Text => node.nodeType === Node.TEXT_NODE)
-    if (!textNode?.nodeValue) return
-    const joined = joinLastTwoWords(textNode.nodeValue)
-    if (joined !== textNode.nodeValue) textNode.nodeValue = joined
-  })
+  const headingFont = headingFontFamily()
+  elements.forEach((element) => joinOrphan(element, headingFont))
 }

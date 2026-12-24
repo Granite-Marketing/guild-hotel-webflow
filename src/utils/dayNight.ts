@@ -38,6 +38,7 @@
  */
 
 import { embedVideo } from '$utils/embedVideo'
+import { joinOrphan, ORPHAN_SELECTOR } from '$utils/removeOrphans'
 import { changeSplitText } from '$utils/splitRegistry'
 
 type Mode = 'day' | 'night'
@@ -81,6 +82,7 @@ const textHost = (element: HTMLElement): HTMLElement => {
   if (label?.firstElementChild) return label.firstElementChild as HTMLElement
   const ownText = Array.from(element.childNodes).some((node) => node.nodeType === Node.TEXT_NODE && !!node.textContent?.trim())
   const onlyChild = element.children.length === 1 ? (element.children[0] as HTMLElement) : null
+  if (onlyChild?.hasAttribute('data-orphan-join')) return element
   return !ownText && onlyChild && !onlyChild.children.length && onlyChild.textContent?.trim() ? onlyChild : element
 }
 
@@ -106,6 +108,9 @@ const swapText = (element: HTMLElement, mode: Mode) => {
       Array.from(label.children).forEach((span) => (span.textContent = value))
     } else if (mode === 'night') {
       host.textContent = text
+      // Night text is written fresh, so join its last two words again before any re-split (#897). Day restores the stored, already joined markup.
+      // shortcut: after a night page load the stored day markup was taken before removeOrphans ran, so day text switched back to is unjoined; join on day restore too if that shows.
+      if (element.matches(ORPHAN_SELECTOR)) joinOrphan(host)
     } else {
       host.innerHTML = dayHtml
     }

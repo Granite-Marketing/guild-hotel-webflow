@@ -26,6 +26,9 @@ interface Restartable {
   scrollTrigger?: unknown
 }
 
+/** Every SplitText keeps removeOrphans' no-break space inside one word; GSAP's default turns it into a breakable gap. */
+export const KEEP_SPACES = { reduceWhiteSpace: false } as const
+
 const tracked = new WeakMap<Element, TrackedSplit>()
 
 const isRestartable = (value: unknown): value is Restartable =>
@@ -37,8 +40,7 @@ export const trackSplit = (element: HTMLElement, options: SplitTextOptions): Spl
   let lastAnimation: unknown = null
 
   const instance = new SplitText(element, {
-    // V37: keeps removeOrphans' no-break space inside one word; the default turns it into a breakable gap.
-    reduceWhiteSpace: false,
+    ...KEEP_SPACES,
     ...options,
     onRevert: (self: SplitTypeInstance) => {
       // Runs after SplitText has put its stored markup back and before it reads the element again.

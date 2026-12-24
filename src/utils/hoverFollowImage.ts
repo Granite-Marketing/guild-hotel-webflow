@@ -21,6 +21,8 @@
  * items as the Designer sets them.
  */
 
+import { KEEP_SPACES } from '$utils/splitRegistry'
+
 const ACTIVE_CLASS = 'is-active'
 const DURATION = 0.5
 // F109: the photo shows in front of the grid text and dividers, at full strength.
@@ -39,7 +41,7 @@ const maskInLines = (item: HTMLElement) => {
   restoreLines(item)
   const targets = Array.from(item.children) as HTMLElement[]
   if (!targets.length) return
-  const splits = targets.map((target) => new SplitText(target, { type: 'lines' }))
+  const splits = targets.map((target) => new SplitText(target, { ...KEEP_SPACES, type: 'lines' }))
   const lines = splits.flatMap((split) => split.lines ?? [])
   lines.forEach((line) => {
     const clip = document.createElement('div')

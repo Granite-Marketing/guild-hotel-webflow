@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { joinLastTwoWords, ORPHAN_SELECTOR, isWideTracked, firstFamily } from '../../src/utils/removeOrphans.ts'
+import { joinLastTwoWords, ORPHAN_SELECTOR, isWideTracked, firstFamily, splitLastTwoWords } from '../../src/utils/removeOrphans.ts'
 
 // V37: no line of copy ends on a single word. The last two words are joined by a no-break space.
 const NBSP = ' '
@@ -55,9 +55,8 @@ test('the entry calls removeOrphans once, after dayNight and before every module
   }
 })
 
-test('headings are not joined: the no-break space shows as a double gap in the display font', () => {
-  assert.doesNotMatch(ORPHAN_SELECTOR, /\bh[1-6]\b/)
-  assert.match(ORPHAN_SELECTOR, /\bp\b/)
+test('headings and paragraphs are both covered (headings take the nowrap span path)', () => {
+  for (const tag of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p']) assert.match(ORPHAN_SELECTOR, new RegExp(`\\b${tag}\\b`))
 })
 
 test('wide-tracked text is skipped: paragraphs styled as display headings show the no-break space as a double gap', () => {
@@ -70,4 +69,12 @@ test('text in the heading font is recognised whatever the quoting: its no-break 
   assert.equal(firstFamily('"Sackers Gothic", sans-serif'), 'sackers gothic')
   assert.equal(firstFamily(" 'Sackers Gothic' "), 'sackers gothic')
   assert.equal(firstFamily(''), '')
+})
+
+test('heading-font text keeps a normal space: the last two words go in a nowrap span instead of a no-break space', () => {
+  assert.deepEqual(splitLastTwoWords('Guild City Level Loft'), { head: 'Guild City ', tail: 'Level Loft', trailing: '' })
+  assert.deepEqual(splitLastTwoWords('\n  Fly-in & unwind\n'), { head: '\n  Fly-in ', tail: '& unwind', trailing: '\n' })
+  assert.deepEqual(splitLastTwoWords('Garden Terrace'), { head: '', tail: 'Garden Terrace', trailing: '' })
+  assert.equal(splitLastTwoWords('Dining'), null)
+  assert.equal(splitLastTwoWords('  '), null)
 })
