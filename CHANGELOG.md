@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.83
+
+### Patch Changes
+
+- ce3cd6c: Gallery: the top row clears the nav when the page is scrolled past the gallery's top
+
 ## 1.3.82
 
 ### Patch Changes
