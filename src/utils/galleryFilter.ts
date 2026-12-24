@@ -36,6 +36,12 @@ const normaliseCategory = (value: string) =>
 const parseCategories = (value: string | null) =>
   (value ?? '').split(',').map(normaliseCategory).filter(Boolean)
 
+/** True when two `data-gallery-filter-item` values have a category in common (galleryCanvas run check, #893). */
+export const sharesCategory = (a: string | null, b: string | null) => {
+  const first = parseCategories(a)
+  return parseCategories(b).some((category) => first.includes(category))
+}
+
 export const galleryFilter = () => {
   const roots = document.querySelectorAll<HTMLElement>('[data-gallery-filter]')
   if (!roots.length) return

@@ -30,6 +30,7 @@
  * stretched; photos are never repeated.
  */
 
+import { sharesCategory } from '$utils/galleryFilter'
 import { smoothScroll } from '$utils/smoothScroll'
 
 // V29: wide, overview, normal, close up. Rows are packed for the overview (#661),
@@ -118,14 +119,14 @@ const packRows = (naturalWidths: number[], gap: number, targetWidth: number, max
 const MAX_CATEGORY_RUN = 3
 const SHUFFLE_ATTEMPTS = 12
 
-const categoryOf = (item: HTMLElement) =>
-  (item.getAttribute('data-gallery-filter-item') ?? '').trim().toLowerCase()
+const sameRun = (a: HTMLElement, b: HTMLElement) =>
+  sharesCategory(a.getAttribute('data-gallery-filter-item'), b.getAttribute('data-gallery-filter-item'))
 
 const longestRun = (order: HTMLElement[]) => {
   let longest = 0
   let run = 0
   order.forEach((item, index) => {
-    run = index > 0 && categoryOf(order[index - 1]) === categoryOf(item) ? run + 1 : 1
+    run = index > 0 && sameRun(order[index - 1], item) ? run + 1 : 1
     longest = Math.max(longest, run)
   })
   return longest
@@ -134,19 +135,19 @@ const longestRun = (order: HTMLElement[]) => {
 const randomOrder = (items: HTMLElement[]) => {
   const remaining = [...items]
   const order: HTMLElement[] = []
-  let runCategory = ''
+  let previous: HTMLElement | null = null
   let runLength = 0
   while (remaining.length) {
-    const allowed = runLength >= MAX_CATEGORY_RUN
-      ? remaining.filter((item) => categoryOf(item) !== runCategory)
+    const last = previous
+    const allowed = last && runLength >= MAX_CATEGORY_RUN
+      ? remaining.filter((item) => !sameRun(last, item))
       : remaining
-    const pool = allowed.length ? allowed : remaining
-    const picked = pool[Math.floor(Math.random() * pool.length)]
+    const pool: HTMLElement[] = allowed.length ? allowed : remaining
+    const picked: HTMLElement = pool[Math.floor(Math.random() * pool.length)]
     remaining.splice(remaining.indexOf(picked), 1)
     order.push(picked)
-    const category = categoryOf(picked)
-    runLength = category === runCategory ? runLength + 1 : 1
-    runCategory = category
+    runLength = previous && sameRun(previous, picked) ? runLength + 1 : 1
+    previous = picked
   }
   return order
 }

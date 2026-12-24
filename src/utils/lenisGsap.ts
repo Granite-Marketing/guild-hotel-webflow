@@ -111,8 +111,15 @@ const fixedNavOffset = () => {
 const MIN_RETARGET_SECONDS = 0.25
 const SETTLE_TOLERANCE = 1
 const MAX_SETTLE_PASSES = 3
+/** A resize this long after the scroll should have ended belongs to the page, not the jump (#849). */
+const FOLLOW_GRACE_MS = 500
+/** Retargets keep moving: ease-out starts at speed, so a late image does not stall the scroll (#849). */
+const retargetEasing = (progress: number) => Math.sin((progress * Math.PI) / 2)
 
 let stopFollowing: (() => void) | null = null
+
+/** Ends a running anchor follow, for scrolls that bypass the engine (subnav tabs). */
+export const stopAnchorFollow = () => stopFollowing?.()
 
 /**
  * E3 (#843): Lenis measures an element target once, when the scroll starts. Lazy images and late embeds above the
@@ -139,7 +146,7 @@ const followTarget = (lenisInstance: LenisInstance, target: HTMLElement, offset:
       offset,
       userData: { anchor: true },
       duration,
-      easing: anchorScrollOptions(gap()).easing,
+      easing: retargetEasing,
       onComplete: settle,
     })
     deadline = performance.now() + duration * 1000
@@ -150,6 +157,7 @@ const followTarget = (lenisInstance: LenisInstance, target: HTMLElement, offset:
     aim(MIN_RETARGET_SECONDS)
   }
   const observer = new ResizeObserver(() => {
+    if (performance.now() > deadline + FOLLOW_GRACE_MS) return stop()
     if (Math.abs(gap()) <= SETTLE_TOLERANCE) return
     aim((deadline - performance.now()) / 1000)
   })

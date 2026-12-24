@@ -123,6 +123,16 @@ for (const { name, viewport } of WIDTHS) {
       expect(Math.abs(box.leftGap - box.paddingLeft)).toBeLessThan(1)
     })
 
+    // #893-2: no flash of the caption while the docked button is still fading in.
+    test(`${name}: the caption is hidden from the first frame, before any scroll update settles`, async ({ page }) => {
+      await open(page)
+      // At load the caption sits far below the screen and may not be split yet; the flash risk is the jump.
+      const { start, end } = await pinRange(page, 'room')
+      await page.evaluate((top) => window.scrollTo(0, top), start + (end - start) / TOTAL_STEPS)
+      await page.evaluate(() => new Promise(requestAnimationFrame))
+      expect(isHidden(await wordOffsets(page, 'room'))).toBe(true)
+    })
+
     test(`${name}: the caption is hidden at full size and reveals after a short further scroll, clear of the button`, async ({ page }) => {
       await open(page)
       await scrollToFullSize(page, 'room')

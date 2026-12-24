@@ -151,6 +151,8 @@ const initSlider = (parts: SnapParts, reduce: boolean) => {
     const content = item.querySelector<HTMLElement>('[data-scroll-enlarge-snap-content]')
     return content ? createLineMaskTimeline(content) : null
   })
+  // #893-2: a lone caption starts split and hidden; a jump into the section (anchor, reload) showed it as plain text first.
+  if (items.length === 1 && !parts.tabs.length) reveals[0]?.reset()
   const mask = createChamferMask(stage, media)
   // V6 under reduced motion: the line mask is a no-op, so the single caption is shown and hidden at once.
   const reducedCaption =
