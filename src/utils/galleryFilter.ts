@@ -68,6 +68,12 @@ export const galleryFilter = () => {
     const matches = (item: HTMLElement, category: string) =>
       category === SHOW_ALL || (itemCategories.get(item) ?? []).includes(category)
 
+    // A category with no photos yet gets no tab: tapping it would empty the board.
+    tags.forEach((tag) => {
+      const category = tagCategory(tag)
+      tag.classList.toggle(HIDDEN_CLASS, !items.some((item) => matches(item, category)))
+    })
+
     const setActiveTag = (activeTag: HTMLElement) => {
       tags.forEach((tag) => {
         const isActive = tag === activeTag
