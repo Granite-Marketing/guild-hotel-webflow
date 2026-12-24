@@ -10,11 +10,12 @@
 
 /* Button component (Global > Button): Webflow writes the chosen variant as data-wf--button--variant="<variant name, kebab-case>" on the root,
    so each look below matches its combo class or that attribute. Renaming the component or a variant changes the attribute: update these selectors with it.
+   V1 (Omar, 24 Dec): labels and dark buttons on light grounds use the army green accent, not neutral-darkest.
    Colour pairs: --btn-colour is the fill, --btn-ink the label on the fill, --btn-outline the outline and its label (the fill colour unless set).
    Burgundy and blue buttons sit on photos, so they outline in their light label colour to stay legible. */
-.button.is-chamfer:not(#_),.overlay-detail-panel-modal_item-button:not(#_){--btn-colour:var(--_primitives---colors--neutral-lightest);--btn-ink:var(--_primitives---colors--neutral-darkest)}
+.button.is-chamfer:not(#_),.overlay-detail-panel-modal_item-button:not(#_){--btn-colour:var(--_primitives---colors--neutral-lightest);--btn-ink:var(--_primitives---colors--accent)}
 .button.is-chamfer:is(.is-text-burgundy,[data-wf--button--variant^=burgundy-label]):not(#_),.overlay-detail-panel-modal_item-button:not(#_){--btn-ink:var(--_primitives---colors--burgundy)}
-.button.is-chamfer:is(.is-dark,[data-wf--button--variant^=dark]):not(#_){--btn-colour:var(--_primitives---colors--neutral-darkest);--btn-ink:var(--_primitives---colors--neutral-lightest)}
+.button.is-chamfer:is(.is-dark,[data-wf--button--variant^=dark]):not(#_){--btn-colour:var(--_primitives---colors--accent);--btn-ink:var(--_primitives---colors--neutral-lightest)}
 .button.is-chamfer:is(.is-burgundy,[data-wf--button--variant=burgundy]):not(#_){--btn-colour:var(--_primitives---colors--burgundy);--btn-ink:var(--_primitives---colors--secondary);--btn-outline:var(--btn-ink)}
 /* Burgundy Small Wide (the floating Book button): no --btn-outline, so the outline takes the fill colour and no border shows (client, 10 Dec). */
 .button.is-chamfer[data-wf--button--variant=burgundy-small-wide]:not(#_){--btn-colour:var(--_primitives---colors--burgundy);--btn-ink:var(--_primitives---colors--secondary)}
