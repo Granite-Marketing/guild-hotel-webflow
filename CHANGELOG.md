@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.93
+
+### Patch Changes
+
+- efdaf21: Last-two-words joining skips flex and grid text, so amenity labels stay one centred block with their spaces.
+
 ## 1.3.92
 
 ### Patch Changes
