@@ -155,3 +155,16 @@ Rules that follow:
 - `srcset` exists only for Designer, Editor and asset-library uploads. Tell by filename: `<id>_name.jpg` has variants, `<newId>_<oldId>_name.jpeg` (API import) never does. If the pipeline imports through the API, size listing images accordingly: a dedicated Thumbnail field (`scripts/api/webflow/CLAUDE.md`).
 - Library alt through `PATCH /v2/assets/{id}` is safe; pace bulk PATCHes about 1.5s apart (429s otherwise).
 - Uploads over 4MB fail: resize only the long edge (about 2560px, JPEG quality 85 to 90) with `sharp` or `magick` into a sibling `-resized/` folder and keep originals. Webflow re-encodes to AVIF itself.
+
+## CMS image alt in bulk: drive the Designer from the background (24 Dec 2026)
+
+The editor route can run without touching Stephen's screen. Tools: `scripts/api/webflow/cms-alt/`.
+
+1. One-time: Chrome > View > Developer > Allow JavaScript from Apple Events (Stephen ticked it 24 Dec 2026). The Designer tab must be open in Chrome window 1 on the CMS workflow; it can sit on another Space.
+2. Back up first: open `https://webflow.com/dashboard/sites/<shortName>/backups` in a new tab with AppleScript, click "New backup" through the page. The MCP has no `backups:write` scope.
+3. Snapshot every target image's fileId through the API before writing.
+4. Per item: `open-item.py` (calls the list row's React onMouseDown and onClick), wait until the item form shows its name, then `set-item-alts.py` with a plan file of `{item, field, alt}` rows. It calls each image's `onAltChange` (the Image component, 10 fibers above `dyn-item-<field>-image-preview`) then the field's `focusField` and `blurField` (24 fibers up), which queues the autosave.
+5. Send all of an item's alts in one call, then wait about 2.5 minutes before leaving the item. The hidden tab throttles timers to about once a minute; an alt sent while an autosave is in flight is lost.
+6. Verify through the API: alt set and fileId unchanged. The item becomes "Changes in draft"; publish the items afterwards.
+
+Traps: AppleScript JavaScript runs in an isolated world (no React props, no page `fetch`); `chrome-js-main.sh` injects a script tag to reach the main world. DOM clicks do not open the image "..." menu; the React handlers do. Opening the alt popover and pressing Enter only updates the form, nothing saves until the field blurs.
