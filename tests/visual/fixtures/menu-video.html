@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fixture: menu video</title>
+    <style>
+      .site-nav_menu { position: fixed; inset: 0px; visibility: hidden; }
+      .is-nav-open .site-nav_menu { visibility: visible; }
+      figure, .media { position: absolute; inset: 0px; margin: 0px; }
+      img { position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <!-- Site Nav markup: the default menu media is a frame with data-video-link (Y menu video, 24 Dec). -->
+    <header data-nav="header">
+      <button data-nav="open" type="button"><svg viewBox="0 0 37 16"></svg></button>
+      <div data-nav="menu" data-hover-swap="true" class="site-nav_menu">
+        <figure aria-hidden="true">
+          <div id="menu-frame" class="media" data-hover-swap-media="default" data-video-link="{VIDEO}">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" />
+          </div>
+        </figure>
+        <a data-nav="link" href="#rooms">rooms</a>
+      </div>
+    </header>
+    <script src="./menu-video.js"></script>
+  </body>
+</html>

@@ -88,6 +88,9 @@ export const navToggle = () => {
   const shouldLockScroll = () => locksAtEveryWidth || window.matchMedia(MOBILE_QUERY).matches
   const isOpen = () => header.classList.contains(OPEN_CLASS)
   const menuItems = () => navLists.flatMap((list) => Array.from(list.children))
+  // Menu video (mediaVideo leaves it paused): runs only while the menu is open.
+  // shortcut: file links (mp4, Dropbox) only; a YouTube or Vimeo link in the menu would play unseen, wire its player if one is ever used.
+  const menuVideos = () => Array.from(menu?.querySelectorAll('video') ?? [])
 
   const open = () => {
     header.classList.add(OPEN_CLASS)
@@ -100,6 +103,10 @@ export const navToggle = () => {
     toggle.setAttribute('aria-expanded', 'true')
     toggle.setAttribute('aria-label', CLOSE_LABEL)
     setIcon(true)
+    menuVideos().forEach((video) => {
+      video.preload = 'auto'
+      video.play().catch(() => {})
+    })
 
     const items = menuItems()
     if (items.length) {
@@ -121,6 +128,7 @@ export const navToggle = () => {
     const timeline = gsap.timeline({
       onComplete: () => {
         header.classList.remove(OPEN_CLASS)
+        menuVideos().forEach((video) => video.pause())
         if (scrollWasStopped) {
           smoothScroll.start()
           scrollWasStopped = false
