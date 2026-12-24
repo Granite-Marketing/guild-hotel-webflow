@@ -65,6 +65,14 @@ test('paragraphs, headings and orphan-free elements end on two joined words', as
   expect(cases.attribute.text).toBe(`Garden Terrace${NBSP}evenings`)
 })
 
+test('text split by line breaks joins its last two words and keeps the breaks', async ({ page }) => {
+  await open(page)
+  await page.evaluate(() => window.fixtureRemoveOrphans!())
+  const cases = await snapshot(page)
+  expect(cases['with-break'].html).toBe(`A new pool invites lounging.<br><br>Wellbeing is part of every&nbsp;visit.`)
+  expect(cases['heading-with-break'].html).toBe('A radical<br>reimagining <span data-orphan-join="" style="white-space: nowrap;">for today</span>')
+})
+
 test('elements with a child element, ignore-orphan, one word or not covered are untouched', async ({ page }) => {
   await open(page)
   const before = await snapshot(page)
