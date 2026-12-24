@@ -429,6 +429,9 @@ export const galleryCanvas = () => {
             return
           }
           gsap.killTweensOf(board)
+          // The nav inset depends on where the window sits on screen, which changes
+          // with page scroll after load, so the bounds are measured at each press.
+          this.applyBounds(boundsFor(camera().scale))
         },
         onDragEnd(this: DraggableInstance) {
           lastDragEnd = performance.now()
