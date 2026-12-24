@@ -64,6 +64,7 @@ Every module is called once from `src/index.ts` inside `Webflow.push`.
 | map | `map.ts` (+ `mapNeeds.ts`) | wired (unreleased) | D, after roomListHoverPreview |
 | hoverImageSwap | `hoverImageSwap.ts` | wired (rooms quiz, Site Nav menu) | D, after roomListHoverPreview |
 | propertyMap | `propertyMap.ts` | wired (/history Discover the Property) | D, after hoverImageSwap |
+| lottieOnScroll | `lottieOnScroll.ts` | wired (building animation, 24 Dec) | after scrollReveal; any native Webflow Lottie set to play once (autoplay on, loop off) loads paused and plays once at `top 90%`; reduced motion holds the last frame. It sets `data-autoplay="0"` and `data-is-ix2-target="1"` before Webflow lazy loads the file, so do not drive these Lotties with Webflow interactions |
 | tabDropdown | `tabDropdown.ts` | wired (M6, next release) | before the scroll engine, after buttonHover |
 | gsapSmoothScroll (ScrollSmoother engine) | `gsapSmoothScroll.ts` | opt-in | swap in `smoothScroll.ts` |
 
