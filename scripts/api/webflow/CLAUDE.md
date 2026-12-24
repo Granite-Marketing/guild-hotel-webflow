@@ -18,6 +18,9 @@ Scripts here write to a client's live CMS. Mutations default to dry run and need
 - Thumbnail script shape: `create-field` then `run`, dry run unless `--apply`, `--item <slug>` for one-item probes, skip items that already have a thumbnail, copy the hero's alt into the thumbnail, check the 60-field cap first. Upload through the presigned flow; the response keeps `id` and `hostedUrl` at the top level or under `.asset`, so read both.
 - New CMS items need a thumbnail too: rerun the script, or have the editor upload a 1600px image into the field.
 
+## Template bindings
+- When a template section is split per item, bind every element in it (images and every heading included), not only the text that differs today; why: V19, Key Features images and one heading stayed static on both Legal and Corporate after the text was bound (Stephen, 23 Dec 2026).
+
 ## Generated data
 - A script that builds JSON-LD or similar from the CMS is read-only. It pages through published items, resolves references, takes every URL from one `SITE_URL` constant and hardcodes no site or organisation name. Placement and size limits: `docs/reference/webflow-scripts-api.md`.
 - Migrating numbered field sets to a multi-reference: back up the parent items, create the child items in one `POST /items`, `PATCH` the multi-reference, read everything back (count, text, alt, image URLs load), publish and check, and only then unbind and delete the old fields.

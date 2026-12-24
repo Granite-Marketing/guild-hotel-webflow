@@ -1,8 +1,10 @@
-/* Corporate package lists (M40, 2026-11-17): divider-line list style, a line between items only.
+/* Legal and Corporate package lists (M40 2026-11-17, V43 2026-12-24): every bullet row has a line above it,
+   so one row shows a top line and two rows a top line and one between. An optional intro paragraph above the
+   list carries no line (today's first row). Details come from "Package N - Details" (rich text) on Legal Corporates.
    Shipped as an HTML embed (`style[data-divider-list]`) first in main on the Legal Corporates template,
    element de3674bd-e3a6-880b-b87c-68dc17e286b2. Rich text children cannot take Webflow classes. */
+.image-trio-text_item-content.is-list .w-richtext p { margin: 0; padding-bottom: .75rem; }
+.image-trio-text_item-content.is-list .w-richtext p:empty { display: none; }
 .image-trio-text_item-content.is-list .w-richtext ul { list-style: none; margin: 0; padding-left: 0; }
-.image-trio-text_item-content.is-list .w-richtext li { margin: 0; padding: .75rem 0; }
-.image-trio-text_item-content.is-list .w-richtext li:first-child { padding-top: 0; }
+.image-trio-text_item-content.is-list .w-richtext li { margin: 0; padding: .75rem 0; border-top: 1px solid rgba(41, 49, 12, .25); }
 .image-trio-text_item-content.is-list .w-richtext li:last-child { padding-bottom: 0; }
-.image-trio-text_item-content.is-list .w-richtext li + li { border-top: 1px solid rgba(41, 49, 12, .25); }
