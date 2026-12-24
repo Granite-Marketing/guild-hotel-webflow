@@ -27,6 +27,9 @@ Rules for building through the Webflow MCP. Data API and CMS rules: `docs/servic
 - Deleting pages (no API route).
 - Radios publish `name="radio"`; the group name lands only in `data-name`. Restore it at runtime or set each radio's Name field.
 
+## Component props
+- `update_prop` with several props in one call can write names onto the wrong props (seen 24 Dec 2026 on Split image text light: switches swapped in pairs). Rename one prop per action, use a temporary name when swapping two names, and read the prop list back after.
+
 ## Variants and unlinking
 - `unlink_component_instance` on a variant can cut `url("https...` in generated combos and silently block every publish (202, `lastPublished` unchanged). Rewrite each combo from `get_variant_styles`, and after any unlink confirm `lastPublished` moved.
 - Variant styles attach through the first class only. A base breakpoint rule beats a variant's desktop rule at that width.
