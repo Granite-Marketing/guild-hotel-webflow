@@ -15,7 +15,7 @@
  * The anchor stays put and is raised above the others; without an explicit
  * `="anchor"` the middle item is the anchor. Optional
  * `data-image-stack-collapse-start` / `-end` override the ScrollTrigger
- * positions (defaults `top 55%` / `center 40%`, so the row is well in view before it moves). The collapse
+ * positions (defaults `top 45%` / `center 40%`, so the row is well in view before it moves). The collapse
  * is a timed animation (COLLAPSE_SECONDS) that plays once the row crosses the
  * start point, and plays back in reverse when you scroll back above it
  * (animation feedback round 3: scrubbed felt too fast). `-end` is unused.
@@ -39,10 +39,14 @@
 
 import { bindAutoAdvance } from '$utils/autoAdvance'
 
-const DEFAULT_START = 'top 55%'
+const DEFAULT_START = 'top 45%'
 const DEFAULT_END = 'center 40%'
 /** Seconds the collapse (and its reverse) takes. */
-const COLLAPSE_SECONDS = 1.6
+const COLLAPSE_SECONDS = 2.2
+// Omar, 24 Dec (V23): start a beat later, slower, and a steeper curve so it
+// eases off the start and lands with more impact (less linear than power2).
+const COLLAPSE_DELAY = 0.25
+const COLLAPSE_EASE = 'expo.inOut'
 const MOBILE = '(max-width: 767px)'
 const DESKTOP = '(min-width: 768px)'
 
@@ -164,9 +168,9 @@ export const imageStackCollapse = () => {
               x: () => offsetToAnchor(item, anchor).x,
               y: () => offsetToAnchor(item, anchor).y,
               duration: COLLAPSE_SECONDS,
-              ease: 'power2.inOut',
+              ease: COLLAPSE_EASE,
             },
-            0,
+            COLLAPSE_DELAY,
           )
         })
       },
