@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.96
+
+### Patch Changes
+
+- 7adf59d: Orphan fix now covers text with line breaks: the last two words after the final break are joined.
+
 ## 1.3.95
 
 ### Patch Changes

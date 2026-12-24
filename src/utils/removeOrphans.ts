@@ -8,8 +8,9 @@
  * as a double gap (Stephen, 24 Dec). `[data-scroll-text-reveal]` elements stay
  * plain, because that module reveals each child element on its own.
  *
- * Skipped: flex and grid elements (each child becomes its own item),
- * elements with child elements (rich text, links, buttons keep their
+ * Line breaks (`<br>`) are fine: the join happens in the last text after
+ * them. Skipped: flex and grid elements (each child becomes its own item),
+ * elements with any other child element (rich text, links, buttons keep their
  * markup), and any element that carries `[ignore-orphan]` or sits inside one.
  * Text is written through the text node, never `innerHTML`, so copy that
  * looks like markup stays text. A second run changes nothing.
@@ -60,7 +61,7 @@ const headingFontFamily = () =>
 
 /** Joins one element's last two words (see the header); dayNight calls it again after a toggle writes new text. */
 export const joinOrphan = (element: HTMLElement, headingFont = headingFontFamily()) => {
-  if (element.children.length > 0 || element.closest(IGNORE_SELECTOR)) return
+  if (Array.from(element.children).some((child) => child.tagName !== 'BR') || element.closest(IGNORE_SELECTOR)) return
   const style = getComputedStyle(element)
   if (laysOutChildrenAsItems(style.display)) return
   // The display (heading) font draws the no-break space as a double gap, so it takes the nowrap span path.
@@ -68,20 +69,23 @@ export const joinOrphan = (element: HTMLElement, headingFont = headingFontFamily
     HEADING_TAGS.has(element.tagName) || isWideTracked(style.letterSpacing) || (!!headingFont && firstFamily(style.fontFamily) === headingFont)
   // Adjacent text nodes would hide the last gap between them; merging them leaves the visible text as it is.
   element.normalize()
+  // The last line of copy sits in the text after the last <br>.
+  const textNode = Array.from(element.childNodes)
+    .reverse()
+    .find((node): node is Text => node.nodeType === Node.TEXT_NODE && !!node.nodeValue?.trim())
+  if (!textNode?.nodeValue) return
   if (display) {
     if (element.hasAttribute('data-scroll-text-reveal')) return
-    const parts = splitLastTwoWords(element.textContent ?? '')
+    const parts = splitLastTwoWords(textNode.nodeValue)
     if (!parts) return
     const span = document.createElement('span')
     span.style.whiteSpace = 'nowrap'
     // dayNight's textHost must not take this span for the element's only text holder.
     span.setAttribute('data-orphan-join', '')
     span.textContent = parts.tail
-    element.replaceChildren(document.createTextNode(parts.head), span, document.createTextNode(parts.trailing))
+    textNode.replaceWith(document.createTextNode(parts.head), span, document.createTextNode(parts.trailing))
     return
   }
-  const textNode = Array.from(element.childNodes).find((node): node is Text => node.nodeType === Node.TEXT_NODE)
-  if (!textNode?.nodeValue) return
   const joined = joinLastTwoWords(textNode.nodeValue)
   if (joined !== textNode.nodeValue) textNode.nodeValue = joined
 }
