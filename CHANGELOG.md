@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.87
+
+### Patch Changes
+
+- Text set in the heading font (Sackers Gothic) no longer gets a no-break space; it showed as a double gap in form headings.
+
 ## 1.3.86
 
 ### Patch Changes
