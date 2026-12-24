@@ -542,6 +542,7 @@ Any media frame can show a video instead of its image (Y1, Y2, Y3). Replaces
   `dl.dropboxusercontent.com` links become the direct file on
   `dl.dropboxusercontent.com`, keeping `rlkey` and dropping `dl`, `raw` and
   `st`. Paste the link exactly as Dropbox's Share button gives it.
+- Site Nav menu (24 Dec 2026): the default menu photo sits in `div.site-nav_menu-media` (`data-hover-swap-media="default"`, `data-video-link` bound to the Site Nav prop "Menu Video Link"). mediaVideo lays the video but never autoplays it there (the menu is a fixed overlay hidden by visibility, so it always counts as on screen); navToggle plays it on open and pauses it on close. File and Dropbox links only; a YouTube or Vimeo link would play unseen.
 - Hexagon scroll mask panels (#428): put `data-video-link` on the panel's
   image frame (the `<img>`'s parent). When the link is playable,
   `scrollEnlargeSnap` settles the whole frame from `scale: 1.2`, so the video
