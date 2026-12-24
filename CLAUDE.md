@@ -40,6 +40,8 @@ Read `docs/reference/hybrid-lane-routing.md` before building.
 - **Animations are `data-reveal` on the element itself,** set in the Designer, with `data-reveal-delay` for staggers. Never on a wrapper, never added in code by class name.
 - **CMS collection names are client-facing labels** that start with an emoji (`🍜 Dining`); slugs stay plain.
 - **Fix obvious typos in client copy** while uploading, log old and fixed text; only wording choices go to the client.
+- **Links that leave the site open in a new tab (Omar V56, 2026-12-23):** menus, PDFs, Webflow-hosted files, booking sites, social. Links between site pages stay in the same tab. A CMS-bound link has no new-tab flag in the Data API: tick it in the Designer, or bind the component's link-target prop (Hero "Button Link Target") to `_blank`.
+- **No CTA without a destination (Omar V66/V67, 2026-12-23):** every visible link or button goes somewhere real. A link that only carries data (quiz tags, nest hooks) is a Div; an optional CMS link hides when empty (hide-empty embed in Global Styles).
 
 ## Custom code delivery
 
