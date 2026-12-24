@@ -755,9 +755,11 @@ Every collection has its folders in the order of the table in `final-review-2026
 | Split image text light | `22f24909-4cb8-d01f-dda8-1c461c55affe` | Night - Image | Image (Night) | Images |
 | Split image text light | `54038270-27b7-6232-ae84-437b289ac64d` | Night - Video | Video (Night) | Images |
 | Split image text light | `000e7667-74c5-858a-16c3-0d2698038cb0` | Night - Heading | Heading (Night) | Content |
-| Split image text light | `78558e6b-1567-5f43-15bd-3b714afa4d7c` | Night - Button Text | CTA label (Night) | Content |
-| Split image text light | `e982fcea-d4f2-0b76-93e5-c907566942a7` | Night - Button Link | CTA (Night) | Content |
+| Split image text light | `78558e6b-1567-5f43-15bd-3b714afa4d7c` | Night - Button Text | Button text (Night) | Content |
+| Split image text light | `e982fcea-d4f2-0b76-93e5-c907566942a7` | Night - Button Link | Button link (Night) | Content |
 | Split image text light | `858c6171-3e04-be31-36e1-15b742ca1404` | Night - Text | Body (Night) | Content |
+
+Split image text light, renamed 24 Dec 2026 after names drifted onto the wrong props: `8cb8fc44` Heading (Content), `3f50e93d` Body (Content), `2987f69a` Button text (Content), `74281d6b` Button link (Content), `891f2fc2` Caption (Content), `6f4f6c76` Image (Images), `5a63a678` Second image (Images, the smaller extra photo beside the main one), `b77eb9b4` Heading visible, `efca1c25` Button visible, `b88e504f` Caption visible, `e03c2330` Second image visible (off on all 6 instances).
 | Venue Card Fullbleed Tall | `56b4192c-b197-c8ee-3c9a-e6791c20a872` | Night - Image | Image (Night) | Image |
 | Venue Card Fullbleed Tall | `253ea9c9-f8e5-381c-ca71-6f529ab829e6` | Night - Video | Video (Night) | Image |
 | Venue Card Fullbleed Tall | `d181cbd9-dbf9-2625-3bec-af376cf95ca4` | Night - Heading | Heading (Night) | Content |
