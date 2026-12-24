@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.86
+
+### Patch Changes
+
+- 920b56c: Map: Omar's colours (black and white map, light blue sea, ash green pins, terracotta when picked, army green hotel pin)
+
 ## 1.3.85
 
 ### Patch Changes
