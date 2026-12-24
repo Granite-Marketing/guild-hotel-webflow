@@ -41,25 +41,28 @@ const DEFAULT_ZOOM = 15
 const MAX_ZOOM = 18
 const PANEL_GAP = 48
 
+// Omar, 24 Dec (OM1): ash green places with the army green ring, terracotta
+// when picked; the hotel pin matches the army green panel.
 const pinColors = {
-  normal: { fill: '#906E58', stroke: '#F4EFDF' },
-  active: { fill: '#272516', stroke: '#F4EFDF' },
+  normal: { fill: '#44432F', stroke: '#29310C' },
+  active: { fill: '#F26849', stroke: '#29310C' },
 }
 
-// Warm greyscale to sit under the tan content panel; POIs and transit hidden.
+// Omar, 24 Dec (OM1): a black and white map so the brand colours stand out,
+// with a very light blue sea. POIs and transit hidden.
 const mapStyles: google.maps.MapTypeStyle[] = [
-  { elementType: 'geometry', stylers: [{ color: '#ECE8DD' }] },
+  { elementType: 'geometry', stylers: [{ color: '#F2F2F2' }] },
   { elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
-  { elementType: 'labels.text.fill', stylers: [{ color: '#6F6A5E' }] },
-  { elementType: 'labels.text.stroke', stylers: [{ color: '#F4EFDF' }] },
+  { elementType: 'labels.text.fill', stylers: [{ color: '#6E6E6E' }] },
+  { elementType: 'labels.text.stroke', stylers: [{ color: '#FFFFFF' }] },
   { featureType: 'poi', stylers: [{ visibility: 'off' }] },
   { featureType: 'transit', stylers: [{ visibility: 'off' }] },
   { featureType: 'administrative.land_parcel', stylers: [{ visibility: 'off' }] },
   { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#FFFFFF' }] },
-  { featureType: 'road.arterial', elementType: 'geometry', stylers: [{ color: '#FBF9F3' }] },
-  { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#DCD5C3' }] },
-  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#C9D1CF' }] },
-  { featureType: 'water', elementType: 'labels.text.fill', stylers: [{ color: '#8C9693' }] },
+  { featureType: 'road.arterial', elementType: 'geometry', stylers: [{ color: '#FFFFFF' }] },
+  { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#DADADA' }] },
+  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#D4E6F4' }] },
+  { featureType: 'water', elementType: 'labels.text.fill', stylers: [{ color: '#7C93A6' }] },
 ]
 
 interface MapPoint {
@@ -217,7 +220,7 @@ const buildMap = async (root: HTMLElement, points: MapPoint[]) => {
       transform: 'translate(-50%, -50%)',
       width: '2.75rem',
       height: '2.75rem',
-      background: '#4A1217',
+      background: '#29310C',
       clipPath: 'polygon(0 30%, 30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%)',
       pointerEvents: 'none',
     })
