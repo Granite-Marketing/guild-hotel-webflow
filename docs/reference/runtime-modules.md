@@ -63,6 +63,7 @@ Every module is called once from `src/index.ts` inside `Webflow.push`.
 | hoverFollowImage | `hoverFollowImage.ts` | wired (v1.1.4) | D, after imageTrailHover |
 | map | `map.ts` (+ `mapNeeds.ts`) | wired (unreleased) | D, after roomListHoverPreview |
 | hoverImageSwap | `hoverImageSwap.ts` | wired (rooms quiz, Site Nav menu) | D, after roomListHoverPreview |
+| propertyMap | `propertyMap.ts` | wired (/history Discover the Property) | D, after hoverImageSwap |
 | tabDropdown | `tabDropdown.ts` | wired (M6, next release) | before the scroll engine, after buttonHover |
 | gsapSmoothScroll (ScrollSmoother engine) | `gsapSmoothScroll.ts` | opt-in | swap in `smoothScroll.ts` |
 
@@ -1609,3 +1610,7 @@ Recommend Vimeo (`background=1` has no chrome at any point) and tell the client 
 ## privacyChoices (PC1, #832, 23 Dec)
 
 `[data-privacy-settings]` (the opt-out button on /your-privacy-choices) opens the Usercentrics settings layer through `window.__ucCmp.showSecondLayer()`. Before Usercentrics has loaded the click does nothing. The privacy request form "Guild Privacy Request" is a kept form in `emailLinks` (page URL and UTM fields, first name thanks).
+
+### propertyMap
+
+Omar para 70: on /history "Discover the Property", hovering a hotspot (desktop) or tapping it (touch) shows that area's highlighted map, name and learn-more link. Contract: `[data-property-map]` root; `[data-property-map-spot="{key}"]` buttons on the map; `[data-property-map-layer="{key}"]` stacked highlight images; `[data-property-map-detail="{key}"]` name and link. Active parts carry `is-active` (Designer combos hold the look); the Designer's `is-active` spot is the resting area. Keys: lobby, courtyard, pool, zuma.

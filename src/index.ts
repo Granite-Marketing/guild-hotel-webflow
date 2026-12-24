@@ -54,6 +54,7 @@ import { opticalAlign } from '$utils/opticalAlign'
 import { placeholderLinks } from '$utils/placeholderLinks'
 import { removeOrphans } from '$utils/removeOrphans'
 import { pressCategories } from '$utils/pressCategories'
+import { propertyMap } from '$utils/propertyMap'
 import { privacyChoices } from '$utils/privacyChoices'
 import { categoryListing } from '$utils/categoryListing'
 import { roomGridHoverReveal } from '$utils/roomGridHoverReveal'
@@ -170,6 +171,7 @@ window.Webflow.push(() => {
   roomListHoverPreview()
   // F25, F40: /rooms quiz option hover swaps the step's photo.
   hoverImageSwap()
+  propertyMap()
   // F26: /rooms quiz steps, selection and CMS-driven room matches.
   roomsQuiz()
   mediaTabs()

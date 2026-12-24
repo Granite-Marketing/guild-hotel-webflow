@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.90
+
+### Patch Changes
+
+- Property map on /history: hover or tap a hotspot to see that area, its name and its link.
+
 ## 1.3.89
 
 ### Patch Changes
