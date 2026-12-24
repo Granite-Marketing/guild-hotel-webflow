@@ -515,3 +515,26 @@ test('edges: at 1440 with the gallery top scrolled above the screen, the first r
   const atTop = await clearances(page)
   expect(atTop.firstRowTop).toBeGreaterThanOrEqual(atTop.navBottom)
 })
+
+// Stephen, 24 Dec (live /gallery): the page loads with the gallery below the
+// screen, the visitor scrolls to it and drags at Normal without touching zoom.
+// The bounds must be measured at that drag, not at load.
+test('edges: at 1440 a gallery that loaded below the screen still keeps its first row clear of the nav', async ({ page }) => {
+  test.setTimeout(60_000)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      document.body.style.paddingTop = '1500px'
+    })
+  })
+  await openFixture(page, 'gallery', '?nav')
+  await settle(page)
+  await page.evaluate(() => {
+    const top = document.querySelector<HTMLElement>('#gallery')!.getBoundingClientRect().top + window.scrollY
+    window.scrollTo(0, top)
+  })
+  await page.waitForTimeout(300)
+  await dragBoard(page, 1440, 900, 1)
+  const atTop = await clearances(page)
+  expect(atTop.firstRowTop).toBeGreaterThanOrEqual(atTop.navBottom)
+})

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.94
+
+### Patch Changes
+
+- Gallery canvas measures its pan bounds at each press, so the top row clears the nav even when the page loaded with the gallery below the screen.
+
 ## 1.3.93
 
 ### Patch Changes
