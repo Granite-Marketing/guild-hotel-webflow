@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.88
+
+### Patch Changes
+
+- 8531c81: Dining image trio: the collapse starts a beat later, runs slower and lands harder (V23)
+
 ## 1.3.87
 
 ### Patch Changes
