@@ -1,0 +1,178 @@
+{
+ "crawledAt": "2026-12-24T00:42:04.229Z",
+ "note": "staging has no sitemap; pages from Data API (non-draft static pages + published items of collections with a page path). 14 /quiz-options/* items 404 and are skipped. Counts: img tags with no or empty alt.",
+ "pages": {
+  "/accessibility": {
+   "imgs": 26,
+   "missingWithSrc": 4
+  },
+  "/dining": {
+   "imgs": 48,
+   "missingWithSrc": 8
+  },
+  "/contact": {
+   "imgs": 32,
+   "missingWithSrc": 4
+  },
+  "/blog": {
+   "imgs": 43,
+   "missingWithSrc": 4
+  },
+  "/": {
+   "imgs": 70,
+   "missingWithSrc": 7
+  },
+  "/arts": {
+   "imgs": 140,
+   "missingWithSrc": 8
+  },
+  "/dining/pool-lounge": {
+   "imgs": 41,
+   "missingWithSrc": 10
+  },
+  "/dining/lobbybar": {
+   "imgs": 49,
+   "missingWithSrc": 9
+  },
+  "/dining/garden-terrace": {
+   "imgs": 47,
+   "missingWithSrc": 16
+  },
+  "/dining/solana-coffee": {
+   "imgs": 42,
+   "missingWithSrc": 7
+  },
+  "/dining/zuma": {
+   "imgs": 43,
+   "missingWithSrc": 14
+  },
+  "/faq": {
+   "imgs": 26,
+   "missingWithSrc": 4
+  },
+  "/guidelines": {
+   "imgs": 30,
+   "missingWithSrc": 4
+  },
+  "/happenings": {
+   "imgs": 42,
+   "missingWithSrc": 8
+  },
+  "/history": {
+   "imgs": 63,
+   "missingWithSrc": 5
+  },
+  "/gallery": {
+   "imgs": 116,
+   "missingWithSrc": 43
+  },
+  "/legal-corporate/legal": {
+   "imgs": 124,
+   "missingWithSrc": 29
+  },
+  "/legal-corporate/corporate": {
+   "imgs": 124,
+   "missingWithSrc": 29
+  },
+  "/offers/valet-stay": {
+   "imgs": 39,
+   "missingWithSrc": 4
+  },
+  "/offers/stay-for-breakfast": {
+   "imgs": 39,
+   "missingWithSrc": 4
+  },
+  "/offers": {
+   "imgs": 38,
+   "missingWithSrc": 4
+  },
+  "/neighborhood": {
+   "imgs": 78,
+   "missingWithSrc": 14
+  },
+  "/offers/fly-in-unwind": {
+   "imgs": 39,
+   "missingWithSrc": 4
+  },
+  "/meetings": {
+   "imgs": 115,
+   "missingWithSrc": 36
+  },
+  "/privacy-policy": {
+   "imgs": 26,
+   "missingWithSrc": 4
+  },
+  "/press": {
+   "imgs": 122,
+   "missingWithSrc": 14
+  },
+  "/rooms": {
+   "imgs": 142,
+   "missingWithSrc": 88
+  },
+  "/rooms/apprentice-queen-ada": {
+   "imgs": 54,
+   "missingWithSrc": 15
+  },
+  "/rooms/city-level-below-ground": {
+   "imgs": 54,
+   "missingWithSrc": 19
+  },
+  "/rooms/apprentice-king-ada": {
+   "imgs": 54,
+   "missingWithSrc": 15
+  },
+  "/rooms/cozy-courtyard-king": {
+   "imgs": 54,
+   "missingWithSrc": 19
+  },
+  "/rooms/cozy-courtyard-queen": {
+   "imgs": 54,
+   "missingWithSrc": 19
+  },
+  "/rooms/cozy-king": {
+   "imgs": 54,
+   "missingWithSrc": 19
+  },
+  "/rooms/guild-loft-suite": {
+   "imgs": 54,
+   "missingWithSrc": 19
+  },
+  "/rooms/guild-double": {
+   "imgs": 54,
+   "missingWithSrc": 19
+  },
+  "/rooms/guild-city-level-loft": {
+   "imgs": 54,
+   "missingWithSrc": 19
+  },
+  "/rooms/guild-corner-loft-suite": {
+   "imgs": 54,
+   "missingWithSrc": 19
+  },
+  "/rooms/cozy-queen": {
+   "imgs": 54,
+   "missingWithSrc": 19
+  },
+  "/rooms/society-king-ada": {
+   "imgs": 54,
+   "missingWithSrc": 15
+  },
+  "/rooms/two-bedroom-loft-suite": {
+   "imgs": 56,
+   "missingWithSrc": 21
+  },
+  "/wellness-events": {
+   "imgs": 41,
+   "missingWithSrc": 4
+  },
+  "/your-privacy-choices": {
+   "imgs": 26,
+   "missingWithSrc": 4
+  },
+  "/wellness": {
+   "imgs": 42,
+   "missingWithSrc": 8
+  }
+ }
+}
