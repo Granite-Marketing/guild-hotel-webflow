@@ -186,7 +186,7 @@ for (const viewport of [
   })
 
   test(`${viewport.width}: the copy still starts after the nav when the bundle takes long to run (NEW-02)`, async ({ page }) => {
-    // MUTATION: dropping the gsap.delayedCall(0) around the hero copy delay turns this red (seen live, 26 Dec).
+    // MUTATION: calling startCopy without gsap.delayedCall(0) on a photo hero turns this red (seen live, 26 Dec).
     await page.setViewportSize(viewport)
     const { nav, text } = await entranceTimes(page, false, '?busy=1')
     expect(text).toBeGreaterThan(nav + 0.1)

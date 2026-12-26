@@ -500,7 +500,7 @@ On-load word reveal for the hero heading.
 On-load hero order (M23, N33, V9): the photo scales, then the nav fades in
 (`HERO_NAV_DELAY` 0.1s), then the hero copy starts (`HERO_TEXT_DELAY` 0.3s, read
 by scrollReveal; shortened from 0.7s and 1.1s by NEW-02, 26 Dec).
-The copy delay starts on gsap's first tick after the bundle, or it would run out while
+On a photo hero the copy delay starts on gsap's first tick after the bundle, or it would run out while
 the bundle is still busy and the copy would beat the nav. The photo no longer fades: it is visible from the first paint,
 zoomed (V9, 23 Dec, overrides N33 for the photo only). `reveal-prehide.css`
 holds the photo zoomed and the nav hidden (the nav only on pages with a hero

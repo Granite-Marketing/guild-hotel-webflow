@@ -46,7 +46,7 @@
  */
 
 import { prepareLineMaskReveal } from '$utils/lineMaskReveal'
-import { afterHeroVideo, HERO_TEXT_DELAY } from '$utils/heroImageScale'
+import { HERO_TEXT_DELAY, HERO_VIDEO_ATTRIBUTE, afterHeroVideo } from '$utils/heroImageScale'
 import { parseRevealStart } from '$utils/revealStart'
 
 const EASE = 'power3.out'
@@ -284,9 +284,14 @@ export const scrollReveal = () => {
       // The hero copy plays on load, after the photo zoom starts and the nav fade (N33, V9), never on scroll: on phones it sits below `top 90%` and waited for a scroll (M20, M21).
       // D6: on a video hero the copy waits for the video with the nav (same signal, same wait cap).
       if (element.matches(HERO_SELECTOR)) {
-        // The outer call waits for gsap's next tick: its clock stands still while the bundle runs, so a delay set now would be
-        // partly used up by the first frame and the copy would start before the nav (NEW-02).
-        afterHeroVideo(() => gsap.delayedCall(0, () => gsap.delayedCall(delay + HERO_TEXT_DELAY, reveal.play)))
+        const startCopy = () => {
+          afterHeroVideo(() => gsap.delayedCall(delay + HERO_TEXT_DELAY, reveal.play))
+        }
+        // A photo hero starts on gsap's next tick: its clock stands still while the bundle runs, so a delay set now would be
+        // partly used up by the first frame and the copy would start before the nav (NEW-02). A video hero listens at once,
+        // or it could miss the video's signal.
+        if (document.querySelector(`[${HERO_VIDEO_ATTRIBUTE}]`)) startCopy()
+        else gsap.delayedCall(0, startCopy)
         return
       }
       ScrollTrigger.create({
