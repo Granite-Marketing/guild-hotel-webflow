@@ -41,10 +41,10 @@ const DEFAULT_ZOOM = 15
 const MAX_ZOOM = 18
 const PANEL_GAP = 48
 
-// Omar, 24 Dec (OM1): ash green places with the army green ring, terracotta
+// Omar, 26 Dec (SW-04): copper places with the army green ring (OM1, 24 Dec), terracotta
 // when picked; the hotel pin matches the army green panel.
 const pinColors = {
-  normal: { fill: '#44432F', stroke: '#29310C' },
+  normal: { fill: '#906E58', stroke: '#29310C' },
   active: { fill: '#F26849', stroke: '#29310C' },
 }
 

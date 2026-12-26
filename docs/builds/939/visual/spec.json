@@ -1,0 +1,17 @@
+{"routes": [
+ {"path": "/", "frames": [
+   {"at_ms": [0, 400, 1000, 2000], "measure": ["[data-nav=\"header\"] .site-nav_bar", ".hero-fullbleed-centered_component h1"]},
+   {"at_ms": [1500, 3500], "scroll_to": ".section_footer-links", "measure": [".section_footer-links", ".es-floating-button-container", "#usercentrics-cmp-ui .privacyButton"]}
+ ]},
+ {"path": "/meetings", "frames": [
+   {"at_ms": [1500, 2500], "scroll_to": ".section_meetings-collection-features", "measure": [".site-nav_bar"]},
+   {"at_ms": [1500, 2500], "scroll_to": ".section_form-split-script-contact", "measure": [".site-nav_bar"]}
+ ]},
+ {"path": "/neighborhood", "frames": [
+   {"at_ms": [2000, 4000], "scroll_to": ".section_map-feature", "measure": ["[data-map]"]}
+ ]},
+ {"path": "/gallery", "frames": [
+   {"at_ms": [2000], "scroll_to": ".section_gallery-all", "measure": ["[data-gallery-canvas-hint]", "[data-gallery-canvas]"]}
+ ]},
+ {"path": "/contact"}
+]}

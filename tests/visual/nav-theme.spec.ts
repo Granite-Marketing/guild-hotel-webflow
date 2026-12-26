@@ -258,3 +258,15 @@ test('the Dark header keeps its dark text over a gap on a light page (NV1)', asy
   await scrollTo(1300)
   await expect.poll(rows).toEqual([[0, 80]])
 })
+
+test('over a light section the nav is army green, and the Dark header still turns cream over dark (SW-01)', async ({ page }) => {
+  // MUTATION: DARK_COLOR back to neutral-darkest turns this red.
+  const cloneColour = () => page.locator('body > [inert] a').evaluate((link) => getComputedStyle(link).color)
+  const variables = ':root{--_primitives---colors--accent:#29310c;--_primitives---colors--neutral-darkest:#262118;--_primitives---colors--neutral-lightest:#f4efdf}a{color:inherit}'
+  await openGapPage(page)
+  await page.addStyleTag({ content: variables })
+  expect(await cloneColour()).toBe('rgb(41, 49, 12)')
+  await openGapPage(page, { header: '#29310c' })
+  await page.addStyleTag({ content: variables })
+  expect(await cloneColour()).toBe('rgb(244, 239, 223)')
+})

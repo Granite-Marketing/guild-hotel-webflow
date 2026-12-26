@@ -198,6 +198,19 @@
   border-bottom-color: transparent;
 }
 
+/* "click / drag" hint (NEW-05): never in the way of a drag or click. Touch has
+   "tap to enter gallery" instead, so it is hidden there before the script runs;
+   the same test as finePointer in galleryCanvas.ts. */
+[data-gallery-canvas-hint] {
+  pointer-events: none;
+}
+
+@media (hover: none), (pointer: coarse), (pointer: none) {
+  [data-gallery-canvas-hint] {
+    display: none;
+  }
+}
+
 /* Pill labels sit on the pill's centre: no tab underline room below them. */
 [data-gallery-canvas-enter],
 [data-gallery-canvas-exit],

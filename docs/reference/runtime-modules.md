@@ -59,6 +59,7 @@ Every module is called once from `src/index.ts` inside `Webflow.push`.
 | mediaTabs | `mediaTabs.ts` | wired (next release) | D, after roomListHoverPreview |
 | stickyCta | `stickyCta.ts` | wired (next release) | G, last |
 | dayNightPicker | `dayNightPicker.ts` | wired | G, after stickyCta and stickyBook |
+| footerFloatingButtons | `footerFloatingButtons.ts` | wired (SW-05, next release) | G, after dayNightPicker |
 | roomGridHoverReveal | `roomGridHoverReveal.ts` | wired (v1.1.4) | D, after imageHoverScale |
 | hoverFollowImage | `hoverFollowImage.ts` | wired (v1.1.4) | D, after imageTrailHover |
 | map | `map.ts` (+ `mapNeeds.ts`) | wired (unreleased) | D, after roomListHoverPreview |
@@ -498,8 +499,10 @@ On-load word reveal for the hero heading.
 ### heroImageScale
 
 On-load hero order (M23, N33, V9): the photo scales, then the nav fades in
-(`HERO_NAV_DELAY` 0.7s), then the hero copy starts (`HERO_TEXT_DELAY` 1.1s, read
-by scrollReveal). The photo no longer fades: it is visible from the first paint,
+(`HERO_NAV_DELAY` 0.1s), then the hero copy starts (`HERO_TEXT_DELAY` 0.3s, read
+by scrollReveal; shortened from 0.7s and 1.1s by NEW-02, 26 Dec).
+On a photo hero the copy delay starts on gsap's first tick after the bundle, or it would run out while
+the bundle is still busy and the copy would beat the nav. The photo no longer fades: it is visible from the first paint,
 zoomed (V9, 23 Dec, overrides N33 for the photo only). `reveal-prehide.css`
 holds the photo zoomed and the nav hidden (the nav only on pages with a hero
 photo) with the same 3s fail-safe. Wired in `src/index.ts` right after `scrollReveal()`.
@@ -887,6 +890,7 @@ Category filter for a gallery grid, driven by the sticky subnav tag pill
 - Root `[data-gallery-canvas]` on the `[data-gallery-filter]` section. The items' common parent is the board (`.gallery-all_grid`), its parent the window (`.gallery-all_scroller`); layout CSS in `docs/reference/site-head/gallery-canvas.css` (bundled into `site.css`), scoped to the attribute so venue galleries keep their grid.
 - Controls: `[data-gallery-canvas-zoom="out|reset|in"]` links (out and in drawn as circled minus and plus, `aria-disabled` at the ends; the reset link reads "zoom" and resets to Normal, its aria-label names the level).
 - Touch (Figma 19 Nov): the root gets `is-gated`; the board is still and a swipe scrolls the page until the visitor taps the window or `[data-gallery-canvas-enter]` ("tap to enter gallery", in `.gallery-all_enter`). Then `is-entered`: the window is fixed full screen over the nav, page scroll stops, a finger drags the board, and the filter bar (full width, `data-tab-dropdown-hint="filter by"`) sits above zoom (left) and `[data-gallery-canvas-exit]` (right, in `.gallery-all_exit` inside `.gallery-all_controls`). Exit or Escape leaves. The joystick is retired (hidden).
+- Hint (NEW-05, optional): `[data-gallery-canvas-hint]`, the "click / drag" label, a Webflow element placed directly in the root beside `.gallery-all_enter`, positioned absolute over the window (from 992px the root is a grid), never inside the window or board, and with no `data-reveal` (it would show the hint again). The module only hides it: it takes no pointer events and fades out at the first drag, photo click, zoom step (buttons or keys) or arrow key, staying gone until the page is loaded again. Hovering, scrolling, a zoom button that changes nothing and the filter leave it. Reduced motion: no fade. Touch: never shown; `gallery-canvas.css` hides it before the script runs, so paste that file into the Gallery Canvas Styles embed when adding the hint.
 - Rows: fixed height (414 / 320 / 224px), photos at their natural aspect, never stretched or cropped, each row centred (rows may differ in width; Stephen 9 Dec), never repeated. No row holds a single photo while two or more are shown. Board width follows the photo count: about the window's shape, at least 1.5 window widths (2.5 on phones); `data-gallery-canvas-width="<n>"` on the root fixes it at n window widths. Edges fade into the section colour (`::after` on the window). Zoom steps 0.33 (wide), 0.5 (overview), 1 (normal), 1.6 (close up); rows are packed so the board fits across at the overview (V29, #661). Photos take a new mixed order on every visit, no category more than three in a row, moved in the page so the lightbox follows it (V27). Dragged to its ends, the board's first row rests below the fixed nav and its last row above the zoom and category bars, both measured live (V28).
 - Mouse: GSAP Draggable + InertiaPlugin (Webflow GSAP 3.15.0 plugins, must be loaded on the site). The wheel always scrolls the page; zoom is the three buttons only. Touch: the board is still until the visitor taps to enter (see above).
 - Listens for `gallery-filter:change` (dispatched by galleryFilter) to re-lay out and glide back to centre at Normal.
@@ -951,6 +955,9 @@ referrer-restricted browser key is an attribute set in Webflow.
   page), so no `data-lenis-prevent` or pointer-events switch is needed.
 - The static image stays underneath as the fallback. On a key or referrer
   error Google calls `gm_authFailure` and the map canvas is removed.
+- Pin colours: places copper `#906E58` with an army green `#29310C` ring
+  (SW-04, 26 Dec), a selected place terracotta `#F26849`, the hotel army green.
+  Check: `npx playwright test map-pins`.
 - Styling is a legacy `styles` array (no Map ID), so markers are custom
   `OverlayView` buttons, not Advanced Markers.
 
@@ -1265,9 +1272,10 @@ back up fans them out again.
 ### navTheme
 
 Feedback F01, ported from NGA. The fixed Site Nav (`[data-nav="header"]`,
-bar `.site-nav_bar`) turns dark over light backgrounds and stays cream over
+bar `.site-nav_bar`) turns army green (Colors/Accent, SW-01, 26 Dec; the
+"dark" nav below) over light backgrounds and stays cream over
 photos and dark sections, splitting exactly at section edges. A fixed,
-aria-hidden, inert clone of the bar in the dark colour sits over the real
+aria-hidden, inert clone of the bar in that colour sits over the real
 bar; a `mask-image` gradient shows it only where the bar overlaps a light
 area. The mask is recomputed each frame only while something can move
 (scroll, wheel, touch, key, pointer, resize, load, ScrollTrigger refresh),
@@ -1495,6 +1503,21 @@ RM1 (2026-12-10, Safari): the button's outermost z-indexed ancestor is lifted to
 ### dayNightPicker (10 Dec 2026)
 
 The floating day and night pill on phones and tablets, `[data-day-night-picker]`: the "Day Night Picker" component, one instance inside Site Nav, so every page has it. `dayNight` owns the mode. This module hides the pill for the first 120px of scroll (hero copy sits there), lifts it 12px above any bottom menu or docked button that overlaps its spot, and hides it while a bottom menu is open, over `[data-gallery-canvas]`, over `[data-history-collapse]` until `historyStickyYear` adds `data-history-collapse-done` (the photo fills the screen and its caption has finished animating), and over the booking CTA and footer. Pop-ups and the open nav menu cover it by stacking. At 992px and up the nav bar holds the buttons and the pill is hidden. Anything new that docks at the bottom of the screen must be added to its `OBSTACLE_SELECTOR`. Test: `npx playwright test tests/visual/day-night-picker.spec.ts`.
+
+### footerFloatingButtons (SW-05, #941, 26 Dec 2026)
+
+The accessibility button (Elfsight) and the round privacy button (Usercentrics) leave while `.section_footer-links` (`FOOTER_SELECTOR` in `stickyCta.ts`) is on screen and return above it. No Designer attributes: both are third-party widgets that add themselves to `<body>`, late or never. Hidden means `inert` at once and a 0.3s fade to `visibility: hidden`, held by a Web Animation.
+
+| Service | Live DOM (staging, 26 Dec) | What is hidden |
+|---|---|---|
+| Usercentrics | `aside#usercentrics-cmp-ui`, open shadow root; banner (`.cmp.first`), settings (`.cmp.second`) and round button (`.privacyButton`) replace each other in it | `.privacyButton` |
+| Elfsight | `.es-portal-root[class*="eapps-accessibility"]`, one open shadow host for the button and a second for the open menu | `.es-floating-button-container` |
+
+- Hide the button inside the shadow root, never the host. A hidden Usercentrics host makes its own focus call fail when the settings window opens, and Elfsight's `:host { ... !important }` ignores styles from outside.
+- Never write the button's inline opacity or visibility: Elfsight writes both when its menu opens and closes. The held animation outranks them.
+- An accessibility menu left open stays open and usable at the footer.
+- Late widgets and state changes come from one MutationObserver on direct children only (body, portal, shadow roots). A renamed class or a closed shadow root means the button simply stays visible.
+- Test: `npx playwright test tests/visual/footer-floating-buttons.spec.ts`. Its stand-ins copy the DOM above; update them when a service changes.
 
 ### dayNight (spec #338, ticket #339)
 

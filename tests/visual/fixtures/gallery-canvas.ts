@@ -63,6 +63,18 @@ if (fixtureOptions.has('nav')) {
   document.body.prepend(header)
 }
 
+// `?hint` adds the "click / drag" hint (NEW-05) to both galleries, where the
+// Webflow element sits: a sibling of the window, over the middle of the board.
+if (fixtureOptions.has('hint')) {
+  document.querySelectorAll('[data-gallery-canvas]').forEach((root) => {
+    const hint = document.createElement('div')
+    hint.setAttribute('data-gallery-canvas-hint', '')
+    hint.className = 'gallery-all_hint'
+    hint.textContent = 'click / drag'
+    root.append(hint)
+  })
+}
+
 gsap.registerPlugin(ScrollTrigger)
 galleryFilter()
 galleryCanvas()

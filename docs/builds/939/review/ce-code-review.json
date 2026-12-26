@@ -1,0 +1,98 @@
+{
+ "status": "complete",
+ "verdict": "Ready to merge",
+ "scope": {
+  "base": "1667e91bdb711f89f028e002e5a02127555e307d",
+  "branch": "build/939-spec-guild-final-feedback-round-26-dec-1",
+  "head_sha": "ba4e4d5030c86eb8b73fb57ac22121a4f64b484b",
+  "pr_url": null,
+  "files_changed": 22
+ },
+ "intent": "Nav and hero text appear 0.1s and 0.3s after the bundle, nav army green over light sections, copper map places, third-party round buttons hide at the footer, gallery drag hint goes after the first interaction.",
+ "intent_confidence": "explicit",
+ "reviewers": [
+  "correctness",
+  "adversarial-codex"
+ ],
+ "findings": [
+  {
+   "#": 1,
+   "title": "The \"before the script runs\" phone hint test cannot fail when the CSS that does it is removed",
+   "severity": "P3",
+   "file": "tests/visual/gallery-canvas.spec.ts",
+   "line": 675,
+   "confidence": 100,
+   "autofix_class": "gated_auto",
+   "owner": "downstream-resolver",
+   "requires_verification": true,
+   "pre_existing": false,
+   "suggested_fix": "Also assert `await expect(hintIn(page)).toHaveCSS('display', 'none')`, which only the media rule in gallery-canvas.css can satisfy.",
+   "first_evidence": "test('hint: a phone never shows it, before the script runs, once entered or after leaving'",
+   "why_it_matters": "The fixture adds the hint and galleryCanvas() sets autoAlpha 0 in the same script task, so the MutationObserver first reads the style after the module has hidden it. Deleting the touch media rule, the only thing that hides the hint before the script on the real page, leaves the test green.",
+   "evidence": [
+    "tests/visual/fixtures/gallery-canvas.ts: root.append(hint) runs in the same task as galleryCanvas()",
+    "src/utils/galleryCanvas.ts: gsap.set(hint, finePointer ? { pointerEvents: 'none' } : { autoAlpha: 0 })"
+   ],
+   "reviewers": [
+    "correctness",
+    "adversarial-codex"
+   ],
+   "independent_reviewers": [
+    "correctness",
+    "adversarial-codex"
+   ]
+  }
+ ],
+ "actionable_findings": [
+  {
+   "#": 1,
+   "title": "The \"before the script runs\" phone hint test cannot fail when the CSS that does it is removed",
+   "severity": "P3",
+   "file": "tests/visual/gallery-canvas.spec.ts",
+   "line": 675,
+   "confidence": 100,
+   "autofix_class": "gated_auto",
+   "owner": "downstream-resolver",
+   "requires_verification": true,
+   "pre_existing": false,
+   "suggested_fix": "Also assert `await expect(hintIn(page)).toHaveCSS('display', 'none')`, which only the media rule in gallery-canvas.css can satisfy.",
+   "first_evidence": "test('hint: a phone never shows it, before the script runs, once entered or after leaving'",
+   "why_it_matters": "The fixture adds the hint and galleryCanvas() sets autoAlpha 0 in the same script task, so the MutationObserver first reads the style after the module has hidden it. Deleting the touch media rule, the only thing that hides the hint before the script on the real page, leaves the test green.",
+   "evidence": [
+    "tests/visual/fixtures/gallery-canvas.ts: root.append(hint) runs in the same task as galleryCanvas()",
+    "src/utils/galleryCanvas.ts: gsap.set(hint, finePointer ? { pointerEvents: 'none' } : { autoAlpha: 0 })"
+   ],
+   "reviewers": [
+    "correctness",
+    "adversarial-codex"
+   ],
+   "independent_reviewers": [
+    "correctness",
+    "adversarial-codex"
+   ]
+  }
+ ],
+ "triage_groups": [],
+ "pre_existing_findings": [],
+ "requirements_completeness": null,
+ "learnings": [],
+ "agent_native_gaps": [],
+ "deployment_notes": [],
+ "residual_risks": [
+  "footerFloatingButtons depends on each widget having its shadow root when its node is inserted. Both do today (checked on staging with each service held back until the footer was on screen); if a service changes that, its button would stay visible until the visitor scrolls past the footer edge.",
+  "A touch laptop with a mouse as primary pointer shows the hint, matching the gallery's existing input-mode rule (tap to enter does not show there either); peer finding not retained."
+ ],
+ "testing_gaps": [
+  "The video hero browser test covers only the time limit; the video-started signal is covered by tests/factory/hero-video-load.test.mjs."
+ ],
+ "coverage": {
+  "depth": "focused",
+  "notes": "Focused path: one in-context correctness read plus one independent cross-model adversarial read. No other reviewer agents and no validator ran. Criteria: root CLAUDE.md and src/utils/CLAUDE.md (no CODING_STANDARDS.md). No packs declared, no REVIEW.md. Plan discovery not done: the caller puts plans off-limits. Not assessed: learnings, agent-native gaps, deployment notes. Untracked files excluded: .claude/build/, docs/builds/939/. Peer: route codex, requested gpt-6-luna at xhigh, actual gpt-6-luna, effort actual unverified, receipt_supported true, independence_verified true. Changed browser specs: 74 passed. Built bundle checked headless on staging at 1440 and 390."
+ },
+ "peer": {
+  "outcome": "folded",
+  "coverage": "cross-model pass: route codex, requested gpt-6-luna at xhigh, model_actual gpt-6-luna, effort_actual unverified, receipt_supported true, independence_verified true; two findings not retained after a live check, one testing gap retained"
+ },
+ "artifact_path": "/tmp/compound-engineering-501/ce-code-review/20261226-172850-1e093403",
+ "run_id": "20261226-172850-1e093403"
+}

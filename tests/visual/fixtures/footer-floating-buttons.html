@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: accessibility and privacy buttons leave at the footer (SW-05)</title>
+    <style>
+      body { margin: 0; font-family: sans-serif; }
+      .section_content { height: 2400px; background: #e6dcc3; }
+      .section_cta-booking-newsletter { height: 600px; background: #f4efdf; }
+      .section_footer-links { position: relative; height: 700px; background: #111; }
+      .section_footer-links a { position: absolute; bottom: 24px; color: #fff; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="section_content">Content</section>
+      <section class="section_cta-booking-newsletter">Booking CTA</section>
+    </main>
+    <footer class="section_footer-links">
+      <a href="#copyright" data-link-left style="left: 24px">Copyright</a>
+      <a href="#studio" data-link-right style="right: 48px">Studio</a>
+    </footer>
+    <script src="./footer-floating-buttons.js"></script>
+  </body>
+</html>

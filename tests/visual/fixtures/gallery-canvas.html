@@ -43,6 +43,12 @@
       .gallery-all_empty { display: none; position: absolute; inset: 40% 0 auto; text-align: center; }
       .gallery-all_empty.is-active { display: block; }
 
+      /* "click / drag" hint, added by `?hint` (NEW-05). */
+      .gallery-all_hint {
+        position: absolute; top: 50%; left: 50%; z-index: 2; transform: translate(-50%, -50%);
+        padding: 1rem 2rem; background: var(--cream); color: var(--burgundy);
+      }
+
       /* Fixed site nav, added by `?nav` (V28). */
       .site-nav_component { position: fixed; top: 0; left: 0; right: 0; z-index: 50; }
       .site-nav_bar { height: 5.5rem; display: flex; align-items: center; padding: 0 2rem; background: rgba(74, 18, 23, 0.85); color: var(--cream); }
