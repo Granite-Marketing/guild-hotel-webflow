@@ -1,0 +1,9 @@
+{
+  "note": "Values of the Dinings Link field 'Info - Menu Link' (menu-link, 895c84f8d474aba3ace70c7d3bb46609) before the File field 'Info - Menu' replaced it (#959, L-10). The other three venues were empty.",
+  "collectionId": "6ad67d7316e13e66c2b760d7",
+  "helpText": "Where the Browse the menu link in the details block goes.",
+  "items": [
+    { "id": "6ad67dd4bf36da0c182e52b7", "name": "The Lobby Bar", "menu-link": "https://cdn.prod.website-files.com/6ad6405eae8eac6d7b7c41a3/6b2b7a4c180af1f3e705541e_GuildSanDiego-LobbyBar-Menu.pdf" },
+    { "id": "6ad67dd4bf36da0c182e52b5", "name": "Garden Terrace", "menu-link": "https://cdn.prod.website-files.com/6ad6405eae8eac6d7b7c41a3/6b2b8230f08574ea2623038a_GuildSanDiego-GardenTerrace-Menu.pdf" }
+  ]
+}

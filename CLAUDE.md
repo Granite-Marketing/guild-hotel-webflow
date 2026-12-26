@@ -40,7 +40,7 @@ Read `docs/reference/hybrid-lane-routing.md` before building.
 - **Animations are `data-reveal` on the element itself,** set in the Designer, with `data-reveal-delay` for staggers. Never on a wrapper, never added in code by class name.
 - **CMS fields follow the page (Stephen, 2026-12-24).** Every collection reads like the page, top to bottom:
   - Folders: SEO first, then one field group per page section in the order the sections appear. Every field sits in a folder; no stray fields, no "Unused" left behind.
-  - Names: "<Group> - <Field>" with the group's exact words, in on-page order inside the group (heading, then text, then button, then photo or cards as they appear).
+  - Names: "<Group> - <Field>" with the group's exact words, in on-page order inside the group (heading, then text, then button, then photo or cards as they appear). In a folder with night fields, all day fields come first, then the night fields together in the same order (Stephen, 2026-12-26).
   - Field types fit the content: a short title or label is single-line plain text, never multi-line; a document is a File field; never a field that repeats Name.
   - Lists: a bulleted or numbered list of more than five short lines is one Rich Text field styled as a list; a repeating set of cards (photo, title, text) is one multi-reference laid out with grid or flex, never numbered or per-column fields.
   - Before reporting CMS work done, read the groups back against the live page.

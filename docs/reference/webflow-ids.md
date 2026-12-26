@@ -377,7 +377,7 @@ Plan and specs: `docs/figma/build-plans/M2/`.
 
 
 ### M6 mobile selectors (2026-11-03)
-- Dinings Template `text-columns-info_footer` `ef08e59e-e1c8-4fa5-2e4a-441796698213`; "browse the menu" `52aa9b80-c93e-4cba-93d4-a8b9a21a9bc0`; "discover {name}" link block `eeea8d64-cd44-b37b-cbe1-36d7c4f43bd8` (href = `venue-site-link`, hidden until a "is set" condition is added), name span `ace5e8eb-31d5-3a08-081e-747b03cb5dbc`.
+- Dinings Template `text-columns-info_footer` `ef08e59e-e1c8-4fa5-2e4a-441796698213`; "browse the menu" `52aa9b80-c93e-4cba-93d4-a8b9a21a9bc0` (File field "Info - Menu" since #959); "discover {name}" link block `eeea8d64-cd44-b37b-cbe1-36d7c4f43bd8` (href = `venue-site-link`, hidden until a "is set" condition is added), name span `ace5e8eb-31d5-3a08-081e-747b03cb5dbc`.
 - Dinings field ids: Name `70ed532b8264438896ea60b6c714cb42`, Venue site link `f3d113ca4d82d0432a5b95ea45788c6d`.
 - Style ids: `article-card-staggered_component` `1dfea01d-7b6b-d601-1af4-f839882d2c25`, its `is-right` combo `2b5ed087-cb62-4c51-49f1-90ece5e3967f`, `article-card-staggered_header.is-right` `abc99c11-07dd-a77d-609b-1fc1dfa80dc0`, `gallery-all_grid` `8038febe-99b0-d824-f8b3-4583200cc6e2`, `text-columns-info_link` `55f0dad8-f633-e2e9-9636-ec48766ef19d`.
 - Feedback round 1: Overlay Detail Panel Modal prop Item 2 arrow `fdd9647a-7a7b-2c2a-6570-e5fdbf8b8f58` (boolean, default off, on in Booking Menu's Book Now instance); chevron embed `7db7c2d6-1db6-69d4-c57a-a0deaa632c7d` after the item 2 button, class `overlay-detail-panel-modal_item-arrow` `9fb123fc-e2a7-5ac6-f091-882ae05ba5a8` (shown only on the Burgundy variant, desktop and mobile).
@@ -1102,8 +1102,17 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 - NEW-01: OpenTable embed `e1e8fef6-bfad-fff5-cad3-0190519680cd` is framed below 992px and unframed from 992px, with one rule keeping body text in the body font.
 - NEW-04: /meetings holds Form Legal Corporate Proposal `ac4f1278-12f1-0748-8e90-ad316983a2a1`, instance `580b9385-5279-f544-4830-2eaf6cb96643`; the component root carries `data-scroll-flush`. Form Request for Proposal `07b1c49f-a979-a3d8-a93a-820f2f02b379` is unused.
 - HOME-05: `hero-fullbleed-centered_text` and `offers-slider-split_text` Blue 49 are 86vw, max 30rem, below 768px. Hero variant "Mobile Short Button Label" `1eb6c0d5-60d0-db3a-5e94-41f3cf7f9625` matches; variant `a38fd15c-c782-1a32-f3fe-2bebe2b56ab2` (/dining) keeps its 180px cap.
-- SW-06: opacity sits on `overlay-detail-panel-modal_item-content.is-booking` (words and arrow together). SW-13: `property-map_spot.is-active` is transparent. GUIDE-01: `guidelines-process_number` top -2px.
+- SW-06: opacity sits on `overlay-detail-panel-modal_item-content.is-booking` (words and arrow together). SW-13: `property-map_spot.is-active` is transparent. GUIDE-01: `guidelines-process_number` top 4px since #959 (was -2px).
 - Venue Detail Modal `bf7623e5-058f-ec80-12e2-20bb187eaf9c`: Rich Text `e7f268fe-52d1-6345-f034-60f4cd9d99eb`, props "Layout options" `ba7bf4c0-ef5e-f45e-9d8d-3498adcceb37`, "Show layout options" `979afb32-68d7-52e3-c74f-a45296b10dd2`, "Show note" `e6bb1893-0f72-15f5-7168-e7fa1d30d367` ("is set" conditions on both instances). Embed `1b566a15-e828-db95-d60d-73e9d0c71876` only styles the lists and closes the empty gap.
 - Still to delete: `43be41bb99f1f43f28a6ef1653964b51`. Webflow refuses because the Legal Corporates template instance `707f801f-f221-feec-8316-719db9f97197` keeps a hidden value for the removed "Options" prop. No tool can clear it; replace that instance in the Designer, then delete. Values: `docs/reference/archive/venue-layout-options-2026-12-26.json`.
 - NEW-05 (#945): class `gallery-all_hint` `2cd5bb00-3255-433f-6a64-87b08b508a12` (hidden at medium and below), marked `data-gallery-canvas-hint`. /gallery `bcbb7333-30c4-d403-5f7c-51b78a18898e`, /arts `cc43fe13-3dc6-1a9e-ae47-eaccf59ae480`. The Gallery Canvas Styles embed holds the matching rules.
 - Release: footer bundle v1.3.98 (26 Dec); head `site.css` stays at v1.3.83, unchanged since.
+
+## Second list, 26 Dec evening (#959)
+
+- GUIDE-01: `guidelines-process_number` `7898dacb-be43-5f81-978e-e31fea6e6892`, top 4px.
+- L-03: embed `de3674bd-e3a6-880b-b87c-68dc17e286b2` (Legal Corporates template), one desktop rule for items 5 and up.
+- NEW-05: combo `text-style-eyebrow-caps` + `gallery-all_hint-text` `2d3d6447-f201-eb11-c462-a8d3d94773bc` (top -1.5px), on /gallery `add6e0ba-cd87-fad9-99c2-404223fa69e9` and /arts `33b85e0a-7ca1-f15b-b945-f1dd19a43dab`.
+- L-07: `map-feature_figure is-centered is-property` `d1034318-271f-d42f-c486-ac18054cfa4e` (width 128%, 132% small, 140% tiny) and `property-map_spot` `64defd79-5a97-4a36-d2fc-890aae3e08b2` (3.375rem, 3rem medium, 1.5rem small, 1.25rem tiny).
+- HOME-05: `offers-slider-split_text` + `Blue 49` `cd3356f4-aaae-03a8-5780-88d7c605e071` (Retail Slider component `94a25033-b068-8750-3e40-d19dd23313d6` only), left aligned at small and tiny.
+- L-10: Dinings "Info - Menu" `91b70fc4fd883f608ddba7b294abe610` (File, slug `info---menu`). The button is always visible in the Designer; the Global Styles hide-empty embed hides it when the field is empty. Old "Info - Menu Link" `895c84f8d474aba3ace70c7d3bb46609` goes right after the publish; its values are in `docs/reference/archive/dinings-menu-link-2026-12-26.json`.
