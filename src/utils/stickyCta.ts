@@ -33,7 +33,9 @@ const DOCK_GAP = 32
 const DOCKED_ATTRIBUTE = 'data-sticky-cta-docked'
 /** Stephen 17 Nov (phones), 16 Dec (every width): hero buttons show docked after this many px of scroll (index.ts and its test fixture). */
 export const HERO_SHOW_AFTER = 120
-export const END_SELECTOR = '.section_cta-booking-newsletter, .section_footer-links'
+/** The site footer, for every floating button that leaves at it (src/utils/CLAUDE.md, #748). */
+export const FOOTER_SELECTOR = '.section_footer-links'
+export const END_SELECTOR = `.section_cta-booking-newsletter, ${FOOTER_SELECTOR}`
 
 /** Inline, with `important`, so the hero line mask rewriting this button's style cannot undo the dock. */
 const DOCK_STYLES: Array<[string, string]> = [
