@@ -51,7 +51,7 @@ Read `docs/reference/hybrid-lane-routing.md` before building.
 
 ## Custom code delivery
 
-One TypeScript entry (`src/index.ts`) bundles to `dist/index.js`, served from jsDelivr by git tag. Each feature is `src/utils/<name>.ts` with one named export that returns early when its selector is absent; `src/index.ts` calls every module once inside `window.Webflow.push(() => {...})`. No polling loaders, dedup guards or helpers on `window`. Module, SplitText, GSAP and scroll-engine rules: `src/utils/CLAUDE.md` and `docs/reference/runtime-modules.md`.
+One TypeScript entry (`src/index.ts`) bundles to `dist/index.js`, served from jsDelivr by git tag. Each feature is `src/utils/<name>.ts` with one named export that returns early when its selector is absent; `src/index.ts` calls every module once inside `startWhenReady(() => {...})`. No polling loaders, dedup guards or helpers on `window`. Module, SplitText, GSAP and scroll-engine rules: `src/utils/CLAUDE.md` and `docs/reference/runtime-modules.md`.
 
 - `pnpm run build`, `pnpm run dev` (watch), `pnpm run check` (typecheck).
 - Deploy: bump a changeset, tag, push, curl the jsDelivr URL for the new tag, then edit the Webflow footer URL. A pushed tag changes nothing live until the footer URL changes.

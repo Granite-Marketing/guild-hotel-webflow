@@ -16,6 +16,9 @@
  * Hidden by a held Web Animation, not autoAlpha: Elfsight writes its own inline
  * opacity and visibility on the button, and an animation outranks both without
  * touching them. `inert` makes the button unusable from the first frame.
+ *
+ * L-06 (#958): the privacy button sits as far from its corner as the
+ * accessibility button does from its own. Its service offers no such setting.
  */
 
 import { FOOTER_SELECTOR } from '$utils/stickyCta'
@@ -26,6 +29,8 @@ const ACCESSIBILITY_PORTAL_SELECTOR = '.es-portal-root[class*="eapps-accessibili
 const ACCESSIBILITY_BUTTON_SELECTOR = '.es-floating-button-container'
 /** Same fade as the other floating buttons (stickyCta), in ms. */
 const FADE = 300
+/** The accessibility button's own distance from the side and the bottom, at every width. */
+const EDGE = '16px'
 
 export const footerFloatingButtons = () => {
   const footer = document.querySelector<HTMLElement>(FOOTER_SELECTOR)
@@ -58,6 +63,10 @@ export const footerFloatingButtons = () => {
 
     // Redrawn by its service: the old element is gone, the new one is handled below.
     hidden.forEach((_, button) => !button.isConnected && hidden.delete(button))
+    roots.forEach((root) => {
+      const button = root.querySelector<HTMLElement>(PRIVACY_BUTTON_SELECTOR)
+      if (button) Object.assign(button.style, { right: EDGE, bottom: EDGE })
+    })
     if (!atFooter) {
       hidden.forEach((_, button) => show(button))
       return
