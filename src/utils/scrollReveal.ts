@@ -284,7 +284,9 @@ export const scrollReveal = () => {
       // The hero copy plays on load, after the photo zoom starts and the nav fade (N33, V9), never on scroll: on phones it sits below `top 90%` and waited for a scroll (M20, M21).
       // D6: on a video hero the copy waits for the video with the nav (same signal, same wait cap).
       if (element.matches(HERO_SELECTOR)) {
-        afterHeroVideo(() => gsap.delayedCall(delay + HERO_TEXT_DELAY, reveal.play))
+        // The outer call waits for gsap's next tick: its clock stands still while the bundle runs, so a delay set now would be
+        // partly used up by the first frame and the copy would start before the nav (NEW-02).
+        afterHeroVideo(() => gsap.delayedCall(0, () => gsap.delayedCall(delay + HERO_TEXT_DELAY, reveal.play)))
         return
       }
       ScrollTrigger.create({

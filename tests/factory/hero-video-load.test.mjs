@@ -101,7 +101,7 @@ test('afterHeroVideo waits for the video event, once, with the nav wait as the c
 test('scrollReveal holds the hero copy behind afterHeroVideo', () => {
   // MUTATION: calling gsap.delayedCall for the hero directly again turns this red.
   const source = readFileSync(new URL('../../src/utils/scrollReveal.ts', import.meta.url), 'utf8')
-  assert.match(source, /afterHeroVideo\(\(\) => gsap\.delayedCall\(delay \+ HERO_TEXT_DELAY, reveal\.play\)\)/)
+  assert.match(source, /afterHeroVideo\(\(\) => gsap\.delayedCall\(0, \(\) => gsap\.delayedCall\(delay \+ HERO_TEXT_DELAY, reveal\.play\)\)\)/)
 })
 
 const loadMediaVideo = async () => {
