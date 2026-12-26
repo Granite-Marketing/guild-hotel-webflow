@@ -538,3 +538,159 @@ test('edges: at 1440 a gallery that loaded below the screen still keeps its firs
   const atTop = await clearances(page)
   expect(atTop.firstRowTop).toBeGreaterThanOrEqual(atTop.navBottom)
 })
+
+// NEW-05 (Omar, 26 Dec): the "click / drag" hint goes after the visitor's
+// first interaction and stays away for the rest of the page visit.
+const hintIn = (page: Page, sectionId = 'gallery') => page.locator(`#${sectionId} [data-gallery-canvas-hint]`)
+
+// Steps move past Draggable's 4px threshold; the press starts on the hint itself.
+const dragFromHint = async (page: Page) => {
+  await page.mouse.move(720, 450)
+  await page.mouse.down()
+  await page.mouse.move(560, 400, { steps: 10 })
+  await page.mouse.up()
+  await settle(page)
+}
+
+const HINT_INTERACTIONS: Array<{ name: string; act: (page: Page) => Promise<void> }> = [
+  {
+    name: 'a drag that starts on the hint',
+    act: async (page) => {
+      const before = await boardState(page, 'gallery')
+      await dragFromHint(page)
+      expect((await boardState(page, 'gallery')).x).toBeLessThan(before.x - 100)
+    },
+  },
+  { name: 'a zoom button', act: (page) => page.locator('#gallery [data-gallery-canvas-zoom="in"]').click() },
+  {
+    name: 'a zoom key',
+    act: async (page) => {
+      await page.locator('#gallery .gallery-all_scroller').focus()
+      await page.keyboard.press('-')
+    },
+  },
+  {
+    name: 'an arrow key',
+    act: async (page) => {
+      await page.locator('#gallery .gallery-all_scroller').focus()
+      await page.keyboard.press('ArrowRight')
+    },
+  },
+]
+
+for (const { name, act } of HINT_INTERACTIONS) {
+  test(`hint: ${name} fades it out, and filtering or resizing never brings it back`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await openFixture(page, 'gallery', '?hint')
+    await expect(hintIn(page)).toBeVisible()
+    await act(page)
+    // Hidden by visibility as well as opacity, so screen readers and Tab skip it.
+    await expect(hintIn(page)).toHaveCSS('visibility', 'hidden')
+    await expect(hintIn(page)).toHaveCSS('opacity', '0')
+    // Each gallery keeps its own hint.
+    await expect(hintIn(page, 'arts')).toHaveCSS('visibility', 'visible')
+
+    await page.locator('#gallery [data-gallery-filter-tag="dining"]').click()
+    await page.waitForTimeout(1500)
+    await page.setViewportSize({ width: 1100, height: 800 })
+    await settle(page)
+    await expect(hintIn(page)).toHaveCSS('visibility', 'hidden')
+  })
+}
+
+test('hint: a click on it opens the photo beneath, and it stays gone once the photo closes', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await openFixture(page, 'arts', '?hint')
+  // The mixed order can leave a gap in the middle, so put the hint over a photo in view.
+  await page.evaluate(() => {
+    const root = document.querySelector<HTMLElement>('#arts')!
+    const middleY = root.getBoundingClientRect().top + 450
+    const photoBox = Array.from(root.querySelectorAll('.gallery-all_item'))
+      .map((item) => item.getBoundingClientRect())
+      .find((box) => box.left > 200 && box.right < 1240 && box.top < middleY + 200 && box.bottom > middleY - 200)!
+    const hint = root.querySelector<HTMLElement>('[data-gallery-canvas-hint]')!
+    hint.style.left = `${photoBox.left + photoBox.width / 2}px`
+    hint.style.top = `${gsap.utils.clamp(photoBox.top + 60, photoBox.bottom - 60, middleY) - root.getBoundingClientRect().top}px`
+  })
+  const box = (await hintIn(page, 'arts').boundingBox())!
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+  await expect(page.locator('#art-1')).toHaveClass(/is-open/)
+  await expect(hintIn(page, 'arts')).toHaveCSS('visibility', 'hidden')
+  await page.locator('#art-1 [data-modal-close]').click()
+  await expect(page.locator('#art-1')).not.toHaveClass(/is-open/)
+  await settle(page)
+  await expect(hintIn(page, 'arts')).toHaveCSS('visibility', 'hidden')
+})
+
+test('hint: hovering, scrolling, a still press and filtering leave it showing', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await openFixture(page, 'gallery', '?hint')
+  await page.mouse.move(300, 300)
+  await page.mouse.move(900, 500, { steps: 10 })
+  await page.mouse.down()
+  await page.mouse.move(901, 501)
+  await page.waitForTimeout(200)
+  await expect(hintIn(page)).toHaveCSS('opacity', '1')
+  // The press is never released, so it cannot become a photo click.
+  await page.mouse.wheel(0, 40)
+  await page.locator('#gallery [data-gallery-filter-tag="dining"]').dispatchEvent('click')
+  await page.waitForTimeout(1500)
+  await expect(hintIn(page)).toHaveCSS('visibility', 'visible')
+  await expect(hintIn(page)).toHaveCSS('opacity', '1')
+})
+
+// Every opacity the hint passes through, read once per frame.
+const hintOpacitiesDuring = async (page: Page, act: () => Promise<void>) => {
+  await page.evaluate(() => {
+    const seen = new Set<string>()
+    ;(window as unknown as { hintOpacities: Set<string> }).hintOpacities = seen
+    const hint = document.querySelector('#gallery [data-gallery-canvas-hint]')!
+    const read = () => {
+      seen.add(getComputedStyle(hint).opacity)
+      requestAnimationFrame(read)
+    }
+    read()
+  })
+  await act()
+  await settle(page)
+  return page.evaluate(() => [...(window as unknown as { hintOpacities: Set<string> }).hintOpacities])
+}
+
+test('hint: it fades, and with reduced motion it goes at once', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await openFixture(page, 'gallery', '?hint')
+  expect((await hintOpacitiesDuring(page, () => dragFromHint(page))).length).toBeGreaterThan(2)
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openFixture(page, 'gallery', '?hint')
+  expect(await hintOpacitiesDuring(page, () => dragFromHint(page))).toEqual(['1', '0'])
+})
+
+test.describe('hint on touch', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
+
+  test('hint: a phone never shows it, before the script runs, once entered or after leaving', async ({ page }) => {
+    // The hint's state in each frame it is on the page.
+    await page.addInitScript(() => {
+      const shown: string[] = []
+      ;(window as unknown as { hintShown: string[] }).hintShown = shown
+      new MutationObserver(() => {
+        document.querySelectorAll('[data-gallery-canvas-hint]').forEach((hint) => {
+          const style = getComputedStyle(hint)
+          if (style.display !== 'none' && style.visibility !== 'hidden') shown.push(style.display)
+        })
+      }).observe(document, { attributes: true, childList: true, subtree: true })
+    })
+    const root = await openFixture(page, 'gallery', '?hint')
+    await expect(hintIn(page)).toBeHidden()
+    await expect(hintIn(page)).toHaveCSS('visibility', 'hidden')
+    await page.locator('#gallery [data-gallery-canvas-enter]').tap()
+    await expect(root).toHaveClass(/is-entered/)
+    await settle(page)
+    await expect(hintIn(page)).toBeHidden()
+    await page.locator('#gallery [data-gallery-canvas-exit]').dispatchEvent('click')
+    await settle(page)
+    await expect(hintIn(page)).toBeHidden()
+    expect(await page.evaluate(() => (window as unknown as { hintShown: string[] }).hintShown)).toEqual([])
+  })
+})
