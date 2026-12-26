@@ -1,4 +1,4 @@
-Match: api.webflow.com, mcp__claude_ai_webflow__data_cms_tool, mcp__claude_ai_webflow__data_assets_tool, mcp__claude_ai_webflow__data_pages_tool, scripts/api/webflow, update_collection_items, upload-assets, update-metadata, copy-upload
+Match: api.webflow.com, mcp__claude_ai_webflow__data_cms_tool, mcp__claude_ai_webflow__data_component_props_tool, mcp__claude_ai_webflow__data_assets_tool, mcp__claude_ai_webflow__data_pages_tool, scripts/api/webflow, update_collection_items, upload-assets, update-metadata, copy-upload
 # Webflow Data API, CMS and assets
 
 Designer and MCP builder rules: `docs/services/webflow.md`.
@@ -21,3 +21,7 @@ Designer and MCP builder rules: `docs/services/webflow.md`.
 
 ## Publishing
 - A publish that returns 202 while `lastPublished` stays put means invalid CSS blocked it (see the unlink rule in `docs/services/webflow.md`). After a 429 wait the stated delay and send one call.
+
+## Component props
+- `update_prop` with several props in one call can write names onto the wrong props. Rename one prop per action, use a temporary name when swapping two, and read the list back.
+- Before `remove_prop`, clear that prop's value on every instance on every page. It cleans only the page passed as `pageId`; elsewhere a hidden value stays that no tool can reach, and a CMS field bound to it cannot be deleted (409).

@@ -25,7 +25,15 @@
   .overlay-detail-panel-modal_features li::before { font-size: 1rem; line-height: 1.25; }
 }
 
-/* MM1 (23 Dec): a venue without layout options shows no "layout options" heading, furniture note or empty list.
-   Tools cannot write "is set" visibility, so CSS hides them. Second <style data-venue-modal-empty-layouts> in the same embed. */
-.overlay-detail-panel-modal_extras:has(.overlay-detail-panel-modal_options:empty) { display: none; }
-.overlay-detail-panel-modal_component .w-dyn-list:has(> .w-dyn-empty) { display: none; }
+/* ST-01 (26 Dec): the layouts are a bulleted list in the Rich Text field "Pop-up - Layout Options". Its two columns are
+   Webflow's column setting on overlay-detail-panel-modal_options; only the bullets and indents are switched off here,
+   because the tools cannot write a list style nested in a class. overflow: visible undoes Webflow's own
+   `.w-richtext ul { overflow: hidden }`, which stops a list splitting across columns. <style data-venue-modal-layout-list> in the same embed. */
+.overlay-detail-panel-modal_options ul { margin: 0; padding: 0; list-style: none; overflow: visible; }
+.overlay-detail-panel-modal_options li { margin: 0; padding: 0; break-inside: avoid; }
+
+/* Whether the layouts and the terms note show is a Webflow condition on each instance ("Show layout options", "Show note").
+   The wrapper always stays (modalImageSlider and modalStickyBar find venue pop-ups by it), so with nothing to show it drops out of
+   the layout and leaves no gap. Replaces the MM1 rule of 23 Dec. <style data-venue-modal-empty-lists> in the same embed. */
+.overlay-detail-panel-modal_extras:not(:has(> :not([href="#"]))) { display: contents; }
+.overlay-detail-panel-modal_component .w-dyn-list:not(:has(.w-dyn-item)) { display: none; }

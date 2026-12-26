@@ -1,0 +1,13 @@
+{
+  "note": "Meeting Venues values of the plain text field Pop-up - Layout Options (43be41bb99f1f43f28a6ef1653964b51, slug pop-up---layout-options) before ST-01 (#948) replaced it with a Rich Text field. Read from the CMS on 26 Dec 2026; drafts included.",
+  "collectionId": "6b0036f73a65bcfa50f491e9",
+  "items": [
+    { "id": "6b265bbf5c2cf739765d1fd5", "name": "zuma san diego", "pop-up---layout-options": null },
+    { "id": "6b265b7569602d3d46bd4864", "name": "pool lounge", "pop-up---layout-options": null },
+    { "id": "6b099e7f4e939573c26c7a50", "name": "the lobby bar", "pop-up---layout-options": null },
+    { "id": "6b265aee79f5697f9df139ba", "name": "garden terrace", "draft": true, "pop-up---layout-options": "Classroom: 58* U-shape: 40 Banquet: 100 Theater: 155 Conference: 34* Reception: 90", "published": "Classroom: 58* \nU-shape: 40 \nBanquet: 100 \nTheater: 155 \nConference: 34* \nReception: 90" },
+    { "id": "6b003785c41310ab7e29082d", "name": "large conference center", "pop-up---layout-options": "Classroom: 21* \nU-shape: 21 \nRounds: 21 \nTheater: 21 \nConference: 21* \nReception: 21" },
+    { "id": "6b003785c41310ab7e29082b", "name": "small conference center", "draft": true, "pop-up---layout-options": "Classroom: 21* \nU-shape: 21 \nRounds: 21 \nTheater: 21 \nConference: 21* \nReception: 21" },
+    { "id": "6b00376bbe72742d45f173f8", "name": "council boardroom", "pop-up---layout-options": "Classroom: 21* \nTheater: 57* \nU-shape: 15 \nConference: 12 \nRounds: 40* \nReception: 51*" }
+  ]
+}
