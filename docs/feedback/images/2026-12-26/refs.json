@@ -197,6 +197,15 @@
    "width": 1440,
    "check": "still",
    "note": "no hint that the gallery can be dragged"
+  },
+  {
+   "id": "ST-01",
+   "image": "st01-layout-options-1440.webp",
+   "role": "target",
+   "page": "/meetings",
+   "width": 1440,
+   "check": "still",
+   "note": "Garden Terrace pop-up: the two columns of three keep this look after the field becomes a Rich Text list; only how it is built changes"
   }
  ]
 }
