@@ -2,7 +2,7 @@
  * Nav Theme
  *
  * The fixed Site Nav is cream (light text) for photos and dark sections.
- * Over light sections it switches to the dark text colour, and while a
+ * Over light sections it switches to army green (the "dark" nav below), and while a
  * section edge passes under the bar the switch happens exactly at that edge
  * (half light, half dark), in both scroll directions. Ported from the NGA
  * project (feedback F01).
@@ -43,7 +43,8 @@
 
 const HEADER_SELECTOR = '[data-nav="header"]'
 const BAR_SELECTOR = '.site-nav_bar'
-const DARK_COLOR = 'var(--_primitives---colors--neutral-darkest, #262118)'
+// SW-01 (Omar, 26 Dec): army green, as the Dark variant on /contact already is.
+const DARK_COLOR = 'var(--_primitives---colors--accent, #29310c)'
 const LIGHT_COLOR = 'var(--_primitives---colors--neutral-lightest, #f4efdf)'
 const OPEN_CLASS = 'is-nav-open'
 const LIGHT_LUMINANCE = 0.5

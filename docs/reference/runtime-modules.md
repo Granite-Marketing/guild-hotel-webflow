@@ -498,8 +498,10 @@ On-load word reveal for the hero heading.
 ### heroImageScale
 
 On-load hero order (M23, N33, V9): the photo scales, then the nav fades in
-(`HERO_NAV_DELAY` 0.7s), then the hero copy starts (`HERO_TEXT_DELAY` 1.1s, read
-by scrollReveal). The photo no longer fades: it is visible from the first paint,
+(`HERO_NAV_DELAY` 0.1s), then the hero copy starts (`HERO_TEXT_DELAY` 0.3s, read
+by scrollReveal; shortened from 0.7s and 1.1s by NEW-02, 26 Dec).
+On a photo hero the copy delay starts on gsap's first tick after the bundle, or it would run out while
+the bundle is still busy and the copy would beat the nav. The photo no longer fades: it is visible from the first paint,
 zoomed (V9, 23 Dec, overrides N33 for the photo only). `reveal-prehide.css`
 holds the photo zoomed and the nav hidden (the nav only on pages with a hero
 photo) with the same 3s fail-safe. Wired in `src/index.ts` right after `scrollReveal()`.
@@ -951,6 +953,9 @@ referrer-restricted browser key is an attribute set in Webflow.
   page), so no `data-lenis-prevent` or pointer-events switch is needed.
 - The static image stays underneath as the fallback. On a key or referrer
   error Google calls `gm_authFailure` and the map canvas is removed.
+- Pin colours: places copper `#906E58` with an army green `#29310C` ring
+  (SW-04, 26 Dec), a selected place terracotta `#F26849`, the hotel army green.
+  Check: `npx playwright test map-pins`.
 - Styling is a legacy `styles` array (no Map ID), so markers are custom
   `OverlayView` buttons, not Advanced Markers.
 
@@ -1265,9 +1270,10 @@ back up fans them out again.
 ### navTheme
 
 Feedback F01, ported from NGA. The fixed Site Nav (`[data-nav="header"]`,
-bar `.site-nav_bar`) turns dark over light backgrounds and stays cream over
+bar `.site-nav_bar`) turns army green (Colors/Accent, SW-01, 26 Dec; the
+"dark" nav below) over light backgrounds and stays cream over
 photos and dark sections, splitting exactly at section edges. A fixed,
-aria-hidden, inert clone of the bar in the dark colour sits over the real
+aria-hidden, inert clone of the bar in that colour sits over the real
 bar; a `mask-image` gradient shows it only where the bar overlaps a light
 area. The mask is recomputed each frame only while something can move
 (scroll, wheel, touch, key, pointer, resize, load, ScrollTrigger refresh),

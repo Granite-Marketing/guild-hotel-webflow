@@ -1,8 +1,8 @@
 /**
  * Hero Image Scale (M23) and hero load order (N33)
  *
- * On load the hero plays in a fixed order: the full-bleed hero photo settles
- * from a slight zoom to its normal size, then the nav fades in, then the hero
+ * On load the hero plays in a fixed order: the full-bleed hero photo starts to
+ * settle from a slight zoom to its normal size, almost at once the nav fades in, then the hero
  * heading and text reveal (scrollReveal text-mask on
  * `.hero-fullbleed-centered_component`, started at HERO_TEXT_DELAY). V9
  * (23 Dec, overrides N33 for the photo): the photo is visible from the first
@@ -35,10 +35,11 @@ const POWER2_OUT = 'cubic-bezier(0.215, 0.61, 0.355, 1)'
 /** Load order, in seconds from the moment the bundle runs: photo zoom, then nav, then hero copy. */
 /** The D6 hero video's dissolve (mediaVideo); the photo itself never fades (V9). */
 export const HERO_IMAGE_FADE_DURATION = 0.9
-export const HERO_NAV_DELAY = 0.7
+/** NEW-02 (Omar, 26 Dec: the texts and nav took too long to appear): nav 0.7 to 0.1, copy 1.1 to 0.3. */
+export const HERO_NAV_DELAY = 0.1
 export const HERO_NAV_DURATION = 0.5
 /** Used by scrollReveal as the hero text start delay; later than the nav fade has begun. */
-export const HERO_TEXT_DELAY = 1.1
+export const HERO_TEXT_DELAY = 0.3
 
 /**
  * D6 video heroes. mediaVideo marks a hero frame with `data-video-hero` when its video will play;

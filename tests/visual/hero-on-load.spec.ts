@@ -134,3 +134,71 @@ for (const viewport of [
     expect(samples.at(-1)!.nav).toBe(1)
   })
 }
+
+/** Seconds after the bundle ran at which the nav fade and the first hero word are first seen moving. */
+const entranceTimes = async (page: Page, video: boolean, query = '') => {
+  if (video) {
+    // mediaVideo marks the frame when its video will play; here the video never reports, so the time limit decides.
+    await page.route(`**${FIXTURE_PATH}`, async (route) => {
+      const response = await route.fetch()
+      const body = (await response.text()).replace('<figure class', '<figure data-video-hero class')
+      await route.fulfill({ response, body })
+    })
+  }
+  await page.addInitScript(() => {
+    const times: { nav?: number; text?: number } = {}
+    ;(window as unknown as { entranceTimes: typeof times }).entranceTimes = times
+    let start = 0
+    let parked: number[] = []
+    const sample = () => {
+      requestAnimationFrame(sample)
+      if (!(window as unknown as { fixtureReady?: boolean }).fixtureReady) return
+      const words = [...document.querySelectorAll('[data-test="title"] *')].map((node) => Number(gsap.getProperty(node, 'yPercent')))
+      if (!start) {
+        start = performance.now()
+        parked = words
+      }
+      const elapsed = (performance.now() - start) / 1000
+      if (Number(getComputedStyle(document.querySelector('[data-nav="header"]')!).opacity) > 0) times.nav ??= elapsed
+      if (words.some((value, index) => value !== parked[index])) times.text ??= elapsed
+    }
+    requestAnimationFrame(sample)
+  })
+  await open(page, query)
+  await page.waitForFunction(() => {
+    const { nav, text } = (window as unknown as { entranceTimes: { nav?: number; text?: number } }).entranceTimes
+    return nav !== undefined && text !== undefined
+  })
+  return page.evaluate(() => (window as unknown as { entranceTimes: { nav: number; text: number } }).entranceTimes)
+}
+
+for (const viewport of [
+  { width: 390, height: 844 },
+  { width: 1440, height: 900 },
+]) {
+  test(`${viewport.width}: the nav, then the hero copy, appear soon after the bundle runs (NEW-02)`, async ({ page }) => {
+    // MUTATION: the old delays (0.7s nav, 1.1s copy) turn this red.
+    await page.setViewportSize(viewport)
+    const { nav, text } = await entranceTimes(page, false)
+    expect(nav).toBeLessThan(0.45)
+    expect(text).toBeLessThan(0.75)
+    expect(text).toBeGreaterThan(nav)
+  })
+
+  test(`${viewport.width}: the copy still starts after the nav when the bundle takes long to run (NEW-02)`, async ({ page }) => {
+    // MUTATION: calling startCopy without gsap.delayedCall(0) on a photo hero turns this red (seen live, 26 Dec).
+    await page.setViewportSize(viewport)
+    const { nav, text } = await entranceTimes(page, false, '?busy=1')
+    expect(text).toBeGreaterThan(nav + 0.1)
+  })
+
+  test(`${viewport.width}: on a video hero both still wait for the video or its 1.5s limit (NEW-02)`, async ({ page }) => {
+    // MUTATION: calling fadeNavIn or reveal.play without afterHeroVideo turns this red.
+    await page.setViewportSize(viewport)
+    const { nav, text } = await entranceTimes(page, true)
+    expect(nav).toBeGreaterThan(1.4)
+    expect(nav).toBeLessThan(1.95)
+    expect(text).toBeGreaterThan(nav)
+    expect(text).toBeLessThan(2.25)
+  })
+}
