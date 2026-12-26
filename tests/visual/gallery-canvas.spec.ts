@@ -684,6 +684,8 @@ test.describe('hint on touch', () => {
     const root = await openFixture(page, 'gallery', '?hint')
     await expect(hintIn(page)).toBeHidden()
     await expect(hintIn(page)).toHaveCSS('visibility', 'hidden')
+    // Only the touch rule in gallery-canvas.css sets this; the script hides by visibility.
+    await expect(hintIn(page)).toHaveCSS('display', 'none')
     await page.locator('#gallery [data-gallery-canvas-enter]').tap()
     await expect(root).toHaveClass(/is-entered/)
     await settle(page)
