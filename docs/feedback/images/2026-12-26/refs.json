@@ -1,0 +1,202 @@
+{
+ "refs": [
+  {
+   "id": "NEW-01",
+   "image": "new01-brandon-leak-1920.webp",
+   "role": "bug",
+   "page": "/dining/lobbybar",
+   "width": 1920,
+   "check": "still",
+   "note": "opening hours show in Brandon once the OpenTable box has loaded; must be Gatch"
+  },
+  {
+   "id": "NEW-01",
+   "image": "new01-gatch-reference-1920.webp",
+   "role": "target",
+   "page": "/dining/lobbybar",
+   "width": 1920,
+   "check": "still",
+   "note": "the same opening hours in Gatch; ignore the empty booking box"
+  },
+  {
+   "id": "NEW-03",
+   "image": "new03-omar-screenshot.webp",
+   "role": "bug",
+   "page": "/",
+   "width": 1411,
+   "check": "measure",
+   "note": "pink gap is larger than green gap; they must be equal"
+  },
+  {
+   "id": "NEW-03",
+   "image": "new03-menu-1440.webp",
+   "role": "bug",
+   "page": "/",
+   "width": 1440,
+   "check": "measure",
+   "note": "open menu today; the gap from logo to first link must equal the gap from last link to the bottom items"
+  },
+  {
+   "id": "NEW-03",
+   "image": "new03-menu-390.webp",
+   "role": "bug",
+   "page": "/",
+   "width": 390,
+   "check": "measure",
+   "note": "open menu today; the gap from logo to first link must equal the gap from last link to the bottom items"
+  },
+  {
+   "id": "NEW-04",
+   "image": "new04-meetings-rfp-1440.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 1440,
+   "check": "still",
+   "note": "no paragraph, no contact details"
+  },
+  {
+   "id": "NEW-04",
+   "image": "new04-meetings-rfp-390.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 390,
+   "check": "still",
+   "note": "no paragraph, no contact details"
+  },
+  {
+   "id": "NEW-04",
+   "image": "new04-legal-rfp-target-1440.webp",
+   "role": "target",
+   "page": "/meetings",
+   "width": 1440,
+   "check": "still",
+   "note": "layout and content the Meetings section must match"
+  },
+  {
+   "id": "NEW-04",
+   "image": "new04-legal-rfp-target-390.webp",
+   "role": "target",
+   "page": "/meetings",
+   "width": 390,
+   "check": "still",
+   "note": "layout and content the Meetings section must match"
+  },
+  {
+   "id": "SW-01",
+   "image": "sw01-nav-on-cream-1440.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 1440,
+   "check": "still",
+   "note": "logo and menu bar on cream are brown #262118; must be army green #29310c"
+  },
+  {
+   "id": "SW-01",
+   "image": "sw01-nav-on-cream-390.webp",
+   "role": "bug",
+   "page": "/meetings",
+   "width": 390,
+   "check": "still",
+   "note": "logo and menu bar on cream are brown #262118; must be army green #29310c"
+  },
+  {
+   "id": "SW-04",
+   "image": "sw04-map-pins-1440.webp",
+   "role": "bug",
+   "page": "/neighborhood",
+   "width": 1440,
+   "check": "still",
+   "note": "place points are dark green; must be copper #906E58"
+  },
+  {
+   "id": "SW-05",
+   "image": "sw05-footer-widgets-1440.webp",
+   "role": "bug",
+   "page": "/",
+   "width": 1440,
+   "check": "still",
+   "note": "accessibility and privacy buttons cover the copyright line and the Studio Circa link"
+  },
+  {
+   "id": "SW-05",
+   "image": "sw05-footer-widgets-390.webp",
+   "role": "bug",
+   "page": "/",
+   "width": 390,
+   "check": "still",
+   "note": "accessibility and privacy buttons sit over the footer"
+  },
+  {
+   "id": "SW-06",
+   "image": "sw06-arrow-1440.webp",
+   "role": "bug",
+   "page": "/",
+   "width": 1440,
+   "check": "still",
+   "note": "arrow is brighter than the words reserve a table"
+  },
+  {
+   "id": "SW-13",
+   "image": "sw13-hotspot-1440.webp",
+   "role": "bug",
+   "page": "/history",
+   "width": 1440,
+   "check": "still",
+   "note": "the active orange circle covers the highlighted area"
+  },
+  {
+   "id": "SW-13",
+   "image": "sw13-hotspot-390.webp",
+   "role": "bug",
+   "page": "/history",
+   "width": 390,
+   "check": "still",
+   "note": "the active orange circle covers the highlighted area"
+  },
+  {
+   "id": "HOME-05",
+   "image": "home05-hero-430.webp",
+   "role": "bug",
+   "page": "/",
+   "width": 430,
+   "check": "measure",
+   "note": "hero paragraph 346px wide, 80 percent of the screen; too narrow"
+  },
+  {
+   "id": "HOME-05",
+   "image": "home05-retail-430.webp",
+   "role": "bug",
+   "page": "/",
+   "width": 430,
+   "check": "measure",
+   "note": "retail paragraph 390px wide, 91 percent of the screen; too wide"
+  },
+  {
+   "id": "GUIDE-01",
+   "image": "guide01-numbers-1440.webp",
+   "role": "bug",
+   "page": "/guidelines",
+   "width": 1440,
+   "check": "measure",
+   "note": "step numbers sit too high above the first line"
+  },
+  {
+   "id": "GUIDE-01",
+   "image": "guide01-numbers-390.webp",
+   "role": "bug",
+   "page": "/guidelines",
+   "width": 390,
+   "check": "measure",
+   "note": "step numbers sit too high above the first line"
+  },
+  {
+   "id": "NEW-05",
+   "image": "new05-gallery-1440.webp",
+   "role": "bug",
+   "page": "/gallery",
+   "width": 1440,
+   "check": "still",
+   "note": "no hint that the gallery can be dragged"
+  }
+ ]
+}
