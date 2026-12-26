@@ -8,7 +8,7 @@ All modules follow the starter module pattern: one named export, a
 selector-presence guard as the only guard, CDN globals (`gsap`,
 `ScrollTrigger`, `SplitText`, `Swiper`, `Lenis`, `ScrollSmoother`) used as
 ambient types, descriptive identifiers, no helpers on `window`, no polling. (One exception: `backgroundVideo` sends the YouTube `listening` handshake every 500ms for at most 4s, because the iframe API offers no ready event.)
-Every module is called once from `src/index.ts` inside `Webflow.push`.
+Every module is called once from `src/index.ts` inside `startWhenReady` (`src/utils/startWhenReady.ts`).
 
 ## Wired by default vs opt-in
 
@@ -217,7 +217,7 @@ fires animations early, most visibly on iOS.
 - `[data-eager]` on an `img`: that image.
 - `[data-eager]` on any ancestor (section, card, Collection List): every lazy
   image inside.
-- Order: first in `Webflow.push`. Engine notes: none; works with both.
+- Order: first in the start-up list. Engine notes: none; works with both.
 
 ### formPlaceholders
 
@@ -1504,6 +1504,15 @@ RM1 (2026-12-10, Safari): the button's outermost z-indexed ancestor is lifted to
 
 The floating day and night pill on phones and tablets, `[data-day-night-picker]`: the "Day Night Picker" component, one instance inside Site Nav, so every page has it. `dayNight` owns the mode. This module hides the pill for the first 120px of scroll (hero copy sits there), lifts it 12px above any bottom menu or docked button that overlaps its spot, and hides it while a bottom menu is open, over `[data-gallery-canvas]`, over `[data-history-collapse]` until `historyStickyYear` adds `data-history-collapse-done` (the photo fills the screen and its caption has finished animating), and over the booking CTA and footer. Pop-ups and the open nav menu cover it by stacking. At 992px and up the nav bar holds the buttons and the pill is hidden. Anything new that docks at the bottom of the screen must be added to its `OBSTACLE_SELECTOR`. Test: `npx playwright test tests/visual/day-night-picker.spec.ts`.
 
+### startWhenReady (NEW-02, #958, 26 Dec 2026)
+
+Starts the bundle once, at the first DOM change after the last library ran. The Usercentrics autoblocker holds Webflow's scripts, puts them back one by one, then waits a fixed 1s before jQuery may report ready, so `Webflow.push` alone was about 1.1s late. `Webflow.push` stays as the fallback, and is the only way in on a page without the tool.
+
+- Modules run before Webflow.js's own `ready`. `window.Webflow.require()` works; anything Webflow builds at `ready` is not there yet.
+- Until that second is over, the tool holds back `load` and `DOMContentLoaded` listeners, then runs them. Check `document.readyState` before waiting for `load`, as `modals.ts` does. Other listeners attach at once.
+- Timing copies: Playwright's `route` switches the browser cache off and adds about 0.4s; swap the bundle through CDP `Fetch` instead.
+- Test: `npx playwright test tests/visual/start-when-ready.spec.ts`.
+
 ### footerFloatingButtons (SW-05, #941, 26 Dec 2026)
 
 The accessibility button (Elfsight) and the round privacy button (Usercentrics) leave while `.section_footer-links` (`FOOTER_SELECTOR` in `stickyCta.ts`) is on screen and return above it. No Designer attributes: both are third-party widgets that add themselves to `<body>`, late or never. Hidden means `inert` at once and a 0.3s fade to `visibility: hidden`, held by a Web Animation.
@@ -1517,6 +1526,7 @@ The accessibility button (Elfsight) and the round privacy button (Usercentrics) 
 - Never write the button's inline opacity or visibility: Elfsight writes both when its menu opens and closes. The held animation outranks them.
 - An accessibility menu left open stays open and usable at the footer.
 - Late widgets and state changes come from one MutationObserver on direct children only (body, portal, shadow roots). A renamed class or a closed shadow root means the button simply stays visible.
+- L-06 (#958): the privacy button is set 16px from the side and bottom at every width, the accessibility button's own distance (its service used 40px, 24px on phones). If Elfsight's margin changes, change `EDGE`.
 - Test: `npx playwright test tests/visual/footer-floating-buttons.spec.ts`. Its stand-ins copy the DOM above; update them when a service changes.
 
 ### dayNight (spec #338, ticket #339)
@@ -1551,7 +1561,7 @@ Test: `tests/visual/day-night.spec.ts` (two fixture pages, at 390 and 1440).
 
 ## Module pattern and delivery detail
 
-- Each feature is `src/utils/<name>.ts` with one named export that returns early when its selector is absent (the only guard needed). `src/index.ts` calls every module once inside `window.Webflow.push(() => {...})`, which fires after DOMContentLoaded and Webflow.js init, so every CDN global (`gsap`, `ScrollTrigger`, `Lenis`, `SplitText`, `Swiper`) is ambient and resolved. No polling loaders, dedup guards, readyState checks or layout-invalidation helpers; cross-module calls are TypeScript imports, never helpers on `window`.
+- Each feature is `src/utils/<name>.ts` with one named export that returns early when its selector is absent (the only guard needed). `src/index.ts` calls every module once inside `startWhenReady(() => {...})`, which runs when the page is parsed and Webflow.js, GSAP, ScrollTrigger and SplitText are in, so every CDN global (`gsap`, `ScrollTrigger`, `Lenis`, `SplitText`, `Swiper`) is ambient and resolved. No polling loaders, dedup guards, readyState checks or layout-invalidation helpers; cross-module calls are TypeScript imports, never helpers on `window`.
 - Use full descriptive identifiers (`listWrapper`, not `l`); minification compresses.
 - SplitText: `new SplitText(el, { autoSplit: true, onSplit: (self) => <animation> })`. Never call `.revert()` by hand with `autoSplit`; never use `mask: 'lines'` (set `overflow: hidden` on `self.lines`); the option is `type` with plural values (`'lines,words'`).
 - Every `new SplitText` spreads `KEEP_SPACES` (`reduceWhiteSpace: false`, from `splitRegistry.ts`), or the no-break space `removeOrphans` writes turns back into a breakable gap and a line ends on one word (GSAP collapses U+00A0 by default). `trackSplit`, `scrollTextReveal.ts`, `hoverFollowImage.ts` and `swiperSliders.ts` all do (#897).
@@ -1559,7 +1569,7 @@ Test: `tests/visual/day-night.spec.ts` (two fixture pages, at 390 and 1440).
 - Visibility is an `is-active` style class, never inline `display: none` from JS.
 - `ScrollTrigger.refresh()` never runs from a scroll handler, `gsap.ticker` callback or `lenis.on('scroll')` (scroll lock). For a deliberate content-size change (CMS filter, accordion) call `ScrollTrigger.refresh(true)` inline.
 - Lenis is the default smooth scroll (`src/utils/lenisGsap.ts`, `docs/adr/0001-lenis-default-scroll-engine.md`); ScrollSmoother is the opt-in swap (`src/utils/gsapSmoothScroll.ts`, checklist above).
-- Late layout shifts: `eagerImages()` runs first in `Webflow.push` and promotes `[data-eager]` lazy images to eager. Put `data-eager` on images above or inside animated sections. Eliminating the shift beats any refresh hook.
+- Late layout shifts: `eagerImages()` runs first at start-up and promotes `[data-eager]` lazy images to eager. Put `data-eager` on images above or inside animated sections. Eliminating the shift beats any refresh hook.
 - Deploy: bump a changeset, run `changeset version`, tag, push. The CDN URL is `https://cdn.jsdelivr.net/gh/Granite-Marketing/<repo>@vX.Y.Z/dist/index.js`. A pushed tag changes nothing live until the Webflow footer URL is edited; curl the jsDelivr URL for the new tag first. Changesets does not create the tag. Script API limits: `docs/reference/webflow-scripts-api.md`. Then run `pnpm staging-check` with the changed pages (`docs/reference/native-pipeline.md`).
 
 ## Not ported (project-specific)

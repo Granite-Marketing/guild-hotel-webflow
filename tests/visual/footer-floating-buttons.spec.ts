@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import * as esbuild from 'esbuild'
 
 /**
@@ -85,6 +85,24 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 
       await aboveFooter(page)
       await privacyButton(page).click({ trial: true })
       await accessibilityButton(page).click({ trial: true })
+    })
+
+    test('both buttons sit the same distance from the side and the bottom, also after a redraw (L-06)', async ({ page }) => {
+      // MUTATION: leaving the privacy service's own 40px turns this red.
+      await showPrivacy(page, 'banner')
+      await addAccessibility(page)
+      await page.locator('#accept').click()
+      const edges = (button: Locator) =>
+        button.evaluate((element) => {
+          const rect = element.getBoundingClientRect()
+          const { clientWidth, clientHeight } = document.documentElement
+          return { side: Math.min(rect.left, clientWidth - rect.right), bottom: clientHeight - rect.bottom }
+        })
+      const accessibility = await edges(accessibilityButton(page))
+      await expect.poll(() => edges(privacyButton(page))).toEqual(accessibility)
+      await showPrivacy(page, 'settings')
+      await page.locator('#uc-close-button').click()
+      await expect.poll(() => edges(privacyButton(page))).toEqual(accessibility)
     })
 
     test('a hidden button cannot take focus', async ({ page }) => {

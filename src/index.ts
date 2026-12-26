@@ -2,9 +2,9 @@
  * Webflow MCP Starter: single bundle entry point.
  *
  * Loaded once via `<script src>` in Webflow Site Settings footer, after the
- * GSAP/ScrollTrigger/SplitText/Swiper/Lenis CDN tags. `Webflow.push` fires
- * after DOMContentLoaded and Webflow.js init, so every CDN global is
- * available inside the callback: no polling, no queues.
+ * GSAP/ScrollTrigger/SplitText/Swiper/Lenis CDN tags. `startWhenReady` runs
+ * the callback once, when the page is parsed and every CDN global is
+ * available: no polling, no queues.
  *
  * Per-project modules live in `src/utils/` and are imported + called below.
  * The starter wires a generic baseline only: lazy-image promotion, the
@@ -70,6 +70,7 @@ import { scriptReveal } from '$utils/scriptReveal'
 import { mediaVideo } from '$utils/mediaVideo'
 import { smoothScroll } from '$utils/smoothScroll'
 import { staggerCards } from '$utils/staggerCards'
+import { startWhenReady } from '$utils/startWhenReady'
 import { HERO_SHOW_AFTER, stickyBook, stickyCta } from '$utils/stickyCta'
 import { scriptTiltSpace } from '$utils/scriptTiltSpace'
 import { stickyTabs } from '$utils/stickyTabs'
@@ -79,7 +80,7 @@ import { underlineHover } from '$utils/underlineHover'
 
 /*
  * Opt-in modules. Uncomment the import and the call, keeping the call in
- * the slot shown in the Webflow.push order below.
+ * the slot shown in the start-up order below.
  *
  *   import { debugOverlay } from '$utils/debugOverlay'               // slot A
  *   import { scrollPin } from '$utils/scrollPin'                     // slot B
@@ -98,11 +99,10 @@ const DININGS_TEMPLATE_PAGE_ID = '6ad67d7416e13e66c2b76107'
 const WELLNESS_TEMPLATE_PAGE_ID = '6b088e0600f5e40ccd066971'
 const ROOMS_TEMPLATE_PAGE_ID = '6adf8f780ea92c0983eddac0'
 
-// P-F5: before Webflow.push so screen readers never hear Day pressed on a night load; it only sets ARIA and classes, no CDN globals.
+// P-F5: before start-up so screen readers never hear Day pressed on a night load; it only sets ARIA and classes, no CDN globals.
 dayNightPressed()
 
-window.Webflow ||= [] as unknown as WebflowQueue
-window.Webflow.push(() => {
+startWhenReady(() => {
   // Before every module that reads button hook attributes (dayNight, scrollReveal, cmsItemLinks).
   buttonComponentAttributes()
   // #339: first of all, so night content is in place before any module splits text or measures layout.
