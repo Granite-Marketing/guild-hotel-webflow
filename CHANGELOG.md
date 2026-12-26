@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.98
+
+### Patch Changes
+
+- 223b7c1: Hero text and menu bar sooner (NEW-02), army green menu bar over light sections (SW-01), copper map places (SW-04), accessibility and privacy buttons leave at the footer (SW-05), gallery drag hint goes after the first interaction (NEW-05)
+
 ## 1.3.97
 
 ### Patch Changes
