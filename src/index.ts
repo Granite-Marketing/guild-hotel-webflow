@@ -29,6 +29,7 @@ import { dayNightPicker } from '$utils/dayNightPicker'
 import { currentYear } from '$utils/currentYear'
 import { eagerImages } from '$utils/eagerImages'
 import { emailLinks } from '$utils/emailLinks'
+import { footerFloatingButtons } from '$utils/footerFloatingButtons'
 import { formPlaceholders } from '$utils/formPlaceholders'
 import { galleryCanvas } from '$utils/galleryCanvas'
 import { galleryLightbox } from '$utils/galleryLightbox'
@@ -230,6 +231,8 @@ window.Webflow.push(() => {
   stickyBook()
   // Floating day and night picker, phones and tablets: after every module that puts something at the bottom of the screen.
   dayNightPicker()
+  // SW-05: the accessibility and privacy buttons (third-party widgets) leave while the footer is on screen.
+  footerFloatingButtons()
   // Pins created after the reveals (History's landmark pin) push everything below them down; recalculate in page order so lower reveals fire on time.
   ScrollTrigger.sort()
   ScrollTrigger.refresh()

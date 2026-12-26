@@ -59,6 +59,7 @@ Every module is called once from `src/index.ts` inside `Webflow.push`.
 | mediaTabs | `mediaTabs.ts` | wired (next release) | D, after roomListHoverPreview |
 | stickyCta | `stickyCta.ts` | wired (next release) | G, last |
 | dayNightPicker | `dayNightPicker.ts` | wired | G, after stickyCta and stickyBook |
+| footerFloatingButtons | `footerFloatingButtons.ts` | wired (SW-05, next release) | G, after dayNightPicker |
 | roomGridHoverReveal | `roomGridHoverReveal.ts` | wired (v1.1.4) | D, after imageHoverScale |
 | hoverFollowImage | `hoverFollowImage.ts` | wired (v1.1.4) | D, after imageTrailHover |
 | map | `map.ts` (+ `mapNeeds.ts`) | wired (unreleased) | D, after roomListHoverPreview |
@@ -1495,6 +1496,21 @@ RM1 (2026-12-10, Safari): the button's outermost z-indexed ancestor is lifted to
 ### dayNightPicker (10 Dec 2026)
 
 The floating day and night pill on phones and tablets, `[data-day-night-picker]`: the "Day Night Picker" component, one instance inside Site Nav, so every page has it. `dayNight` owns the mode. This module hides the pill for the first 120px of scroll (hero copy sits there), lifts it 12px above any bottom menu or docked button that overlaps its spot, and hides it while a bottom menu is open, over `[data-gallery-canvas]`, over `[data-history-collapse]` until `historyStickyYear` adds `data-history-collapse-done` (the photo fills the screen and its caption has finished animating), and over the booking CTA and footer. Pop-ups and the open nav menu cover it by stacking. At 992px and up the nav bar holds the buttons and the pill is hidden. Anything new that docks at the bottom of the screen must be added to its `OBSTACLE_SELECTOR`. Test: `npx playwright test tests/visual/day-night-picker.spec.ts`.
+
+### footerFloatingButtons (SW-05, #941, 26 Dec 2026)
+
+The accessibility button (Elfsight) and the round privacy button (Usercentrics) leave while `.section_footer-links` (`FOOTER_SELECTOR` in `stickyCta.ts`) is on screen and return above it. No Designer attributes: both are third-party widgets that add themselves to `<body>`, late or never. Hidden means `inert` at once and a 0.3s fade to `visibility: hidden`, held by a Web Animation.
+
+| Service | Live DOM (staging, 26 Dec) | What is hidden |
+|---|---|---|
+| Usercentrics | `aside#usercentrics-cmp-ui`, open shadow root; banner (`.cmp.first`), settings (`.cmp.second`) and round button (`.privacyButton`) replace each other in it | `.privacyButton` |
+| Elfsight | `.es-portal-root[class*="eapps-accessibility"]`, one open shadow host for the button and a second for the open menu | `.es-floating-button-container` |
+
+- Hide the button inside the shadow root, never the host. A hidden Usercentrics host makes its own focus call fail when the settings window opens, and Elfsight's `:host { ... !important }` ignores styles from outside.
+- Never write the button's inline opacity or visibility: Elfsight writes both when its menu opens and closes. The held animation outranks them.
+- An accessibility menu left open stays open and usable at the footer.
+- Late widgets and state changes come from one MutationObserver on direct children only (body, portal, shadow roots). A renamed class or a closed shadow root means the button simply stays visible.
+- Test: `npx playwright test tests/visual/footer-floating-buttons.spec.ts`. Its stand-ins copy the DOM above; update them when a service changes.
 
 ### dayNight (spec #338, ticket #339)
 
