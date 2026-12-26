@@ -206,6 +206,51 @@
    "width": 1440,
    "check": "still",
    "note": "Garden Terrace pop-up: the two columns of three keep this look after the field becomes a Rich Text list; only how it is built changes"
+  },
+  {
+   "id": "L-03",
+   "image": "l3-why-teams-no-lines-1920.webp",
+   "role": "bug",
+   "page": "/legal-corporate/corporate",
+   "width": 1920,
+   "check": "still",
+   "note": "the horizontal line between the two rows is missing on desktop"
+  },
+  {
+   "id": "NEW-05",
+   "image": "l4-click-drag-text-low.webp",
+   "role": "bug",
+   "page": "/gallery",
+   "width": 1440,
+   "check": "measure",
+   "note": "the text sits about 2px low inside the pill"
+  },
+  {
+   "id": "L-07",
+   "image": "l7-property-map-small.webp",
+   "role": "bug",
+   "page": "/history",
+   "width": 1440,
+   "check": "measure",
+   "note": "the building drawing is too small to read; about 50 percent bigger"
+  },
+  {
+   "id": "HOME-05",
+   "image": "l8-retail-mobile-centred.webp",
+   "role": "bug",
+   "page": "/",
+   "width": 390,
+   "check": "still",
+   "note": "the long Retail paragraph is centred on phones; it should be left aligned"
+  },
+  {
+   "id": "GUIDE-01",
+   "image": "guide01-numbers-still-high.webp",
+   "role": "bug",
+   "page": "/guidelines",
+   "width": 1440,
+   "check": "measure",
+   "note": "the small numbers sit well above the capitals"
   }
  ]
 }
