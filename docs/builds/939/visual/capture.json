@@ -1,0 +1,860 @@
+{
+  "run": "run-2",
+  "base": "https://the-guild-hotel-c34e71.webflow.io",
+  "required_routes": [],
+  "viewports": [
+    {
+      "name": "phone",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "path": "/",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "home-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": null,
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "home-phone-frames-1-0ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-nav=\"header\"] .site-nav_bar",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 64,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_component h1",
+                      "found": true,
+                      "x": 26,
+                      "y": 560,
+                      "width": 337,
+                      "height": 60,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 400,
+                  "image": "home-phone-frames-1-400ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-nav=\"header\"] .site-nav_bar",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 64,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_component h1",
+                      "found": true,
+                      "x": 26,
+                      "y": 560,
+                      "width": 337,
+                      "height": 60,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 1000,
+                  "image": "home-phone-frames-1-1000ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-nav=\"header\"] .site-nav_bar",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 64,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_component h1",
+                      "found": true,
+                      "x": 26,
+                      "y": 560,
+                      "width": 337,
+                      "height": 60,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 2000,
+                  "image": "home-phone-frames-1-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-nav=\"header\"] .site-nav_bar",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 64,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_component h1",
+                      "found": true,
+                      "x": 26,
+                      "y": 560,
+                      "width": 337,
+                      "height": 60,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "scrollTo": ".section_footer-links",
+              "shots": [
+                {
+                  "ms": 1500,
+                  "image": "home-phone-frames-2-1500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".section_footer-links",
+                      "found": true,
+                      "x": 0,
+                      "y": -169,
+                      "width": 390,
+                      "height": 1181,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 169
+                    },
+                    {
+                      "selector": ".es-floating-button-container",
+                      "found": false
+                    },
+                    {
+                      "selector": "#usercentrics-cmp-ui .privacyButton",
+                      "found": false
+                    }
+                  ]
+                },
+                {
+                  "ms": 3500,
+                  "image": "home-phone-frames-2-3500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".section_footer-links",
+                      "found": true,
+                      "x": 0,
+                      "y": -169,
+                      "width": 390,
+                      "height": 1181,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 169
+                    },
+                    {
+                      "selector": ".es-floating-button-container",
+                      "found": false
+                    },
+                    {
+                      "selector": "#usercentrics-cmp-ui .privacyButton",
+                      "found": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "home-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": null,
+              "shots": [
+                {
+                  "ms": 0,
+                  "image": "home-desktop-frames-1-0ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-nav=\"header\"] .site-nav_bar",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 108,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_component h1",
+                      "found": true,
+                      "x": 272,
+                      "y": 647,
+                      "width": 897,
+                      "height": 40,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 400,
+                  "image": "home-desktop-frames-1-400ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-nav=\"header\"] .site-nav_bar",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 108,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_component h1",
+                      "found": true,
+                      "x": 272,
+                      "y": 647,
+                      "width": 897,
+                      "height": 40,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 1000,
+                  "image": "home-desktop-frames-1-1000ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-nav=\"header\"] .site-nav_bar",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 108,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_component h1",
+                      "found": true,
+                      "x": 272,
+                      "y": 647,
+                      "width": 897,
+                      "height": 40,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 2000,
+                  "image": "home-desktop-frames-1-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-nav=\"header\"] .site-nav_bar",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 108,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    },
+                    {
+                      "selector": ".hero-fullbleed-centered_component h1",
+                      "found": true,
+                      "x": 272,
+                      "y": 647,
+                      "width": 897,
+                      "height": 40,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "scrollTo": ".section_footer-links",
+              "shots": [
+                {
+                  "ms": 1500,
+                  "image": "home-desktop-frames-2-1500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".section_footer-links",
+                      "found": true,
+                      "x": 0,
+                      "y": 249,
+                      "width": 1440,
+                      "height": 700,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 49
+                    },
+                    {
+                      "selector": ".es-floating-button-container",
+                      "found": false
+                    },
+                    {
+                      "selector": "#usercentrics-cmp-ui .privacyButton",
+                      "found": false
+                    }
+                  ]
+                },
+                {
+                  "ms": 3500,
+                  "image": "home-desktop-frames-2-3500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".section_footer-links",
+                      "found": true,
+                      "x": 0,
+                      "y": 249,
+                      "width": 1440,
+                      "height": 700,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 49
+                    },
+                    {
+                      "selector": ".es-floating-button-container",
+                      "found": false
+                    },
+                    {
+                      "selector": "#usercentrics-cmp-ui .privacyButton",
+                      "found": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/meetings",
+      "path": "/meetings",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "meetings-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": ".section_meetings-collection-features",
+              "shots": [
+                {
+                  "ms": 1500,
+                  "image": "meetings-phone-frames-1-1500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".site-nav_bar",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 64,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 2500,
+                  "image": "meetings-phone-frames-1-2500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".site-nav_bar",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 64,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "scrollTo": ".section_form-split-script-contact",
+              "shots": [
+                {
+                  "ms": 1500,
+                  "image": "meetings-phone-frames-2-1500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".site-nav_bar",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 64,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 2500,
+                  "image": "meetings-phone-frames-2-2500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".site-nav_bar",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 64,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "meetings-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": ".section_meetings-collection-features",
+              "shots": [
+                {
+                  "ms": 1500,
+                  "image": "meetings-desktop-frames-1-1500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".site-nav_bar",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 108,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 2500,
+                  "image": "meetings-desktop-frames-1-2500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".site-nav_bar",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 108,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "scrollTo": ".section_form-split-script-contact",
+              "shots": [
+                {
+                  "ms": 1500,
+                  "image": "meetings-desktop-frames-2-1500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".site-nav_bar",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 108,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                },
+                {
+                  "ms": 2500,
+                  "image": "meetings-desktop-frames-2-2500ms.png",
+                  "measures": [
+                    {
+                      "selector": ".site-nav_bar",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 108,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/neighborhood",
+      "path": "/neighborhood",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "neighborhood-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": ".section_map-feature",
+              "shots": [
+                {
+                  "ms": 2000,
+                  "image": "neighborhood-phone-frames-1-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-map]",
+                      "found": true,
+                      "x": 0,
+                      "y": -28,
+                      "width": 390,
+                      "height": 656,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 28
+                    }
+                  ]
+                },
+                {
+                  "ms": 4000,
+                  "image": "neighborhood-phone-frames-1-4000ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-map]",
+                      "found": true,
+                      "x": 0,
+                      "y": -28,
+                      "width": 390,
+                      "height": 656,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 28
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "neighborhood-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": ".section_map-feature",
+              "shots": [
+                {
+                  "ms": 2000,
+                  "image": "neighborhood-desktop-frames-1-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-map]",
+                      "found": true,
+                      "x": 0,
+                      "y": -76,
+                      "width": 1440,
+                      "height": 1053,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 77
+                    }
+                  ]
+                },
+                {
+                  "ms": 4000,
+                  "image": "neighborhood-desktop-frames-1-4000ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-map]",
+                      "found": true,
+                      "x": 0,
+                      "y": -76,
+                      "width": 1440,
+                      "height": 1053,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 77
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/gallery",
+      "path": "/gallery",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "gallery-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": ".section_gallery-all",
+              "shots": [
+                {
+                  "ms": 2000,
+                  "image": "gallery-phone-frames-1-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-gallery-canvas-hint]",
+                      "found": false
+                    },
+                    {
+                      "selector": "[data-gallery-canvas]",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 390,
+                      "height": 844,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "gallery-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": [
+            {
+              "scrollTo": ".section_gallery-all",
+              "shots": [
+                {
+                  "ms": 2000,
+                  "image": "gallery-desktop-frames-1-2000ms.png",
+                  "measures": [
+                    {
+                      "selector": "[data-gallery-canvas-hint]",
+                      "found": false
+                    },
+                    {
+                      "selector": "[data-gallery-canvas]",
+                      "found": true,
+                      "x": 0,
+                      "y": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "opacity": "1",
+                      "transform": "none",
+                      "visibility": "visible",
+                      "outsideViewportPx": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "captured"
+    },
+    {
+      "route": "/contact",
+      "path": "/contact",
+      "sign_in": false,
+      "shots": [
+        {
+          "viewport": "phone",
+          "width": 390,
+          "status": "captured",
+          "image": "contact-phone.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1440,
+          "status": "captured",
+          "image": "contact-desktop.png",
+          "overflow_px": 0,
+          "blank": false,
+          "console_errors": [],
+          "focus": [],
+          "frames": []
+        }
+      ],
+      "status": "captured"
+    }
+  ],
+  "blocked_hosts": [
+    "challenges.cloudflare.com",
+    "elfsightcdn.com",
+    "js.perfectvenue.com",
+    "maps.google.com",
+    "maps.googleapis.com",
+    "web.cmp.usercentrics.eu",
+    "webflow-files-prod.global.ssl.fastly.net"
+  ],
+  "auth": "not configured",
+  "replaced": [
+    "https://cdn.jsdelivr.net/gh/Granite-Marketing/guild-hotel-webflow@v1.3.83/dist/site.css",
+    "https://cdn.jsdelivr.net/gh/Granite-Marketing/guild-hotel-webflow@v1.3.97-dist/dist/index.js"
+  ],
+  "status": "captured",
+  "captured": 5,
+  "total": 5,
+  "problems": [],
+  "marker": "Visual capture: 5 of 5 pages captured"
+}

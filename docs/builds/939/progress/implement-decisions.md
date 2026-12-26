@@ -1,0 +1,4 @@
+- build the three tickets in parallel, one worktree each; alternatives: one after another; why: no blockers between them, only src/index.ts and runtime-modules.md overlap; landed: progress/implement.md
+- the hero copy delay starts on gsap's next tick on photo heroes; alternatives: change the numbers only; why: on staging the copy beat the nav in 11 of 12 loads with the numbers alone; landed: src/utils/scrollReveal.ts, c267766
+- the #940 builder's edit to hero-video-load.test.mjs was reverted and the code reshaped to pass the original; alternatives: keep the edited assertion; why: existing tests are the contract; landed: c267766
+- SW-05 hides the round button inside each service's shadow root, not the Usercentrics host the constraint names; alternatives: hide the host; why: a hidden host breaks the settings window's focus and Elfsight's host ignores outside styles, seen live; landed: f6b7c05, ASSUMPTIONS row

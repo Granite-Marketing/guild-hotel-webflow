@@ -1,0 +1,1 @@
+- Blocked-service items (SW-04, SW-05, NEW-05) rated P2 "not judged"; alternatives: P1, pass; why: capture cannot load them, a fix round cannot change that, and absence is not proof; landed: docs/builds/939/visual-review.md
