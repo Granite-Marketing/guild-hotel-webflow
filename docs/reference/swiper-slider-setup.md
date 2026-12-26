@@ -14,7 +14,7 @@ Swiper is loaded via CDN (not npm). Two tags are required in Webflow site-level 
 <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
 ```
 
-Swiper loads before the bundle, so `Swiper` is an ambient global by the time `swiperSliders()` runs inside `Webflow.push`. No polling loader is needed.
+Swiper loads before the bundle, so `Swiper` is an ambient global by the time `swiperSliders()` runs (`startWhenReady`). No polling loader is needed.
 
 **Dependency chain:** Swiper CSS → Swiper JS → bundle (`dist/index.js`) → `swiperSliders()` queries all `.swiper_slider` wrappers.
 

@@ -30,7 +30,7 @@ const showPrivacy = (view: PrivacyView) => {
   root.innerHTML = `<style>
     .cmp-wrapper { position: fixed; z-index: 2147483646; left: 0; right: 0; bottom: 0; height: 200px; background: #fff; }
     .cmp-wrapper.second { inset: 100px; height: auto; }
-    .privacyButton { position: fixed; z-index: 2147483640; right: 40px; bottom: 16px; width: 64px; height: 64px; display: flex; }
+    .privacyButton { position: fixed; z-index: 2147483640; right: 40px; bottom: 40px; width: 64px; height: 64px; display: flex; }
     .privacyButton > button { flex-grow: 1; border-radius: 50%; }
   </style>${PRIVACY_VIEWS[view]}`
   root.querySelector('#accept')?.addEventListener('click', () => showPrivacy('button'))
@@ -57,7 +57,7 @@ const addAccessibility = () => {
   const container = document.createElement('div')
   container.className = 'es-floating-button-container'
   container.style.cssText = 'position: fixed; z-index: 99999999; left: 0; bottom: 0; margin: 16px;'
-  container.innerHTML = '<button aria-label="Open accessibility settings" style="width: 40px; height: 40px"></button>'
+  container.innerHTML = '<button aria-label="Open accessibility settings" style="display: block; width: 40px; height: 40px"></button>'
   root.append(container)
 
   const setOpen = (open: boolean) => {

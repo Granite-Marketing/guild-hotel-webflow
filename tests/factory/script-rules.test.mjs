@@ -1,6 +1,6 @@
 // Webflow script rules (Stephen, 6 Dec 2026). Scans the bundle source in src/ and fails on:
 //   1. style.display assignments: toggle a class instead.
-//   2. document.readyState or onLayoutReady: modules already run inside Webflow.push.
+//   2. document.readyState or onLayoutReady: modules already run once the page is ready (startWhenReady).
 //   3. hover listeners (mouseenter, mouseleave, mouseover, mouseout, pointerenter, pointerleave, :hover in JS):
 //      use CSS :hover, unless the same line or the line above has a "css-impossible: <reason>" comment.
 import test from 'node:test'
@@ -15,6 +15,7 @@ const SOURCE_DIRECTORY = join(ROOT, 'src')
 const ALLOWLIST = [
   { file: 'src/utils/imageHoverScale.ts', text: "addEventListener('mouseenter'", note: 'Plain image scale on hover, which CSS can do; moving it needs CSS for the per-image data-hover-scale values and a check of the live easing, so it stays until that is done.' },
   { file: 'src/utils/imageHoverScale.ts', text: "addEventListener('mouseleave'", note: 'Same module as above.' },
+  { file: 'src/utils/startWhenReady.ts', text: 'document.readyState', note: 'The one page-ready check every module relies on: libraries can be in while the page is still being parsed.' },
   { file: 'src/utils/lineMaskReveal.ts', text: 'document.readyState', note: 'Waits for window load (not page ready) before idle text splitting; load can still be pending inside Webflow.push.' },
   { file: 'src/utils/modals.ts', text: 'document.readyState', note: 'Waits for window load before scrolling to a deep-linked section; load can still be pending inside Webflow.push.' },
   { file: 'src/utils/map.ts', text: 'document.readyState', note: 'Warms the Maps API after window load; load can still be pending inside Webflow.push.' },
@@ -33,7 +34,7 @@ const RULES = [
   {
     name: 'readyState / onLayoutReady',
     pattern: /\bdocument\.readyState\b|\bonLayoutReady\b/,
-    fix: 'remove the page-ready check; modules already run inside Webflow.push',
+    fix: 'remove the page-ready check; modules already run once the page is ready (startWhenReady)',
   },
   {
     name: 'hover listener',
