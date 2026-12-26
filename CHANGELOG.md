@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.99
+
+### Patch Changes
+
+- Faster hero: the page starts without waiting for the consent tool, so the menu bar and hero text appear about a second sooner. The privacy button sits 16px from the side and bottom at every width, level with the accessibility button.
+
 ## 1.3.98
 
 ### Patch Changes
