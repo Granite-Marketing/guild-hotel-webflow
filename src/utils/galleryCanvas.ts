@@ -13,6 +13,11 @@
  *               "Zoom" and resets to Normal, and out/in get aria-disabled at the ends
  *   - Enter:    `[data-gallery-canvas-enter]` link ("Tap to enter gallery")
  *   - Exit:     `[data-gallery-canvas-exit]` link
+ *   - Hint:     `[data-gallery-canvas-hint]` optional "click / drag" label
+ *               (NEW-05), a sibling of the window so it never pans with the
+ *               board. Mouse only; takes no pointer events and fades out for
+ *               the page visit at the first drag, photo click, zoom or arrow key.
+ *               No `data-reveal` on it: the reveal would show it again.
  *   - Room:     the fixed nav (`[data-nav="header"] .site-nav_bar`) and the
  *               `.gallery-all_controls` and `.gallery-all_tags-wrapper` bars are
  *               measured so the first and last rows can rest clear of them (V28)
@@ -189,6 +194,26 @@ export const galleryCanvas = () => {
     const enterLink = root.querySelector<HTMLElement>('[data-gallery-canvas-enter]')
     const exitLink = root.querySelector<HTMLElement>('[data-gallery-canvas-exit]')
     const gated = !finePointer && !!enterLink
+
+    // NEW-05: "click / drag" shows until the visitor's first interaction, on a
+    // mouse only (touch has "tap to enter gallery"). Nothing shows it again.
+    const hint = root.querySelector<HTMLElement>('[data-gallery-canvas-hint]')
+    let hintShowing = !!hint && finePointer
+    if (hint) gsap.set(hint, finePointer ? { pointerEvents: 'none' } : { autoAlpha: 0 })
+
+    const dismissHint = () => {
+      if (!hintShowing) return
+      hintShowing = false
+      gsap.to(hint, { autoAlpha: 0, duration: reducedMotion.matches ? 0 : 0.4, ease: 'power2.out' })
+    }
+
+    board.addEventListener(
+      'click',
+      (event) => {
+        if ((event.target as HTMLElement).closest('[data-gallery-filter-item]')) dismissHint()
+      },
+      true,
+    )
 
     let boardWidth = 0
     let boardHeight = 0
@@ -373,6 +398,7 @@ export const galleryCanvas = () => {
     const zoomTo = (step: number, anchorX?: number, anchorY?: number) => {
       const nextStep = gsap.utils.clamp(0, ZOOM_STEPS.length - 1, step)
       if (nextStep === zoomStep) return
+      dismissHint()
       const current = camera()
       const nextScale = ZOOM_STEPS[nextStep]
       const anchorLeft = anchorX ?? windowElement.clientWidth / 2
@@ -433,6 +459,7 @@ export const galleryCanvas = () => {
           // with page scroll after load, so the bounds are measured at each press.
           this.applyBounds(boundsFor(camera().scale))
         },
+        onDragStart: dismissHint,
         onDragEnd(this: DraggableInstance) {
           lastDragEnd = performance.now()
           lastDragDistance = Math.hypot(this.endX - this.startX, this.endY - this.startY)
@@ -521,6 +548,7 @@ export const galleryCanvas = () => {
       }
       if (moves[event.key]) {
         event.preventDefault()
+        dismissHint()
         const [moveX, moveY] = moves[event.key]
         glideTo({ ...current, x: current.x + moveX, y: current.y + moveY }, 0.35)
       } else if (event.key === '+' || event.key === '=') {
