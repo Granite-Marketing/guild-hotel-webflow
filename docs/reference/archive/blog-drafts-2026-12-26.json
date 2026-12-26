@@ -1,0 +1,94 @@
+{
+  "note": "Blog Posts drafts before their publish on 26 Dec 2026 (#945, SW-14). 'draft' is the full CMS item; 'liveWhereDifferent' is what the live page showed in the only fields that differed.",
+  "collectionId": "6b1002a1742edded180d7033",
+  "items": [
+    {
+      "draft": {
+        "id": "6b1088ee80289100e6acc149",
+        "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+        "lastPublished": "2026-12-02T21:09:16.380Z",
+        "lastUpdated": "2026-12-24T10:24:26.939Z",
+        "createdOn": "2026-12-02T21:09:02.434Z",
+        "isArchived": false,
+        "isDraft": true,
+        "fieldData": {
+          "date": "2026-12-02T09:00:00.000Z",
+          "hero-image": {
+            "fileId": "6aea1fc33a51b55c6214fdff",
+            "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6aea1fc33a51b55c6214fdff_6ad66ffb8d039779ba7cb0a7_5f3f1ae69aebd49c587ab8c561fe30bb80ccc09e.avif",
+            "alt": "Oceano by Eva Struble, oil and acrylic on canvas"
+          },
+          "excerpt": "Rotating exhibitions and an artist residency with UC San Diego's Stuart Collection.",
+          "body": "<p>The Guild is a hotel you can visit for the art.</p><p>The hotel hosts rotating exhibitions. One of them was David Mont Virgen's solo show \"For the Love of Self,\" part of the Border series curated by Jennifer Findley. The San Diego Tourism Authority included The Guild in its guide to art around the city.</p><p>The Guild and its sister hotel, The Granger, are also home to an artist residency with UC San Diego's Stuart Collection, which gives artists a creative base in downtown San Diego. The Union-Tribune, San Diego Magazine and the Observer have all covered the program.</p><p>Stop by the lobby on your way to dinner, or plan a stay around the current show. <a href=\"/arts\">See what's on</a>.</p>",
+          "body-highlight": "The Guild is a hotel you can visit for the art.",
+          "inset-image": {
+            "fileId": "6b1088e543d43ef13ef204ab",
+            "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b1088e543d43ef13ef204ab_6b0ee54945be853863f99dac_6ad7e1373a35a60cfa76ddda_6ad66fee735773f253407335_237b8c39fb6d0a4d69aaa3bcad7953ea344d1ea1.jpeg",
+            "alt": "Tables and umbrellas in the hotel courtyard"
+          },
+          "highlight-image": {
+            "fileId": "6b1088e543d43ef13ef2049b",
+            "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b1088e543d43ef13ef2049b_6b0ef74b18c739a808fc25bc_6ad7e1373a35a60cfa76ddd5_6ad670147e3d6550932e0fac_aebbcac2114e788ebc0ded5eee7b3da87ef37bc6.jpeg",
+            "alt": "Warmly lit lobby lounge with art and leather seating"
+          },
+          "card---topic": "6b0049255eeab5545e6bc6a7",
+          "seo---meta-title": "Art at The Guild: Exhibitions and Artists in Residence",
+          "seo---meta-description": "Rotating exhibitions and an artist residency with UC San Diego's Stuart Collection make The Guild one of downtown San Diego's places to see new art.",
+          "cta---button-text": "Book your stay",
+          "cta---button-link": "https://www.marriott.com/en-us/hotels/santx-the-guild-hotel-san-diego-downtown-a-tribute-portfolio-hotel/overview/",
+          "cta---link-target": "_blank",
+          "name": "Art at The Guild: Exhibitions and Artists in Residence",
+          "slug": "art-at-the-guild"
+        }
+      },
+      "liveWhereDifferent": {
+        "cta---link-target": ""
+      }
+    },
+    {
+      "draft": {
+        "id": "6b1002cae9070a21c4eb957f",
+        "cmsLocaleId": "6ad67d7316e13e66c2b760c1",
+        "lastPublished": "2026-12-03T10:41:42.131Z",
+        "lastUpdated": "2026-12-24T10:24:26.939Z",
+        "createdOn": "2026-12-02T11:36:42.484Z",
+        "isArchived": false,
+        "isDraft": true,
+        "fieldData": {
+          "date": "2026-12-02T12:00:00.000Z",
+          "hero-image": {
+            "fileId": "6ad7d8273ff2a5db5035e74c",
+            "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6ad7d8273ff2a5db5035e74c_6ad670004c7f57894534c08d_71c9a3f6584e7abf8e70bc951c4e97fe4f391a5d.avif",
+            "alt": "Garden Terrace courtyard at The Guild Hotel with umbrellas and palms"
+          },
+          "excerpt": "San Diego doesn't do snow. The Guild does, from November 27 to January 2.",
+          "body": "<p>San Diego doesn't do snow. The Guild does.</p><p>From November 27, 2026 through January 2, 2027, The Guild Hotel turns its historic home at 500 West Broadway into a winter scene. Flocked trees greet you inside the former Army and Navy YMCA, and The Lobby Bar, newly renovated, pours holiday cocktails alongside seasonal desserts.</p><p>Then step out to the Garden Terrace. A fireplace backdrop and Guild umbrellas set up the holiday photo nobody back home will believe you took in San Diego.</p><p>The holidays are also gift season. Through The Guild's new partnership with FASHIONPHILE, the hotel has a display of Certified Authentic, pre-owned luxury handbags, in time for holiday shopping.</p><p>Make a night of it. Book dinner at Zuma, the contemporary Japanese izakaya inside the hotel, then finish with a drink under the snow. Or stay over and wake up a few blocks from the Gaslamp Quarter and the waterfront.</p>",
+          "body-highlight": "San Diego doesn't do snow. The Guild does.",
+          "inset-image": {
+            "fileId": "6b1088e543d43ef13ef204ab",
+            "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b1088e543d43ef13ef204ab_6b0ee54945be853863f99dac_6ad7e1373a35a60cfa76ddda_6ad66fee735773f253407335_237b8c39fb6d0a4d69aaa3bcad7953ea344d1ea1.jpeg",
+            "alt": "Tables and umbrellas in the hotel courtyard"
+          },
+          "highlight-image": {
+            "fileId": "6b1088e543d43ef13ef2049b",
+            "url": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b1088e543d43ef13ef2049b_6b0ef74b18c739a808fc25bc_6ad7e1373a35a60cfa76ddd5_6ad670147e3d6550932e0fac_aebbcac2114e788ebc0ded5eee7b3da87ef37bc6.jpeg",
+            "alt": "Warmly lit lobby lounge with art and leather seating"
+          },
+          "card---topic": "6b0049255eeab5545e6bc6a7",
+          "seo---meta-title": "Christmas at The Guild: Snow in Downtown San Diego",
+          "seo---meta-description": "Snowfall on the Garden Terrace, holiday cocktails in The Lobby Bar and a FASHIONPHILE handbag display. Christmas at The Guild runs to January 2, 2027.",
+          "cta---button-text": "Book your stay",
+          "cta---button-link": "https://www.marriott.com/en-us/hotels/santx-the-guild-hotel-san-diego-downtown-a-tribute-portfolio-hotel/overview/",
+          "cta---link-target": "_blank",
+          "name": "Christmas at The Guild: Snow in Downtown San Diego",
+          "slug": "christmas-at-the-guild"
+        }
+      },
+      "liveWhereDifferent": {
+        "cta---link-target": "",
+        "seo---meta-description": "Snowfall on the Garden Terrace, holiday cocktails in the Lobby Bar and a FASHIONPHILE handbag display. Christmas at The Guild runs to January 2, 2027.",
+        "body paragraph 2": "From November 27, 2026 through January 2, 2027, The Guild Hotel turns its historic home at 500 West Broadway into a winter scene. Flocked trees greet you inside the former Army and Navy YMCA, and the newly renovated Lobby Bar pours holiday cocktails alongside seasonal desserts."
+      }
+    }
+  ]
+}
