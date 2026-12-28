@@ -126,6 +126,12 @@ the single export line in that file (see the checklist below).
 - The legacy `lenis` export (`lenis.raw`, `lenis.stop()`, `lenis.start()`)
   stays for projects that import it directly; new code uses `smoothScroll`.
 - Native `position: sticky` and `position: fixed` work.
+- A wheel turn before `load` calls `ScrollTrigger.clearScrollMemory('manual')`, so
+  the browser's late restoring jump after a refresh cannot throw the visitor
+  out of a section; it goes back to `auto` a second after `load`, or on leaving.
+  Never write `history.scrollRestoration` directly: ScrollTrigger puts its own
+  copy back each time scrolling stops.
+  Never set `manual` for the whole visit: refresh and back must keep the place.
 - Never combine Lenis with `ScrollTrigger.normalizeScroll`: they fight over
   touch input.
 - `anchorScrollOptions` is shared by every anchor-style jump, so changing its
@@ -457,6 +463,11 @@ transition (image wipe, then a text transition). Guild Figma Home-Animation-1 (h
   locking via Lenis `userData.anchor`. A section that is already locked lets go
   when `smoothScroll.scrollTo` starts (`ANCHOR_SCROLL_EVENT`), so a section link
   in a pop-up opened over it, or arriving at `/page#section`, reaches its target.
+  Once the page is past the section by any route, it rests on its last panel, so it is
+  complete on the way back up. Once the page is above the section again, it is back on
+  its first panel.
+- A ScrollTrigger refresh scrolls the page to 0 to measure. `onUpdate` ignores that (`ScrollTrigger.isRefreshing`),
+  so a held section stays held and moves with the page when late images shift it.
 - Content (F15): each panel's content line-masks in at 60% of the move, while its wipe finishes
   (one continuous motion), and the old copy snaps
   back to hidden at that moment, with no outro (Stephen 19 Nov). Scrolling up out
@@ -830,6 +841,8 @@ Scroll reveals for any block, set in the Designer as a custom attribute or appli
 
 **Staggered rows and mobile-only reveals (#233).** `STAGGERED_REVEALS` tags repeated rows in code with a delay of 0.1s per row (capped at 0.5s): each FAQ `.accordion_question` text-masks in and its `.accordion_item` (divider) fades in (M12); `form-split-script-contact` fieldset headers and fields fade in with `fade-only` (M30), skipping the `form` guard because the fields are the point. `MOBILE_REVEALS` run below 768px only, through `gsap.matchMedia` (reverted past it, desktop untouched): Home collage `.home-art-stories_trail-figure` fades in with `fade-only` as each reaches the trigger line (M4), and Corporate "Why teams choose the Guild" row images (`.feature-grid-dark-eyebrow_item-figure`, or any figure inside `.feature-grid-dark-eyebrow_item`) scale and fade with `image-fade` (M39); a no-op until the Webflow ticket adds them. Reduced motion shows everything at once. Fixture test: `tests/visual/scroll-reveal-fade-only.spec.ts`.
 
+**Timelines are measured at once.** A new `gsap.timeline` with a `once` ScrollTrigger here must call `measureNow(timeline)`. GSAP otherwise measures several passed ones together, on a refresh low on the page, and the error stops the rest of the start-up.
+
 **Flash prevention.** `reveal-prehide.css` (bundled) hides `[data-reveal]` and the first-screen auto classes while `html.w-mod-js` lacks `.reveal-ready`; `index.ts` adds `.reveal-ready` right after `scrollReveal()`. A 3s CSS animation shows them if the bundle never runs.
 
 | Attribute | On | Effect |
@@ -902,7 +915,7 @@ Category filter for a gallery grid, driven by the sticky subnav tag pill
 - Hint (NEW-05, optional): `[data-gallery-canvas-hint]`, the "click / drag" label, a Webflow element placed directly in the root beside `.gallery-all_enter`, positioned absolute over the window (from 992px the root is a grid), never inside the window or board, and with no `data-reveal` (it would show the hint again). The module only hides it: it takes no pointer events and fades out at the first drag, photo click, zoom step (buttons or keys) or arrow key, staying gone until the page is loaded again. Hovering, scrolling, a zoom button that changes nothing and the filter leave it. Reduced motion: no fade. Touch: never shown; `gallery-canvas.css` hides it before the script runs, so paste that file into the Gallery Canvas Styles embed when adding the hint.
 - Rows: fixed height (414 / 320 / 224px), photos at their natural aspect, never stretched or cropped, each row centred (rows may differ in width; Stephen 9 Dec), never repeated. No row holds a single photo while two or more are shown. Board width follows the photo count: about the window's shape, at least 1.5 window widths (2.5 on phones); `data-gallery-canvas-width="<n>"` on the root fixes it at n window widths. Edges fade into the section colour (`::after` on the window). Zoom steps 0.33 (wide), 0.5 (overview), 1 (normal), 1.6 (close up); rows are packed so the board fits across at the overview (V29, #661). Photos take a new mixed order on every visit, no category more than three in a row, moved in the page so the lightbox follows it (V27). Dragged to its ends, the board's first row rests below the fixed nav and its last row above the zoom and category bars, both measured live (V28).
 - Mouse: GSAP Draggable + InertiaPlugin (Webflow GSAP 3.15.0 plugins, must be loaded on the site). The wheel always scrolls the page; zoom is the three buttons only. Touch: the board is still until the visitor taps to enter (see above).
-- Listens for `gallery-filter:change` (dispatched by galleryFilter) to re-lay out and glide back to centre at Normal.
+- Listens for `gallery-filter:change` (dispatched by galleryFilter) to re-lay out and glide back to centre at the zoom step the visitor chose.
 
 ### roomListHoverPreview
 

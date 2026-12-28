@@ -19,6 +19,7 @@ const ALLOWLIST = [
   { file: 'src/utils/lineMaskReveal.ts', text: 'document.readyState', note: 'Waits for window load (not page ready) before idle text splitting; load can still be pending inside Webflow.push.' },
   { file: 'src/utils/modals.ts', text: 'document.readyState', note: 'Waits for window load before scrolling to a deep-linked section; load can still be pending inside Webflow.push.' },
   { file: 'src/utils/map.ts', text: 'document.readyState', note: 'Warms the Maps API after window load; load can still be pending inside Webflow.push.' },
+  { file: 'src/utils/lenisGsap.ts', text: 'document.readyState', note: 'Guards the visitor\'s place only until window load; load can still be pending when modules start.' },
   { file: 'src/utils/lineMaskReveal.ts', text: 'clip.style.display', note: 'Sets the layout (block or inline-block) of a clip wrapper the script creates; it never hides or shows anything.' },
   { file: 'src/utils/stickyCta.ts', text: "holder.style.display = 'contents'", note: 'Takes the docked button holder out of the layout on phones; it never hides the button.' },
 ]

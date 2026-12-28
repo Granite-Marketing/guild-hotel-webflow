@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { stripTypeScriptTypes } from 'node:module'
 import { quietLenisRootClass } from '../../src/utils/lenisRootClass.ts'
 
 // N37 (smooth scroll jitter): measured causes, see
@@ -62,6 +63,44 @@ test('lenis-stopped still follows stop and start (lenis-stopped.css relies on it
 test('lenisGsap installs the quiet root class on its instance', () => {
   // MUTATION: removing the quietLenisRootClass call from lenisGsap turns this red.
   assert.match(readSource('src/utils/lenisGsap.ts'), /quietLenisRootClass\(instance, document\.documentElement\)/)
+})
+
+test('a wheel turn before load calls off the late restoring jump, and only then', () => {
+  // MUTATION: setting 'manual' without a wheel turn, never handing 'auto' back, or writing
+  // history.scrollRestoration (ScrollTrigger overwrites it when scrolling stops) turns this red.
+  const source = readSource('src/utils/lenisGsap.ts')
+  assert.match(source, /\): void => \{\n  keepVisitorsPlace\(scrollTrigger\)/)
+  const code = stripTypeScriptTypes(source.match(/const keepVisitorsPlace = [\s\S]*?\n\}\n/)[0])
+  const start = (readyState = 'interactive') => {
+    const listeners = {}
+    const calls = []
+    const window = {
+      addEventListener: (type, listener) => { listeners[type] = listener },
+      removeEventListener: (type) => { delete listeners[type] },
+    }
+    const scrollTrigger = { clearScrollMemory: (value) => calls.push(value) }
+    new Function('window', 'document', 'scrollTrigger', 'setTimeout', 'RESTORE_PASSED_MS', `${code}\nkeepVisitorsPlace(scrollTrigger)`)(
+      window, { readyState }, scrollTrigger, (run) => run(), 0,
+    )
+    return { listeners, calls }
+  }
+  for (const ending of ['load', 'pagehide']) {
+    const { listeners, calls } = start()
+    listeners.wheel({ deltaY: 100, ctrlKey: true })
+    listeners.wheel({ deltaY: 0 })
+    assert.deepEqual(calls, [], 'zoom and sideways wheels are not scrolling')
+    listeners.wheel({ deltaY: 100 })
+    assert.deepEqual(calls, ['manual'])
+    assert.equal(listeners.wheel, undefined, 'set once, not on every wheel event')
+    listeners[ending]()
+    assert.deepEqual(calls, ['manual', 'auto'], ending)
+
+    const still = start()
+    still.listeners[ending]()
+    assert.deepEqual(still.calls, ['auto'], 'no wheel turn: the browser restores the place')
+    assert.equal(still.listeners.wheel, undefined)
+  }
+  assert.deepEqual(start('complete').listeners, {})
 })
 
 test('the underline button rule keys off a marker, not :has(), so DOM changes mid-scroll do not restyle the page', () => {

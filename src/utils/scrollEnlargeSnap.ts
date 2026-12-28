@@ -262,6 +262,30 @@ const initSlider = (parts: SnapParts, reduce: boolean) => {
     })
   }
 
+  const restOn = (index: number) => {
+    if (currentIndex === index && !moving) return
+    moving?.kill()
+    handoff?.kill()
+    moving = null
+    currentIndex = index
+    panels.time(index)
+    setActive(index)
+    syncContent(shownIndex())
+  }
+  // A link can jump past the section on any panel: rest on the last one, as after scrolling through, so the way back up is complete.
+  // Once per pass, so a refresh further down keeps a tab picked while the section was still in view.
+  let past = false
+  const restOnLast = () => {
+    if (past) return
+    past = true
+    restOn(lastIndex)
+  }
+  // Above the section again: back on the first panel, so the next way down shows them all.
+  const restOnFirst = () => {
+    past = false
+    restOn(0)
+  }
+
   const timeline = gsap.timeline({
     defaults: { ease: 'none' },
     onUpdate: () => {
@@ -280,14 +304,26 @@ const initSlider = (parts: SnapParts, reduce: boolean) => {
       // Only the open step scrubs; Lenis already smooths it.
       scrub: reduce ? true : 0.5,
       invalidateOnRefresh: true,
-      onUpdate: (self: ScrollTriggerInstance) => maybeLock(self.scroll()),
-      onRefresh: () => {
+      onUpdate: (self: ScrollTriggerInstance) => {
+        // A refresh scrolls to 0 to measure: that is not the visitor leaving. onRefresh takes over once the scroll is back.
+        if (ScrollTrigger.isRefreshing) return
+        maybeLock(self.scroll())
+        if (self.progress < 1) past = false
+        else if (!locked) restOnLast()
+        // Reduced motion locks at progress 0, so a held section is not above.
+        if (self.progress === 0 && !locked) restOnFirst()
+      },
+      onRefresh: (self: ScrollTriggerInstance) => {
         mask.measure()
         if (reduce) {
           mask.state.progress = 1
           mask.apply()
         }
         if (locked) inZone(window.scrollY) ? holdScroll() : unlockInPlace()
+        // A page opened below the section never scrolls past it.
+        if (self.progress === 1 && !locked) restOnLast()
+        // ScrollTrigger can report progress 0 mid-refresh inside the section, so the scroll must agree.
+        if (self.progress === 0 && !locked && self.scroll() < self.start) restOnFirst()
       },
     },
   })

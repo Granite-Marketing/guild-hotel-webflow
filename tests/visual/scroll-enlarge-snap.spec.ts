@@ -265,6 +265,21 @@ for (const viewport of [
         return { visibility: style.visibility, opacity: Number(style.opacity) }
       })
 
+    // Chrome often moves the page along by itself (scroll anchoring); without it the section has to.
+    test('a held section goes with the page when late images move it', async ({ page }) => {
+      await open(page)
+      await page.addStyleTag({ content: 'html { overflow-anchor: none; }' })
+      await lockSection(page, 'wellness')
+      const before = await readState(page, 'wellness')
+      await page.locator('.spacer').first().evaluate((spacer: HTMLElement) => (spacer.style.height = `${spacer.offsetHeight + 49}px`))
+      await expect.poll(async () => Math.round((await readState(page, 'wellness')).start - before.start)).toBe(49)
+      await page.waitForTimeout(SETTLE_MS)
+      const { start, end } = await readState(page, 'wellness')
+      expect(await isLocked(page)).toBe(true)
+      expect(Math.abs((await page.evaluate(() => window.scrollY)) - (start + (end - start) / TOTAL_STEPS))).toBeLessThan(2)
+      expect((await barVisibility(page)).visibility).toBe('visible')
+    })
+
     test('hidden at the top and while the mask opens, shown once fully open', async ({ page }) => {
       await open(page)
       expect((await barVisibility(page)).visibility).toBe('hidden')
@@ -311,6 +326,18 @@ for (const viewport of [
       await page.locator('#booking-end').click()
       await expectAtEnd(page)
       await expect(page.locator('#booking')).not.toHaveClass(/is-open/)
+      // Jumped past on the first panel: the section rests on its last one for the way back up.
+      const state = await readState(page, 'wellness')
+      expect(state.activeItem).toBe(3)
+      expect(state.activeTab).toBe(3)
+      expect(state.itemOpacity).toEqual([0, 0, 0, 1])
+      // Above it again: back on the first panel, so the next way down shows them all.
+      await page.evaluate(() => window.scrollTo(0, 0))
+      await page.waitForTimeout(SETTLE_MS)
+      const above = await readState(page, 'wellness')
+      expect(above.activeItem).toBe(0)
+      expect(above.activeTab).toBe(0)
+      expect(above.itemOpacity).toEqual([1, 0, 0, 0])
     })
 
     test('on arrival from another page', async ({ page }) => {

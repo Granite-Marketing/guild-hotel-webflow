@@ -120,6 +120,7 @@ interface ScrollTriggerInstance {
   direction: number;
   scroll: () => number;
   getVelocity: () => number;
+  refresh: () => void;
   kill: (reset?: boolean) => void;
 }
 
@@ -140,6 +141,8 @@ interface ScrollTriggerStatic {
   isInViewport: (trigger: unknown) => boolean;
   isTouch: number;
   isScrolling: () => boolean;
+  isRefreshing: boolean;
+  clearScrollMemory: (scrollRestoration?: ScrollRestoration) => void;
   addEventListener: (
     type: 'refresh' | 'refreshInit' | 'scrollStart' | 'scrollEnd' | 'matchMedia' | 'revert',
     callback: () => void,
