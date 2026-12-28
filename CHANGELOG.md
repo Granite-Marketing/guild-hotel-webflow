@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.101
+
+### Patch Changes
+
+- aec1199: Handwriting headings stay hidden from the first paint until they draw, so the finished text no longer flashes first.
+
 ## 1.3.100
 
 ### Patch Changes
