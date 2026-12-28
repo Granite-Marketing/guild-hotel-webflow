@@ -1124,3 +1124,10 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 - Perfect Venue Form component `c9eeb09c-22f9-358b-5fe7-c88c6312a8c8`, embed `c9eeb09c-22f9-358b-5fe7-c88c6312a8c9`: source `docs/reference/site-head/perfect-venue-form.html`. Used on /meetings and the Legal Corporates template.
 - Page head code (preconnect and preload for that form): /meetings `6ad66fd96684c3e22ea4d417`, Legal Corporates template `6ad67d74943352af06e37850`.
 - Release: footer bundle v1.3.100; head `site.css` stays at v1.3.83.
+
+## Omar's 28 Dec batch, 28 Dec 2026
+
+- Menu text: class `site-nav_menu-link` `3596c6d9-2d59-1b78-9c5c-b13e1986856b` (base and medium), and the menu styles embed `fc94d1a2-3399-4de0-e836-0233a6c86d13` for phones on their side.
+- /press Contact tab: link `01bab1bb-9155-5d32-1da3-6d4f155eaa77` in the Tabs slot of `a0cf1b8c-6599-1aeb-0aad-3babaa7eef51`, attribute `data-tab-jump`. Its target is the root of Form Press Enquiries `06c49a08-f7ed-6064-538f-ea093f14b321`, Section ID `press-contact`.
+- Form notification subjects, recipients and Reply-To cannot be read or set through the Webflow connection; they live in each form's settings in the Designer. Renaming a form keeps its id and past submissions.
+- Release: footer bundle v1.3.103; head `site.css` stays at v1.3.101.
