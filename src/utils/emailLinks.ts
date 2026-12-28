@@ -15,7 +15,7 @@
 
 export const OUTREACH_ADDRESS = 'outreach@oramhotels.com'
 
-// Client list, 28 Dec 2026: "Guild" first and "(San Diego)" last, always. The four forms carry the same names, listed again in KEPT_FORM_NAMES.
+// Client list, 28 Dec 2026: "Guild" first and "(San Diego)" last, always. Form names in Webflow do not carry "(San Diego)".
 const CONTACT_SUBJECT = 'Guild Contact Email (San Diego)'
 const EVENT_SUBJECT = 'Guild Event Inquiry (San Diego)'
 const PRIVACY_SUBJECT = 'Guild Privacy Email (San Diego)'
@@ -40,7 +40,7 @@ const KEPT_FORM_NAMES = new Set([
   'Guild Photoshoot Inquiry',
   'Guild Privacy Request', // /your-privacy-choices (#832) until 28 Dec 2026
   'Guild Privacy Email',
-  // Names in Webflow since 28 Dec 2026
+  // Accepted too, so the forms keep working if they are ever renamed to match the subjects
   'Guild Contact Email (San Diego)',
   'Guild Press Inquiry (San Diego)',
   'Guild Photoshoot Inquiry (San Diego)',

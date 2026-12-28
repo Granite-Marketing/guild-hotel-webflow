@@ -25,7 +25,7 @@ No GTM container id and no GA4 measurement id appear anywhere in the sheet. No G
 10. **Zuma group dining "enquire" links to SevenRooms**, not `#booking`; it is not in the sheet's fix list. Fix to `/meetings#request-for-proposal` too, for consistency (same element family as the other four).
 11. **Footer banner Book now already links `#book`** on all pages checked. Fix 1 appears done; verify on a second page and keep it.
 12. **Perfect Venue forms (meetings and corporate/legal RFP)** are an embed (`perfectvenue.com/v1/index.js`), no Webflow form. No attribute can be set; waits on Perfect Venue (GA4/GTM or thank-you redirect).
-13. **Contact, Press and Guidelines forms use `wf-form-*` ids** (`wf-form-Guild-Contact-Email-San-Diego`, `wf-form-Guild-Press-Inquiry-San-Diego`, `wf-form-Guild-Photoshoot-Inquiry-San-Diego`) and `newsletter-form`. `data-form-event` goes on the form element itself.
+13. **Contact, Press and Guidelines forms use `wf-form-*` ids** (`wf-form-Guild-Contact-Email`, `wf-form-Guild-Press-Inquiry`, `wf-form-Guild-Photoshoot-Inquiry`) and `newsletter-form`. `data-form-event` goes on the form element itself.
 
 ## Tab 1: Nav and booking panel (all pages)
 
@@ -78,9 +78,9 @@ Component names: Site Nav (`site-nav_component`), Booking Menu (two Overlay Deta
 | same | Submit your request (7 space cards) | `section_venue-card-fullbleed` "submit your request" x7 | `#request-for-proposal` | CMS: 🏛️ Meeting Venues on the template | `inquire_click` | `corporate_legal_space_card` | ready |
 | same | Submit your request (7 space detail panels) | `overlay-detail-panel-modal_footer` "submit your request" x7 | `#request-for-proposal` | CMS: 🏛️ Meeting Venues pop-up on the template | `inquire_click` | `corporate_legal_space_panel` | ready (flag 6) |
 | same | Book your space | `section_split-sticky-text-stacked-images` footer "book your space" | `#request-for-proposal` | Legal Corporates template, static | `inquire_click` | `corporate_legal_features` | ready |
-| `/contact` | Send your message | `form#wf-form-Guild-Contact-Email-San-Diego` in `section_form-contact-fields`, submit "send your message" | n/a | static form | `data-form-event="generate_lead"` | `contact_page` | ready |
-| `/press` | Submit your request | `form#wf-form-Guild-Press-Inquiry-San-Diego` in `section_form-split-script-contact.is-press`, submit "submit your request" | n/a | static form | `data-form-event="generate_lead"` | `press_page` | ready |
-| `/guidelines` | Submit your request | `form#wf-form-Guild-Photoshoot-Inquiry-San-Diego` in `section_form-split-script-contact` (`#photoshoot-request`) | n/a | static form | `data-form-event="generate_lead"` | `guidelines_photoshoot` | ready |
+| `/contact` | Send your message | `form#wf-form-Guild-Contact-Email` in `section_form-contact-fields`, submit "send your message" | n/a | static form | `data-form-event="generate_lead"` | `contact_page` | ready |
+| `/press` | Submit your request | `form#wf-form-Guild-Press-Inquiry` in `section_form-split-script-contact.is-press`, submit "submit your request" | n/a | static form | `data-form-event="generate_lead"` | `press_page` | ready |
+| `/guidelines` | Submit your request | `form#wf-form-Guild-Photoshoot-Inquiry` in `section_form-split-script-contact` (`#photoshoot-request`) | n/a | static form | `data-form-event="generate_lead"` | `guidelines_photoshoot` | ready |
 | Nav, panel, footer CTAs only (Offers, Gallery, Wellness, History, Arts, Blog, Happenings, FAQ, Neighborhood, Accessibility, Privacy Policy, Your Privacy Choices ...) | n/a | no on-page tag | n/a | n/a | n/a | n/a | covered by tabs 1 and 3 |
 
 ## Tab 3: Footer (all pages)
