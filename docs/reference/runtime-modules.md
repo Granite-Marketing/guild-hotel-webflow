@@ -233,10 +233,16 @@ placeholder on the underline and the `<label>` becomes screen-reader-only.
   collapsed, authored casing; CSS lowercases split-script placeholders) and
   removes `is-labelled` from the control, which reveals the existing
   `::placeholder` style.
-- **Selects:** writes the label text into `option[value=""]` and toggles
-  `is-placeholder` on the select while its value is `""` (re-synced on
-  `change` and form `reset`). A select without an empty option keeps its
+- **Selects:** writes the label text, lowercased, into `option[value=""]` and
+  toggles `is-placeholder` on the select while its value is `""` (re-synced on
+  `change` and form `reset`). Every choice gets a capital first letter; its
+  submitted value never changes. A select without an empty option keeps its
   visible label.
+- **Dropdown case is text, never CSS:** `form-dropdowns.css` (Layout Styles
+  embed) holds `text-transform: none` on the select and its options, because
+  Safari cases the open list by the select. A class edit in Webflow brought the
+  lowercase back after #839, so `pnpm staging-check` fails any page whose
+  choices read lowercase before a pick.
 - **Labels:** adds `u-sr-only` and `is-sr-only`, and repairs the association
   (`label.htmlFor = control.id`; gives the control an id from `for`, then
   `field-{name}`, then `form-field-{n}` when it has none). Fixes the
@@ -248,7 +254,7 @@ placeholder on the underline and the `<label>` becomes screen-reader-only.
   `.cta-booking-newsletter_label.is-sr-only`) with the same properties so it
   beats the newsletter label's own position, padding and margins at every
   breakpoint; combo `.form-split-script-contact_input.is-placeholder` matching
-  the input's `::placeholder` font, colour, letter-spacing and text-transform.
+  the input's `::placeholder` font, colour and letter-spacing.
 - **Opt out:** `data-form-label="visible"` on the form, a field wrapper, the
   label or the control.
 - **No-JS fallback:** labels stay visible and `is-labelled` keeps the default

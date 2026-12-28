@@ -3,6 +3,7 @@
    <style data-layout-styles>{dist/layout-styles.css}</style> into that embed. Never link this file from the head. */
 @import '../docs/reference/site-head/mobile-variant-overrides.css';
 @import '../docs/reference/site-head/form-checkbox.css';
+@import '../docs/reference/site-head/form-dropdowns.css';
 @import '../docs/reference/site-head/script-tilt.css';
 @import '../docs/reference/site-head/desktop-spacing.css';
 @import '../docs/reference/site-head/intro-no-tabs-gap.css';
