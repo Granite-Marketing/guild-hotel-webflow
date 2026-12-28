@@ -1,6 +1,10 @@
 /* Form dropdowns, every page with a form: the choices read in sentence case in the body font, whatever the closed prompt wears.
-   The select itself must be `none` too: Safari cases the open list by the select, not by its options. The prompt is lowercased
-   as text in src/utils/formPlaceholders.ts, so it still matches the other fields' labels. */
+   The select itself must be `none` too: Safari cases the open list by the select, not by its options. The closed prompt
+   is a lowercase copy on top ([data-select-prompt], src/utils/formPlaceholders.ts), so it still matches the other fields. */
 select.form-split-script-contact_input:is(.is-select,.is-placeholder),
 select.form-split-script-contact_input option{text-transform:none}
 select.form-split-script-contact_input option{font-family:var(--_typography---font-styles--body);letter-spacing:normal}
+[data-select-prompt]+select.form-split-script-contact_input.is-placeholder{color:transparent}
+select.form-split-script-contact_input option{color:var(--_primitives---colors--accent)}
+.form-split-script-contact_input[data-select-prompt]{position:absolute;width:auto;border-color:transparent;white-space:nowrap;pointer-events:none}
+@media (forced-colors:active){[data-select-prompt]{display:none}}

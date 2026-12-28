@@ -17,6 +17,10 @@
  *   target itself when it is a section (`#map` on /neighborhood), or the
  *   `section_*` element holding it (category headings on /blog and /press)
  *
+ *   a[href="#id"][data-tab-jump]               a plain jump link (Contact on /press, 28 Dec 2026): never
+ *                                                the active tab, never extends the pin; lands at once,
+ *                                                without scrolling past every card
+ *
  * Why not CSS sticky: the nav lives inside a component instance whose frame
  * wrapper is only as tall as the bar, so sticky would hold for zero distance.
  * A ScrollTrigger pin (pinSpacing: false) keeps layout unchanged.
@@ -31,6 +35,8 @@
  * gsapBasicAnimations(), so positions are measured on final layout.
  */
 
+import { hashId } from '$utils/sectionLink'
+import { smoothScroll } from '$utils/smoothScroll'
 import { anchorScrollOptions, lenis, stopAnchorFollow, syncLenisScroll } from '$utils/lenisGsap'
 
 const navBottom = () => {
@@ -79,8 +85,27 @@ export const stickyTabs = () => {
   })
 }
 
+const HOLD_MS = 3000
+
+/** Lands on the target at once and stays there while images above it load and move it, until the visitor scrolls. */
+const jumpTo = (target: HTMLElement) => {
+  const land = () => smoothScroll.scrollTo(target, true)
+  land()
+  const observer = new ResizeObserver(land)
+  observer.observe(document.body)
+  const release = new AbortController()
+  const stop = () => {
+    observer.disconnect()
+    release.abort()
+  }
+  ;['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) =>
+    window.addEventListener(type, stop, { capture: true, passive: true, signal: release.signal }),
+  )
+  window.setTimeout(stop, HOLD_MS)
+}
+
 const pinTabs = (tabs: HTMLElement, warn: boolean) => {
-  const links = [...tabs.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')]
+  const links = [...tabs.querySelectorAll<HTMLAnchorElement>('a[href^="#"]:not([data-tab-jump])')]
   const entries = links
     .map((link) => ({ link, target: document.getElementById(link.hash.slice(1)) }))
     .filter((entry): entry is TabEntry => entry.target !== null)
@@ -175,6 +200,14 @@ const pinTabs = (tabs: HTMLElement, warn: boolean) => {
   // Capture phase on the bar so Webflow's own anchor scroll never also runs.
   const onClick = (event: MouseEvent) => {
       const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]')
+      const jumpTarget = link?.hasAttribute('data-tab-jump') && document.getElementById(hashId(link.hash))
+      if (link && jumpTarget) {
+        event.preventDefault()
+        event.stopPropagation()
+        jumpTo(jumpTarget)
+        history.replaceState(null, '', link.hash)
+        return
+      }
       const entry = entries.find((item) => item.link === link)
       if (!link || !entry) return
       event.preventDefault()
