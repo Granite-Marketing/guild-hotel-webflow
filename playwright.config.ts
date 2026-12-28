@@ -19,7 +19,7 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     // Opt-in (WEBKIT=1), so nobody needs WebKit installed for the default run.
     ...(process.env.WEBKIT
-      ? [{ name: 'webkit', testMatch: ['*.webkit.ts', 'form-dropdowns.spec.ts', 'perfect-venue-form.spec.ts'], use: { ...devices['Desktop Safari'] } }]
+      ? [{ name: 'webkit', testMatch: ['*.webkit.ts', 'form-dropdowns.spec.ts', 'perfect-venue-form.spec.ts', 'handwriting-flash.spec.ts'], use: { ...devices['Desktop Safari'] } }]
       : []),
   ],
 });

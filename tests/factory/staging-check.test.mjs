@@ -22,6 +22,8 @@ const PAGES = {
   '/desktop-only': '<h1>Desktop</h1><script>if (matchMedia("(hover: hover)").matches) throw new Error("hover code broke")</script>',
   '/dropdown-lowercase': '<h1>Form</h1><style>select{text-transform:lowercase}</style><select name="Topic"><option value="">topic</option><option value="Stay">Stay</option></select>',
   '/dropdown-fine': '<h1>Form</h1><select name="Topic"><option value="">topic</option><option value="Stay">Stay</option></select>',
+  '/handwriting-missing': '<h1>Page</h1><h2 class="new-heading" data-script-reveal="">Come and stay</h2>',
+  '/handwriting-covered': '<style>html:not(.reveal-ready) .listed{animation:script-failsafe 0s 3s forwards}@keyframes script-failsafe{to{opacity:1}}</style><h1>Page</h1><h2 class="listed" data-script-reveal="">Come and stay</h2>',
   '/noisy': '<h1>Noisy</h1><script src="NOISE/widget.js"></script>',
   '/noisy-and-broken': '<h1>Noisy</h1><script src="NOISE/widget.js"></script><script>console.error("widget noise")</script>',
   '/noisy-and-widget-broken': '<h1>Noisy</h1><script src="NOISE/widget.js"></script><script src="NOISE/broken.js"></script>',
@@ -78,6 +80,14 @@ const runCheck = (...commandArguments) => new Promise((resolve, reject) => {
   child.stderr.on('data', (chunk) => { output += chunk })
   child.on('error', reject)
   child.on('close', (exitCode) => resolve({ exitCode, output }))
+})
+
+// MUTATION: dropping the handwriting check from checkPage turns this red.
+test('a handwriting heading missing from the pre-hide list fails', async () => {
+  const { exitCode, output } = await runCheck('/handwriting-missing', '/handwriting-covered')
+  assert.equal(exitCode, 1, output)
+  assert.match(output, /FAIL \/handwriting-missing at 390: handwriting heading "Come and stay" \(\.new-heading\) is missing/)
+  assert.match(output, /ok   \/handwriting-covered at 1440/)
 })
 
 // MUTATION: run on 10 Dec without the `weberror` listener, and again with the exit code fixed at 0 or width 390 dropped: red each time.

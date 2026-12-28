@@ -20,3 +20,9 @@ html.w-mod-js .hero-fullbleed-centered_figure[data-video-hero] img { opacity: 0;
 .hero-fullbleed-centered_figure[data-video-link]:not([data-video-link=""]):has(> img[data-video-poster]:not([src=""])) > img[data-video-poster] { display: block !important; position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
 .hero-fullbleed-centered_figure[data-video-link]:not([data-video-link=""]):has(> img[data-video-poster]:not([src=""])) > img:not([data-video-poster]) { visibility: hidden; }
 .hero-fullbleed-centered_figure > video { z-index: 1; }
+/* Handwriting headings (scriptReveal.ts): hidden from the first paint, so the finished text never shows before it draws. The script finds them by font, which CSS cannot, so they are listed by class; `pnpm staging-check` fails when a live one is missing here. The :not() is the module's SKIP list. The script splits every heading before .reveal-ready is added, and split lines start clipped here, so GSAP only ever reveals. Same 3s fail-safe. Right inset 110% meets the -10% left inset, so not even a left swash shows; keep the shape in step with SHOWN in scriptReveal.ts. */
+@media (prefers-reduced-motion: no-preference) {
+  html.w-mod-js:not(.reveal-ready) :is(h1, h2, h3, h4, h5, h6, p):is(.text-style-script, .script-intro-centered_heading, .meetings-collection-venues_heading, .cta-script-centered-dark_heading, .split-image-text-light_heading.w-variant-0c89d6c8-def3-f24d-9da9-7610f431a38e):not(:is([data-scroll-enlarge-snap-content], [data-history-collapse], [role="dialog"], .nav_component, .w-nav, .swiper) *) { opacity: 0; animation: script-failsafe 0s 3s forwards; }
+  [data-script-reveal] .script-line { clip-path: inset(-30% 110% -60% -10%); }
+}
+@keyframes script-failsafe { to { opacity: 1; } }
