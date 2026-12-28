@@ -1,0 +1,31 @@
+<!-- Perfect Venue enquiry form. Source: docs/reference/site-head/perfect-venue-form.html. The space is held and a form shape shows until their
+     iframe reports its real height (it starts at 500px). After 12 seconds without it, the email and phone show. data-uc-allowed: the
+     cookie tool never blocks this form, even after Deny all, it only held it back for seconds. -->
+<style>
+.pv-form{position:relative}
+.pv-form iframe{display:block}
+.pv-form_shape,.pv-form_help{display:none}
+@supports selector(:has(*)){
+.pv-form:not(:has(iframe:not([height="500px"]))){min-height:563.5px}
+.pv-form:not(:has(iframe:not([height="500px"]))) iframe{opacity:0}
+.pv-form:not(:has(iframe:not([height="500px"]))) .pv-form_shape{position:absolute;top:0;left:0;right:0;box-sizing:border-box;max-width:520px;margin:0 auto;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:16px;pointer-events:none}
+.pv-form:not(:has(iframe:not([height="500px"]))) .pv-form_help{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:center;height:440px;margin:0;padding:0 1.25rem;text-align:center;visibility:hidden;animation:pv-form-help 0s 12s forwards}
+}
+.pv-form_shape span{height:40px;box-sizing:border-box;border:1px solid #c4c4c4;border-radius:4px;background:#fff}
+.pv-form_shape .is-wide{grid-column:1/3}
+.pv-form_shape .is-gap{margin-top:17px}
+.pv-form_shape .is-message{height:63px}
+.pv-form_shape .is-button{justify-self:center;width:100%;max-width:250px;height:37px;margin-top:8px;border:0;background:#262118;opacity:.35}
+.pv-form_shape{animation:pv-form-shape 0s 12s forwards}
+.pv-form_help a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+@media(prefers-reduced-motion:no-preference){.pv-form_shape span{animation:pv-form-pulse 1.6s ease-in-out infinite alternate}}
+@keyframes pv-form-pulse{to{opacity:.55}}
+@keyframes pv-form-shape{to{opacity:.12}}
+@keyframes pv-form-help{to{visibility:visible}}
+</style>
+<script async src="https://js.perfectvenue.com/v1/index.js" data-uc-allowed="true"></script>
+<div class="pv-form">
+<div data-pv-venue-contact-form-id="93fab36d11"></div>
+<div class="pv-form_shape" aria-hidden="true"><span></span><span></span><span></span><span></span><span class="is-wide is-gap"></span><span></span><span></span><span></span><span></span><span class="is-wide is-message"></span><span class="is-wide is-button"></span></div>
+<p class="pv-form_help"><span>The form is taking longer than usual. Email <a href="mailto:outreach@oramhotels.com">outreach@oramhotels.com</a> or call <a href="tel:+16197956000">(619) 795-6000</a>.</span></p>
+</div>
