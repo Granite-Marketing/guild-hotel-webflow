@@ -109,3 +109,21 @@ test('M39 leaves desktop rows alone (the hover images stay)', async ({ page }) =
   await load(page, 1440)
   expect(await opacity(page, '[data-test="why"]')).toBe(1)
 })
+
+for (const width of [390, 1440]) {
+  test(`a page opened at the bottom sets every reveal up at ${width}`, async ({ page }) => {
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    // Several photos above a form field, and a refresh that puts the page back below them before the script runs.
+    const rows = `${'<figure data-reveal="image-fade" style="height: 10rem"></figure>'.repeat(4)}<div class="spacer"></div><p data-test="last" data-reveal="fade-only">Last</p><div style="height: 50vh"></div>`
+    await page.route('**/scroll-reveals-268.js', async (route) => {
+      const response = await route.fetch()
+      await route.fulfill({ response, body: `document.querySelector('main').insertAdjacentHTML('beforeend', ${JSON.stringify(rows)});window.scrollTo(0, 1e6);${await response.text()}` })
+    })
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto(`${origin}${FIXTURE_PATH}`, { waitUntil: 'networkidle' })
+    expect(errors).toEqual([])
+    await expect(page.locator('html')).toHaveClass(/reveal-ready/)
+    await expect.poll(() => opacity(page, '[data-test="last"]'), { timeout: 5000 }).toBe(1)
+  })
+}
