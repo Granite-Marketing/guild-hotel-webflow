@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Staging check: opens Home and every page path given, headless at 390 (as a touch phone) and 1440 wide, and fails on any
-// uncaught page error, any console error, any page that does not load and any dropdown choice shown in lowercase. Read only: page loads (GET) are the only network use.
+// uncaught page error, any console error, any page that does not load, any dropdown choice shown in lowercase
+// and any handwriting heading that would flash before it draws. Read only: page loads (GET) are the only network use.
 // Usage: pnpm staging-check [/meetings /rooms/cozy-king ...] [--base <url>] [--ignore <list.json>]
 // Exit code 0 means every page loaded without an error. Third-party noise is ignored only through
 // staging-check-ignore.json: an entry needs the exact error text, the start of the URL it comes from, and a reason.
@@ -9,6 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { readJson } from './lib/catalogue-helpers.mjs'
 import { openAndSettle, openBrowser } from './lib/copy-check-browser.mjs'
 import { dropdownCaseProblems } from './lib/dropdown-case.mjs'
+import { handwritingCoverProblems } from './lib/handwriting-cover.mjs'
 import { STAGING } from './copy-check.mjs'
 
 export const IGNORE_LIST = path.join(path.dirname(fileURLToPath(import.meta.url)), 'staging-check-ignore.json')
@@ -77,7 +79,7 @@ async function checkPage(browser, { base, pagePath, width }, ignoreList) {
     if (landed.origin !== base || withoutTrailingSlash(landed.pathname) !== pagePath.split('?')[0]) {
       loadFailures.push(`page was not checked: it redirects to ${landed.href}`)
     }
-    loadFailures.push(...(await page.evaluate(dropdownCaseProblems)))
+    loadFailures.push(...(await page.evaluate(dropdownCaseProblems)), ...(await page.evaluate(handwritingCoverProblems)))
   } catch (error) {
     loadFailures.push(`page did not load: ${String(error.message).split('\n')[0]}`)
   } finally {
