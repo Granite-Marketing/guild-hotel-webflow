@@ -16,8 +16,11 @@
  * radio labels (.w-checkbox, .w-radio) are skipped and stay visible.
  *
  * Selects: the empty-value prompt option (<option value="">) takes the label
- * text, and the select toggles .is-placeholder while its value is "". A
- * select with no empty option keeps its visible label.
+ * text in lowercase, like the other fields' placeholders, and the select
+ * toggles .is-placeholder while its value is "". A select with no empty option
+ * keeps its visible label. Every choice starts with a capital; its submitted
+ * value never changes. The case is in the text, not in CSS, because Safari
+ * applies a select's text-transform to its whole open list.
  *
  * Opt out per form or field with data-form-label="visible" on the field or
  * any ancestor.
@@ -81,7 +84,18 @@ const ensureControlId = (control: FieldControl, label: HTMLLabelElement, index: 
   return candidateId
 }
 
+const capitaliseChoices = (select: HTMLSelectElement) => {
+  ;[...select.options].forEach((option) => {
+    if (option.value === '') return
+    const text = option.text
+    option.value = option.value // an option without a value attribute submits its text, so pin it first
+    option.textContent = text.charAt(0).toUpperCase() + text.slice(1)
+  })
+}
+
 export const formPlaceholders = () => {
+  document.querySelectorAll<HTMLSelectElement>('form select').forEach(capitaliseChoices)
+
   const labels = document.querySelectorAll<HTMLLabelElement>(LABEL_SELECTOR)
   if (!labels.length) return
 
@@ -96,7 +110,7 @@ export const formPlaceholders = () => {
     if (control instanceof HTMLSelectElement) {
       const promptOption = control.querySelector<HTMLOptionElement>('option[value=""]')
       if (!promptOption) return // no prompt option: keep the visible label
-      promptOption.textContent = labelText
+      promptOption.textContent = labelText.toLowerCase()
       const syncPlaceholderState = () =>
         control.classList.toggle(PLACEHOLDER_SELECT_CLASS, control.value === '')
       syncPlaceholderState()

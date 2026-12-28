@@ -20,6 +20,8 @@ const PAGES = {
   '/late': '<h1>Late</h1><div style="height:4000px"></div><p>End</p><script>new IntersectionObserver(([entry]) => { if (entry.isIntersecting) throw new Error("broke on scroll") }).observe(document.querySelector("p"))</script>',
   '/phone-only': '<h1>Phone</h1><script>if (matchMedia("(hover: none)").matches) throw new Error("tap code broke")</script>',
   '/desktop-only': '<h1>Desktop</h1><script>if (matchMedia("(hover: hover)").matches) throw new Error("hover code broke")</script>',
+  '/dropdown-lowercase': '<h1>Form</h1><style>select{text-transform:lowercase}</style><select name="Topic"><option value="">topic</option><option value="Stay">Stay</option></select>',
+  '/dropdown-fine': '<h1>Form</h1><select name="Topic"><option value="">topic</option><option value="Stay">Stay</option></select>',
   '/noisy': '<h1>Noisy</h1><script src="NOISE/widget.js"></script>',
   '/noisy-and-broken': '<h1>Noisy</h1><script src="NOISE/widget.js"></script><script>console.error("widget noise")</script>',
   '/noisy-and-widget-broken': '<h1>Noisy</h1><script src="NOISE/widget.js"></script><script src="NOISE/broken.js"></script>',
@@ -106,6 +108,16 @@ test('console errors, rejected promises, missing files and errors on scroll all 
     assert.match(output, new RegExp(`FAIL /rejects at ${width}: uncaught error: Error: menu data never came`))
     assert.match(output, new RegExp(`FAIL /missing-file at ${width}: console error: Failed to load resource.*404.*${urlOf(site)}/gone.js`))
     assert.match(output, new RegExp(`FAIL /late at ${width}: uncaught error: Error: broke on scroll`))
+  }
+})
+
+// MUTATION: dropping the dropdown check from checkPage turns this red.
+test('a dropdown whose choices show in lowercase before anything is picked fails', async () => {
+  const { exitCode, output } = await runCheck('/dropdown-lowercase', '/dropdown-fine')
+  assert.equal(exitCode, 1, output)
+  for (const width of [390, 1440]) {
+    assert.match(output, new RegExp(`FAIL /dropdown-lowercase at ${width}: dropdown "Topic" choice "Stay": text-transform is lowercase`))
+    assert.match(output, new RegExp(`ok   /dropdown-fine at ${width}`))
   }
 })
 
