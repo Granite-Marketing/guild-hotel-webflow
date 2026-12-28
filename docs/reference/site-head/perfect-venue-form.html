@@ -17,10 +17,11 @@
 .pv-form_shape .is-message{height:63px}
 .pv-form_shape .is-button{justify-self:center;width:100%;max-width:250px;height:37px;margin-top:8px;border:0;background:#262118;opacity:.35}
 .pv-form_shape{animation:pv-form-shape 0s 12s forwards}
-.pv-form_help a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.pv-form_help a{color:inherit;text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
+@media(max-width:600px){.pv-form_shape .is-button{max-width:none}}
 @media(prefers-reduced-motion:no-preference){.pv-form_shape span{animation:pv-form-pulse 1.6s ease-in-out infinite alternate}}
 @keyframes pv-form-pulse{to{opacity:.55}}
-@keyframes pv-form-shape{to{opacity:.12}}
+@keyframes pv-form-shape{to{visibility:hidden}}
 @keyframes pv-form-help{to{visibility:visible}}
 </style>
 <script async src="https://js.perfectvenue.com/v1/index.js" data-uc-allowed="true"></script>

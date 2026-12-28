@@ -1117,3 +1117,10 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 - HOME-05: `offers-slider-split_text` + `Blue 49` `cd3356f4-aaae-03a8-5780-88d7c605e071` (Retail Slider component `94a25033-b068-8750-3e40-d19dd23313d6` only), left aligned at small and tiny.
 - L-10: Dinings "Info - Menu" `91b70fc4fd883f608ddba7b294abe610` (File, slug `info---menu`). The button is always visible in the Designer; the Global Styles hide-empty embed hides it when the field is empty. Old "Info - Menu Link" `895c84f8d474aba3ace70c7d3bb46609` deleted 26 Dec after section `7b75f1cc-caa9-0b17-844e-273e78e72f7c` (Dinings template) was pointed at "Info - Menu" in the Designer and published (19:27 GMT). A 409 "used in bindings" on a field delete can be a visibility condition, which the API does not show. Its values are in `docs/reference/archive/dinings-menu-link-2026-12-26.json`.
 - SW-14 labels (#945, 26 Dec, 19:43 GMT): Blog Posts "CTA - Tracking Event" `3e2c12ec6954f374e0c629395709e15f` (slug `cta---tracking-event`), bound to Event on the button `eaf759b1-22ed-2e1a-d7fe-5525c460457a`. Fixed labels on the Wellness Experiences hero `1f06ff19-d2bf-d142-d0c3-bc965f5e2501` and the Happenings button `d49384d5-1346-8d80-02c9-fae69b369e00`.
+
+## Dropdowns and the Perfect Venue form, 28 Dec 2026 (#973)
+
+- Dropdowns: the Layout Styles embed in Global Styles `ab488b17-f25a-fbf8-5f54-4a3955eb57e5` (element `3e517645-b421-9e01-a26e-c226bf627cc0`, key `code`) now decides the case of every form dropdown. The `.is-placeholder` combo `7acbad24-1434-a2c3-48f9-8dcfd4b4a774` had its heading font, letter-spacing and lowercase put back after 24 Dec (author unknown); the embed wins over it.
+- Perfect Venue Form component `c9eeb09c-22f9-358b-5fe7-c88c6312a8c8`, embed `c9eeb09c-22f9-358b-5fe7-c88c6312a8c9`: source `docs/reference/site-head/perfect-venue-form.html`. Used on /meetings and the Legal Corporates template.
+- Page head code (preconnect and preload for that form): /meetings `6ad66fd96684c3e22ea4d417`, Legal Corporates template `6ad67d74943352af06e37850`.
+- Release: footer bundle v1.3.100; head `site.css` stays at v1.3.83.

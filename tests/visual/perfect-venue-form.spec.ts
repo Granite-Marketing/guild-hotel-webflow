@@ -47,6 +47,7 @@ test('the email and phone show when the form never loads, and only then', async 
   await expect(help).toBeHidden()
   await skipDelay(page)
   await expect(help).toBeVisible()
+  await expect(page.locator('.pv-form_shape')).toBeHidden()
   await expect(help.getByRole('link')).toHaveText(['outreach@oramhotels.com', '(619) 795-6000'])
   expect(await help.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href')))).toEqual(['mailto:outreach@oramhotels.com', 'tel:+16197956000'])
 })
