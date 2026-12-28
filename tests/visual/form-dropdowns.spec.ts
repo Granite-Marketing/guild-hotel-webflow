@@ -6,6 +6,8 @@ import { dropdownCaseProblems } from '../../scripts/api/webflow/lib/dropdown-cas
 // Choices read in sentence case BEFORE anything is picked (#839 fixed this on 23 Dec 2026 and a class edit undid it).
 // The class below is the live one, lowercase included, so the embed has to win over it. Also runs in WebKit (WEBKIT=1).
 const LIVE_CLASS = `
+  .u-sr-only{position:absolute;clip-path:inset(50%)}
+  select{display:block}
   .form-split-script-contact_input{font-family:Georgia}
   .form-split-script-contact_input.is-placeholder{font-family:monospace;letter-spacing:-.05em;text-transform:lowercase}`
 
