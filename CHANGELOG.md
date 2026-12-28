@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.102
+
+### Patch Changes
+
+- 21b573c: A handwriting heading a visitor can already read is never hidden and drawn again when the script arrives late.
+
 ## 1.3.101
 
 ### Patch Changes
