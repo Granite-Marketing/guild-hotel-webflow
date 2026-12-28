@@ -71,12 +71,13 @@ test('text without an address is left alone', () => {
 
 test('only the kept forms get the helpers, never the newsletter or the legal form', () => {
   // PC1 (#832): the privacy request form on /your-privacy-choices is kept too.
-  for (const name of ['Contact Request', 'Press Enquiry', 'Photoshoot Request', 'Guild Contact Email', 'Guild Press Inquiry', 'Guild Photoshoot Inquiry', 'Guild Privacy Request', 'Guild Privacy Email']) {
+  for (const name of ['Contact Request', 'Press Enquiry', 'Photoshoot Request', 'Guild Contact Email', 'Guild Press Inquiry', 'Guild Photoshoot Inquiry', 'Guild Privacy Request', 'Guild Privacy Email',
+    // The names in Webflow since 28 Dec 2026.
+    'Guild Contact Email (San Diego)', 'Guild Press Inquiry (San Diego)', 'Guild Photoshoot Inquiry (San Diego)', 'Guild Privacy Email (San Diego)']) {
     assert.equal(isKeptForm(name), true, name)
   }
   // MUTATION: treating every form as kept turns this red.
-  // Form names are not email subjects: a changed subject must never change which forms are kept.
-  for (const name of ['Newsletter', 'Guild Contact Email (San Diego)', 'Guild Event Inquiry (San Diego)', 'Legal and Corporate Proposal Request', '']) {
+  for (const name of ['Newsletter', 'Guild Event Inquiry (San Diego)', 'Legal and Corporate Proposal Request', '']) {
     assert.equal(isKeptForm(name), false, name)
   }
 })

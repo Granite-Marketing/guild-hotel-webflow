@@ -93,7 +93,7 @@ From the client's email, "SUBJECT LINES AND EMAIL LINKS ... Use the subject for 
 | Events "Inquire Directly" (replaced by PerfectVenue) | Guild Event Inquiry |
 | Legal Team Packages (replaced by PerfectVenue) | Guild Trial Team Inquiry |
 
-**Replaced on 28 Dec 2026** (Omar, approved by Stephen): every email link subject starts with "Guild" and ends with "(San Diego)", and more pages have their own. The current list is in `round-2026-12-28.md`. Webflow form names do not carry "(San Diego)".
+**Replaced on 28 Dec 2026** (Omar, approved by Stephen): every email link subject starts with "Guild" and ends with "(San Diego)", and more pages have their own. The current list is in `round-2026-12-28.md`. The four Webflow forms (Contact, Press, Photoshoot, Privacy) were renamed to match the same day; their ids now end in `-San-Diego`.
 
 Mailto form: `mailto:outreach@oramhotels.com?subject=Guild%20Contact%20Email`. The notification subject is plain text, with no `%20`.
 

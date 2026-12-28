@@ -15,7 +15,7 @@
 
 export const OUTREACH_ADDRESS = 'outreach@oramhotels.com'
 
-// Client list, 28 Dec 2026: "Guild" first and "(San Diego)" last, always. Email links only; form names are separate.
+// Client list, 28 Dec 2026: "Guild" first and "(San Diego)" last, always. The four forms carry the same names, listed again in KEPT_FORM_NAMES.
 const CONTACT_SUBJECT = 'Guild Contact Email (San Diego)'
 const EVENT_SUBJECT = 'Guild Event Inquiry (San Diego)'
 const PRIVACY_SUBJECT = 'Guild Privacy Email (San Diego)'
@@ -29,7 +29,8 @@ const SUBJECTS: Record<string, string> = {
   '/legal-corporate/legal': 'Guild Trial Team Inquiry (San Diego)',
   '/legal-corporate/corporate': EVENT_SUBJECT,
 }
-// Webflow form names, old and current.
+// Webflow form names, old and current. A form renamed in Webflow must be added here,
+// or it loses its hidden fields and the first name in its thank-you.
 const KEPT_FORM_NAMES = new Set([
   'Contact Request',
   'Press Enquiry',
@@ -38,7 +39,12 @@ const KEPT_FORM_NAMES = new Set([
   'Guild Press Inquiry',
   'Guild Photoshoot Inquiry',
   'Guild Privacy Request', // /your-privacy-choices (#832) until 28 Dec 2026
-  'Guild Privacy Email', // its name since
+  'Guild Privacy Email',
+  // Names in Webflow since 28 Dec 2026
+  'Guild Contact Email (San Diego)',
+  'Guild Press Inquiry (San Diego)',
+  'Guild Photoshoot Inquiry (San Diego)',
+  'Guild Privacy Email (San Diego)',
 ])
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign'] as const
 const UTM_STORAGE_KEY = 'guild-visit-utms'
