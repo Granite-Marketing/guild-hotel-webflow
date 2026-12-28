@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.105
+
+### Patch Changes
+
+- Venue text stays after a refresh, the proposal link leaves the venues whole on the way back up, the gallery and arts keep their zoom when the filter changes, and a refresh low on a page no longer stops the script
+
 ## 1.3.104
 
 ### Patch Changes
