@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.104
+
+### Patch Changes
+
+- 151968c: The contact, press, photoshoot and privacy forms are recognised with or without "(San Diego)" at the end of their names. The form names themselves are unchanged; the site-wide notification subject is "{{formName}} (San Diego)", set by Stephen by hand
+
+## 1.3.103
+
+### Patch Changes
+
+- 7020bfd: Email subjects end with "(San Diego)", dropdown prompts start with a capital, the phone menu text on its side is bigger, and tab bars can hold a plain jump link
+
 ## 1.3.102
 
 ### Patch Changes

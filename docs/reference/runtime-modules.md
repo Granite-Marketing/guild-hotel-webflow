@@ -233,10 +233,13 @@ placeholder on the underline and the `<label>` becomes screen-reader-only.
   collapsed, authored casing; CSS lowercases split-script placeholders) and
   removes `is-labelled` from the control, which reveals the existing
   `::placeholder` style.
-- **Selects:** writes the label text, lowercased, into `option[value=""]` and
-  toggles `is-placeholder` on the select while its value is `""` (re-synced on
-  `change` and form `reset`). Every choice gets a capital first letter; its
-  submitted value never changes. A select without an empty option keeps its
+- **Selects:** writes the label text into `option[value=""]` and toggles
+  `is-placeholder` on the select while its value is `""` (re-synced on `change`
+  and form `reset`). The prompt and every choice get a capital first letter;
+  submitted values never change. The closed field still reads lowercase like the
+  fields beside it: the select's own prompt is transparent and a
+  `[data-select-prompt]` copy (same classes, hidden from screen readers) shows on
+  top until a choice is made (28 Dec 2026). A select without an empty option keeps its
   visible label.
 - **Dropdown case is text, never CSS:** `form-dropdowns.css` (Layout Styles
   embed) holds `text-transform: none` on the select and its options, because
@@ -1460,6 +1463,9 @@ containing block is the 56px frame. Scrollspy moves `is-active` and
 offset of the fixed nav height only (capture-phase handler, so Webflow's anchor
 scroll does not run too) and update the hash. Tab targets are element ids
 (`#dining`, `#culture`, `#conferences`; `#press`, `#design`, `#community`).
+A link with `data-tab-jump` (Contact on /press, to `#press-contact`, 28 Dec 2026) is only a jump link: never the
+active tab, never part of the pin range. It lands at once, without scrolling past every article, and holds the
+target for up to 3 seconds while images above it load, until the visitor scrolls.
 Only bars with `data-sticky-tabs="true"` pin; the value is bound to the tab-pills-intro "Sticky tabs" prop (empty by default). Order: after `staggerCards()`,
 `scrollEnlargeSnap()`, `swiperSliders()`, `gsapBasicAnimations()`, next to
 `imageStackCollapse()`. Test: `npx playwright test tests/visual/sticky-tabs.spec.ts` (fixtures shaped like /neighborhood, /happenings, /blog and /press).
@@ -1650,7 +1656,7 @@ Recommend Vimeo (`background=1` has no chrome at any point) and tell the client 
 
 ## privacyChoices (PC1, #832, 23 Dec)
 
-`[data-privacy-settings]` (the opt-out button on /your-privacy-choices) opens the Usercentrics settings layer through `window.__ucCmp.showSecondLayer()`. Before Usercentrics has loaded the click does nothing. The privacy request form "Guild Privacy Request" is a kept form in `emailLinks` (page URL and UTM fields, first name thanks).
+`[data-privacy-settings]` (the opt-out button on /your-privacy-choices) opens the Usercentrics settings layer through `window.__ucCmp.showSecondLayer()`. Before Usercentrics has loaded the click does nothing. The privacy request form "Guild Privacy Email" ("Guild Privacy Request" until 28 Dec 2026, both names accepted) is a kept form in `emailLinks` (page URL and UTM fields, first name thanks).
 
 ### propertyMap
 
