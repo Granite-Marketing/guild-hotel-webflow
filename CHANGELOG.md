@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.103
+
+### Patch Changes
+
+- 2fc6c27: Email subjects end with "(San Diego)", dropdown prompts start with a capital, the phone menu text on its side is bigger, and tab bars can hold a plain jump link
+
 ## 1.3.102
 
 ### Patch Changes
