@@ -16,11 +16,13 @@
  * radio labels (.w-checkbox, .w-radio) are skipped and stay visible.
  *
  * Selects: the empty-value prompt option (<option value="">) takes the label
- * text in lowercase, like the other fields' placeholders, and the select
- * toggles .is-placeholder while its value is "". A select with no empty option
- * keeps its visible label. Every choice starts with a capital; its submitted
- * value never changes. The case is in the text, not in CSS, because Safari
- * applies a select's text-transform to its whole open list.
+ * text, and the select toggles .is-placeholder while its value is "". A select
+ * with no empty option keeps its visible label. Every choice and the prompt
+ * start with a capital; submitted values never change. The closed field still
+ * reads lowercase like its neighbours: Safari applies a select's
+ * text-transform to its whole open list, so form-dropdowns.css hides the
+ * select's own prompt and a [data-select-prompt] copy with the same classes
+ * shows on top until a choice is made.
  *
  * Opt out per form or field with data-form-label="visible" on the field or
  * any ancestor.
@@ -84,12 +86,14 @@ const ensureControlId = (control: FieldControl, label: HTMLLabelElement, index: 
   return candidateId
 }
 
+const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
 const capitaliseChoices = (select: HTMLSelectElement) => {
   ;[...select.options].forEach((option) => {
     if (option.value === '') return
     const text = option.text
     option.value = option.value // an option without a value attribute submits its text, so pin it first
-    option.textContent = text.charAt(0).toUpperCase() + text.slice(1)
+    option.textContent = capitalise(text)
   })
 }
 
@@ -110,9 +114,17 @@ export const formPlaceholders = () => {
     if (control instanceof HTMLSelectElement) {
       const promptOption = control.querySelector<HTMLOptionElement>('option[value=""]')
       if (!promptOption) return // no prompt option: keep the visible label
-      promptOption.textContent = labelText.toLowerCase()
-      const syncPlaceholderState = () =>
+      promptOption.textContent = capitalise(labelText)
+      const closedPrompt = document.createElement('span')
+      closedPrompt.className = `${control.className} ${PLACEHOLDER_SELECT_CLASS}`
+      closedPrompt.setAttribute('data-select-prompt', '')
+      closedPrompt.setAttribute('aria-hidden', 'true')
+      closedPrompt.textContent = labelText
+      control.before(closedPrompt)
+      const syncPlaceholderState = () => {
+        closedPrompt.hidden = control.value !== ''
         control.classList.toggle(PLACEHOLDER_SELECT_CLASS, control.value === '')
+      }
       syncPlaceholderState()
       control.addEventListener('change', syncPlaceholderState)
       control.form?.addEventListener('reset', () => requestAnimationFrame(syncPlaceholderState))

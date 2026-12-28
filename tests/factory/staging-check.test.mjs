@@ -21,7 +21,7 @@ const PAGES = {
   '/phone-only': '<h1>Phone</h1><script>if (matchMedia("(hover: none)").matches) throw new Error("tap code broke")</script>',
   '/desktop-only': '<h1>Desktop</h1><script>if (matchMedia("(hover: hover)").matches) throw new Error("hover code broke")</script>',
   '/dropdown-lowercase': '<h1>Form</h1><style>select{text-transform:lowercase}</style><select name="Topic"><option value="">topic</option><option value="Stay">Stay</option></select>',
-  '/dropdown-fine': '<h1>Form</h1><select name="Topic"><option value="">topic</option><option value="Stay">Stay</option></select>',
+  '/dropdown-fine': '<h1>Form</h1><select name="Topic"><option value="">Topic</option><option value="Stay">Stay</option></select>',
   '/handwriting-missing': '<h1>Page</h1><h2 class="new-heading" data-script-reveal="">Come and stay</h2>',
   '/handwriting-covered': '<style>html:not(.reveal-ready) .listed{animation:script-failsafe 0s 3s forwards}@keyframes script-failsafe{to{opacity:1}}</style><h1>Page</h1><h2 class="listed" data-script-reveal="">Come and stay</h2>',
   '/noisy': '<h1>Noisy</h1><script src="NOISE/widget.js"></script>',

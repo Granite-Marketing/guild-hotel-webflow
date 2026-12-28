@@ -14,24 +14,34 @@ import {
 } from '../../src/utils/emailLinks.ts'
 
 // F6, F12 (9 Dec): every address on the site is outreach@oramhotels.com, with the page's subject.
-const CONTACT_HREF = 'mailto:outreach@oramhotels.com?subject=Guild%20Contact%20Email'
-const PRESS_HREF = 'mailto:outreach@oramhotels.com?subject=Guild%20Press%20Inquiry'
-const PHOTOSHOOT_HREF = 'mailto:outreach@oramhotels.com?subject=Guild%20Photoshoot%20Inquiry'
+const CONTACT_HREF = 'mailto:outreach@oramhotels.com?subject=Guild%20Contact%20Email%20(San%20Diego)'
+const PRESS_HREF = 'mailto:outreach@oramhotels.com?subject=Guild%20Press%20Inquiry%20(San%20Diego)'
+const PHOTOSHOOT_HREF = 'mailto:outreach@oramhotels.com?subject=Guild%20Photoshoot%20Inquiry%20(San%20Diego)'
 
+// 28 Dec 2026: "Guild" first and "(San Diego)" last on every subject.
 test('each page has its subject; every other page uses the contact subject', () => {
-  assert.equal(pageSubject('/contact'), 'Guild Contact Email')
-  assert.equal(pageSubject('/press'), 'Guild Press Inquiry')
-  assert.equal(pageSubject('/press/'), 'Guild Press Inquiry')
-  assert.equal(pageSubject('/guidelines'), 'Guild Photoshoot Inquiry')
-  assert.equal(pageSubject('/legal-corporate/legal'), 'Guild Contact Email')
-  assert.equal(pageSubject('/'), 'Guild Contact Email')
+  const subjects = {
+    '/contact': 'Guild Contact Email (San Diego)',
+    '/accessibility': 'Guild Privacy Email (San Diego)',
+    '/': 'Guild Contact Email (San Diego)',
+    '/rooms/any-room': 'Guild Contact Email (San Diego)',
+    '/press': 'Guild Press Inquiry (San Diego)',
+    '/press/': 'Guild Press Inquiry (San Diego)',
+    '/guidelines': 'Guild Photoshoot Inquiry (San Diego)',
+    '/your-privacy-choices': 'Guild Privacy Email (San Diego)',
+    '/privacy-policy': 'Guild Privacy Email (San Diego)',
+    '/meetings': 'Guild Event Inquiry (San Diego)',
+    '/legal-corporate/legal': 'Guild Trial Team Inquiry (San Diego)',
+    '/legal-corporate/corporate': 'Guild Event Inquiry (San Diego)',
+  }
+  for (const [path, subject] of Object.entries(subjects)) assert.equal(pageSubject(path), subject, path)
 })
 
 test('the outreach link carries the page subject, URL-encoded', () => {
   assert.equal(outreachHref('/contact'), CONTACT_HREF)
   assert.equal(outreachHref('/press'), PRESS_HREF)
   assert.equal(outreachHref('/guidelines'), PHOTOSHOOT_HREF)
-  assert.equal(outreachHref('/legal-corporate/legal'), CONTACT_HREF)
+  assert.equal(outreachHref('/dining'), CONTACT_HREF)
 })
 
 test('a plain-text address becomes an outreach link with the page subject', () => {
@@ -61,11 +71,12 @@ test('text without an address is left alone', () => {
 
 test('only the kept forms get the helpers, never the newsletter or the legal form', () => {
   // PC1 (#832): the privacy request form on /your-privacy-choices is kept too.
-  for (const name of ['Contact Request', 'Press Enquiry', 'Photoshoot Request', 'Guild Contact Email', 'Guild Press Inquiry', 'Guild Photoshoot Inquiry', 'Guild Privacy Request']) {
+  for (const name of ['Contact Request', 'Press Enquiry', 'Photoshoot Request', 'Guild Contact Email', 'Guild Press Inquiry', 'Guild Photoshoot Inquiry', 'Guild Privacy Request', 'Guild Privacy Email']) {
     assert.equal(isKeptForm(name), true, name)
   }
   // MUTATION: treating every form as kept turns this red.
-  for (const name of ['Newsletter', 'Legal and Corporate Proposal Request', '']) {
+  // Form names are not email subjects: a changed subject must never change which forms are kept.
+  for (const name of ['Newsletter', 'Guild Contact Email (San Diego)', 'Guild Event Inquiry (San Diego)', 'Legal and Corporate Proposal Request', '']) {
     assert.equal(isKeptForm(name), false, name)
   }
 })

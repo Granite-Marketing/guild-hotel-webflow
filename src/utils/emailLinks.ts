@@ -15,19 +15,30 @@
 
 export const OUTREACH_ADDRESS = 'outreach@oramhotels.com'
 
-const CONTACT_SUBJECT = 'Guild Contact Email'
+// Client list, 28 Dec 2026: "Guild" first and "(San Diego)" last, always. Email links only; form names are separate.
+const CONTACT_SUBJECT = 'Guild Contact Email (San Diego)'
+const EVENT_SUBJECT = 'Guild Event Inquiry (San Diego)'
+const PRIVACY_SUBJECT = 'Guild Privacy Email (San Diego)'
 const SUBJECTS: Record<string, string> = {
-  '/contact': CONTACT_SUBJECT,
-  '/press': 'Guild Press Inquiry',
-  '/guidelines': 'Guild Photoshoot Inquiry',
+  '/press': 'Guild Press Inquiry (San Diego)',
+  '/guidelines': 'Guild Photoshoot Inquiry (San Diego)',
+  '/your-privacy-choices': PRIVACY_SUBJECT,
+  '/privacy-policy': PRIVACY_SUBJECT,
+  '/accessibility': PRIVACY_SUBJECT,
+  '/meetings': EVENT_SUBJECT,
+  '/legal-corporate/legal': 'Guild Trial Team Inquiry (San Diego)',
+  '/legal-corporate/corporate': EVENT_SUBJECT,
 }
-// Webflow form names today and the F12 subject names the Designer renames them to.
+// Webflow form names, old and current.
 const KEPT_FORM_NAMES = new Set([
   'Contact Request',
   'Press Enquiry',
   'Photoshoot Request',
-  ...Object.values(SUBJECTS),
-  'Guild Privacy Request', // PC1 (#832), /your-privacy-choices
+  'Guild Contact Email',
+  'Guild Press Inquiry',
+  'Guild Photoshoot Inquiry',
+  'Guild Privacy Request', // /your-privacy-choices (#832) until 28 Dec 2026
+  'Guild Privacy Email', // its name since
 ])
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign'] as const
 const UTM_STORAGE_KEY = 'guild-visit-utms'

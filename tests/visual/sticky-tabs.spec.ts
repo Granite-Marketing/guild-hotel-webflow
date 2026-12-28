@@ -153,5 +153,22 @@ for (const width of [390, 1440]) {
         { scroll: 3100, bottom: 400, opacity: 0, active: 'community' },
       ])
     })
+
+    // 28 Dec 2026: Contact is only a jump link. The test above (same fixture) proves the pin, fade and active tab ignore it.
+    test('press: "contact" lands on the form at once, keeps the active tab and holds while cards above grow', async ({ page }) => {
+      await load(page, 'press')
+      await scrollTo(page, 1000)
+      const before = (await barState(page)).active
+      const formTop = () => page.locator('#press-contact').evaluate((form) => Math.round(form.getBoundingClientRect().top))
+      await page.locator('a[data-tab-jump]').click()
+      expect(await formTop()).toBe(NAV_HEIGHT)
+      expect(new URL(page.url()).hash).toBe('#press-contact')
+      await page.evaluate(() => document.querySelectorAll<HTMLElement>('.article-card-staggered_item').forEach((card) => (card.style.height = '520px')))
+      await expect.poll(formTop).toBe(NAV_HEIGHT)
+      expect(await page.locator('a[data-tab-jump].is-active').count()).toBe(0)
+      expect(before).toBe('press')
+      await page.mouse.wheel(0, -500)
+      await expect.poll(formTop).toBeGreaterThan(NAV_HEIGHT + 300)
+    })
   })
 }
