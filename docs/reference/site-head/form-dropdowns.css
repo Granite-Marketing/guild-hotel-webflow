@@ -6,5 +6,5 @@ select.form-split-script-contact_input option{text-transform:none}
 select.form-split-script-contact_input option{font-family:var(--_typography---font-styles--body);letter-spacing:normal}
 [data-select-prompt]+select.form-split-script-contact_input.is-placeholder{color:transparent}
 select.form-split-script-contact_input option{color:var(--_primitives---colors--accent)}
-.form-split-script-contact_input[data-select-prompt]{position:absolute;width:auto;border-color:transparent;white-space:nowrap;pointer-events:none}
-@media (forced-colors:active){[data-select-prompt]{display:none}}
+.form-split-script-contact_input[data-select-prompt]:not([hidden]){position:absolute;display:flex;align-items:center;width:auto;border-color:transparent;white-space:nowrap;pointer-events:none}
+@media (forced-colors:active){.form-split-script-contact_input[data-select-prompt]:not([hidden]){display:none}}
