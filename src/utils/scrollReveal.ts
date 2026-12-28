@@ -201,6 +201,13 @@ const tagStaggeredRows = () => {
   })
 }
 
+/**
+ * GSAP measures a timeline's trigger a moment later, or when the next trigger is made. Below several passed `once`
+ * reveals (a refresh low on the page) that measured them all at once, each ended itself, and GSAP ran past the end of
+ * its list: the error stopped the rest of the start-up. Measured one at a time, that cannot happen.
+ */
+const measureNow = (timeline: GsapTimeline) => timeline.scrollTrigger?.refresh()
+
 const playImageFade = (element: HTMLElement, delay: number, start: string) => {
   const media = element.matches('img, video, iframe') ? element : element.querySelector<HTMLElement>('img, video, iframe')
   // The media gets its own layer only when its reveal starts (not at load: one GPU layer per photo is heavy on
@@ -210,12 +217,13 @@ const playImageFade = (element: HTMLElement, delay: number, start: string) => {
   const timeline = gsap.timeline({ delay, onStart, scrollTrigger: { trigger: element, start, once: true } })
   // Round 3: quick, clear fade with only a slight settle.
   timeline.fromTo(element, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7, ease: 'power1.out' })
-  if (!media) return
+  if (!media) return void measureNow(timeline)
   // 2D start state, so the waiting photo is not promoted by a 3D transform either.
   gsap.set(media, { scale: 1.04, force3D: false })
   timeline.to(media, { scale: 1, duration: 0.9, ease: 'power2.out', force3D: true }, 0)
   // Hand the media's transform back to CSS so hover zooms (#185) apply.
   timeline.set(media, { clearProps: 'transform', onComplete: () => releaseLayerOffScreen(media) })
+  measureNow(timeline)
 }
 
 let layerRelease: IntersectionObserver | null = null
@@ -319,10 +327,11 @@ export const scrollReveal = () => {
       // final size while the mask opens, so it never looks cropped afterwards (Stephen 18 Nov).
       const ownClip = getComputedStyle(element).clipPath !== 'none'
       const target = (ownClip && (element.firstElementChild as HTMLElement | null)) || element
-      gsap
+      const timeline = gsap
         .timeline({ delay, scrollTrigger: { trigger: element, start, once: true } })
         .fromTo(target, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power4.out' })
         .set(target, { clearProps: 'clipPath' })
+      measureNow(timeline)
     }
   })
 }

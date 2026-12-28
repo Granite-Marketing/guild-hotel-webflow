@@ -590,9 +590,7 @@ export const galleryCanvas = () => {
 
     root.addEventListener('gallery-filter:change', () => {
       layout(true)
-      zoomStep = NORMAL_STEP
-      markZoomStep()
-      glideTo(centred(ZOOM_STEPS[NORMAL_STEP]), 0.7)
+      glideTo(centred(ZOOM_STEPS[zoomStep]), 0.7)
     })
 
     let relayoutFrame = 0

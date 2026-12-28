@@ -70,10 +70,37 @@ export const lenis = {
   },
 }
 
+/** The browser's last restoring jump comes right after `load`; by now it has passed. */
+const RESTORE_PASSED_MS = 1000
+
+/**
+ * After a refresh the browser puts the page back at its old place once the last slow image is in, unless the visitor
+ * has scrolled. Lenis turns the wheel into script scrolls, which the browser does not count, so it threw visitors out
+ * of the section they had reached. The first wheel turn before `load` calls that jump off. Touch and keys scroll
+ * natively, so the browser counts those itself; a visitor who has not scrolled still lands where they were.
+ * Set through ScrollTrigger: it writes its own copy of `history.scrollRestoration` back each time scrolling stops.
+ */
+const keepVisitorsPlace = (scrollTrigger: ScrollTriggerStatic) => {
+  if (document.readyState === 'complete') return
+  const onWheel = (event: WheelEvent) => {
+    if (!event.deltaY || event.ctrlKey) return
+    window.removeEventListener('wheel', onWheel)
+    scrollTrigger.clearScrollMemory('manual')
+  }
+  const handBack = () => {
+    window.removeEventListener('wheel', onWheel)
+    scrollTrigger.clearScrollMemory('auto')
+  }
+  window.addEventListener('wheel', onWheel, { passive: true })
+  window.addEventListener('load', () => setTimeout(handBack, RESTORE_PASSED_MS), { once: true })
+  window.addEventListener('pagehide', handBack, { once: true })
+}
+
 export const lenisGsap = (
   gsapInstance: GsapInstance,
   scrollTrigger: ScrollTriggerStatic,
 ): void => {
+  keepVisitorsPlace(scrollTrigger)
   instance = new Lenis({ wrapper: window, content: document.body })
   // N37: no whole-page restyle at every scroll start and stop; C4: iframes pause pointer events while scrolling (see lenisRootClass).
   quietLenisRootClass(instance, document.documentElement)

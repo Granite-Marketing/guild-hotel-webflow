@@ -195,18 +195,18 @@ test('zoom: minus and plus step and dim at the ends, the label names the level; 
   await page.screenshot({ path: 'test-results/gallery-canvas-zoomed-out.png' })
 })
 
-test('filter: board re-lays out and returns to centre at Normal', async ({ page }) => {
+test('filter: board re-lays out and returns to centre at the zoom the visitor set', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await openFixture(page)
   await page.locator('#gallery [data-gallery-canvas-zoom="in"]').click()
   await page.locator('#gallery [data-gallery-filter-tag="dining"]').click()
   await page.waitForTimeout(1500)
   const state = await boardState(page, 'gallery')
-  expect(state.scale).toBe(1)
+  expect(state.scale).toBeCloseTo(1.6)
   expect(await page.locator('#gallery .gallery-all_item:not(.hide)').count()).toBeLessThan(24)
-  expect(state.x).toBeCloseTo((state.windowWidth - state.boardWidth) / 2, 0)
-  expect(state.y).toBeCloseTo((state.windowHeight - state.boardHeight) / 2, 0)
-  await expect(page.locator('#gallery [data-gallery-canvas-zoom="reset"]')).toHaveAttribute('aria-label', 'Zoom: normal. Reset to normal')
+  expect(state.x).toBeCloseTo((state.windowWidth - state.boardWidth * state.scale) / 2, 0)
+  expect(state.y).toBeCloseTo((state.windowHeight - state.boardHeight * state.scale) / 2, 0)
+  await expect(page.locator('#gallery [data-gallery-canvas-zoom="reset"]')).toHaveAttribute('aria-label', 'Zoom: close up. Reset to normal')
 })
 
 test('arts: a drag released on a tile does not open it, a click does', async ({ page }) => {
