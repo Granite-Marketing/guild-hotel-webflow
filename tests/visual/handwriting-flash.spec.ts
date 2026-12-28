@@ -10,7 +10,7 @@ let head = ''
 let bundle = ''
 test.beforeAll(async () => {
   const result = await esbuild.build({
-    stdin: { contents: `import { scriptReveal } from './src/utils/scriptReveal'; gsap.registerPlugin(ScrollTrigger, SplitText); scriptReveal(); document.documentElement.classList.add('reveal-ready'); window.started = true`, resolveDir: process.cwd() },
+    stdin: { contents: `import { keepReadHeadings, scriptReveal } from './src/utils/scriptReveal'; gsap.registerPlugin(ScrollTrigger, SplitText); keepReadHeadings(); window.growPage?.(); scriptReveal(); document.documentElement.classList.add('reveal-ready'); window.started = true`, resolveDir: process.cwd() },
     bundle: true, write: false, tsconfig: 'tsconfig.json',
   })
   bundle = result.outputFiles[0].text
@@ -20,7 +20,7 @@ test.beforeAll(async () => {
 })
 
 interface Frame { id: string; seen: number; height: number }
-declare global { interface Window { frames: Frame[]; started?: boolean } }
+declare global { interface Window { frames: Frame[]; started?: boolean; growPage?: () => void } }
 
 /** Every frame: how much of each heading a visitor can read, 0 to 1. */
 const record = () => {
@@ -112,6 +112,22 @@ test('a script that arrives after the fail-safe never takes the text away again'
   const values = await seen(page)
   expect(values.at(-1)).toBe(1)
   expect(drops(values)).toEqual([])
+})
+
+// Live on /meetings#request-for-proposal: pins added at start-up push the heading off screen, then the page lands on it again.
+// MUTATION: reading the headings inside scriptReveal, after the page has grown, turns this red.
+test('nor when start-up makes the page longer above the heading', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.growPage = () => {
+      document.documentElement.style.overflowAnchor = 'none'
+      document.body.style.paddingTop = '3000px'
+      requestAnimationFrame(() => window.scrollTo(0, 3000))
+    }
+  })
+  await open(page, { bundleAfter: FAILSAFE + 700 })
+  await page.waitForFunction(() => window.started, null, { timeout: 12000 })
+  await page.waitForTimeout(1000)
+  expect(drops(await seen(page))).toEqual([])
 })
 
 test('reduced motion shows the text straight away', async ({ page }) => {

@@ -66,7 +66,7 @@ import { scrollEnlargeSnap } from '$utils/scrollEnlargeSnap'
 import { scrollReveal } from '$utils/scrollReveal'
 import { heroImageScale } from '$utils/heroImageScale'
 import { footerBackgroundPhoto } from '$utils/footerBackgroundPhoto'
-import { scriptReveal } from '$utils/scriptReveal'
+import { keepReadHeadings, scriptReveal } from '$utils/scriptReveal'
 import { mediaVideo } from '$utils/mediaVideo'
 import { smoothScroll } from '$utils/smoothScroll'
 import { staggerCards } from '$utils/staggerCards'
@@ -103,6 +103,8 @@ const ROOMS_TEMPLATE_PAGE_ID = '6adf8f780ea92c0983eddac0'
 dayNightPressed()
 
 startWhenReady(() => {
+  // Before anything moves the page: handwriting headings a visitor can already read are not hidden and drawn again.
+  keepReadHeadings()
   // Before every module that reads button hook attributes (dayNight, scrollReveal, cmsItemLinks).
   buttonComponentAttributes()
   // #339: first of all, so night content is in place before any module splits text or measures layout.

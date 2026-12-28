@@ -31,22 +31,31 @@ const SHOWN = 'inset(-30% -10% -60% -10%)'
 export const isScript = (element: HTMLElement) =>
   getComputedStyle(element).fontFamily.toLowerCase().includes(SCRIPT_FONT)
 
-/** On screen and not hidden by the CSS: the 3s fail-safe has run, or its class is missing from the list there. */
-const isAlreadyRead = (heading: HTMLElement) => {
-  const { top, bottom } = heading.getBoundingClientRect()
-  return bottom > 0 && top < window.innerHeight && getComputedStyle(heading).opacity !== '0'
+const scriptHeadings = () =>
+  Array.from(document.querySelectorAll<HTMLElement>('h1, h2, h3, h4, h5, h6, p')).filter(
+    (element) => isScript(element) && !element.closest(SKIP),
+  )
+
+const alreadyRead = new WeakSet<HTMLElement>()
+
+/**
+ * Remembers the headings on screen that the CSS no longer hides (its 3s fail-safe has run), so scriptReveal leaves
+ * them alone. Runs first of all modules: later ones make the page longer and push the heading off screen.
+ */
+export const keepReadHeadings = () => {
+  scriptHeadings().forEach((heading) => {
+    const { top, bottom } = heading.getBoundingClientRect()
+    if (bottom > 0 && top < window.innerHeight && getComputedStyle(heading).opacity !== '0') alreadyRead.add(heading)
+  })
 }
 
 export const scriptReveal = () => {
-  const headings = Array.from(document.querySelectorAll<HTMLElement>('h1, h2, h3, h4, h5, h6, p')).filter(
-    (element) => isScript(element) && !element.closest(SKIP),
-  )
+  const headings = scriptHeadings()
   if (!headings.length) return
   headings.forEach((heading) => (heading.dataset.scriptReveal = ''))
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-  const undrawn = headings.filter((heading) => !isAlreadyRead(heading))
-  undrawn.forEach((heading) => {
+  headings.filter((heading) => !alreadyRead.has(heading)).forEach((heading) => {
     trackSplit(heading, {
       type: 'lines',
       linesClass: 'script-line',
