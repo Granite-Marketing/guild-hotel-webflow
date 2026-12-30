@@ -1131,3 +1131,14 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 - /press Contact tab: link `01bab1bb-9155-5d32-1da3-6d4f155eaa77` in the Tabs slot of `a0cf1b8c-6599-1aeb-0aad-3babaa7eef51`, attribute `data-tab-jump`. Its target is the root of Form Press Enquiries `06c49a08-f7ed-6064-538f-ea093f14b321`, Section ID `press-contact`.
 - Form notification subjects, recipients and Reply-To cannot be read or set through the Webflow connection; they live in each form's settings in the Designer. Renaming a form keeps its id and past submissions.
 - Release: footer bundle v1.3.104; head `site.css` stays at v1.3.101.
+
+## Schema markup, 30 Dec 2026
+
+Rich text field "SEO - Schema markup" (SEO folder) and the hidden rich text element that prints it on each template.
+
+| Collection | Field slug | Field ID | Template element |
+|---|---|---|---|
+| Dinings | `seo---schema-markup` | `7f2d270ae89ebd82d2309e406831ed93` | `dddffc65-7dda-1e32-3093-f937657317a9` |
+| Rooms | `seo---schema-markup-2` | `395cf618ccf3fa6e34c70fe23b2d6bb4` | `a251142c-064e-360d-b4ec-6788b2a48d31` |
+| Legal Corporates | `seo---schema-markup` | `70a2de8561dbd8326c70996e8d706496` | `743ee1d1-bd14-2240-06e7-81280b82068c` |
+| Offers | `seo---schema-markup` | `135192cd8bee9ed9257ec386ea229e96` | `3f1f1b15-a63b-5e9a-e35f-83ae9eca9930` |

@@ -6,6 +6,7 @@ Designer and MCP builder rules: `docs/services/webflow.md`.
 ## Pages and copy
 - `POST /v2/pages/{id}/dom` needs a secondary `localeId`; on this primary-only site it answers 400. Page text and component props go through the MCP with the Designer open (`data_element_tool set_text`, `data_component_props_tool set_component_instance_prop_values`, `type: "string"`). Only CMS items take API text writes (`PATCH /v2/collections/{id}/items`, staged until a publish).
 - `scripts/api/webflow/copy-upload.mjs` plans each write; a line can read "differs" while live when the same text sits in a second copy of the block. Check the page text before calling it a miss.
+- Schema (JSON-LD): page setting or CMS rich text field, never plain text: `docs/reference/webflow-scripts-api.md`.
 
 ## CMS items
 - Create items with `POST /v2/collections/{id}/items` and `{ "items": [...] }` (not `/items/bulk`); set `isDraft: false` or template pages show nothing on staging.

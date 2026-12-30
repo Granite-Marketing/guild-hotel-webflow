@@ -1,12 +1,13 @@
 # SEO launch pack (launch Tue 1 Dec 2026)
 
-Status (27 Nov): the redirects are ready to import (the four accessible rooms now go to their new room pages); the agency's meta is applied (rooms and the Rooms page; CMS item meta lives in the SEO fields, see `cms-meta-2026-11-27.md`). Schema is not used: neither the content docs nor the SEO team asked for it (Stephen, 27 Nov). Webflow's redirect API needs an Enterprise plan, so the CSV is imported in Site settings > Publishing > 301 redirects.
+Status (27 Nov): the redirects are ready to import (the four accessible rooms now go to their new room pages); the agency's meta is applied (rooms and the Rooms page; CMS item meta lives in the SEO fields, see `cms-meta-2026-11-27.md`). Schema was not used at launch (Stephen, 27 Nov); that changed on 30 Dec, when he asked for one per page, see [2026-12-30-schema-upload.md](2026-12-30-schema-upload.md). Webflow's redirect API needs an Enterprise plan, so the CSV is imported in Site settings > Publishing > 301 redirects.
 
 | File | What it is |
 |---|---|
 | [2026-11-26-redirects.csv](2026-11-26-redirects.csv) | 301 redirects, old site to new site, in Webflow's import format (`source,target`) |
 | [2026-11-26-meta.md](2026-11-26-meta.md) and [2026-11-26-meta.csv](2026-11-26-meta.csv) | Meta titles and descriptions for every published page and CMS template |
-| [2026-11-26-schema.md](2026-11-26-schema.md) | JSON-LD snippets and where each goes in Webflow |
+| [2026-11-26-schema.md](2026-11-26-schema.md) | JSON-LD snippets drafted in November, never used |
+| [schema-2026-12-26/](schema-2026-12-26/) and [2026-12-30-schema-upload.md](2026-12-30-schema-upload.md) | The JSON-LD on staging, one file per page, with the change record and page mismatches |
 
 ## Redirects: how the map was built
 
