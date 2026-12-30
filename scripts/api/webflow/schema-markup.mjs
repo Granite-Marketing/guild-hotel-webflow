@@ -1,6 +1,7 @@
 // Puts one JSON-LD file per page on the site, and checks the published pages against the files.
 // Static pages use the page's own Schema markup setting. CMS items use the rich text field "SEO - Schema markup",
-// printed by a hidden rich text element at the end of each template (a plain text field prints escaped quotes).
+// printed by a hidden rich text element at the end of each template. The template's own Schema markup box and head code
+// cannot hold it: Webflow prints fields there with &quot; for every quote (docs/reference/webflow-scripts-api.md).
 // Usage: node --env-file=.env scripts/api/webflow/schema-markup.mjs [--dir docs/seo/schema-2026-12-26] [--apply | --check]
 //   no flag: list what would change; --apply: write it, unpublished; --check: read the published pages, exit 1 on any difference.
 import { readFileSync, readdirSync } from 'node:fs'
