@@ -1134,7 +1134,7 @@ Stephen, 2026-12-02: Happenings, Blog and Wellness Events are separate pages for
 
 ## Schema markup, 30 Dec 2026
 
-Rich text field "SEO - Schema markup" (SEO folder) and the hidden rich text element that prints it on each template.
+Rich text field "SEO - Schema markup" (SEO folder) and the hidden rich text element that prints it on each template. The templates' Schema markup box is empty on purpose: `webflow-scripts-api.md`, "Schema markup (JSON-LD) per page".
 
 | Collection | Field slug | Field ID | Template element |
 |---|---|---|---|
