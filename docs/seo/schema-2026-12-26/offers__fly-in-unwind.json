@@ -1,0 +1,71 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://guildsandiego.com/offers/fly-in-unwind#webpage",
+   "url": "https://guildsandiego.com/offers/fly-in-unwind",
+   "name": "Fly-in & Unwind | The Guild Hotel, San Diego",
+   "description": "Early check-in, late check-out, and breakfast for two each day.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/offers/fly-in-unwind#offer"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/offers/fly-in-unwind#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/offers/fly-in-unwind#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Offers",
+     "item": "https://guildsandiego.com/offers"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Fly-in & Unwind",
+     "item": "https://guildsandiego.com/offers/fly-in-unwind"
+    }
+   ]
+  },
+  {
+   "@type": "Offer",
+   "@id": "https://guildsandiego.com/offers/fly-in-unwind#offer",
+   "name": "Fly-in & Unwind",
+   "description": "Noon check-in on arrival, 2 pm check-out on departure and American breakfast for two every morning in between.",
+   "url": "https://www.marriott.com/offers/fly-in-and-unwind-off-268532/santx-the-guild-hotel-san-diego-downtown-a-tribute-portfolio-hotel",
+   "offeredBy": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

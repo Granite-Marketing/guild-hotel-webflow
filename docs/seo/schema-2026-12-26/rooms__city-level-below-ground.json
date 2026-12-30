@@ -1,0 +1,148 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/rooms/city-level-below-ground#webpage",
+   "url": "https://guildsandiego.com/rooms/city-level-below-ground",
+   "name": "Spacious Room for 4, King or Two Queens | The Guild Hotel, San Diego",
+   "description": "Welcome to the hideaway. A spacious, private room for up to four guests with one king or two queen beds and luxury linens, below the buzz of downtown.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/rooms/city-level-below-ground#room"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/rooms/city-level-below-ground#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a City Level Below Ground room?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It's one of our most spacious rooms, about 310 to 340 sq ft and larger than our standard rooms. It sits slightly below street level, on the same level as the fitness center, and still gets natural light."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many people can stay in City Level Below Ground?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It sleeps two to four guests, with either one king bed or two queen beds, so it works well for families and friends sharing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does City Level Below Ground have natural light?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. City Level Below Ground sits slightly below street level but has natural light, and it's larger than our standard rooms."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms/city-level-below-ground#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Rooms & Suites",
+     "item": "https://guildsandiego.com/rooms"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "City Level Below Ground",
+     "item": "https://guildsandiego.com/rooms/city-level-below-ground"
+    }
+   ]
+  },
+  {
+   "@type": "HotelRoom",
+   "@id": "https://guildsandiego.com/rooms/city-level-below-ground#room",
+   "name": "City Level Below Ground",
+   "url": "https://guildsandiego.com/rooms/city-level-below-ground",
+   "description": "Welcome to the hideaway. A spacious, private room for up to four guests with one king or two queen beds and luxury linens, below the buzz of downtown.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22af14dde380a58a285ef4_tx-santx-city-level-below-ground-24092.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22af65b854bb2445c31ea0_tx-santx-city-level-below-ground-28678.jpg"
+   ],
+   "occupancy": {
+    "@type": "QuantitativeValue",
+    "maxValue": 4,
+    "unitCode": "C62"
+   },
+   "floorSize": {
+    "@type": "QuantitativeValue",
+    "unitCode": "FTK",
+    "minValue": 310,
+    "maxValue": 340
+   },
+   "bed": "One king bed or two queen beds",
+   "amenityFeature": [
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Free high-speed Wi-Fi",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Le Labo Santal 33 bath amenities",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Laptop safe",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Hair dryer",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Steamer",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Bluetooth TV",
+     "value": true
+    }
+   ],
+   "containedInPlace": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

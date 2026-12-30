@@ -1,0 +1,146 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/rooms/cozy-courtyard-king#webpage",
+   "url": "https://guildsandiego.com/rooms/cozy-courtyard-king",
+   "name": "Cozy Courtyard King, Garden View | The Guild Hotel, San Diego",
+   "description": "King bed. Grand view. A calm room over the leafy Garden Terrace, with luxury linens, curated local art and smart custom design, in downtown San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/rooms/cozy-courtyard-king#room"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/rooms/cozy-courtyard-king#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What's special about the Cozy Courtyard King?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It pairs a king bed with a view over the leafy Garden Terrace. At about 180 to 206 sq ft it sleeps two, and it's one of the calmest rooms in the hotel."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many guests can stay in the Cozy Courtyard King?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Cozy Courtyard King sleeps up to two guests."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms/cozy-courtyard-king#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Rooms & Suites",
+     "item": "https://guildsandiego.com/rooms"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Cozy Courtyard King",
+     "item": "https://guildsandiego.com/rooms/cozy-courtyard-king"
+    }
+   ]
+  },
+  {
+   "@type": "HotelRoom",
+   "@id": "https://guildsandiego.com/rooms/cozy-courtyard-king#room",
+   "name": "Cozy Courtyard King",
+   "url": "https://guildsandiego.com/rooms/cozy-courtyard-king",
+   "description": "King bed. Grand view. A calm room over the leafy Garden Terrace, with luxury linens, curated local art and smart custom design, in downtown San Diego.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22ae6f243d07ce0b2b9d12_tx-santx-small-courtyard-king-35315.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22ae810b7659015b9a20b7_tx-santx-small-courtyard-king-40853.jpg"
+   ],
+   "occupancy": {
+    "@type": "QuantitativeValue",
+    "maxValue": 2,
+    "unitCode": "C62"
+   },
+   "floorSize": {
+    "@type": "QuantitativeValue",
+    "unitCode": "FTK",
+    "minValue": 180,
+    "maxValue": 206
+   },
+   "bed": [
+    {
+     "@type": "BedDetails",
+     "typeOfBed": "King",
+     "numberOfBeds": 1
+    }
+   ],
+   "amenityFeature": [
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Free high-speed Wi-Fi",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Le Labo Santal 33 bath amenities",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Laptop safe",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Hair dryer",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Steamer",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Bluetooth TV",
+     "value": true
+    }
+   ],
+   "containedInPlace": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

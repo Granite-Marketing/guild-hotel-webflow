@@ -1,0 +1,146 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/rooms/guild-double#webpage",
+   "url": "https://guildsandiego.com/rooms/guild-double",
+   "name": "Guild Double, Two Queen Beds | The Guild Hotel, San Diego",
+   "description": "Two queens, double the comfort. A bright room with two queen beds for up to four and plush comfort. Going out is grand. Coming home is better.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/rooms/guild-double#room"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/rooms/guild-double#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does The Guild have rooms with two queen beds?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Guild Double has two queen beds and sleeps up to four, in about 275 to 294 sq ft. City Level Below Ground also comes with a two-queen option."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How big is the Guild Double?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 275 to 294 sq ft, with custom furnishings, luxury linens and the same in-room amenities as every Guild room."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms/guild-double#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Rooms & Suites",
+     "item": "https://guildsandiego.com/rooms"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Guild Double",
+     "item": "https://guildsandiego.com/rooms/guild-double"
+    }
+   ]
+  },
+  {
+   "@type": "HotelRoom",
+   "@id": "https://guildsandiego.com/rooms/guild-double#room",
+   "name": "Guild Double",
+   "url": "https://guildsandiego.com/rooms/guild-double",
+   "description": "Two queens, double the comfort. A bright room with two queen beds for up to four and plush comfort. Going out is grand. Coming home is better.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22b0db0c514e557c396527_tx-santx-guild-double-21363.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22b0e7affab4959ec2e7ff_TR_SANTX_615_2.jpg"
+   ],
+   "occupancy": {
+    "@type": "QuantitativeValue",
+    "maxValue": 4,
+    "unitCode": "C62"
+   },
+   "floorSize": {
+    "@type": "QuantitativeValue",
+    "unitCode": "FTK",
+    "minValue": 275,
+    "maxValue": 294
+   },
+   "bed": [
+    {
+     "@type": "BedDetails",
+     "typeOfBed": "Queen",
+     "numberOfBeds": 2
+    }
+   ],
+   "amenityFeature": [
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Free high-speed Wi-Fi",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Le Labo Santal 33 bath amenities",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Laptop safe",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Hair dryer",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Steamer",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Bluetooth TV",
+     "value": true
+    }
+   ],
+   "containedInPlace": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

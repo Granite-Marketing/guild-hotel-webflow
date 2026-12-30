@@ -1,0 +1,87 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://guildsandiego.com/accessibility#webpage",
+   "url": "https://guildsandiego.com/accessibility",
+   "name": "Accessibility | The Guild Hotel, San Diego",
+   "description": "Our commitment to making The Guild Hotel website accessible to every guest, and how to tell us about any barriers you find.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/#hotel"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/accessibility#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/accessibility#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Accessibility",
+     "item": "https://guildsandiego.com/accessibility"
+    }
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   },
+   "amenityFeature": [
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Accessible guest rooms with roll-in shower or accessible tub",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Accessible entrance on India Street",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Elevators",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Accessible routes to restaurants, meeting spaces and fitness center",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Step-free pool route and pool lift",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Service animals welcome at no charge",
+     "value": true
+    }
+   ]
+  }
+ ]
+}

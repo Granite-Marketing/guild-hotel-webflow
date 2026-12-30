@@ -1,0 +1,132 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/neighborhood#webpage",
+   "url": "https://guildsandiego.com/neighborhood",
+   "name": "Downtown San Diego Neighborhood Guide | The Guild Hotel, San Diego",
+   "description": "Walk from The Guild Hotel to Seaport Village, the Gaslamp Quarter, Little Italy and the Museum of Contemporary Art, with Coronado Beach beyond downtown.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/#hotel"
+   },
+   "mentions": [
+    {
+     "@type": "Place",
+     "name": "Gaslamp Quarter",
+     "sameAs": "https://en.wikipedia.org/wiki/Gaslamp_Quarter,_San_Diego"
+    },
+    {
+     "@type": "Place",
+     "name": "Little Italy",
+     "sameAs": "https://en.wikipedia.org/wiki/Little_Italy,_San_Diego"
+    },
+    {
+     "@type": "Place",
+     "name": "Seaport Village",
+     "sameAs": "https://en.wikipedia.org/wiki/Seaport_Village"
+    },
+    {
+     "@type": "Place",
+     "name": "USS Midway Museum",
+     "sameAs": "https://en.wikipedia.org/wiki/USS_Midway_Museum"
+    },
+    {
+     "@type": "Place",
+     "name": "Petco Park",
+     "sameAs": "https://en.wikipedia.org/wiki/Petco_Park"
+    },
+    {
+     "@type": "Place",
+     "name": "Balboa Park",
+     "sameAs": "https://en.wikipedia.org/wiki/Balboa_Park,_San_Diego,_California"
+    }
+   ],
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/neighborhood#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is The Guild Hotel within walking distance of Petco Park?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Petco Park is about a 20-minute walk from The Guild, or about 6 minutes by rideshare."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How far is The Guild from the Rady Shell?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Rady Shell at Jacobs Park, on the edge of San Diego Bay, is about a 20-minute walk along the waterfront, or under 7 minutes by Uber."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is The Guild close to the San Diego Convention Center?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Convention Center is about a 15-minute walk from The Guild, or about 5 minutes by rideshare, and the trolley runs from Santa Fe Depot nearby."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What can I walk to from The Guild Hotel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Little Italy's restaurants, the Embarcadero, the USS Midway Museum, Seaport Village, the Gaslamp Quarter and Petco Park are all walkable from 500 West Broadway. Balboa Park and the San Diego Zoo are a short ride away."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I get from the airport to The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "San Diego International Airport is under 2 miles from The Guild, about an 8-minute drive with traffic. Rideshare is the quickest way, and because Uber is a Marriott Bonvoy partner, you can earn points on the ride."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/neighborhood#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Neighborhood",
+     "item": "https://guildsandiego.com/neighborhood"
+    }
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

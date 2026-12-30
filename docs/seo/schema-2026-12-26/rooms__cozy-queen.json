@@ -1,0 +1,146 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/rooms/cozy-queen#webpage",
+   "url": "https://guildsandiego.com/rooms/cozy-queen",
+   "name": "Cozy Queen Room in Downtown San Diego | The Guild Hotel, San Diego",
+   "description": "Our coziest room, made for solo travelers and couples. A plush queen bed, luxury linens and smart custom design, a few steps from downtown.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/rooms/cozy-queen#room"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/rooms/cozy-queen#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How big is the Cozy Queen room?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Cozy Queen is our most compact room, at about 180 to 200 sq ft with one queen bed. It's made for solo travelers who'd rather spend the day out in downtown San Diego and come back to a plush, well-designed room."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What's the difference between the Cozy Queen and the Cozy Courtyard Queen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Both have one queen bed and a similar size. The Cozy Courtyard Queen looks out over the leafy Garden Terrace, while the Cozy Queen doesn't have the courtyard view."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms/cozy-queen#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Rooms & Suites",
+     "item": "https://guildsandiego.com/rooms"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Cozy Queen",
+     "item": "https://guildsandiego.com/rooms/cozy-queen"
+    }
+   ]
+  },
+  {
+   "@type": "HotelRoom",
+   "@id": "https://guildsandiego.com/rooms/cozy-queen#room",
+   "name": "Cozy Queen",
+   "url": "https://guildsandiego.com/rooms/cozy-queen",
+   "description": "Our coziest room, made for solo travelers and couples. A plush queen bed, luxury linens and smart custom design, a few steps from downtown.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22acc89b6ff21599bf1c28_tx-santx-small-queen-38506.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22acd82229f633ae9dcc5d_tx-santx-small-queen-guest-room-17910.jpg"
+   ],
+   "occupancy": {
+    "@type": "QuantitativeValue",
+    "maxValue": 2,
+    "unitCode": "C62"
+   },
+   "floorSize": {
+    "@type": "QuantitativeValue",
+    "unitCode": "FTK",
+    "minValue": 180,
+    "maxValue": 200
+   },
+   "bed": [
+    {
+     "@type": "BedDetails",
+     "typeOfBed": "Queen",
+     "numberOfBeds": 1
+    }
+   ],
+   "amenityFeature": [
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Free high-speed Wi-Fi",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Le Labo Santal 33 bath amenities",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Laptop safe",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Hair dryer",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Steamer",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Bluetooth TV",
+     "value": true
+    }
+   ],
+   "containedInPlace": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

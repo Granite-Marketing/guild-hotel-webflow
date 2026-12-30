@@ -1,0 +1,331 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://guildsandiego.com/#webpage",
+   "url": "https://guildsandiego.com/",
+   "name": "Historic Urban Resort in San Diego | The Guild Hotel, San Diego",
+   "description": "A 1924 landmark reimagined as an urban resort in the heart of San Diego, with Zuma, a new pool and rooms and suites at 500 W. Broadway. Book your stay.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/#hotel"
+   },
+   "mainEntity": {
+    "@id": "https://guildsandiego.com/#hotel"
+   },
+   "hasPart": [
+    {
+     "@type": "Question",
+     "name": "Is The Guild Hotel part of a hotel chain?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild is an independent-spirited hotel in Marriott's Tribute Portfolio, a collection of one-of-a-kind hotels. That means you earn and redeem Marriott Bonvoy points here, while the hotel itself is anything but cookie-cutter: a 1924 landmark in downtown San Diego with 162 rooms and suites, each with its own character."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is The Guild Hotel in San Diego?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild is at 500 West Broadway, San Diego, CA 92101, a short walk from the waterfront. The Embarcadero is about 0.3 miles away, the Convention Center is about a 15-minute walk, and Petco Park is about 20 minutes on foot or 6 minutes by rideshare. San Diego International Airport is under 2 miles away, about an 8-minute drive."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is The Guild Hotel pet friendly?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Guild welcomes up to two pets per room, up to 50 lbs each, with a $100 non-refundable pet fee per stay. The Lobby Bar is pet friendly too. Waterfront Park is about a 6-minute walk away and Amici Park in Little Italy has a fenced, off-leash dog run about 12 minutes away."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild Hotel have a pool?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Guild's outdoor pool and garden lounge is open daily from 8 am to 5 pm for guests of all ages, and it's heated year round. It sits at street level on West Broadway, one of the few street-level pools in downtown San Diego. Day passes for non-guests are coming soon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a destination fee at The Guild Hotel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The Guild doesn't charge a destination fee, and there's no food and beverage credit. Some older third-party listings still mention one, but the fee has been removed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What time is check-in and check-out at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Check-in is at 4 pm and check-out is at 11 am. Arriving early or leaving late? Ask us in advance and we'll do what we can, and we're happy to store your luggage either way so you can head straight out into downtown."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://guildsandiego.com/#website",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "alternateName": "The Guild Hotel, San Diego Downtown, a Tribute Portfolio Hotel",
+   "url": "https://guildsandiego.com/",
+   "mainEntityOfPage": {
+    "@id": "https://guildsandiego.com/#webpage"
+   },
+   "description": "A 1924 landmark reimagined as an urban resort in the heart of San Diego, with Zuma, a new pool and rooms and suites at 500 W. Broadway. Book your stay.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b269be79a122db688412968_TR_SANTX_ExteriorDaytime.jpg",
+    "https://cdn.prod.website-files.com/6ad6405eae8eac6d7b7c41a3/6b24244798d4dc85ffd317f8_tx-santx-guild-corner-loft-suite-42465.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b265b5f9ad3fcda66d3c2a9_TR_SANTX_Pool_2.jpg"
+   ],
+   "logo": "https://cdn.prod.website-files.com/6ad6405eae8eac6d7b7c41a3/6b2b7cee32138523589a6110_GH-ICON-LIGHT.png",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 32.7160035,
+    "longitude": -117.1678019
+   },
+   "hasMap": "https://maps.google.com/?cid=8392706191922974010",
+   "brand": {
+    "@type": "Brand",
+    "name": "Tribute Portfolio"
+   },
+   "checkinTime": "16:00:00",
+   "checkoutTime": "11:00:00",
+   "numberOfRooms": 162,
+   "currenciesAccepted": "USD",
+   "availableLanguage": [
+    "English",
+    "Spanish"
+   ],
+   "petsAllowed": true,
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "Maximum pets per room",
+     "value": 2
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Maximum pet weight",
+     "value": "50 lbs per pet"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Pet fee",
+     "value": "$100 non-refundable per stay"
+    }
+   ],
+   "amenityFeature": [
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Heated outdoor pool, open daily 8 am to 5 pm",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "24/7 fitness center for hotel guests",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Free high-speed Wi-Fi",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Pet friendly",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Valet parking",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Meeting and event spaces",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "24/7 sundries shop",
+     "value": true
+    }
+   ],
+   "containedInPlace": {
+    "@type": "LandmarksOrHistoricalBuildings",
+    "@id": "https://guildsandiego.com/history#building",
+    "name": "Army-Navy YMCA Building",
+    "url": "https://guildsandiego.com/history",
+    "sameAs": "https://en.wikipedia.org/wiki/YMCA_Building_(San_Diego)"
+   },
+   "containsPlace": [
+    {
+     "@type": "HotelRoom",
+     "@id": "https://guildsandiego.com/rooms/cozy-queen#room",
+     "name": "Cozy Queen",
+     "url": "https://guildsandiego.com/rooms/cozy-queen"
+    },
+    {
+     "@type": "HotelRoom",
+     "@id": "https://guildsandiego.com/rooms/cozy-king#room",
+     "name": "Cozy King",
+     "url": "https://guildsandiego.com/rooms/cozy-king"
+    },
+    {
+     "@type": "HotelRoom",
+     "@id": "https://guildsandiego.com/rooms/cozy-courtyard-queen#room",
+     "name": "Cozy Courtyard Queen",
+     "url": "https://guildsandiego.com/rooms/cozy-courtyard-queen"
+    },
+    {
+     "@type": "HotelRoom",
+     "@id": "https://guildsandiego.com/rooms/cozy-courtyard-king#room",
+     "name": "Cozy Courtyard King",
+     "url": "https://guildsandiego.com/rooms/cozy-courtyard-king"
+    },
+    {
+     "@type": "HotelRoom",
+     "@id": "https://guildsandiego.com/rooms/guild-city-level-loft#room",
+     "name": "Guild City Level Loft",
+     "url": "https://guildsandiego.com/rooms/guild-city-level-loft"
+    },
+    {
+     "@type": "HotelRoom",
+     "@id": "https://guildsandiego.com/rooms/city-level-below-ground#room",
+     "name": "City Level Below Ground",
+     "url": "https://guildsandiego.com/rooms/city-level-below-ground"
+    },
+    {
+     "@type": "HotelRoom",
+     "@id": "https://guildsandiego.com/rooms/guild-double#room",
+     "name": "Guild Double",
+     "url": "https://guildsandiego.com/rooms/guild-double"
+    },
+    {
+     "@type": "Suite",
+     "@id": "https://guildsandiego.com/rooms/guild-loft-suite#room",
+     "name": "Guild Loft Suite",
+     "url": "https://guildsandiego.com/rooms/guild-loft-suite"
+    },
+    {
+     "@type": "Suite",
+     "@id": "https://guildsandiego.com/rooms/guild-corner-loft-suite#room",
+     "name": "Guild Corner Loft Suite",
+     "url": "https://guildsandiego.com/rooms/guild-corner-loft-suite"
+    },
+    {
+     "@type": "Suite",
+     "@id": "https://guildsandiego.com/rooms/two-bedroom-loft-suite#room",
+     "name": "Two Bedroom Loft Suite",
+     "url": "https://guildsandiego.com/rooms/two-bedroom-loft-suite"
+    },
+    {
+     "@type": "BarOrPub",
+     "@id": "https://guildsandiego.com/dining/lobbybar#venue",
+     "name": "The Lobby Bar",
+     "url": "https://guildsandiego.com/dining/lobbybar",
+     "containedInPlace": {
+      "@id": "https://guildsandiego.com/#hotel"
+     },
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "500 W. Broadway",
+      "addressLocality": "San Diego",
+      "addressRegion": "CA",
+      "postalCode": "92101",
+      "addressCountry": "US"
+     }
+    },
+    {
+     "@type": "Restaurant",
+     "@id": "https://guildsandiego.com/dining/zuma#venue",
+     "name": "Zuma San Diego",
+     "url": "https://guildsandiego.com/dining/zuma",
+     "containedInPlace": {
+      "@id": "https://guildsandiego.com/#hotel"
+     },
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "500 W. Broadway",
+      "addressLocality": "San Diego",
+      "addressRegion": "CA",
+      "postalCode": "92101",
+      "addressCountry": "US"
+     }
+    },
+    {
+     "@type": "Restaurant",
+     "@id": "https://guildsandiego.com/dining/garden-terrace#venue",
+     "name": "Garden Terrace",
+     "url": "https://guildsandiego.com/dining/garden-terrace",
+     "containedInPlace": {
+      "@id": "https://guildsandiego.com/#hotel"
+     },
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "500 W. Broadway",
+      "addressLocality": "San Diego",
+      "addressRegion": "CA",
+      "postalCode": "92101",
+      "addressCountry": "US"
+     }
+    },
+    {
+     "@type": "BarOrPub",
+     "@id": "https://guildsandiego.com/dining/pool-lounge#venue",
+     "name": "Pool Lounge",
+     "url": "https://guildsandiego.com/dining/pool-lounge",
+     "containedInPlace": {
+      "@id": "https://guildsandiego.com/#hotel"
+     },
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "500 W. Broadway",
+      "addressLocality": "San Diego",
+      "addressRegion": "CA",
+      "postalCode": "92101",
+      "addressCountry": "US"
+     }
+    }
+   ],
+   "potentialAction": {
+    "@type": "ReserveAction",
+    "target": "https://www.marriott.com/en-us/hotels/santx-the-guild-hotel-san-diego-downtown-a-tribute-portfolio-hotel/overview/",
+    "result": {
+     "@type": "LodgingReservation",
+     "name": "Book a room at The Guild Hotel"
+    }
+   },
+   "sameAs": [
+    "https://www.marriott.com/en-us/hotels/santx-the-guild-hotel-san-diego-downtown-a-tribute-portfolio-hotel/overview/",
+    "https://www.instagram.com/theguildhotel",
+    "https://www.linkedin.com/company/theguildhotel/"
+   ]
+  }
+ ]
+}

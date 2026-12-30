@@ -1,0 +1,139 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/dining/lobbybar#webpage",
+   "url": "https://guildsandiego.com/dining/lobbybar",
+   "name": "The Lobby Bar, Classic Cocktails Downtown | The Guild Hotel, San Diego",
+   "description": "Cocktail classics and drinks for connoisseurs. The Lobby Bar knows its classics from its off-menu surprises, at The Guild Hotel in downtown San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/dining/lobbybar#venue"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/dining/lobbybar#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What's on the menu at The Lobby Bar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Locally inspired American food from breakfast through dinner, an expansive whiskey and bourbon list, local beers and craft cocktails, including prohibition-era classics that suit a 1924 landmark."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I bring my dog to The Lobby Bar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, The Lobby Bar is pet friendly, so your dog is welcome to join you."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/dining/lobbybar#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Dining",
+     "item": "https://guildsandiego.com/dining"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Lobby Bar",
+     "item": "https://guildsandiego.com/dining/lobbybar"
+    }
+   ]
+  },
+  {
+   "@type": [
+    "BarOrPub",
+    "Restaurant"
+   ],
+   "@id": "https://guildsandiego.com/dining/lobbybar#venue",
+   "name": "The Lobby Bar",
+   "url": "https://guildsandiego.com/dining/lobbybar",
+   "description": "Cocktail classics and drinks for connoisseurs. The Lobby Bar knows its classics from its off-menu surprises, at The Guild Hotel in downtown San Diego.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b268b589d71d4633dd5d112__DSC0044.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b268b6517e40abf9f3abc8b__DSC0385.jpg"
+   ],
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 32.7160035,
+    "longitude": -117.1678019
+   },
+   "servesCuisine": "American",
+   "menu": "https://cdn.prod.website-files.com/6ad6405eae8eac6d7b7c41a3/6b2b7a4c180af1f3e705541e_GuildSanDiego-LobbyBar-Menu.pdf",
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+     ],
+     "opens": "07:00:00",
+     "closes": "23:00:00"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Friday",
+      "Saturday"
+     ],
+     "opens": "07:00:00",
+     "closes": "00:00:00"
+    }
+   ],
+   "acceptsReservations": "https://www.opentable.com/r/the-guild-hotel-reservations-san-diego?restref=1088866&lang=en-US",
+   "containedInPlace": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

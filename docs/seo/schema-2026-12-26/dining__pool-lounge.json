@@ -1,0 +1,169 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/dining/pool-lounge#webpage",
+   "url": "https://guildsandiego.com/dining/pool-lounge",
+   "name": "Pool Lounge, Poolside Drinks Downtown | The Guild Hotel, San Diego",
+   "description": "Our new pool serves up San Diego's bright sunshine, cool drinks and warm people, with fresh, easy West Coast food poolside at The Guild Hotel.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/dining/pool-lounge#venue"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/dining/pool-lounge#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "When is the pool at The Guild open?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The pool is open daily from 8 am to 5 pm, and it's heated year round."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can non-guests use the pool at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet. Day passes for non-guests are coming soon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the pool for adults only?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The pool is open to guests of all ages."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/dining/pool-lounge#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Dining",
+     "item": "https://guildsandiego.com/dining"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Pool Lounge",
+     "item": "https://guildsandiego.com/dining/pool-lounge"
+    }
+   ]
+  },
+  {
+   "@type": "BarOrPub",
+   "@id": "https://guildsandiego.com/dining/pool-lounge#venue",
+   "name": "Pool Lounge",
+   "url": "https://guildsandiego.com/dining/pool-lounge",
+   "description": "Our new pool serves up San Diego's bright sunshine, cool drinks and warm people, with fresh, easy West Coast food poolside at The Guild Hotel.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b268f7b376ffc8df7ad54f6__DSC0389.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b268fa4db12335841241bc9__DSC0347.jpg"
+   ],
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 32.7160035,
+    "longitude": -117.1678019
+   },
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+     ],
+     "opens": "08:00:00",
+     "closes": "22:00:00"
+    }
+   ],
+   "containedInPlace": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "PublicSwimmingPool",
+   "@id": "https://guildsandiego.com/dining/pool-lounge#pool",
+   "name": "Outdoor pool at The Guild Hotel",
+   "url": "https://guildsandiego.com/dining/pool-lounge",
+   "description": "Heated outdoor pool at street level on West Broadway, open to hotel guests of all ages.",
+   "image": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b265b5f9ad3fcda66d3c2a9_TR_SANTX_Pool_2.jpg",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   },
+   "publicAccess": false,
+   "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Sunday",
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday"
+    ],
+    "opens": "08:00:00",
+    "closes": "17:00:00"
+   },
+   "containedInPlace": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}
