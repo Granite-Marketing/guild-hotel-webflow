@@ -100,6 +100,29 @@
     "Sushi",
     "Robata"
    ],
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+     ],
+     "opens": "17:00:00",
+     "closes": "22:00:00"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Friday",
+      "Saturday"
+     ],
+     "opens": "17:00:00",
+     "closes": "23:00:00"
+    }
+   ],
    "acceptsReservations": "https://www.sevenrooms.com/explore/zumasandiego/reservations/create/search/",
    "sameAs": "https://www.zumarestaurant.com/en/san-diego",
    "containedInPlace": {
