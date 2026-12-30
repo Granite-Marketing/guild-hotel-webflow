@@ -1,0 +1,139 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/dining/garden-terrace#webpage",
+   "url": "https://guildsandiego.com/dining/garden-terrace",
+   "name": "Garden Terrace, Daytime Dining Downtown | The Guild Hotel, San Diego",
+   "description": "A leafy shelter for all-day alfresco dining: generous breakfasts, lunches and sharables in the courtyard at The Guild Hotel, downtown San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/dining/garden-terrace#venue"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/dining/garden-terrace#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the Garden Terrace at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Garden Terrace is The Guild's European-inspired courtyard, a leafy open-air space for breakfast, an afternoon drink or dinner outdoors, right off The Lobby Bar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I book the Garden Terrace for an event?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Garden Terrace is 1,396 sq ft and holds up to 140 for a reception or 116 at rounds, with seasonal heaters and umbrellas."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/dining/garden-terrace#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Dining",
+     "item": "https://guildsandiego.com/dining"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Garden Terrace",
+     "item": "https://guildsandiego.com/dining/garden-terrace"
+    }
+   ]
+  },
+  {
+   "@type": "Restaurant",
+   "@id": "https://guildsandiego.com/dining/garden-terrace#venue",
+   "name": "Garden Terrace",
+   "url": "https://guildsandiego.com/dining/garden-terrace",
+   "description": "A leafy shelter for all-day alfresco dining: generous breakfasts, lunches and sharables in the courtyard at The Guild Hotel, downtown San Diego.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b180efd8081c3fef53657d9_6b15611d3bf8779377331621_TR_SANTX_Courtyard_4.jpeg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b268bf1e77c82478935a02d__DSC0108.jpg"
+   ],
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 32.7160035,
+    "longitude": -117.1678019
+   },
+   "servesCuisine": [
+    "American",
+    "Mediterranean"
+   ],
+   "menu": "https://cdn.prod.website-files.com/6ad6405eae8eac6d7b7c41a3/6b2b8230f08574ea2623038a_GuildSanDiego-GardenTerrace-Menu.pdf",
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+     ],
+     "opens": "07:00:00",
+     "closes": "22:00:00"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Friday",
+      "Saturday"
+     ],
+     "opens": "07:00:00",
+     "closes": "23:00:00"
+    }
+   ],
+   "acceptsReservations": "https://www.opentable.com/r/the-guild-hotel-reservations-san-diego?restref=1088866&lang=en-US",
+   "containedInPlace": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

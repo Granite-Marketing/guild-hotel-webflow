@@ -1,0 +1,135 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/wellness#webpage",
+   "url": "https://guildsandiego.com/wellness",
+   "name": "Wellness and Fitness | The Guild Hotel, San Diego",
+   "description": "Wellness at The Guild Hotel in San Diego: in-room wellness, a fitness center, mindful dining and wellness events, from movement to deep rest.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/#hotel"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/wellness#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is The Guild's gym open 24 hours?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The fitness center is open 24/7 for hotel guests, using your room key. Guests under 14 need to be with an adult."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What equipment does The Guild's fitness center have?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The 1,000 sq ft fitness center has Life Fitness treadmills, ellipticals and bikes with screens, multi-station strength machines, free weights, adjustable benches and a mat area for stretching. Towels and water are complimentary. Complimentary Technogym in-room wellness equipment is also available."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild offer yoga or fitness classes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild doesn't run group fitness classes at the moment. The fitness center is open 24/7 for guests, and complimentary Technogym in-room wellness equipment is available."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where can I run near The Guild Hotel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The flat, bay-side Embarcadero path is about 0.3 miles from the hotel. Balboa Park's trails, with more than 60 miles of routes, are about 1.5 miles away, and the Harbor Drive bike route runs along the water to Liberty Station."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild have a spa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild doesn't have a full spa. Massage by appointment in the Society Lounge is coming soon."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/wellness#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Wellness",
+     "item": "https://guildsandiego.com/wellness"
+    }
+   ]
+  },
+  {
+   "@type": "ExerciseGym",
+   "@id": "https://guildsandiego.com/wellness#fitness-center",
+   "name": "Fitness Center at The Guild Hotel",
+   "url": "https://guildsandiego.com/wellness",
+   "description": "1,000 sq ft fitness center for hotel guests with Life Fitness cardio equipment, strength machines, free weights and a mat area.",
+   "image": "https://cdn.prod.website-files.com/6ad6405eae8eac6d7b7c41a3/6b25455cf8edc99428369253_TR_SANTX_Fitness_2.jpg",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   },
+   "publicAccess": false,
+   "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Sunday",
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday"
+    ],
+    "opens": "00:00:00",
+    "closes": "23:59:00"
+   },
+   "containedInPlace": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

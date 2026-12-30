@@ -1,0 +1,361 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "FAQPage",
+   "@id": "https://guildsandiego.com/faq#webpage",
+   "url": "https://guildsandiego.com/faq",
+   "name": "FAQ | The Guild Hotel, San Diego",
+   "description": "Answers to common questions about The Guild Hotel in downtown San Diego: rooms and suites, check-in, pets, wellness, meetings, offers and the neighborhood.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/#hotel"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/faq#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is The Guild Hotel part of a hotel chain?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild is an independent-spirited hotel in Marriott's Tribute Portfolio, a collection of one-of-a-kind hotels. That means you earn and redeem Marriott Bonvoy points here, while the hotel itself is anything but cookie-cutter: a 1924 landmark in downtown San Diego with 162 rooms and suites, each with its own character."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is The Guild Hotel in San Diego?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild is at 500 West Broadway, San Diego, CA 92101, a short walk from the waterfront. The Embarcadero is about 0.3 miles away, the Convention Center is about a 15-minute walk, and Petco Park is about 20 minutes on foot or 6 minutes by rideshare. San Diego International Airport is under 2 miles away, about an 8-minute drive."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is The Guild Hotel pet friendly?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Guild welcomes up to two pets per room, up to 50 lbs each, with a $100 non-refundable pet fee per stay. The Lobby Bar is pet friendly too. Waterfront Park is about a 6-minute walk away and Amici Park in Little Italy has a fenced, off-leash dog run about 12 minutes away."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild Hotel have a pool?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Guild's outdoor pool and garden lounge is open daily from 8 am to 5 pm for guests of all ages, and it's heated year round. It sits at street level on West Broadway, one of the few street-level pools in downtown San Diego. Day passes for non-guests are coming soon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a destination fee at The Guild Hotel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The Guild doesn't charge a destination fee, and there's no food and beverage credit. Some older third-party listings still mention one, but the fee has been removed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What time is check-in and check-out at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Check-in is at 4 pm and check-out is at 11 am. Arriving early or leaving late? Ask us in advance and we'll do what we can, and we're happy to store your luggage either way so you can head straight out into downtown."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How big are the rooms at The Guild Hotel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Rooms range from our Cozy rooms at about 180 to 225 sq ft, made for solo travelers and couples, up to the Guild Loft Suites at about 463 sq ft and the Two Bedroom Loft Suite at 1,809 sq ft. The building dates from 1924, so sizes vary from room to room within each type."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which rooms at The Guild sleep four people?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Four guests fit in the Guild Double (two queens) and in City Level Below Ground with two queens. Couples travelling with kids can book the Guild Loft Suite or the Guild Corner Loft Suite, which each have a king bed plus a sofa bed. For bigger groups or families, the Two Bedroom Loft Suite sleeps four in beds, with a king bedroom, a queen bedroom and 2.5 baths. We also have connecting rooms, including king suites that connect to a double room."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do any rooms at The Guild have a balcony or terrace?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most rooms don't have balconies, but many have large windows that open, and courtyard rooms look over the leafy Garden Terrace. The one exception is the Two Bedroom Loft Suite, the only room with its own private terrace and outdoor seating area, looking out over the city."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do rooms at The Guild have a view?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Depending on the room, you'll look out over the city, the bay, the Garden Terrace or the street. Courtyard rooms face the garden, the Corner Loft Suite has city views through expansive windows, and City Level Below Ground rooms sit just below street level but still get natural light."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What amenities come in every room at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every room has luxury linens, Le Labo Santal 33 bath amenities, curated art, a smart TV you can play music through over Bluetooth, free high-speed Wi-Fi, a steamer and an in-room safe. Coffeemakers, fridges, robes and slippers, and irons and ironing boards are available on request."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get a room with a bathtub?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A limited number of rooms have bathtubs. Request one when you book and we'll do our best to set you up."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get a coffeemaker or a fridge in my room?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Coffeemakers and fridges are available on request, along with robes and slippers, irons and ironing boards, and any toiletries you forgot. Just ask the front desk."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild have room service?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet. Guild Eats, a casual in-room dining program, is launching soon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I buy snacks or essentials at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The sundries shop next to the front desk is open 24/7."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is The Guild's gym open 24 hours?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The fitness center is open 24/7 for hotel guests, using your room key. Guests under 14 need to be with an adult."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What equipment does The Guild's fitness center have?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The 1,000 sq ft fitness center has Life Fitness treadmills, ellipticals and bikes with screens, multi-station strength machines, free weights, adjustable benches and a mat area for stretching. Towels and water are complimentary. Complimentary Technogym in-room wellness equipment is also available."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild offer yoga or fitness classes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild doesn't run group fitness classes at the moment. The fitness center is open 24/7 for guests, and complimentary Technogym in-room wellness equipment is available."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where can I run near The Guild Hotel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The flat, bay-side Embarcadero path is about 0.3 miles from the hotel. Balboa Park's trails, with more than 60 miles of routes, are about 1.5 miles away, and the Harbor Drive bike route runs along the water to Liberty Station."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild have a spa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild doesn't have a full spa. Massage by appointment in the Society Lounge is coming soon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What meeting and event spaces does The Guild have?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild has the Council Boardroom (510 sq ft, seats 12 at the table) and the Garden Terrace (1,396 sq ft, up to 140 for a reception). Next door in One America Plaza, our expanded conference space has two conference centers, 1,000 sq ft for up to 70 and 2,227 sq ft for up to 150, plus breakout rooms. The pool deck and Zuma can also be rented for events."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild host weddings?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild is best for the events around a wedding. The Garden Terrace works well for rehearsal dinners and bridal showers, the Pool Lounge deck can be rented for private receptions, and Zuma can cater private events on property."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can The Guild host a meeting for up to 16 people?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Council Boardroom seats 12 at a conference table with a large built-in screen, and works for up to 15 in a U-shape or 21 classroom style."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild offer catering and AV for events?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Our team works with you on the menu, cocktails and tastings, and in-house AV includes surround sound, LED lighting and a video projection wall. A dedicated event planner supports you before and during the event."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild offer group rates?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, for groups of 10 or more rooms. Contact us for details."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is The Guild a good hotel for business travel in San Diego?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The San Diego Convention Center is about a 15-minute walk, the Council Boardroom seats 12 for meetings, and next door at One America Plaza there's expanded conference space with breakout rooms."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When was The Guild Hotel built?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The building was completed in 1924, which makes The Guild one of the few century-old landmarks you can stay in downtown San Diego."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What original features can I still see at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can still see the original ceilings and columns in the rooms, the original staircase tile, the original doors and windows, the full exterior facade and the courtyard."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is The Guild Hotel within walking distance of Petco Park?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Petco Park is about a 20-minute walk from The Guild, or about 6 minutes by rideshare."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How far is The Guild from the Rady Shell?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Rady Shell at Jacobs Park, on the edge of San Diego Bay, is about a 20-minute walk along the waterfront, or under 7 minutes by Uber."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is The Guild close to the San Diego Convention Center?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Convention Center is about a 15-minute walk from The Guild, or about 5 minutes by rideshare, and the trolley runs from Santa Fe Depot nearby."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What can I walk to from The Guild Hotel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Little Italy's restaurants, the Embarcadero, the USS Midway Museum, Seaport Village, the Gaslamp Quarter and Petco Park are all walkable from 500 West Broadway. Balboa Park and the San Diego Zoo are a short ride away."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I get from the airport to The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "San Diego International Airport is under 2 miles from The Guild, about an 8-minute drive with traffic. Rideshare is the quickest way, and because Uber is a Marriott Bonvoy partner, you can earn points on the ride."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are events at The Guild open to the public?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. See our Happenings page for all the current events and activations at The Guild."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do The Guild's offers include breakfast or late check-out?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Some do. Depending on the offer, it may include breakfast or late check-out, so check the offer details when you book."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the art at The Guild by local artists?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The collection is a mix of local, domestic and international artists, and it's museum quality. You'll find art in every room and throughout the public spaces."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I send a package to The Guild before I arrive?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Address it to the guest's name at 500 West Broadway, San Diego, CA 92101. A handling fee applies, and you can pick it up at the front desk with photo ID."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I take photos or film at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Personal photos are welcome. Professional photography and filming aren't allowed in public spaces, but are welcome in event spaces you've booked. See our photoshoot guidelines for details."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/faq#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "FAQ",
+     "item": "https://guildsandiego.com/faq"
+    }
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

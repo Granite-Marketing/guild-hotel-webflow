@@ -1,0 +1,71 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://guildsandiego.com/offers/valet-stay#webpage",
+   "url": "https://guildsandiego.com/offers/valet-stay",
+   "name": "Valet & Stay | The Guild Hotel, San Diego",
+   "description": "With the Valet & Stay Package, your parking is taken care of the minute you pull up to The Guild.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/offers/valet-stay#offer"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/offers/valet-stay#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/offers/valet-stay#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Offers",
+     "item": "https://guildsandiego.com/offers"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Valet & Stay",
+     "item": "https://guildsandiego.com/offers/valet-stay"
+    }
+   ]
+  },
+  {
+   "@type": "Offer",
+   "@id": "https://guildsandiego.com/offers/valet-stay#offer",
+   "name": "Valet & Stay",
+   "description": "Room rate with valet parking included.",
+   "url": "https://www.marriott.com/offers/valet-and-stay-package-off-268531/santx-the-guild-hotel-san-diego-downtown-a-tribute-portfolio-hotel",
+   "offeredBy": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

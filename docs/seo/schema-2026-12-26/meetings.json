@@ -1,0 +1,153 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/meetings#webpage",
+   "url": "https://guildsandiego.com/meetings",
+   "name": "Meetings and Events in San Diego | The Guild Hotel, San Diego",
+   "description": "Plan meetings, celebrations and events at The Guild Hotel in San Diego, with spaces including the Council Boardroom and Lobby Terrace. Request a proposal.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/#hotel"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/meetings#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What meeting and event spaces does The Guild have?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild has the Council Boardroom (510 sq ft, seats 12 at the table) and the Garden Terrace (1,396 sq ft, up to 140 for a reception). Next door in One America Plaza, our expanded conference space has two conference centers, 1,000 sq ft for up to 70 and 2,227 sq ft for up to 150, plus breakout rooms. The pool deck and Zuma can also be rented for events."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild host weddings?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild is best for the events around a wedding. The Garden Terrace works well for rehearsal dinners and bridal showers, the Pool Lounge deck can be rented for private receptions, and Zuma can cater private events on property."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can The Guild host a meeting for up to 16 people?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Council Boardroom seats 12 at a conference table with a large built-in screen, and works for up to 15 in a U-shape or 21 classroom style."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild offer catering and AV for events?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Our team works with you on the menu, cocktails and tastings, and in-house AV includes surround sound, LED lighting and a video projection wall. A dedicated event planner supports you before and during the event."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild offer group rates?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, for groups of 10 or more rooms. Contact us for details."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/meetings#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Meetings & Events",
+     "item": "https://guildsandiego.com/meetings"
+    }
+   ]
+  },
+  {
+   "@type": "MeetingRoom",
+   "name": "Council Boardroom",
+   "floorSize": {
+    "@type": "QuantitativeValue",
+    "value": 510,
+    "unitCode": "FTK"
+   },
+   "containedInPlace": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "MeetingRoom",
+   "name": "Garden Terrace",
+   "floorSize": {
+    "@type": "QuantitativeValue",
+    "value": 1396,
+    "unitCode": "FTK"
+   },
+   "maximumAttendeeCapacity": 140,
+   "containedInPlace": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "MeetingRoom",
+   "name": "Small Conference Center",
+   "floorSize": {
+    "@type": "QuantitativeValue",
+    "value": 1000,
+    "unitCode": "FTK"
+   },
+   "maximumAttendeeCapacity": 70,
+   "containedInPlace": {
+    "@type": "Place",
+    "name": "One America Plaza"
+   }
+  },
+  {
+   "@type": "MeetingRoom",
+   "name": "Large Conference Center",
+   "floorSize": {
+    "@type": "QuantitativeValue",
+    "value": 2227,
+    "unitCode": "FTK"
+   },
+   "maximumAttendeeCapacity": 150,
+   "containedInPlace": {
+    "@type": "Place",
+    "name": "One America Plaza"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://guildsandiego.com/offers/stay-for-breakfast#webpage",
+   "url": "https://guildsandiego.com/offers/stay-for-breakfast",
+   "name": "Stay for Breakfast | The Guild Hotel, San Diego",
+   "description": "Book the Stay for Breakfast Rate and enjoy a hot breakfast for two each morning at The Guild.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/offers/stay-for-breakfast#offer"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/offers/stay-for-breakfast#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/offers/stay-for-breakfast#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Offers",
+     "item": "https://guildsandiego.com/offers"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Stay for Breakfast",
+     "item": "https://guildsandiego.com/offers/stay-for-breakfast"
+    }
+   ]
+  },
+  {
+   "@type": "Offer",
+   "@id": "https://guildsandiego.com/offers/stay-for-breakfast#offer",
+   "name": "Stay for Breakfast",
+   "description": "Room rate with a hot breakfast for two each morning.",
+   "url": "https://www.marriott.com/offers/stay-for-breakfast-off-268533/santx-the-guild-hotel-san-diego-downtown-a-tribute-portfolio-hotel",
+   "offeredBy": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

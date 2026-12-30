@@ -1,0 +1,151 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/rooms/guild-corner-loft-suite#webpage",
+   "url": "https://guildsandiego.com/rooms/guild-corner-loft-suite",
+   "name": "Corner Loft Suite with City View | The Guild Hotel, San Diego",
+   "description": "The view from here. Elevated loft living with the city out your window: a king bed, sofa bed and seating area for four, in the heart of it all.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/rooms/guild-corner-loft-suite#room"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/rooms/guild-corner-loft-suite#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What's the view from the Guild Corner Loft Suite?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "As a corner suite, it has expansive windows on two sides looking out over the city. It's about 446 to 463 sq ft with a king bed, a sofa bed and a seating area."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the Corner Loft Suite good for families?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Corner Loft Suite works well for families, with a king bed, a sofa bed and a separate seating area."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms/guild-corner-loft-suite#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Rooms & Suites",
+     "item": "https://guildsandiego.com/rooms"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Guild Corner Loft Suite",
+     "item": "https://guildsandiego.com/rooms/guild-corner-loft-suite"
+    }
+   ]
+  },
+  {
+   "@type": "Suite",
+   "@id": "https://guildsandiego.com/rooms/guild-corner-loft-suite#room",
+   "name": "Guild Corner Loft Suite",
+   "url": "https://guildsandiego.com/rooms/guild-corner-loft-suite",
+   "description": "The view from here. Elevated loft living with the city out your window: a king bed, sofa bed and seating area for four, in the heart of it all.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b1a5b5d365b25a3df594c86_TR_SANTX_424_1.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22b18cf22f85b6df0518b1_tx-santx-guild-corner-loft-suite-42465.jpg"
+   ],
+   "occupancy": {
+    "@type": "QuantitativeValue",
+    "maxValue": 4,
+    "unitCode": "C62"
+   },
+   "floorSize": {
+    "@type": "QuantitativeValue",
+    "unitCode": "FTK",
+    "minValue": 446,
+    "maxValue": 463
+   },
+   "bed": [
+    {
+     "@type": "BedDetails",
+     "typeOfBed": "King",
+     "numberOfBeds": 1
+    },
+    {
+     "@type": "BedDetails",
+     "typeOfBed": "Sofa bed",
+     "numberOfBeds": 1
+    }
+   ],
+   "amenityFeature": [
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Free high-speed Wi-Fi",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Le Labo Santal 33 bath amenities",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Laptop safe",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Hair dryer",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Steamer",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Bluetooth TV",
+     "value": true
+    }
+   ],
+   "containedInPlace": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

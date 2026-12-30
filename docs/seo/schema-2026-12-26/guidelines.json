@@ -1,0 +1,68 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/guidelines#webpage",
+   "url": "https://guildsandiego.com/guidelines",
+   "name": "Photo and Film Shoot Guidelines | The Guild Hotel, San Diego",
+   "description": "Planning a professional photo or film shoot at The Guild Hotel? Read our process, the $500 location fee and how to request your shoot in San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/#hotel"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/guidelines#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I take photos or film at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Personal photos are welcome. Professional photography and filming aren't allowed in public spaces, but are welcome in event spaces you've booked. See our photoshoot guidelines for details."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/guidelines#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Photoshoot Guidelines",
+     "item": "https://guildsandiego.com/guidelines"
+    }
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

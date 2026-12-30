@@ -1,0 +1,120 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://guildsandiego.com/press#webpage",
+   "url": "https://guildsandiego.com/press",
+   "name": "Press and Media | The Guild Hotel, San Diego",
+   "description": "The Guild Hotel as featured in National Geographic, Forbes, Architectural Digest and more. For press enquiries, email outreach@oramhotels.com.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/#hotel"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/press#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/press#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Press",
+     "item": "https://guildsandiego.com/press"
+    }
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   },
+   "subjectOf": [
+    {
+     "@type": "Article",
+     "headline": "Historic downtown hotel gets a step up in luxury - plus its first pool",
+     "url": "https://www.sandiegouniontribune.com/2026/09/04/historic-downtown-hotel-gets-a-step-up-in-luxury-plus-its-first-pool/",
+     "publisher": {
+      "@type": "Organization",
+      "name": "The San Diego Union-Tribune"
+     }
+    },
+    {
+     "@type": "Article",
+     "headline": "High design and haute cuisine define new era for downtown's historic Guild Hotel",
+     "url": "https://timesofsandiego.com/business/2026/09/27/design-cuisine-new-era-san-diego-historic-guild-hotel/",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Times of San Diego"
+     }
+    },
+    {
+     "@type": "Article",
+     "headline": "The best San Diego hotels for every kind of traveler",
+     "url": "https://www.nationalgeographic.com/travel/article/best-hotels-san-diego-every-traveler",
+     "publisher": {
+      "@type": "Organization",
+      "name": "National Geographic"
+     }
+    },
+    {
+     "@type": "Article",
+     "headline": "Here Are the Must-See San Diego Hotels on Our Radar",
+     "url": "https://www.architecturaldigest.com/story/top-san-diego-hotels",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Architectural Digest"
+     }
+    },
+    {
+     "@type": "Article",
+     "headline": "The 12 Best Hotels In San Diego",
+     "url": "https://www.forbes.com/sites/forbes-personal-shopper/article/best-hotels-in-san-diego/",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Forbes"
+     }
+    },
+    {
+     "@type": "Article",
+     "headline": "A Travel Guide to San Diego, America’s Finest City",
+     "url": "https://www.vogue.com/article/a-travel-guide-to-san-diego",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Vogue"
+     }
+    },
+    {
+     "@type": "Article",
+     "headline": "The Guild Hotel - San Diego, USA",
+     "url": "https://www.wallpaper.com/travel/usa/san-diego/hotels/the-guild-hotel",
+     "publisher": {
+      "@type": "Organization",
+      "name": "Wallpaper"
+     }
+    }
+   ]
+  }
+ ]
+}

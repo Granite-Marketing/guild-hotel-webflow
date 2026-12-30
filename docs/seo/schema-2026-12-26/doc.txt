@@ -1,0 +1,2766 @@
+The Guild Hotel: schema per page
+Draft for review, 26 December 2026. Each tab holds the finished JSON-LD for one page of the new website. The tab name is the page address. The page text was checked on the staging site as published on 25 December.
+
+Important
+After publishing, test the home page, one room, Zuma, one offer and the FAQ page in Google's Rich Results Test and at validator.schema.org.
+## What is covered
+The hotel: address, phone, map location, 162 rooms, check-in and check-out, pets, amenities, Marriott booking link and official profiles.
+10 room types with size, beds, guests and photos, plus 4 dining venues, the pool, the fitness center, meeting rooms, offers, the art collection and press.
+All 38 FAQs on the FAQ page, and the FAQs on every other page that shows them, word for word. Google stopped showing FAQ rich results in May 2026, so this is there to help search engines and AI search read the answers.
+Every page links back to the same hotel entry, so search engines read one connected business.
+## To correct on the pages
+Omar can change these right away.
+Page
+What it says now
+Change it to
+Legal and Corporate
+(/legal-corporate/legal, /legal-corporate/corporate)
+Phone: +1 (619) 975-6000
++1 (619) 795-6000. Two digits are swapped. This is the hotel's main number, as on the Contact page.
+Legal
+(/legal-corporate/legal)
+"From soundproof guest rooms to adaptable “war room” setups, every space promotes concentration and comfort."
+"From guest rooms to adaptable “war room” setups, every space promotes concentration and comfort." We don't make soundproofing claims for the hotel.
+Rooms overview
+(/rooms)
+Two Bedroom Loft Suite: "Up to 5 Guests"
+"2-4 Guests", as on the suite's own page.
+Rooms overview
+(/rooms)
+City Level Below Ground: "2 Guests"
+"2-4 Guests", as on the room's own page.
+Rooms overview
+(/rooms)
+San Diego International Airport: "27-minute walk"
+"8-minute drive", as in the FAQ.
+All 10 room pages
+Under In-Room Amenities: "iron & board (steamer upon request)"
+"steamer (iron & board upon request)". It is the wrong way round now. The FAQ says every room has a steamer, and irons and ironing boards are on request.
+Meetings
+(/meetings)
+San Diego Convention Center: "11-minute walk"
+"15-minute walk", as in the FAQ.
+Meetings
+(/meetings)
+The Rady Shell at Jacobs Park: "11-minute walk"
+"20-minute walk", as in the FAQ.
+Meetings
+(/meetings)
+Petco Park: "13-minute walk"
+"20-minute walk", as in the FAQ.
+Meetings
+(/meetings)
+Under "Steps from key addresses": Latin dummy text ("Suspendisse viverra...")
+"The Convention Center, Waterfront Park, The Rady Shell and Petco Park are all within walking distance of the hotel."
+Neighborhood and Arts
+(/neighborhood, /arts)
+Latin dummy text in the gallery ("Etiam imperdiet sodales...")
+Delete it, or replace it with real photo captions.
+Stay for Breakfast
+(/offers/stay-for-breakfast)
+Meta description stops in the middle of a word: "...so the only decisi"
+"Book the Stay for Breakfast Rate and enjoy a hot breakfast for two each morning at The Guild."
+
+## Oram needs to confirm these first
+We don't know the right answer yet, so please don't change these until the hotel replies.
+Page
+What it says now
+What we need from Oram
+Zuma
+(/dining/zuma)
+Sunday to Thursday 5 PM to 10 PM
+Friday and Saturday 5 PM to 11 PM
+The correct hours. Zuma's own website says:
+Monday to Wednesday 4 PM to 9 PM
+Thursday 4 PM to 10 PM
+Friday 4 PM to 11 PM
+Saturday 5 PM to 11 PM
+Sunday 5 PM to 9 PM
+Once confirmed, we add the hours to the schema.
+Meetings: Garden Terrace
+(/meetings)
+Reception: 90 in the layout list, but "Capacity: 140+" below it and 140 in the FAQ
+The correct number for a reception. The schema uses 140 for now.
+Meetings: Small and Large Conference Center
+(/meetings)
+Every layout says 21, but the text says up to 70 guests (Small) and up to 150 guests (Large)
+The correct number of guests for each layout in both rooms.
+Meetings: The Lobby Bar
+(/meetings)
+510 sq ft, the same size as the Council Boardroom
+The correct size of The Lobby Bar.
+Happenings
+(/happenings)
+"Lorem ipsum" under High Tea, Happy Hour and Pool Lounge
+A short text with days and times for each one.
+Wellness Events
+(/wellness-events)
+Latin dummy text under Mindful Dining Night, Sound Bath Evening and Sunrise Yoga
+Text, dates and times for each one. If they are not planned yet, hide the page for now.
+Accessibility, Privacy Policy, Your Privacy Choices
+"Last updated: [DATE PUBLISHED]"
+The date these pages are published.
+
+## To add later
+Event schema, once Happenings and Wellness Events show real events with dates.
+Article schema, once the blog has real posts with their own pages.
+Zuma opening hours, once confirmed.
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://guildsandiego.com/#webpage",
+   "url": "https://guildsandiego.com/",
+   "name": "Historic Urban Resort in San Diego | The Guild Hotel, San Diego",
+   "description": "A 1924 landmark reimagined as an urban resort in the heart of San Diego, with Zuma, a new pool and rooms and suites at 500 W. Broadway. Book your stay.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "mainEntity": {"@id": "https://guildsandiego.com/#hotel"},
+   "hasPart": [
+    {
+     "@type": "Question",
+     "name": "Is The Guild Hotel part of a hotel chain?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild is an independent-spirited hotel in Marriott's Tribute Portfolio, a collection of one-of-a-kind hotels. That means you earn and redeem Marriott Bonvoy points here, while the hotel itself is anything but cookie-cutter: a 1924 landmark in downtown San Diego with 162 rooms and suites, each with its own character."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is The Guild Hotel in San Diego?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild is at 500 West Broadway, San Diego, CA 92101, a short walk from the waterfront. The Embarcadero is about 0.3 miles away, the Convention Center is about a 15-minute walk, and Petco Park is about 20 minutes on foot or 6 minutes by rideshare. San Diego International Airport is under 2 miles away, about an 8-minute drive."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is The Guild Hotel pet friendly?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Guild welcomes up to two pets per room, up to 50 lbs each, with a $100 non-refundable pet fee per stay. The Lobby Bar is pet friendly too. Waterfront Park is about a 6-minute walk away and Amici Park in Little Italy has a fenced, off-leash dog run about 12 minutes away."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild Hotel have a pool?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Guild's outdoor pool and garden lounge is open daily from 8 am to 5 pm for guests of all ages, and it's heated year round. It sits at street level on West Broadway, one of the few street-level pools in downtown San Diego. Day passes for non-guests are coming soon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a destination fee at The Guild Hotel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The Guild doesn't charge a destination fee, and there's no food and beverage credit. Some older third-party listings still mention one, but the fee has been removed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What time is check-in and check-out at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Check-in is at 4 pm and check-out is at 11 am. Arriving early or leaving late? Ask us in advance and we'll do what we can, and we're happy to store your luggage either way so you can head straight out into downtown."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://guildsandiego.com/#website",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "inLanguage": "en-US",
+   "publisher": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "alternateName": "The Guild Hotel, San Diego Downtown, a Tribute Portfolio Hotel",
+   "url": "https://guildsandiego.com/",
+   "mainEntityOfPage": {"@id": "https://guildsandiego.com/#webpage"},
+   "description": "A 1924 landmark reimagined as an urban resort in the heart of San Diego, with Zuma, a new pool and rooms and suites at 500 W. Broadway. Book your stay.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b269be79a122db688412968_TR_SANTX_ExteriorDaytime.jpg",
+    "https://cdn.prod.website-files.com/6ad6405eae8eac6d7b7c41a3/6b24244798d4dc85ffd317f8_tx-santx-guild-corner-loft-suite-42465.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b265b5f9ad3fcda66d3c2a9_TR_SANTX_Pool_2.jpg"
+   ],
+   "logo": "https://cdn.prod.website-files.com/6ad6405eae8eac6d7b7c41a3/6b2b7cee32138523589a6110_GH-ICON-LIGHT.png",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"},
+   "geo": {"@type": "GeoCoordinates", "latitude": 32.7160035, "longitude": -117.1678019},
+   "hasMap": "https://maps.google.com/?cid=8392706191922974010",
+   "brand": {"@type": "Brand", "name": "Tribute Portfolio"},
+   "checkinTime": "16:00:00",
+   "checkoutTime": "11:00:00",
+   "numberOfRooms": 162,
+   "currenciesAccepted": "USD",
+   "availableLanguage": ["English", "Spanish"],
+   "petsAllowed": true,
+   "additionalProperty": [
+    {"@type": "PropertyValue", "name": "Maximum pets per room", "value": 2},
+    {"@type": "PropertyValue", "name": "Maximum pet weight", "value": "50 lbs per pet"},
+    {"@type": "PropertyValue", "name": "Pet fee", "value": "$100 non-refundable per stay"}
+   ],
+   "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "Heated outdoor pool, open daily 8 am to 5 pm", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "24/7 fitness center for hotel guests", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Free high-speed Wi-Fi", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Pet friendly", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Valet parking", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Meeting and event spaces", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "24/7 sundries shop", "value": true}
+   ],
+   "containedInPlace": {
+    "@type": "LandmarksOrHistoricalBuildings",
+    "@id": "https://guildsandiego.com/history#building",
+    "name": "Army-Navy YMCA Building",
+    "url": "https://guildsandiego.com/history",
+    "sameAs": "https://en.wikipedia.org/wiki/YMCA_Building_(San_Diego)"
+   },
+   "containsPlace": [
+    {"@type": "HotelRoom", "@id": "https://guildsandiego.com/rooms/cozy-queen#room", "name": "Cozy Queen", "url": "https://guildsandiego.com/rooms/cozy-queen"},
+    {"@type": "HotelRoom", "@id": "https://guildsandiego.com/rooms/cozy-king#room", "name": "Cozy King", "url": "https://guildsandiego.com/rooms/cozy-king"},
+    {"@type": "HotelRoom", "@id": "https://guildsandiego.com/rooms/cozy-courtyard-queen#room", "name": "Cozy Courtyard Queen", "url": "https://guildsandiego.com/rooms/cozy-courtyard-queen"},
+    {"@type": "HotelRoom", "@id": "https://guildsandiego.com/rooms/cozy-courtyard-king#room", "name": "Cozy Courtyard King", "url": "https://guildsandiego.com/rooms/cozy-courtyard-king"},
+    {"@type": "HotelRoom", "@id": "https://guildsandiego.com/rooms/guild-city-level-loft#room", "name": "Guild City Level Loft", "url": "https://guildsandiego.com/rooms/guild-city-level-loft"},
+    {"@type": "HotelRoom", "@id": "https://guildsandiego.com/rooms/city-level-below-ground#room", "name": "City Level Below Ground", "url": "https://guildsandiego.com/rooms/city-level-below-ground"},
+    {"@type": "HotelRoom", "@id": "https://guildsandiego.com/rooms/guild-double#room", "name": "Guild Double", "url": "https://guildsandiego.com/rooms/guild-double"},
+    {"@type": "Suite", "@id": "https://guildsandiego.com/rooms/guild-loft-suite#room", "name": "Guild Loft Suite", "url": "https://guildsandiego.com/rooms/guild-loft-suite"},
+    {"@type": "Suite", "@id": "https://guildsandiego.com/rooms/guild-corner-loft-suite#room", "name": "Guild Corner Loft Suite", "url": "https://guildsandiego.com/rooms/guild-corner-loft-suite"},
+    {"@type": "Suite", "@id": "https://guildsandiego.com/rooms/two-bedroom-loft-suite#room", "name": "Two Bedroom Loft Suite", "url": "https://guildsandiego.com/rooms/two-bedroom-loft-suite"},
+    {
+     "@type": "BarOrPub",
+     "@id": "https://guildsandiego.com/dining/lobbybar#venue",
+     "name": "The Lobby Bar",
+     "url": "https://guildsandiego.com/dining/lobbybar",
+     "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"},
+     "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+    },
+    {
+     "@type": "Restaurant",
+     "@id": "https://guildsandiego.com/dining/zuma#venue",
+     "name": "Zuma San Diego",
+     "url": "https://guildsandiego.com/dining/zuma",
+     "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"},
+     "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+    },
+    {
+     "@type": "Restaurant",
+     "@id": "https://guildsandiego.com/dining/garden-terrace#venue",
+     "name": "Garden Terrace",
+     "url": "https://guildsandiego.com/dining/garden-terrace",
+     "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"},
+     "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+    },
+    {
+     "@type": "BarOrPub",
+     "@id": "https://guildsandiego.com/dining/pool-lounge#venue",
+     "name": "Pool Lounge",
+     "url": "https://guildsandiego.com/dining/pool-lounge",
+     "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"},
+     "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+    }
+   ],
+   "potentialAction": {
+    "@type": "ReserveAction",
+    "target": "https://www.marriott.com/en-us/hotels/santx-the-guild-hotel-san-diego-downtown-a-tribute-portfolio-hotel/overview/",
+    "result": {"@type": "LodgingReservation", "name": "Book a room at The Guild Hotel"}
+   },
+   "sameAs": [
+    "https://www.marriott.com/en-us/hotels/santx-the-guild-hotel-san-diego-downtown-a-tribute-portfolio-hotel/overview/",
+    "https://www.instagram.com/theguildhotel",
+    "https://www.linkedin.com/company/theguildhotel/"
+   ]
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["CollectionPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/rooms#webpage",
+   "url": "https://guildsandiego.com/rooms",
+   "name": "Hotel Rooms & Suites in Downtown San Diego | The Guild Hotel, San Diego",
+   "description": "From Cozy Queens to a Two Bedroom Loft Suite with its own terrace. Historic character meets modern comfort at The Guild, downtown San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/rooms#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How big are the rooms at The Guild Hotel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Rooms range from our Cozy rooms at about 180 to 225 sq ft, made for solo travelers and couples, up to the Guild Loft Suites at about 463 sq ft and the Two Bedroom Loft Suite at 1,809 sq ft. The building dates from 1924, so sizes vary from room to room within each type."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which rooms at The Guild sleep four people?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Four guests fit in the Guild Double (two queens) and in City Level Below Ground with two queens. Couples travelling with kids can book the Guild Loft Suite or the Guild Corner Loft Suite, which each have a king bed plus a sofa bed. For bigger groups or families, the Two Bedroom Loft Suite sleeps four in beds, with a king bedroom, a queen bedroom and 2.5 baths. We also have connecting rooms, including king suites that connect to a double room."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do any rooms at The Guild have a balcony or terrace?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most rooms don't have balconies, but many have large windows that open, and courtyard rooms look over the leafy Garden Terrace. The one exception is the Two Bedroom Loft Suite, the only room with its own private terrace and outdoor seating area, looking out over the city."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do rooms at The Guild have a view?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Depending on the room, you'll look out over the city, the bay, the Garden Terrace or the street. Courtyard rooms face the garden, the Corner Loft Suite has city views through expansive windows, and City Level Below Ground rooms sit just below street level but still get natural light."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What amenities come in every room at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every room has luxury linens, Le Labo Santal 33 bath amenities, curated art, a smart TV you can play music through over Bluetooth, free high-speed Wi-Fi, a steamer and an in-room safe. Coffeemakers, fridges, robes and slippers, and irons and ironing boards are available on request."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get a room with a bathtub?",
+     "acceptedAnswer": {"@type": "Answer", "text": "A limited number of rooms have bathtubs. Request one when you book and we'll do our best to set you up."}
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get a coffeemaker or a fridge in my room?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Coffeemakers and fridges are available on request, along with robes and slippers, irons and ironing boards, and any toiletries you forgot. Just ask the front desk."
+     }
+    },
+    {"@type": "Question", "name": "Does The Guild have room service?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Guild Eats, a casual in-room dining program, is launching soon."}},
+    {"@type": "Question", "name": "Can I buy snacks or essentials at The Guild?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The sundries shop next to the front desk is open 24/7."}}
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Rooms & Suites", "item": "https://guildsandiego.com/rooms"}
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://guildsandiego.com/rooms#list",
+   "name": "Rooms and suites at The Guild Hotel",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Cozy Queen", "url": "https://guildsandiego.com/rooms/cozy-queen"},
+    {"@type": "ListItem", "position": 2, "name": "Cozy King", "url": "https://guildsandiego.com/rooms/cozy-king"},
+    {"@type": "ListItem", "position": 3, "name": "Cozy Courtyard Queen", "url": "https://guildsandiego.com/rooms/cozy-courtyard-queen"},
+    {"@type": "ListItem", "position": 4, "name": "Cozy Courtyard King", "url": "https://guildsandiego.com/rooms/cozy-courtyard-king"},
+    {"@type": "ListItem", "position": 5, "name": "Guild City Level Loft", "url": "https://guildsandiego.com/rooms/guild-city-level-loft"},
+    {"@type": "ListItem", "position": 6, "name": "City Level Below Ground", "url": "https://guildsandiego.com/rooms/city-level-below-ground"},
+    {"@type": "ListItem", "position": 7, "name": "Guild Double", "url": "https://guildsandiego.com/rooms/guild-double"},
+    {"@type": "ListItem", "position": 8, "name": "Guild Loft Suite", "url": "https://guildsandiego.com/rooms/guild-loft-suite"},
+    {"@type": "ListItem", "position": 9, "name": "Guild Corner Loft Suite", "url": "https://guildsandiego.com/rooms/guild-corner-loft-suite"},
+    {"@type": "ListItem", "position": 10, "name": "Two Bedroom Loft Suite", "url": "https://guildsandiego.com/rooms/two-bedroom-loft-suite"}
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/rooms/cozy-queen#webpage",
+   "url": "https://guildsandiego.com/rooms/cozy-queen",
+   "name": "Cozy Queen Room in Downtown San Diego | The Guild Hotel, San Diego",
+   "description": "Our coziest room, made for solo travelers and couples. A plush queen bed, luxury linens and smart custom design, a few steps from downtown.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/rooms/cozy-queen#room"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/rooms/cozy-queen#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How big is the Cozy Queen room?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Cozy Queen is our most compact room, at about 180 to 200 sq ft with one queen bed. It's made for solo travelers who'd rather spend the day out in downtown San Diego and come back to a plush, well-designed room."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What's the difference between the Cozy Queen and the Cozy Courtyard Queen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Both have one queen bed and a similar size. The Cozy Courtyard Queen looks out over the leafy Garden Terrace, while the Cozy Queen doesn't have the courtyard view."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms/cozy-queen#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Rooms & Suites", "item": "https://guildsandiego.com/rooms"},
+    {"@type": "ListItem", "position": 3, "name": "Cozy Queen", "item": "https://guildsandiego.com/rooms/cozy-queen"}
+   ]
+  },
+  {
+   "@type": "HotelRoom",
+   "@id": "https://guildsandiego.com/rooms/cozy-queen#room",
+   "name": "Cozy Queen",
+   "url": "https://guildsandiego.com/rooms/cozy-queen",
+   "description": "Our coziest room, made for solo travelers and couples. A plush queen bed, luxury linens and smart custom design, a few steps from downtown.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22acc89b6ff21599bf1c28_tx-santx-small-queen-38506.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22acd82229f633ae9dcc5d_tx-santx-small-queen-guest-room-17910.jpg"
+   ],
+   "occupancy": {"@type": "QuantitativeValue", "maxValue": 2, "unitCode": "C62"},
+   "floorSize": {"@type": "QuantitativeValue", "unitCode": "FTK", "minValue": 180, "maxValue": 200},
+   "bed": [{"@type": "BedDetails", "typeOfBed": "Queen", "numberOfBeds": 1}],
+   "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "Free high-speed Wi-Fi", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Le Labo Santal 33 bath amenities", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Laptop safe", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Hair dryer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Steamer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Bluetooth TV", "value": true}
+   ],
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/rooms/cozy-king#webpage",
+   "url": "https://guildsandiego.com/rooms/cozy-king",
+   "name": "Cozy King Room in Downtown San Diego | The Guild Hotel, San Diego",
+   "description": "Intimate never felt so big. A king bed, luxury linens made for deep sleep, custom furnishings and Le Labo bath amenities, in the heart of downtown.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/rooms/cozy-king#room"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/rooms/cozy-king#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How big is the Cozy King room?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Cozy King is about 200 to 225 sq ft with one king bed, luxury linens and custom furnishings. It's a good fit for couples who want the bigger bed without paying for a suite."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many guests can stay in the Cozy King?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The Cozy King sleeps two, which makes it a good fit for couples. If you're travelling solo, the Cozy Queen is our most compact option."}
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms/cozy-king#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Rooms & Suites", "item": "https://guildsandiego.com/rooms"},
+    {"@type": "ListItem", "position": 3, "name": "Cozy King", "item": "https://guildsandiego.com/rooms/cozy-king"}
+   ]
+  },
+  {
+   "@type": "HotelRoom",
+   "@id": "https://guildsandiego.com/rooms/cozy-king#room",
+   "name": "Cozy King",
+   "url": "https://guildsandiego.com/rooms/cozy-king",
+   "description": "Intimate never felt so big. A king bed, luxury linens made for deep sleep, custom furnishings and Le Labo bath amenities, in the heart of downtown.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22ad481e5439a5ec997989_tx-santx-small-king-33763.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22ad5b894119a742c0bd3a_tx-santx-small-king-29481.jpg"
+   ],
+   "occupancy": {"@type": "QuantitativeValue", "maxValue": 2, "unitCode": "C62"},
+   "floorSize": {"@type": "QuantitativeValue", "unitCode": "FTK", "minValue": 200, "maxValue": 225},
+   "bed": [{"@type": "BedDetails", "typeOfBed": "King", "numberOfBeds": 1}],
+   "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "Free high-speed Wi-Fi", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Le Labo Santal 33 bath amenities", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Laptop safe", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Hair dryer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Steamer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Bluetooth TV", "value": true}
+   ],
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/rooms/cozy-courtyard-queen#webpage",
+   "url": "https://guildsandiego.com/rooms/cozy-courtyard-queen",
+   "name": "Cozy Courtyard Queen, Garden View | The Guild Hotel, San Diego",
+   "description": "Intimacy with a point of view. A queen bed overlooking the leafy Garden Terrace, luxury linens and smart custom design for solo travelers and couples.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/rooms/cozy-courtyard-queen#room"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/rooms/cozy-courtyard-queen#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Cozy Courtyard Queen look out on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Cozy Courtyard Queen faces the Garden Terrace, our European-inspired courtyard, so you wake up to greenery rather than street traffic. It has one queen bed and is about 180 to 206 sq ft."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the Cozy Courtyard Queen quiet?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Like all our courtyard rooms, it faces the interior of the hotel, away from the street, so it's one of the quieter rooms at The Guild."}
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms/cozy-courtyard-queen#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Rooms & Suites", "item": "https://guildsandiego.com/rooms"},
+    {"@type": "ListItem", "position": 3, "name": "Cozy Courtyard Queen", "item": "https://guildsandiego.com/rooms/cozy-courtyard-queen"}
+   ]
+  },
+  {
+   "@type": "HotelRoom",
+   "@id": "https://guildsandiego.com/rooms/cozy-courtyard-queen#room",
+   "name": "Cozy Courtyard Queen",
+   "url": "https://guildsandiego.com/rooms/cozy-courtyard-queen",
+   "description": "Intimacy with a point of view. A queen bed overlooking the leafy Garden Terrace, luxury linens and smart custom design for solo travelers and couples.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22adcd3dd60cd0dc23f2cf_tx-santx-small-courtyard-queen-32125.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22addc508b7255f9f996f9_tx-santx-small-courtyard-queen-38061.jpg"
+   ],
+   "occupancy": {"@type": "QuantitativeValue", "maxValue": 2, "unitCode": "C62"},
+   "floorSize": {"@type": "QuantitativeValue", "unitCode": "FTK", "minValue": 180, "maxValue": 206},
+   "bed": [{"@type": "BedDetails", "typeOfBed": "Queen", "numberOfBeds": 1}],
+   "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "Free high-speed Wi-Fi", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Le Labo Santal 33 bath amenities", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Laptop safe", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Hair dryer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Steamer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Bluetooth TV", "value": true}
+   ],
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/rooms/cozy-courtyard-king#webpage",
+   "url": "https://guildsandiego.com/rooms/cozy-courtyard-king",
+   "name": "Cozy Courtyard King, Garden View | The Guild Hotel, San Diego",
+   "description": "King bed. Grand view. A calm room over the leafy Garden Terrace, with luxury linens, curated local art and smart custom design, in downtown San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/rooms/cozy-courtyard-king#room"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/rooms/cozy-courtyard-king#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What's special about the Cozy Courtyard King?",
+     "acceptedAnswer": {"@type": "Answer", "text": "It pairs a king bed with a view over the leafy Garden Terrace. At about 180 to 206 sq ft it sleeps two, and it's one of the calmest rooms in the hotel."}
+    },
+    {"@type": "Question", "name": "How many guests can stay in the Cozy Courtyard King?", "acceptedAnswer": {"@type": "Answer", "text": "The Cozy Courtyard King sleeps up to two guests."}}
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms/cozy-courtyard-king#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Rooms & Suites", "item": "https://guildsandiego.com/rooms"},
+    {"@type": "ListItem", "position": 3, "name": "Cozy Courtyard King", "item": "https://guildsandiego.com/rooms/cozy-courtyard-king"}
+   ]
+  },
+  {
+   "@type": "HotelRoom",
+   "@id": "https://guildsandiego.com/rooms/cozy-courtyard-king#room",
+   "name": "Cozy Courtyard King",
+   "url": "https://guildsandiego.com/rooms/cozy-courtyard-king",
+   "description": "King bed. Grand view. A calm room over the leafy Garden Terrace, with luxury linens, curated local art and smart custom design, in downtown San Diego.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22ae6f243d07ce0b2b9d12_tx-santx-small-courtyard-king-35315.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22ae810b7659015b9a20b7_tx-santx-small-courtyard-king-40853.jpg"
+   ],
+   "occupancy": {"@type": "QuantitativeValue", "maxValue": 2, "unitCode": "C62"},
+   "floorSize": {"@type": "QuantitativeValue", "unitCode": "FTK", "minValue": 180, "maxValue": 206},
+   "bed": [{"@type": "BedDetails", "typeOfBed": "King", "numberOfBeds": 1}],
+   "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "Free high-speed Wi-Fi", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Le Labo Santal 33 bath amenities", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Laptop safe", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Hair dryer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Steamer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Bluetooth TV", "value": true}
+   ],
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/rooms/guild-city-level-loft#webpage",
+   "url": "https://guildsandiego.com/rooms/guild-city-level-loft",
+   "name": "City Level Loft, King Loft Room | The Guild Hotel, San Diego",
+   "description": "Come to the loft life. A light-filled loft with a plush king bed, street views and refined contemporary touches. Street smart city space, downtown.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/rooms/guild-city-level-loft#room"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/rooms/guild-city-level-loft#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the Guild City Level Loft?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It's a light-filled loft room of about 280 to 300 sq ft with a king bed, street views and some of the building's 1924 details. Think loft living, a few steps from the waterfront."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the bed in the City Level Loft upstairs?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. The City Level Loft isn't split-level. It's on the lobby level, with high arched windows and high ceilings."}
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms/guild-city-level-loft#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Rooms & Suites", "item": "https://guildsandiego.com/rooms"},
+    {"@type": "ListItem", "position": 3, "name": "Guild City Level Loft", "item": "https://guildsandiego.com/rooms/guild-city-level-loft"}
+   ]
+  },
+  {
+   "@type": "HotelRoom",
+   "@id": "https://guildsandiego.com/rooms/guild-city-level-loft#room",
+   "name": "Guild City Level Loft",
+   "url": "https://guildsandiego.com/rooms/guild-city-level-loft",
+   "description": "Come to the loft life. A light-filled loft with a plush king bed, street views and refined contemporary touches. Street smart city space, downtown.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b1a5b0e3853dde08122da22_TR_SANTX_118_1.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22ab8850dd31a59b3c8ab8_tx-santx-guild-city-level-loft-24341.jpg"
+   ],
+   "occupancy": {"@type": "QuantitativeValue", "maxValue": 2, "unitCode": "C62"},
+   "floorSize": {"@type": "QuantitativeValue", "unitCode": "FTK", "minValue": 280, "maxValue": 300},
+   "bed": [{"@type": "BedDetails", "typeOfBed": "King", "numberOfBeds": 1}],
+   "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "Free high-speed Wi-Fi", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Le Labo Santal 33 bath amenities", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Laptop safe", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Hair dryer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Steamer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Bluetooth TV", "value": true}
+   ],
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/rooms/city-level-below-ground#webpage",
+   "url": "https://guildsandiego.com/rooms/city-level-below-ground",
+   "name": "Spacious Room for 4, King or Two Queens | The Guild Hotel, San Diego",
+   "description": "Welcome to the hideaway. A spacious, private room for up to four guests with one king or two queen beds and luxury linens, below the buzz of downtown.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/rooms/city-level-below-ground#room"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/rooms/city-level-below-ground#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a City Level Below Ground room?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It's one of our most spacious rooms, about 310 to 340 sq ft and larger than our standard rooms. It sits slightly below street level, on the same level as the fitness center, and still gets natural light."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many people can stay in City Level Below Ground?",
+     "acceptedAnswer": {"@type": "Answer", "text": "It sleeps two to four guests, with either one king bed or two queen beds, so it works well for families and friends sharing."}
+    },
+    {
+     "@type": "Question",
+     "name": "Does City Level Below Ground have natural light?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. City Level Below Ground sits slightly below street level but has natural light, and it's larger than our standard rooms."}
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms/city-level-below-ground#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Rooms & Suites", "item": "https://guildsandiego.com/rooms"},
+    {"@type": "ListItem", "position": 3, "name": "City Level Below Ground", "item": "https://guildsandiego.com/rooms/city-level-below-ground"}
+   ]
+  },
+  {
+   "@type": "HotelRoom",
+   "@id": "https://guildsandiego.com/rooms/city-level-below-ground#room",
+   "name": "City Level Below Ground",
+   "url": "https://guildsandiego.com/rooms/city-level-below-ground",
+   "description": "Welcome to the hideaway. A spacious, private room for up to four guests with one king or two queen beds and luxury linens, below the buzz of downtown.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22af14dde380a58a285ef4_tx-santx-city-level-below-ground-24092.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22af65b854bb2445c31ea0_tx-santx-city-level-below-ground-28678.jpg"
+   ],
+   "occupancy": {"@type": "QuantitativeValue", "maxValue": 4, "unitCode": "C62"},
+   "floorSize": {"@type": "QuantitativeValue", "unitCode": "FTK", "minValue": 310, "maxValue": 340},
+   "bed": "One king bed or two queen beds",
+   "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "Free high-speed Wi-Fi", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Le Labo Santal 33 bath amenities", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Laptop safe", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Hair dryer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Steamer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Bluetooth TV", "value": true}
+   ],
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/rooms/guild-double#webpage",
+   "url": "https://guildsandiego.com/rooms/guild-double",
+   "name": "Guild Double, Two Queen Beds | The Guild Hotel, San Diego",
+   "description": "Two queens, double the comfort. A bright room with two queen beds for up to four and plush comfort. Going out is grand. Coming home is better.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/rooms/guild-double#room"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/rooms/guild-double#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does The Guild have rooms with two queen beds?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Guild Double has two queen beds and sleeps up to four, in about 275 to 294 sq ft. City Level Below Ground also comes with a two-queen option."}
+    },
+    {
+     "@type": "Question",
+     "name": "How big is the Guild Double?",
+     "acceptedAnswer": {"@type": "Answer", "text": "About 275 to 294 sq ft, with custom furnishings, luxury linens and the same in-room amenities as every Guild room."}
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms/guild-double#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Rooms & Suites", "item": "https://guildsandiego.com/rooms"},
+    {"@type": "ListItem", "position": 3, "name": "Guild Double", "item": "https://guildsandiego.com/rooms/guild-double"}
+   ]
+  },
+  {
+   "@type": "HotelRoom",
+   "@id": "https://guildsandiego.com/rooms/guild-double#room",
+   "name": "Guild Double",
+   "url": "https://guildsandiego.com/rooms/guild-double",
+   "description": "Two queens, double the comfort. A bright room with two queen beds for up to four and plush comfort. Going out is grand. Coming home is better.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22b0db0c514e557c396527_tx-santx-guild-double-21363.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22b0e7affab4959ec2e7ff_TR_SANTX_615_2.jpg"
+   ],
+   "occupancy": {"@type": "QuantitativeValue", "maxValue": 4, "unitCode": "C62"},
+   "floorSize": {"@type": "QuantitativeValue", "unitCode": "FTK", "minValue": 275, "maxValue": 294},
+   "bed": [{"@type": "BedDetails", "typeOfBed": "Queen", "numberOfBeds": 2}],
+   "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "Free high-speed Wi-Fi", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Le Labo Santal 33 bath amenities", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Laptop safe", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Hair dryer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Steamer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Bluetooth TV", "value": true}
+   ],
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/rooms/guild-loft-suite#webpage",
+   "url": "https://guildsandiego.com/rooms/guild-loft-suite",
+   "name": "Guild Loft Suite, Studio Suite for 4 | The Guild Hotel, San Diego",
+   "description": "Loft space for all. A contemporary studio loft with a king bed, sitting area and sofa bed for four, plus robes and a spa-inspired walk-in shower.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/rooms/guild-loft-suite#room"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/rooms/guild-loft-suite#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How many people can stay in the Guild Loft Suite?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The Guild Loft Suite sleeps up to four, with a king bed plus a sofa bed in a 463 sq ft studio layout with a sitting area."}
+    },
+    {"@type": "Question", "name": "What's in the Guild Loft Suite bathroom?", "acceptedAnswer": {"@type": "Answer", "text": "A spa-inspired walk-in shower, robes and Le Labo Santal 33 bath amenities."}}
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms/guild-loft-suite#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Rooms & Suites", "item": "https://guildsandiego.com/rooms"},
+    {"@type": "ListItem", "position": 3, "name": "Guild Loft Suite", "item": "https://guildsandiego.com/rooms/guild-loft-suite"}
+   ]
+  },
+  {
+   "@type": "Suite",
+   "@id": "https://guildsandiego.com/rooms/guild-loft-suite#room",
+   "name": "Guild Loft Suite",
+   "url": "https://guildsandiego.com/rooms/guild-loft-suite",
+   "description": "Loft space for all. A contemporary studio loft with a king bed, sitting area and sofa bed for four, plus robes and a spa-inspired walk-in shower.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22b043558530811576a39e_tx-santx-guild-loft-suite-23965.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22b059c53324a1e7782da0_tx-santx-guild-loft-suite-37522.jpg"
+   ],
+   "occupancy": {"@type": "QuantitativeValue", "maxValue": 4, "unitCode": "C62"},
+   "floorSize": {"@type": "QuantitativeValue", "unitCode": "FTK", "value": 463},
+   "bed": [{"@type": "BedDetails", "typeOfBed": "King", "numberOfBeds": 1}, {"@type": "BedDetails", "typeOfBed": "Sofa bed", "numberOfBeds": 1}],
+   "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "Free high-speed Wi-Fi", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Le Labo Santal 33 bath amenities", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Laptop safe", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Hair dryer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Steamer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Bluetooth TV", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Walk-in shower", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Robes", "value": true}
+   ],
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/rooms/guild-corner-loft-suite#webpage",
+   "url": "https://guildsandiego.com/rooms/guild-corner-loft-suite",
+   "name": "Corner Loft Suite with City View | The Guild Hotel, San Diego",
+   "description": "The view from here. Elevated loft living with the city out your window: a king bed, sofa bed and seating area for four, in the heart of it all.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/rooms/guild-corner-loft-suite#room"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/rooms/guild-corner-loft-suite#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What's the view from the Guild Corner Loft Suite?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "As a corner suite, it has expansive windows on two sides looking out over the city. It's about 446 to 463 sq ft with a king bed, a sofa bed and a seating area."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the Corner Loft Suite good for families?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Corner Loft Suite works well for families, with a king bed, a sofa bed and a separate seating area."}
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms/guild-corner-loft-suite#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Rooms & Suites", "item": "https://guildsandiego.com/rooms"},
+    {"@type": "ListItem", "position": 3, "name": "Guild Corner Loft Suite", "item": "https://guildsandiego.com/rooms/guild-corner-loft-suite"}
+   ]
+  },
+  {
+   "@type": "Suite",
+   "@id": "https://guildsandiego.com/rooms/guild-corner-loft-suite#room",
+   "name": "Guild Corner Loft Suite",
+   "url": "https://guildsandiego.com/rooms/guild-corner-loft-suite",
+   "description": "The view from here. Elevated loft living with the city out your window: a king bed, sofa bed and seating area for four, in the heart of it all.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b1a5b5d365b25a3df594c86_TR_SANTX_424_1.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22b18cf22f85b6df0518b1_tx-santx-guild-corner-loft-suite-42465.jpg"
+   ],
+   "occupancy": {"@type": "QuantitativeValue", "maxValue": 4, "unitCode": "C62"},
+   "floorSize": {"@type": "QuantitativeValue", "unitCode": "FTK", "minValue": 446, "maxValue": 463},
+   "bed": [{"@type": "BedDetails", "typeOfBed": "King", "numberOfBeds": 1}, {"@type": "BedDetails", "typeOfBed": "Sofa bed", "numberOfBeds": 1}],
+   "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "Free high-speed Wi-Fi", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Le Labo Santal 33 bath amenities", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Laptop safe", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Hair dryer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Steamer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Bluetooth TV", "value": true}
+   ],
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/rooms/two-bedroom-loft-suite#webpage",
+   "url": "https://guildsandiego.com/rooms/two-bedroom-loft-suite",
+   "name": "Two Bedroom Loft Suite with Terrace | The Guild Hotel, San Diego",
+   "description": "Two bedrooms, 2.5 baths and 1,809 sq ft, plus a private terrace for coffee or sunset cocktails. Our Two Bedroom Loft Suite in downtown San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/rooms/two-bedroom-loft-suite#room"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/rooms/two-bedroom-loft-suite#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does The Guild have a two-bedroom suite in downtown San Diego?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Two Bedroom Loft Suite is 1,809 sq ft, with a king bedroom, a queen bedroom, 2.5 baths and a private terrace with outdoor seating and city views. It's the only room at The Guild with its own terrace."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many people can stay in the Two Bedroom Loft Suite?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The Two Bedroom Loft Suite sleeps four in beds: a king in one bedroom and a queen in the other. The seating area has a couch, not a sofa bed."}
+    },
+    {"@type": "Question", "name": "Does the Two Bedroom Loft Suite have a kitchen?", "acceptedAnswer": {"@type": "Answer", "text": "No, the Two Bedroom Loft Suite doesn't have a kitchen."}}
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms/two-bedroom-loft-suite#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Rooms & Suites", "item": "https://guildsandiego.com/rooms"},
+    {"@type": "ListItem", "position": 3, "name": "Two Bedroom Loft Suite", "item": "https://guildsandiego.com/rooms/two-bedroom-loft-suite"}
+   ]
+  },
+  {
+   "@type": "Suite",
+   "@id": "https://guildsandiego.com/rooms/two-bedroom-loft-suite#room",
+   "name": "Two Bedroom Loft Suite",
+   "url": "https://guildsandiego.com/rooms/two-bedroom-loft-suite",
+   "description": "Two bedrooms, 2.5 baths and 1,809 sq ft, plus a private terrace for coffee or sunset cocktails. Our Two Bedroom Loft Suite in downtown San Diego.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b1a5bcb30798f0520f88c2f_TR_SANTX_Penthouse_6.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22b23b6d4c83459fcc62ef_TR_SANTX_Penthouse_5.jpg"
+   ],
+   "occupancy": {"@type": "QuantitativeValue", "maxValue": 4, "unitCode": "C62"},
+   "floorSize": {"@type": "QuantitativeValue", "unitCode": "FTK", "value": 1809},
+   "bed": [{"@type": "BedDetails", "typeOfBed": "King", "numberOfBeds": 1}, {"@type": "BedDetails", "typeOfBed": "Queen", "numberOfBeds": 1}],
+   "numberOfBedrooms": 2,
+   "numberOfFullBathrooms": 2,
+   "numberOfPartialBathrooms": 1,
+   "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "Free high-speed Wi-Fi", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Le Labo Santal 33 bath amenities", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Laptop safe", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Hair dryer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Steamer", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Bluetooth TV", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Private terrace", "value": true}
+   ],
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://guildsandiego.com/dining#webpage",
+   "url": "https://guildsandiego.com/dining",
+   "name": "Dining, Zuma and Cocktails in San Diego | The Guild Hotel, San Diego",
+   "description": "California's first Zuma, classic cocktails at the Lobby Bar, poolside drinks, Garden Terrace and Solana Coffee. Dining at The Guild in downtown San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/dining#breadcrumb"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/dining#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Dining", "item": "https://guildsandiego.com/dining"}
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://guildsandiego.com/dining#list",
+   "name": "Restaurants and bars at The Guild Hotel",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "The Lobby Bar", "url": "https://guildsandiego.com/dining/lobbybar"},
+    {"@type": "ListItem", "position": 2, "name": "Zuma San Diego", "url": "https://guildsandiego.com/dining/zuma"},
+    {"@type": "ListItem", "position": 3, "name": "Garden Terrace", "url": "https://guildsandiego.com/dining/garden-terrace"},
+    {"@type": "ListItem", "position": 4, "name": "Pool Lounge", "url": "https://guildsandiego.com/dining/pool-lounge"}
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/dining/lobbybar#webpage",
+   "url": "https://guildsandiego.com/dining/lobbybar",
+   "name": "The Lobby Bar, Classic Cocktails Downtown | The Guild Hotel, San Diego",
+   "description": "Cocktail classics and drinks for connoisseurs. The Lobby Bar knows its classics from its off-menu surprises, at The Guild Hotel in downtown San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/dining/lobbybar#venue"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/dining/lobbybar#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What's on the menu at The Lobby Bar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Locally inspired American food from breakfast through dinner, an expansive whiskey and bourbon list, local beers and craft cocktails, including prohibition-era classics that suit a 1924 landmark."
+     }
+    },
+    {"@type": "Question", "name": "Can I bring my dog to The Lobby Bar?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, The Lobby Bar is pet friendly, so your dog is welcome to join you."}}
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/dining/lobbybar#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Dining", "item": "https://guildsandiego.com/dining"},
+    {"@type": "ListItem", "position": 3, "name": "The Lobby Bar", "item": "https://guildsandiego.com/dining/lobbybar"}
+   ]
+  },
+  {
+   "@type": ["BarOrPub", "Restaurant"],
+   "@id": "https://guildsandiego.com/dining/lobbybar#venue",
+   "name": "The Lobby Bar",
+   "url": "https://guildsandiego.com/dining/lobbybar",
+   "description": "Cocktail classics and drinks for connoisseurs. The Lobby Bar knows its classics from its off-menu surprises, at The Guild Hotel in downtown San Diego.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b268b589d71d4633dd5d112__DSC0044.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b268b6517e40abf9f3abc8b__DSC0385.jpg"
+   ],
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"},
+   "geo": {"@type": "GeoCoordinates", "latitude": 32.7160035, "longitude": -117.1678019},
+   "servesCuisine": "American",
+   "menu": "https://cdn.prod.website-files.com/6ad6405eae8eac6d7b7c41a3/6b2b7a4c180af1f3e705541e_GuildSanDiego-LobbyBar-Menu.pdf",
+   "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "07:00:00", "closes": "23:00:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "07:00:00", "closes": "00:00:00"}
+   ],
+   "acceptsReservations": "https://www.opentable.com/r/the-guild-hotel-reservations-san-diego?restref=1088866&lang=en-US",
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/dining/zuma#webpage",
+   "url": "https://guildsandiego.com/dining/zuma",
+   "name": "Zuma San Diego, Sushi and Robata | The Guild Hotel, San Diego",
+   "description": "Dress up for the rich, worldly sophistication of California's first Zuma: sushi and robata at The Guild Hotel, 500 W. Broadway, downtown San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/dining/zuma#venue"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/dining/zuma#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What kind of restaurant is Zuma San Diego?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Zuma is a contemporary Japanese izakaya with a sushi counter, robata grill and wraparound bar, and San Diego's is Zuma's first California location. It sits inside The Guild Hotel at 500 West Broadway, in a roughly 12,000 sq ft space with its own garden terrace and DJ booth."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Zuma San Diego have a dress code?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes, Zuma's dress code is upscale. Flip-flops, sandals, activewear and sweat attire aren't permitted."}
+    },
+    {
+     "@type": "Question",
+     "name": "Can Zuma host private dining or a group?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. A private nook seats up to 12, there are semi-private options for larger parties, and the whole restaurant can be booked for up to 200 guests."}
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/dining/zuma#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Dining", "item": "https://guildsandiego.com/dining"},
+    {"@type": "ListItem", "position": 3, "name": "Zuma San Diego", "item": "https://guildsandiego.com/dining/zuma"}
+   ]
+  },
+  {
+   "@type": "Restaurant",
+   "@id": "https://guildsandiego.com/dining/zuma#venue",
+   "name": "Zuma San Diego",
+   "url": "https://guildsandiego.com/dining/zuma",
+   "description": "Dress up for the rich, worldly sophistication of California's first Zuma: sushi and robata at The Guild Hotel, 500 W. Broadway, downtown San Diego.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b268a173ad45bc5582e5841_TR_SANTX_Zuma_1.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b268a24e77c8247893583c0_TR_SANTX_Zuma_3.jpg"
+   ],
+   "telephone": "+1-619-413-1000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"},
+   "geo": {"@type": "GeoCoordinates", "latitude": 32.7160035, "longitude": -117.1678019},
+   "servesCuisine": ["Japanese", "Sushi", "Robata"],
+   "acceptsReservations": "https://www.sevenrooms.com/explore/zumasandiego/reservations/create/search/",
+   "sameAs": "https://www.zumarestaurant.com/en/san-diego",
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/dining/garden-terrace#webpage",
+   "url": "https://guildsandiego.com/dining/garden-terrace",
+   "name": "Garden Terrace, Daytime Dining Downtown | The Guild Hotel, San Diego",
+   "description": "A leafy shelter for all-day alfresco dining: generous breakfasts, lunches and sharables in the courtyard at The Guild Hotel, downtown San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/dining/garden-terrace#venue"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/dining/garden-terrace#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the Garden Terrace at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Garden Terrace is The Guild's European-inspired courtyard, a leafy open-air space for breakfast, an afternoon drink or dinner outdoors, right off The Lobby Bar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I book the Garden Terrace for an event?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Garden Terrace is 1,396 sq ft and holds up to 140 for a reception or 116 at rounds, with seasonal heaters and umbrellas."}
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/dining/garden-terrace#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Dining", "item": "https://guildsandiego.com/dining"},
+    {"@type": "ListItem", "position": 3, "name": "Garden Terrace", "item": "https://guildsandiego.com/dining/garden-terrace"}
+   ]
+  },
+  {
+   "@type": "Restaurant",
+   "@id": "https://guildsandiego.com/dining/garden-terrace#venue",
+   "name": "Garden Terrace",
+   "url": "https://guildsandiego.com/dining/garden-terrace",
+   "description": "A leafy shelter for all-day alfresco dining: generous breakfasts, lunches and sharables in the courtyard at The Guild Hotel, downtown San Diego.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b180efd8081c3fef53657d9_6b15611d3bf8779377331621_TR_SANTX_Courtyard_4.jpeg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b268bf1e77c82478935a02d__DSC0108.jpg"
+   ],
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"},
+   "geo": {"@type": "GeoCoordinates", "latitude": 32.7160035, "longitude": -117.1678019},
+   "servesCuisine": ["American", "Mediterranean"],
+   "menu": "https://cdn.prod.website-files.com/6ad6405eae8eac6d7b7c41a3/6b2b8230f08574ea2623038a_GuildSanDiego-GardenTerrace-Menu.pdf",
+   "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "07:00:00", "closes": "22:00:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "07:00:00", "closes": "23:00:00"}
+   ],
+   "acceptsReservations": "https://www.opentable.com/r/the-guild-hotel-reservations-san-diego?restref=1088866&lang=en-US",
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/dining/pool-lounge#webpage",
+   "url": "https://guildsandiego.com/dining/pool-lounge",
+   "name": "Pool Lounge, Poolside Drinks Downtown | The Guild Hotel, San Diego",
+   "description": "Our new pool serves up San Diego's bright sunshine, cool drinks and warm people, with fresh, easy West Coast food poolside at The Guild Hotel.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/dining/pool-lounge#venue"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/dining/pool-lounge#breadcrumb"},
+   "mainEntity": [
+    {"@type": "Question", "name": "When is the pool at The Guild open?", "acceptedAnswer": {"@type": "Answer", "text": "The pool is open daily from 8 am to 5 pm, and it's heated year round."}},
+    {"@type": "Question", "name": "Can non-guests use the pool at The Guild?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Day passes for non-guests are coming soon."}},
+    {"@type": "Question", "name": "Is the pool for adults only?", "acceptedAnswer": {"@type": "Answer", "text": "No. The pool is open to guests of all ages."}}
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/dining/pool-lounge#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Dining", "item": "https://guildsandiego.com/dining"},
+    {"@type": "ListItem", "position": 3, "name": "Pool Lounge", "item": "https://guildsandiego.com/dining/pool-lounge"}
+   ]
+  },
+  {
+   "@type": "BarOrPub",
+   "@id": "https://guildsandiego.com/dining/pool-lounge#venue",
+   "name": "Pool Lounge",
+   "url": "https://guildsandiego.com/dining/pool-lounge",
+   "description": "Our new pool serves up San Diego's bright sunshine, cool drinks and warm people, with fresh, easy West Coast food poolside at The Guild Hotel.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b268f7b376ffc8df7ad54f6__DSC0389.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b268fa4db12335841241bc9__DSC0347.jpg"
+   ],
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"},
+   "geo": {"@type": "GeoCoordinates", "latitude": 32.7160035, "longitude": -117.1678019},
+   "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00:00", "closes": "22:00:00"}],
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "PublicSwimmingPool",
+   "@id": "https://guildsandiego.com/dining/pool-lounge#pool",
+   "name": "Outdoor pool at The Guild Hotel",
+   "url": "https://guildsandiego.com/dining/pool-lounge",
+   "description": "Heated outdoor pool at street level on West Broadway, open to hotel guests of all ages.",
+   "image": "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b265b5f9ad3fcda66d3c2a9_TR_SANTX_Pool_2.jpg",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"},
+   "publicAccess": false,
+   "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00:00", "closes": "17:00:00"},
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/meetings#webpage",
+   "url": "https://guildsandiego.com/meetings",
+   "name": "Meetings and Events in San Diego | The Guild Hotel, San Diego",
+   "description": "Plan meetings, celebrations and events at The Guild Hotel in San Diego, with spaces including the Council Boardroom and Lobby Terrace. Request a proposal.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/meetings#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What meeting and event spaces does The Guild have?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild has the Council Boardroom (510 sq ft, seats 12 at the table) and the Garden Terrace (1,396 sq ft, up to 140 for a reception). Next door in One America Plaza, our expanded conference space has two conference centers, 1,000 sq ft for up to 70 and 2,227 sq ft for up to 150, plus breakout rooms. The pool deck and Zuma can also be rented for events."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild host weddings?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild is best for the events around a wedding. The Garden Terrace works well for rehearsal dinners and bridal showers, the Pool Lounge deck can be rented for private receptions, and Zuma can cater private events on property."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can The Guild host a meeting for up to 16 people?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Council Boardroom seats 12 at a conference table with a large built-in screen, and works for up to 15 in a U-shape or 21 classroom style."}
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild offer catering and AV for events?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Our team works with you on the menu, cocktails and tastings, and in-house AV includes surround sound, LED lighting and a video projection wall. A dedicated event planner supports you before and during the event."
+     }
+    },
+    {"@type": "Question", "name": "Does The Guild offer group rates?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for groups of 10 or more rooms. Contact us for details."}}
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/meetings#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Meetings & Events", "item": "https://guildsandiego.com/meetings"}
+   ]
+  },
+  {"@type": "MeetingRoom", "name": "Council Boardroom", "floorSize": {"@type": "QuantitativeValue", "value": 510, "unitCode": "FTK"}, "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}},
+  {
+   "@type": "MeetingRoom",
+   "name": "Garden Terrace",
+   "floorSize": {"@type": "QuantitativeValue", "value": 1396, "unitCode": "FTK"},
+   "maximumAttendeeCapacity": 140,
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "MeetingRoom",
+   "name": "Small Conference Center",
+   "floorSize": {"@type": "QuantitativeValue", "value": 1000, "unitCode": "FTK"},
+   "maximumAttendeeCapacity": 70,
+   "containedInPlace": {"@type": "Place", "name": "One America Plaza"}
+  },
+  {
+   "@type": "MeetingRoom",
+   "name": "Large Conference Center",
+   "floorSize": {"@type": "QuantitativeValue", "value": 2227, "unitCode": "FTK"},
+   "maximumAttendeeCapacity": 150,
+   "containedInPlace": {"@type": "Place", "name": "One America Plaza"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://guildsandiego.com/legal-corporate/legal#webpage",
+   "url": "https://guildsandiego.com/legal-corporate/legal",
+   "name": "Hotel for Legal Trial Teams Near the Courts | The Guild Hotel, San Diego",
+   "description": "A discreet downtown base minutes from San Diego's courthouses, with secure meeting space, premium service and full-floor buyouts for legal teams.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/legal-corporate/legal#service"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/legal-corporate/legal#breadcrumb"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/legal-corporate/legal#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Legal & Trial Teams", "item": "https://guildsandiego.com/legal-corporate/legal"}
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://guildsandiego.com/legal-corporate/legal#service",
+   "name": "Hotel stays for legal and trial teams",
+   "serviceType": "Group accommodation and meeting space",
+   "description": "A discreet downtown base minutes from San Diego's courthouses, with secure meeting space, premium service and full-floor buyouts for legal teams.",
+   "provider": {"@id": "https://guildsandiego.com/#hotel"},
+   "areaServed": {"@type": "City", "name": "San Diego"},
+   "audience": {"@type": "BusinessAudience", "name": "Law firms and trial teams"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/legal-corporate/corporate#webpage",
+   "url": "https://guildsandiego.com/legal-corporate/corporate",
+   "name": "Corporate Stays and Offsites in San Diego | The Guild Hotel, San Diego",
+   "description": "Inspiring spaces for corporate teams in downtown San Diego: meeting rooms for long days, then The Lobby Bar, Pool Lounge and California's only Zuma.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/legal-corporate/corporate#service"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/legal-corporate/corporate#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is The Guild a good hotel for business travel in San Diego?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The San Diego Convention Center is about a 15-minute walk, the Council Boardroom seats 12 for meetings, and next door at One America Plaza there's expanded conference space with breakout rooms."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/legal-corporate/corporate#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Corporate", "item": "https://guildsandiego.com/legal-corporate/corporate"}
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://guildsandiego.com/legal-corporate/corporate#service",
+   "name": "Corporate stays and offsites",
+   "serviceType": "Group accommodation and meeting space",
+   "description": "Inspiring spaces for corporate teams in downtown San Diego: meeting rooms for long days, then The Lobby Bar, Pool Lounge and California's only Zuma.",
+   "provider": {"@id": "https://guildsandiego.com/#hotel"},
+   "areaServed": {"@type": "City", "name": "San Diego"},
+   "audience": {"@type": "BusinessAudience", "name": "Corporate teams"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["CollectionPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/offers#webpage",
+   "url": "https://guildsandiego.com/offers",
+   "name": "Offers | The Guild Hotel, San Diego",
+   "description": "Offers for your stay at The Guild Hotel in downtown San Diego, covering dining, culture, conferences and more.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/offers#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do The Guild's offers include breakfast or late check-out?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Some do. Depending on the offer, it may include breakfast or late check-out, so check the offer details when you book."}
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/offers#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Offers", "item": "https://guildsandiego.com/offers"}
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://guildsandiego.com/offers#list",
+   "name": "Offers at The Guild Hotel",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Fly-in & Unwind", "url": "https://guildsandiego.com/offers/fly-in-unwind"},
+    {"@type": "ListItem", "position": 2, "name": "Valet & Stay", "url": "https://guildsandiego.com/offers/valet-stay"},
+    {"@type": "ListItem", "position": 3, "name": "Stay for Breakfast", "url": "https://guildsandiego.com/offers/stay-for-breakfast"}
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://guildsandiego.com/offers/fly-in-unwind#webpage",
+   "url": "https://guildsandiego.com/offers/fly-in-unwind",
+   "name": "Fly-in & Unwind | The Guild Hotel, San Diego",
+   "description": "Early check-in, late check-out, and breakfast for two each day.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/offers/fly-in-unwind#offer"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/offers/fly-in-unwind#breadcrumb"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/offers/fly-in-unwind#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Offers", "item": "https://guildsandiego.com/offers"},
+    {"@type": "ListItem", "position": 3, "name": "Fly-in & Unwind", "item": "https://guildsandiego.com/offers/fly-in-unwind"}
+   ]
+  },
+  {
+   "@type": "Offer",
+   "@id": "https://guildsandiego.com/offers/fly-in-unwind#offer",
+   "name": "Fly-in & Unwind",
+   "description": "Noon check-in on arrival, 2 pm check-out on departure and American breakfast for two every morning in between.",
+   "url": "https://www.marriott.com/offers/fly-in-and-unwind-off-268532/santx-the-guild-hotel-san-diego-downtown-a-tribute-portfolio-hotel",
+   "offeredBy": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://guildsandiego.com/offers/valet-stay#webpage",
+   "url": "https://guildsandiego.com/offers/valet-stay",
+   "name": "Valet & Stay | The Guild Hotel, San Diego",
+   "description": "With the Valet & Stay Package, your parking is taken care of the minute you pull up to The Guild.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/offers/valet-stay#offer"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/offers/valet-stay#breadcrumb"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/offers/valet-stay#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Offers", "item": "https://guildsandiego.com/offers"},
+    {"@type": "ListItem", "position": 3, "name": "Valet & Stay", "item": "https://guildsandiego.com/offers/valet-stay"}
+   ]
+  },
+  {
+   "@type": "Offer",
+   "@id": "https://guildsandiego.com/offers/valet-stay#offer",
+   "name": "Valet & Stay",
+   "description": "Room rate with valet parking included.",
+   "url": "https://www.marriott.com/offers/valet-and-stay-package-off-268531/santx-the-guild-hotel-san-diego-downtown-a-tribute-portfolio-hotel",
+   "offeredBy": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://guildsandiego.com/offers/stay-for-breakfast#webpage",
+   "url": "https://guildsandiego.com/offers/stay-for-breakfast",
+   "name": "Stay for Breakfast | The Guild Hotel, San Diego",
+   "description": "Book the Stay for Breakfast Rate and enjoy a hot breakfast for two each morning at The Guild.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/offers/stay-for-breakfast#offer"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/offers/stay-for-breakfast#breadcrumb"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/offers/stay-for-breakfast#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Offers", "item": "https://guildsandiego.com/offers"},
+    {"@type": "ListItem", "position": 3, "name": "Stay for Breakfast", "item": "https://guildsandiego.com/offers/stay-for-breakfast"}
+   ]
+  },
+  {
+   "@type": "Offer",
+   "@id": "https://guildsandiego.com/offers/stay-for-breakfast#offer",
+   "name": "Stay for Breakfast",
+   "description": "Room rate with a hot breakfast for two each morning.",
+   "url": "https://www.marriott.com/offers/stay-for-breakfast-off-268533/santx-the-guild-hotel-san-diego-downtown-a-tribute-portfolio-hotel",
+   "offeredBy": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["ContactPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/contact#webpage",
+   "url": "https://guildsandiego.com/contact",
+   "name": "Contact Us | The Guild Hotel, San Diego",
+   "description": "Contact The Guild Hotel at 500 W. Broadway, San Diego. Call (619) 795-6000 or email us about reservations, groups, meetings, events and billing.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/contact#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I send a package to The Guild before I arrive?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Address it to the guest's name at 500 West Broadway, San Diego, CA 92101. A handling fee applies, and you can pick it up at the front desk with photo ID."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/contact#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://guildsandiego.com/contact"}
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"},
+   "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+1-619-795-6000"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["AboutPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/history#webpage",
+   "url": "https://guildsandiego.com/history",
+   "name": "Our History Since 1924 | The Guild Hotel, San Diego",
+   "description": "Built in 1924 as the Army and Navy YMCA, this Italian Renaissance landmark at 500 W. Broadway has been the social heart of San Diego for a century.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": [{"@id": "https://guildsandiego.com/#hotel"}, {"@id": "https://guildsandiego.com/history#building"}],
+   "breadcrumb": {"@id": "https://guildsandiego.com/history#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "When was The Guild Hotel built?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The building was completed in 1924, which makes The Guild one of the few century-old landmarks you can stay in downtown San Diego."}
+    },
+    {
+     "@type": "Question",
+     "name": "What original features can I still see at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can still see the original ceilings and columns in the rooms, the original staircase tile, the original doors and windows, the full exterior facade and the courtyard."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/history#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "History", "item": "https://guildsandiego.com/history"}
+   ]
+  },
+  {
+   "@type": "LandmarksOrHistoricalBuildings",
+   "@id": "https://guildsandiego.com/history#building",
+   "name": "Army-Navy YMCA Building",
+   "alternateName": "San Diego Armed Services YMCA",
+   "description": "Italian Renaissance Revival building completed in 1924, designed by architects Lincoln Rogers and Frank Stevenson. It opened as a YMCA for the Army and Navy and is now The Guild Hotel.",
+   "url": "https://guildsandiego.com/history",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"},
+   "sameAs": [
+    "https://en.wikipedia.org/wiki/YMCA_Building_(San_Diego)",
+    "https://npgallery.nps.gov/AssetDetail/NRIS/07001177"
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/wellness#webpage",
+   "url": "https://guildsandiego.com/wellness",
+   "name": "Wellness and Fitness | The Guild Hotel, San Diego",
+   "description": "Wellness at The Guild Hotel in San Diego: in-room wellness, a fitness center, mindful dining and wellness events, from movement to deep rest.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/wellness#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is The Guild's gym open 24 hours?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The fitness center is open 24/7 for hotel guests, using your room key. Guests under 14 need to be with an adult."}
+    },
+    {
+     "@type": "Question",
+     "name": "What equipment does The Guild's fitness center have?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The 1,000 sq ft fitness center has Life Fitness treadmills, ellipticals and bikes with screens, multi-station strength machines, free weights, adjustable benches and a mat area for stretching. Towels and water are complimentary. Complimentary Technogym in-room wellness equipment is also available."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild offer yoga or fitness classes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild doesn't run group fitness classes at the moment. The fitness center is open 24/7 for guests, and complimentary Technogym in-room wellness equipment is available."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where can I run near The Guild Hotel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The flat, bay-side Embarcadero path is about 0.3 miles from the hotel. Balboa Park's trails, with more than 60 miles of routes, are about 1.5 miles away, and the Harbor Drive bike route runs along the water to Liberty Station."
+     }
+    },
+    {"@type": "Question", "name": "Does The Guild have a spa?", "acceptedAnswer": {"@type": "Answer", "text": "The Guild doesn't have a full spa. Massage by appointment in the Society Lounge is coming soon."}}
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/wellness#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Wellness", "item": "https://guildsandiego.com/wellness"}
+   ]
+  },
+  {
+   "@type": "ExerciseGym",
+   "@id": "https://guildsandiego.com/wellness#fitness-center",
+   "name": "Fitness Center at The Guild Hotel",
+   "url": "https://guildsandiego.com/wellness",
+   "description": "1,000 sq ft fitness center for hotel guests with Life Fitness cardio equipment, strength machines, free weights and a mat area.",
+   "image": "https://cdn.prod.website-files.com/6ad6405eae8eac6d7b7c41a3/6b25455cf8edc99428369253_TR_SANTX_Fitness_2.jpg",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"},
+   "publicAccess": false,
+   "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "00:00:00", "closes": "23:59:00"},
+   "containedInPlace": {"@id": "https://guildsandiego.com/#hotel"}
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://guildsandiego.com/wellness-events#webpage",
+   "url": "https://guildsandiego.com/wellness-events",
+   "name": "Wellness Events | The Guild Hotel, San Diego",
+   "description": "Wellness events at The Guild Hotel in downtown San Diego: yoga, sound baths, mindful dining and more.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/wellness-events#breadcrumb"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/wellness-events#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Wellness Events", "item": "https://guildsandiego.com/wellness-events"}
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["CollectionPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/arts#webpage",
+   "url": "https://guildsandiego.com/arts",
+   "name": "Art Collection | The Guild Hotel, San Diego",
+   "description": "Explore The Guild Collection of painting, photography and sculpture through a curator's eyes, featuring San Diego artists such as Eva Struble.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/arts#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is the art at The Guild by local artists?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The collection is a mix of local, domestic and international artists, and it's museum quality. You'll find art in every room and throughout the public spaces."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/arts#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Art Collection", "item": "https://guildsandiego.com/arts"}
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://guildsandiego.com/arts#list",
+   "name": "The Guild Collection",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "VisualArtwork",
+      "name": "Glory in the Grotesque",
+      "creator": {"@type": "Person", "name": "Tyrrell Winston"},
+      "dateCreated": "2026",
+      "artMedium": "tar, used sports equipment, hardware on wooden panel"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "VisualArtwork",
+      "name": "I can see how many things no longer trouble her. the way she makes her coffee.",
+      "creator": {"@type": "Person", "name": "Tonia Calderon"},
+      "dateCreated": "2026",
+      "artMedium": "acrylic, oil, floral pigment, ink, fuel, sand, glass and resin on paper"
+     }
+    },
+    {"@type": "ListItem", "position": 3, "item": {"@type": "VisualArtwork", "name": "Paris", "creator": {"@type": "Person", "name": "Patrick DeAngelis"}, "dateCreated": "2025", "artMedium": "oil on canvas"}},
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {"@type": "VisualArtwork", "name": "Untitled", "creator": {"@type": "Person", "name": "Joe Skoby"}, "dateCreated": "2026", "artMedium": "clay, glazed, stoneware"}
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {"@type": "VisualArtwork", "name": "Untitled", "creator": {"@type": "Person", "name": "Joe Skoby"}, "dateCreated": "2026", "artMedium": "clay, glazed, stoneware"}
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {"@type": "VisualArtwork", "name": "Little Mermaid", "creator": {"@type": "Person", "name": "Joana Schneider"}, "dateCreated": "2025", "artMedium": "discarded rope and rescued yarn"}
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "item": {"@type": "VisualArtwork", "name": "Alchemies", "creator": {"@type": "Person", "name": "Joana Schneider"}, "dateCreated": "2025", "artMedium": "discarded rope, rescued and hand-dyed yarn"}
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "item": {"@type": "VisualArtwork", "name": "Oceano", "creator": {"@type": "Person", "name": "Eva Struble"}, "dateCreated": "2024", "artMedium": "oil & acrylic on canvas"}
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "item": {
+      "@type": "VisualArtwork",
+      "name": "Untitled",
+      "creator": {"@type": "Person", "name": "Elizabeth Waggett"},
+      "dateCreated": "2026",
+      "artMedium": "22k gold, oil, oxidized silver, zinc, and copper alloy on canvas"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "item": {"@type": "VisualArtwork", "name": "Lo que hacemos florecer", "creator": {"@type": "Person", "name": "David Mont Virgen"}, "dateCreated": "2026", "artMedium": "stainless steel & aluminum rings"}
+    },
+    {"@type": "ListItem", "position": 11, "item": {"@type": "VisualArtwork", "name": "Axis", "creator": {"@type": "Person", "name": "David Mont Virgen"}, "dateCreated": "2025", "artMedium": "stainless steel"}}
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/neighborhood#webpage",
+   "url": "https://guildsandiego.com/neighborhood",
+   "name": "Downtown San Diego Neighborhood Guide | The Guild Hotel, San Diego",
+   "description": "Walk from The Guild Hotel to Seaport Village, the Gaslamp Quarter, Little Italy and the Museum of Contemporary Art, with Coronado Beach beyond downtown.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "mentions": [
+    {"@type": "Place", "name": "Gaslamp Quarter", "sameAs": "https://en.wikipedia.org/wiki/Gaslamp_Quarter,_San_Diego"},
+    {"@type": "Place", "name": "Little Italy", "sameAs": "https://en.wikipedia.org/wiki/Little_Italy,_San_Diego"},
+    {"@type": "Place", "name": "Seaport Village", "sameAs": "https://en.wikipedia.org/wiki/Seaport_Village"},
+    {"@type": "Place", "name": "USS Midway Museum", "sameAs": "https://en.wikipedia.org/wiki/USS_Midway_Museum"},
+    {"@type": "Place", "name": "Petco Park", "sameAs": "https://en.wikipedia.org/wiki/Petco_Park"},
+    {"@type": "Place", "name": "Balboa Park", "sameAs": "https://en.wikipedia.org/wiki/Balboa_Park,_San_Diego,_California"}
+   ],
+   "breadcrumb": {"@id": "https://guildsandiego.com/neighborhood#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is The Guild Hotel within walking distance of Petco Park?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Petco Park is about a 20-minute walk from The Guild, or about 6 minutes by rideshare."}
+    },
+    {
+     "@type": "Question",
+     "name": "How far is The Guild from the Rady Shell?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The Rady Shell at Jacobs Park, on the edge of San Diego Bay, is about a 20-minute walk along the waterfront, or under 7 minutes by Uber."}
+    },
+    {
+     "@type": "Question",
+     "name": "Is The Guild close to the San Diego Convention Center?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Convention Center is about a 15-minute walk from The Guild, or about 5 minutes by rideshare, and the trolley runs from Santa Fe Depot nearby."}
+    },
+    {
+     "@type": "Question",
+     "name": "What can I walk to from The Guild Hotel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Little Italy's restaurants, the Embarcadero, the USS Midway Museum, Seaport Village, the Gaslamp Quarter and Petco Park are all walkable from 500 West Broadway. Balboa Park and the San Diego Zoo are a short ride away."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I get from the airport to The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "San Diego International Airport is under 2 miles from The Guild, about an 8-minute drive with traffic. Rideshare is the quickest way, and because Uber is a Marriott Bonvoy partner, you can earn points on the ride."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/neighborhood#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Neighborhood", "item": "https://guildsandiego.com/neighborhood"}
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "FAQPage",
+   "@id": "https://guildsandiego.com/faq#webpage",
+   "url": "https://guildsandiego.com/faq",
+   "name": "FAQ | The Guild Hotel, San Diego",
+   "description": "Answers to common questions about The Guild Hotel in downtown San Diego: rooms and suites, check-in, pets, wellness, meetings, offers and the neighborhood.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/faq#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is The Guild Hotel part of a hotel chain?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild is an independent-spirited hotel in Marriott's Tribute Portfolio, a collection of one-of-a-kind hotels. That means you earn and redeem Marriott Bonvoy points here, while the hotel itself is anything but cookie-cutter: a 1924 landmark in downtown San Diego with 162 rooms and suites, each with its own character."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is The Guild Hotel in San Diego?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild is at 500 West Broadway, San Diego, CA 92101, a short walk from the waterfront. The Embarcadero is about 0.3 miles away, the Convention Center is about a 15-minute walk, and Petco Park is about 20 minutes on foot or 6 minutes by rideshare. San Diego International Airport is under 2 miles away, about an 8-minute drive."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is The Guild Hotel pet friendly?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Guild welcomes up to two pets per room, up to 50 lbs each, with a $100 non-refundable pet fee per stay. The Lobby Bar is pet friendly too. Waterfront Park is about a 6-minute walk away and Amici Park in Little Italy has a fenced, off-leash dog run about 12 minutes away."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild Hotel have a pool?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Guild's outdoor pool and garden lounge is open daily from 8 am to 5 pm for guests of all ages, and it's heated year round. It sits at street level on West Broadway, one of the few street-level pools in downtown San Diego. Day passes for non-guests are coming soon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a destination fee at The Guild Hotel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The Guild doesn't charge a destination fee, and there's no food and beverage credit. Some older third-party listings still mention one, but the fee has been removed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What time is check-in and check-out at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Check-in is at 4 pm and check-out is at 11 am. Arriving early or leaving late? Ask us in advance and we'll do what we can, and we're happy to store your luggage either way so you can head straight out into downtown."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How big are the rooms at The Guild Hotel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Rooms range from our Cozy rooms at about 180 to 225 sq ft, made for solo travelers and couples, up to the Guild Loft Suites at about 463 sq ft and the Two Bedroom Loft Suite at 1,809 sq ft. The building dates from 1924, so sizes vary from room to room within each type."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which rooms at The Guild sleep four people?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Four guests fit in the Guild Double (two queens) and in City Level Below Ground with two queens. Couples travelling with kids can book the Guild Loft Suite or the Guild Corner Loft Suite, which each have a king bed plus a sofa bed. For bigger groups or families, the Two Bedroom Loft Suite sleeps four in beds, with a king bedroom, a queen bedroom and 2.5 baths. We also have connecting rooms, including king suites that connect to a double room."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do any rooms at The Guild have a balcony or terrace?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most rooms don't have balconies, but many have large windows that open, and courtyard rooms look over the leafy Garden Terrace. The one exception is the Two Bedroom Loft Suite, the only room with its own private terrace and outdoor seating area, looking out over the city."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do rooms at The Guild have a view?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Depending on the room, you'll look out over the city, the bay, the Garden Terrace or the street. Courtyard rooms face the garden, the Corner Loft Suite has city views through expansive windows, and City Level Below Ground rooms sit just below street level but still get natural light."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What amenities come in every room at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every room has luxury linens, Le Labo Santal 33 bath amenities, curated art, a smart TV you can play music through over Bluetooth, free high-speed Wi-Fi, a steamer and an in-room safe. Coffeemakers, fridges, robes and slippers, and irons and ironing boards are available on request."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get a room with a bathtub?",
+     "acceptedAnswer": {"@type": "Answer", "text": "A limited number of rooms have bathtubs. Request one when you book and we'll do our best to set you up."}
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get a coffeemaker or a fridge in my room?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Coffeemakers and fridges are available on request, along with robes and slippers, irons and ironing boards, and any toiletries you forgot. Just ask the front desk."
+     }
+    },
+    {"@type": "Question", "name": "Does The Guild have room service?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Guild Eats, a casual in-room dining program, is launching soon."}},
+    {"@type": "Question", "name": "Can I buy snacks or essentials at The Guild?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The sundries shop next to the front desk is open 24/7."}},
+    {
+     "@type": "Question",
+     "name": "Is The Guild's gym open 24 hours?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The fitness center is open 24/7 for hotel guests, using your room key. Guests under 14 need to be with an adult."}
+    },
+    {
+     "@type": "Question",
+     "name": "What equipment does The Guild's fitness center have?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The 1,000 sq ft fitness center has Life Fitness treadmills, ellipticals and bikes with screens, multi-station strength machines, free weights, adjustable benches and a mat area for stretching. Towels and water are complimentary. Complimentary Technogym in-room wellness equipment is also available."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild offer yoga or fitness classes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild doesn't run group fitness classes at the moment. The fitness center is open 24/7 for guests, and complimentary Technogym in-room wellness equipment is available."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where can I run near The Guild Hotel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The flat, bay-side Embarcadero path is about 0.3 miles from the hotel. Balboa Park's trails, with more than 60 miles of routes, are about 1.5 miles away, and the Harbor Drive bike route runs along the water to Liberty Station."
+     }
+    },
+    {"@type": "Question", "name": "Does The Guild have a spa?", "acceptedAnswer": {"@type": "Answer", "text": "The Guild doesn't have a full spa. Massage by appointment in the Society Lounge is coming soon."}},
+    {
+     "@type": "Question",
+     "name": "What meeting and event spaces does The Guild have?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild has the Council Boardroom (510 sq ft, seats 12 at the table) and the Garden Terrace (1,396 sq ft, up to 140 for a reception). Next door in One America Plaza, our expanded conference space has two conference centers, 1,000 sq ft for up to 70 and 2,227 sq ft for up to 150, plus breakout rooms. The pool deck and Zuma can also be rented for events."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild host weddings?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Guild is best for the events around a wedding. The Garden Terrace works well for rehearsal dinners and bridal showers, the Pool Lounge deck can be rented for private receptions, and Zuma can cater private events on property."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can The Guild host a meeting for up to 16 people?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Council Boardroom seats 12 at a conference table with a large built-in screen, and works for up to 15 in a U-shape or 21 classroom style."}
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild offer catering and AV for events?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Our team works with you on the menu, cocktails and tastings, and in-house AV includes surround sound, LED lighting and a video projection wall. A dedicated event planner supports you before and during the event."
+     }
+    },
+    {"@type": "Question", "name": "Does The Guild offer group rates?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for groups of 10 or more rooms. Contact us for details."}},
+    {
+     "@type": "Question",
+     "name": "Is The Guild a good hotel for business travel in San Diego?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The San Diego Convention Center is about a 15-minute walk, the Council Boardroom seats 12 for meetings, and next door at One America Plaza there's expanded conference space with breakout rooms."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When was The Guild Hotel built?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The building was completed in 1924, which makes The Guild one of the few century-old landmarks you can stay in downtown San Diego."}
+    },
+    {
+     "@type": "Question",
+     "name": "What original features can I still see at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can still see the original ceilings and columns in the rooms, the original staircase tile, the original doors and windows, the full exterior facade and the courtyard."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is The Guild Hotel within walking distance of Petco Park?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Petco Park is about a 20-minute walk from The Guild, or about 6 minutes by rideshare."}
+    },
+    {
+     "@type": "Question",
+     "name": "How far is The Guild from the Rady Shell?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The Rady Shell at Jacobs Park, on the edge of San Diego Bay, is about a 20-minute walk along the waterfront, or under 7 minutes by Uber."}
+    },
+    {
+     "@type": "Question",
+     "name": "Is The Guild close to the San Diego Convention Center?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Convention Center is about a 15-minute walk from The Guild, or about 5 minutes by rideshare, and the trolley runs from Santa Fe Depot nearby."}
+    },
+    {
+     "@type": "Question",
+     "name": "What can I walk to from The Guild Hotel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Little Italy's restaurants, the Embarcadero, the USS Midway Museum, Seaport Village, the Gaslamp Quarter and Petco Park are all walkable from 500 West Broadway. Balboa Park and the San Diego Zoo are a short ride away."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I get from the airport to The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "San Diego International Airport is under 2 miles from The Guild, about an 8-minute drive with traffic. Rideshare is the quickest way, and because Uber is a Marriott Bonvoy partner, you can earn points on the ride."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are events at The Guild open to the public?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. See our Happenings page for all the current events and activations at The Guild."}
+    },
+    {
+     "@type": "Question",
+     "name": "Do The Guild's offers include breakfast or late check-out?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Some do. Depending on the offer, it may include breakfast or late check-out, so check the offer details when you book."}
+    },
+    {
+     "@type": "Question",
+     "name": "Is the art at The Guild by local artists?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The collection is a mix of local, domestic and international artists, and it's museum quality. You'll find art in every room and throughout the public spaces."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I send a package to The Guild before I arrive?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Address it to the guest's name at 500 West Broadway, San Diego, CA 92101. A handling fee applies, and you can pick it up at the front desk with photo ID."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I take photos or film at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Personal photos are welcome. Professional photography and filming aren't allowed in public spaces, but are welcome in event spaces you've booked. See our photoshoot guidelines for details."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/faq#breadcrumb",
+   "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"}, {"@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://guildsandiego.com/faq"}]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ImageGallery",
+   "@id": "https://guildsandiego.com/gallery#webpage",
+   "url": "https://guildsandiego.com/gallery",
+   "name": "Photo Gallery | The Guild Hotel, San Diego",
+   "description": "Browse photos of The Guild Hotel in San Diego, from its design and spaces to the guests who bring them to life.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/gallery#breadcrumb"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/gallery#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Gallery", "item": "https://guildsandiego.com/gallery"}
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://guildsandiego.com/press#webpage",
+   "url": "https://guildsandiego.com/press",
+   "name": "Press and Media | The Guild Hotel, San Diego",
+   "description": "The Guild Hotel as featured in National Geographic, Forbes, Architectural Digest and more. For press enquiries, email outreach@oramhotels.com.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/press#breadcrumb"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/press#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Press", "item": "https://guildsandiego.com/press"}
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"},
+   "subjectOf": [
+    {
+     "@type": "Article",
+     "headline": "Historic downtown hotel gets a step up in luxury - plus its first pool",
+     "url": "https://www.sandiegouniontribune.com/2026/09/04/historic-downtown-hotel-gets-a-step-up-in-luxury-plus-its-first-pool/",
+     "publisher": {"@type": "Organization", "name": "The San Diego Union-Tribune"}
+    },
+    {
+     "@type": "Article",
+     "headline": "High design and haute cuisine define new era for downtown's historic Guild Hotel",
+     "url": "https://timesofsandiego.com/business/2026/09/27/design-cuisine-new-era-san-diego-historic-guild-hotel/",
+     "publisher": {"@type": "Organization", "name": "Times of San Diego"}
+    },
+    {
+     "@type": "Article",
+     "headline": "The best San Diego hotels for every kind of traveler",
+     "url": "https://www.nationalgeographic.com/travel/article/best-hotels-san-diego-every-traveler",
+     "publisher": {"@type": "Organization", "name": "National Geographic"}
+    },
+    {
+     "@type": "Article",
+     "headline": "Here Are the Must-See San Diego Hotels on Our Radar",
+     "url": "https://www.architecturaldigest.com/story/top-san-diego-hotels",
+     "publisher": {"@type": "Organization", "name": "Architectural Digest"}
+    },
+    {
+     "@type": "Article",
+     "headline": "The 12 Best Hotels In San Diego",
+     "url": "https://www.forbes.com/sites/forbes-personal-shopper/article/best-hotels-in-san-diego/",
+     "publisher": {"@type": "Organization", "name": "Forbes"}
+    },
+    {
+     "@type": "Article",
+     "headline": "A Travel Guide to San Diego, America’s Finest City",
+     "url": "https://www.vogue.com/article/a-travel-guide-to-san-diego",
+     "publisher": {"@type": "Organization", "name": "Vogue"}
+    },
+    {
+     "@type": "Article",
+     "headline": "The Guild Hotel - San Diego, USA",
+     "url": "https://www.wallpaper.com/travel/usa/san-diego/hotels/the-guild-hotel",
+     "publisher": {"@type": "Organization", "name": "Wallpaper"}
+    }
+   ]
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://guildsandiego.com/blog#webpage",
+   "url": "https://guildsandiego.com/blog",
+   "name": "Blog | The Guild Hotel, San Diego",
+   "description": "Stories, guides and local tips from The Guild Hotel in downtown San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/blog#breadcrumb"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/blog#breadcrumb",
+   "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://guildsandiego.com/blog"}]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["CollectionPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/happenings#webpage",
+   "url": "https://guildsandiego.com/happenings",
+   "name": "Happenings | The Guild Hotel, San Diego",
+   "description": "Events, evenings and seasonal happenings at The Guild Hotel in downtown San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/happenings#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Are events at The Guild open to the public?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. See our Happenings page for all the current events and activations at The Guild."}
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/happenings#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Happenings", "item": "https://guildsandiego.com/happenings"}
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": ["WebPage", "FAQPage"],
+   "@id": "https://guildsandiego.com/guidelines#webpage",
+   "url": "https://guildsandiego.com/guidelines",
+   "name": "Photo and Film Shoot Guidelines | The Guild Hotel, San Diego",
+   "description": "Planning a professional photo or film shoot at The Guild Hotel? Read our process, the $500 location fee and how to request your shoot in San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/guidelines#breadcrumb"},
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I take photos or film at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Personal photos are welcome. Professional photography and filming aren't allowed in public spaces, but are welcome in event spaces you've booked. See our photoshoot guidelines for details."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/guidelines#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Photoshoot Guidelines", "item": "https://guildsandiego.com/guidelines"}
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://guildsandiego.com/accessibility#webpage",
+   "url": "https://guildsandiego.com/accessibility",
+   "name": "Accessibility | The Guild Hotel, San Diego",
+   "description": "Our commitment to making The Guild Hotel website accessible to every guest, and how to tell us about any barriers you find.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/accessibility#breadcrumb"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/accessibility#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Accessibility", "item": "https://guildsandiego.com/accessibility"}
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"},
+   "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "Accessible guest rooms with roll-in shower or accessible tub", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Accessible entrance on India Street", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Elevators", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Accessible routes to restaurants, meeting spaces and fitness center", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Step-free pool route and pool lift", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Service animals welcome at no charge", "value": true}
+   ]
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://guildsandiego.com/privacy-policy#webpage",
+   "url": "https://guildsandiego.com/privacy-policy",
+   "name": "Privacy Policy | The Guild Hotel, San Diego",
+   "description": "How The Guild Hotel collects, uses and protects the personal information you share with us online and during your stay.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/privacy-policy#breadcrumb"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/privacy-policy#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://guildsandiego.com/privacy-policy"}
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://guildsandiego.com/your-privacy-choices#webpage",
+   "url": "https://guildsandiego.com/your-privacy-choices",
+   "name": "Your Privacy Choices | The Guild Hotel, San Diego",
+   "description": "How The Guild Hotel collects, uses and protects the personal information you share with us online and during your stay.",
+   "inLanguage": "en-US",
+   "isPartOf": {"@id": "https://guildsandiego.com/#website"},
+   "about": {"@id": "https://guildsandiego.com/#hotel"},
+   "breadcrumb": {"@id": "https://guildsandiego.com/your-privacy-choices#breadcrumb"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/your-privacy-choices#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guildsandiego.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Your Privacy Choices", "item": "https://guildsandiego.com/your-privacy-choices"}
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {"@type": "PostalAddress", "streetAddress": "500 W. Broadway", "addressLocality": "San Diego", "addressRegion": "CA", "postalCode": "92101", "addressCountry": "US"}
+  }
+ ]
+}

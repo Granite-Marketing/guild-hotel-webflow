@@ -1,0 +1,73 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "ContactPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/contact#webpage",
+   "url": "https://guildsandiego.com/contact",
+   "name": "Contact Us | The Guild Hotel, San Diego",
+   "description": "Contact The Guild Hotel at 500 W. Broadway, San Diego. Call (619) 795-6000 or email us about reservations, groups, meetings, events and billing.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/#hotel"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/contact#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I send a package to The Guild before I arrive?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Address it to the guest's name at 500 West Broadway, San Diego, CA 92101. A handling fee applies, and you can pick it up at the front desk with photo ID."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/contact#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Contact",
+     "item": "https://guildsandiego.com/contact"
+    }
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+1-619-795-6000"
+   }
+  }
+ ]
+}

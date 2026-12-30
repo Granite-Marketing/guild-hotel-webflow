@@ -1,0 +1,199 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "CollectionPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/rooms#webpage",
+   "url": "https://guildsandiego.com/rooms",
+   "name": "Hotel Rooms & Suites in Downtown San Diego | The Guild Hotel, San Diego",
+   "description": "From Cozy Queens to a Two Bedroom Loft Suite with its own terrace. Historic character meets modern comfort at The Guild, downtown San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/#hotel"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/rooms#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How big are the rooms at The Guild Hotel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Rooms range from our Cozy rooms at about 180 to 225 sq ft, made for solo travelers and couples, up to the Guild Loft Suites at about 463 sq ft and the Two Bedroom Loft Suite at 1,809 sq ft. The building dates from 1924, so sizes vary from room to room within each type."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which rooms at The Guild sleep four people?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Four guests fit in the Guild Double (two queens) and in City Level Below Ground with two queens. Couples travelling with kids can book the Guild Loft Suite or the Guild Corner Loft Suite, which each have a king bed plus a sofa bed. For bigger groups or families, the Two Bedroom Loft Suite sleeps four in beds, with a king bedroom, a queen bedroom and 2.5 baths. We also have connecting rooms, including king suites that connect to a double room."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do any rooms at The Guild have a balcony or terrace?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most rooms don't have balconies, but many have large windows that open, and courtyard rooms look over the leafy Garden Terrace. The one exception is the Two Bedroom Loft Suite, the only room with its own private terrace and outdoor seating area, looking out over the city."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do rooms at The Guild have a view?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Depending on the room, you'll look out over the city, the bay, the Garden Terrace or the street. Courtyard rooms face the garden, the Corner Loft Suite has city views through expansive windows, and City Level Below Ground rooms sit just below street level but still get natural light."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What amenities come in every room at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every room has luxury linens, Le Labo Santal 33 bath amenities, curated art, a smart TV you can play music through over Bluetooth, free high-speed Wi-Fi, a steamer and an in-room safe. Coffeemakers, fridges, robes and slippers, and irons and ironing boards are available on request."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get a room with a bathtub?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A limited number of rooms have bathtubs. Request one when you book and we'll do our best to set you up."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get a coffeemaker or a fridge in my room?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Coffeemakers and fridges are available on request, along with robes and slippers, irons and ironing boards, and any toiletries you forgot. Just ask the front desk."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does The Guild have room service?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet. Guild Eats, a casual in-room dining program, is launching soon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I buy snacks or essentials at The Guild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The sundries shop next to the front desk is open 24/7."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Rooms & Suites",
+     "item": "https://guildsandiego.com/rooms"
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://guildsandiego.com/rooms#list",
+   "name": "Rooms and suites at The Guild Hotel",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Cozy Queen",
+     "url": "https://guildsandiego.com/rooms/cozy-queen"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Cozy King",
+     "url": "https://guildsandiego.com/rooms/cozy-king"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Cozy Courtyard Queen",
+     "url": "https://guildsandiego.com/rooms/cozy-courtyard-queen"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Cozy Courtyard King",
+     "url": "https://guildsandiego.com/rooms/cozy-courtyard-king"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "Guild City Level Loft",
+     "url": "https://guildsandiego.com/rooms/guild-city-level-loft"
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "name": "City Level Below Ground",
+     "url": "https://guildsandiego.com/rooms/city-level-below-ground"
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "name": "Guild Double",
+     "url": "https://guildsandiego.com/rooms/guild-double"
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "name": "Guild Loft Suite",
+     "url": "https://guildsandiego.com/rooms/guild-loft-suite"
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "name": "Guild Corner Loft Suite",
+     "url": "https://guildsandiego.com/rooms/guild-corner-loft-suite"
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "name": "Two Bedroom Loft Suite",
+     "url": "https://guildsandiego.com/rooms/two-bedroom-loft-suite"
+    }
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

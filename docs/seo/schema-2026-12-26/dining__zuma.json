@@ -1,0 +1,125 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/dining/zuma#webpage",
+   "url": "https://guildsandiego.com/dining/zuma",
+   "name": "Zuma San Diego, Sushi and Robata | The Guild Hotel, San Diego",
+   "description": "Dress up for the rich, worldly sophistication of California's first Zuma: sushi and robata at The Guild Hotel, 500 W. Broadway, downtown San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/dining/zuma#venue"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/dining/zuma#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What kind of restaurant is Zuma San Diego?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Zuma is a contemporary Japanese izakaya with a sushi counter, robata grill and wraparound bar, and San Diego's is Zuma's first California location. It sits inside The Guild Hotel at 500 West Broadway, in a roughly 12,000 sq ft space with its own garden terrace and DJ booth."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Zuma San Diego have a dress code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, Zuma's dress code is upscale. Flip-flops, sandals, activewear and sweat attire aren't permitted."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Zuma host private dining or a group?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. A private nook seats up to 12, there are semi-private options for larger parties, and the whole restaurant can be booked for up to 200 guests."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/dining/zuma#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Dining",
+     "item": "https://guildsandiego.com/dining"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Zuma San Diego",
+     "item": "https://guildsandiego.com/dining/zuma"
+    }
+   ]
+  },
+  {
+   "@type": "Restaurant",
+   "@id": "https://guildsandiego.com/dining/zuma#venue",
+   "name": "Zuma San Diego",
+   "url": "https://guildsandiego.com/dining/zuma",
+   "description": "Dress up for the rich, worldly sophistication of California's first Zuma: sushi and robata at The Guild Hotel, 500 W. Broadway, downtown San Diego.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b268a173ad45bc5582e5841_TR_SANTX_Zuma_1.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b268a24e77c8247893583c0_TR_SANTX_Zuma_3.jpg"
+   ],
+   "telephone": "+1-619-413-1000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 32.7160035,
+    "longitude": -117.1678019
+   },
+   "servesCuisine": [
+    "Japanese",
+    "Sushi",
+    "Robata"
+   ],
+   "acceptsReservations": "https://www.sevenrooms.com/explore/zumasandiego/reservations/create/search/",
+   "sameAs": "https://www.zumarestaurant.com/en/san-diego",
+   "containedInPlace": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "CollectionPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/offers#webpage",
+   "url": "https://guildsandiego.com/offers",
+   "name": "Offers | The Guild Hotel, San Diego",
+   "description": "Offers for your stay at The Guild Hotel in downtown San Diego, covering dining, culture, conferences and more.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/#hotel"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/offers#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do The Guild's offers include breakfast or late check-out?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Some do. Depending on the offer, it may include breakfast or late check-out, so check the offer details when you book."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/offers#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Offers",
+     "item": "https://guildsandiego.com/offers"
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://guildsandiego.com/offers#list",
+   "name": "Offers at The Guild Hotel",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Fly-in & Unwind",
+     "url": "https://guildsandiego.com/offers/fly-in-unwind"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Valet & Stay",
+     "url": "https://guildsandiego.com/offers/valet-stay"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Stay for Breakfast",
+     "url": "https://guildsandiego.com/offers/stay-for-breakfast"
+    }
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

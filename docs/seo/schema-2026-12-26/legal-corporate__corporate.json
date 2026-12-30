@@ -1,0 +1,86 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/legal-corporate/corporate#webpage",
+   "url": "https://guildsandiego.com/legal-corporate/corporate",
+   "name": "Corporate Stays and Offsites in San Diego | The Guild Hotel, San Diego",
+   "description": "Inspiring spaces for corporate teams in downtown San Diego: meeting rooms for long days, then The Lobby Bar, Pool Lounge and California's only Zuma.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/legal-corporate/corporate#service"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/legal-corporate/corporate#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is The Guild a good hotel for business travel in San Diego?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The San Diego Convention Center is about a 15-minute walk, the Council Boardroom seats 12 for meetings, and next door at One America Plaza there's expanded conference space with breakout rooms."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/legal-corporate/corporate#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Corporate",
+     "item": "https://guildsandiego.com/legal-corporate/corporate"
+    }
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://guildsandiego.com/legal-corporate/corporate#service",
+   "name": "Corporate stays and offsites",
+   "serviceType": "Group accommodation and meeting space",
+   "description": "Inspiring spaces for corporate teams in downtown San Diego: meeting rooms for long days, then The Lobby Bar, Pool Lounge and California's only Zuma.",
+   "provider": {
+    "@id": "https://guildsandiego.com/#hotel"
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "San Diego"
+   },
+   "audience": {
+    "@type": "BusinessAudience",
+    "name": "Corporate teams"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

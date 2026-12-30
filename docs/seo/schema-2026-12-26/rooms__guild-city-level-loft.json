@@ -1,0 +1,146 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://guildsandiego.com/rooms/guild-city-level-loft#webpage",
+   "url": "https://guildsandiego.com/rooms/guild-city-level-loft",
+   "name": "City Level Loft, King Loft Room | The Guild Hotel, San Diego",
+   "description": "Come to the loft life. A light-filled loft with a plush king bed, street views and refined contemporary touches. Street smart city space, downtown.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/rooms/guild-city-level-loft#room"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/rooms/guild-city-level-loft#breadcrumb"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the Guild City Level Loft?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It's a light-filled loft room of about 280 to 300 sq ft with a king bed, street views and some of the building's 1924 details. Think loft living, a few steps from the waterfront."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the bed in the City Level Loft upstairs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The City Level Loft isn't split-level. It's on the lobby level, with high arched windows and high ceilings."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/rooms/guild-city-level-loft#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Rooms & Suites",
+     "item": "https://guildsandiego.com/rooms"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Guild City Level Loft",
+     "item": "https://guildsandiego.com/rooms/guild-city-level-loft"
+    }
+   ]
+  },
+  {
+   "@type": "HotelRoom",
+   "@id": "https://guildsandiego.com/rooms/guild-city-level-loft#room",
+   "name": "Guild City Level Loft",
+   "url": "https://guildsandiego.com/rooms/guild-city-level-loft",
+   "description": "Come to the loft life. A light-filled loft with a plush king bed, street views and refined contemporary touches. Street smart city space, downtown.",
+   "image": [
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b1a5b0e3853dde08122da22_TR_SANTX_118_1.jpg",
+    "https://cdn.prod.website-files.com/6ad67d7316e13e66c2b760c2/6b22ab8850dd31a59b3c8ab8_tx-santx-guild-city-level-loft-24341.jpg"
+   ],
+   "occupancy": {
+    "@type": "QuantitativeValue",
+    "maxValue": 2,
+    "unitCode": "C62"
+   },
+   "floorSize": {
+    "@type": "QuantitativeValue",
+    "unitCode": "FTK",
+    "minValue": 280,
+    "maxValue": 300
+   },
+   "bed": [
+    {
+     "@type": "BedDetails",
+     "typeOfBed": "King",
+     "numberOfBeds": 1
+    }
+   ],
+   "amenityFeature": [
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Free high-speed Wi-Fi",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Le Labo Santal 33 bath amenities",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Laptop safe",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Hair dryer",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Steamer",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Bluetooth TV",
+     "value": true
+    }
+   ],
+   "containedInPlace": {
+    "@id": "https://guildsandiego.com/#hotel"
+   }
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}

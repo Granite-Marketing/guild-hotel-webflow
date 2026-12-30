@@ -1,0 +1,86 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://guildsandiego.com/dining#webpage",
+   "url": "https://guildsandiego.com/dining",
+   "name": "Dining, Zuma and Cocktails in San Diego | The Guild Hotel, San Diego",
+   "description": "California's first Zuma, classic cocktails at the Lobby Bar, poolside drinks, Garden Terrace and Solana Coffee. Dining at The Guild in downtown San Diego.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://guildsandiego.com/#website"
+   },
+   "about": {
+    "@id": "https://guildsandiego.com/#hotel"
+   },
+   "breadcrumb": {
+    "@id": "https://guildsandiego.com/dining#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://guildsandiego.com/dining#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://guildsandiego.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Dining",
+     "item": "https://guildsandiego.com/dining"
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://guildsandiego.com/dining#list",
+   "name": "Restaurants and bars at The Guild Hotel",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "The Lobby Bar",
+     "url": "https://guildsandiego.com/dining/lobbybar"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Zuma San Diego",
+     "url": "https://guildsandiego.com/dining/zuma"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Garden Terrace",
+     "url": "https://guildsandiego.com/dining/garden-terrace"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Pool Lounge",
+     "url": "https://guildsandiego.com/dining/pool-lounge"
+    }
+   ]
+  },
+  {
+   "@type": "Hotel",
+   "@id": "https://guildsandiego.com/#hotel",
+   "name": "The Guild Hotel",
+   "url": "https://guildsandiego.com/",
+   "telephone": "+1-619-795-6000",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "500 W. Broadway",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92101",
+    "addressCountry": "US"
+   }
+  }
+ ]
+}
