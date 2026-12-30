@@ -30,7 +30,7 @@ The rows marked fixed were corrected later the same day; nothing else below was 
 | Page | The page says | The schema says |
 |---|---|---|
 | /legal-corporate/legal, /legal-corporate/corporate, /meetings | 24/7 emergency booking: +1 (619) 975-6000 | +1-619-795-6000. The source document lists the first two pages only. **Fixed:** all three pages read 795 on 30 Dec 2026 |
-| All 10 room pages | "iron & board (steamer upon request)" | Steamer is a standard amenity, as in the FAQ |
+| All 10 room pages | "iron & board (steamer upon request)" | Steamer is a standard amenity, as in the FAQ. Page text fixed 30 Dec, see "Steamer and iron wording" |
 | /rooms | City Level Below Ground: 2 Guests | Up to 4, on the room's own page and schema. **Fixed** 30 Dec 2026: the card reads 2-4 Guests |
 | /rooms | Two Bedroom Loft Suite: Up to 5 Guests | Up to 4, on the suite's own page and schema. **Fixed** 30 Dec 2026: the card reads 2-4 Guests |
 | /meetings, Garden Terrace | Reception 90, Theater 155, Capacity 140+ | 140. **Fixed** 30 Dec 2026: the page reads Theater 140, Capacity 140 |
@@ -128,6 +128,20 @@ Stephen decided on 30 Dec 2026 to hide the answer, because it always recommended
 - Zuma phone number: stays in the schema (Stephen, 30 Dec 2026).
 
 Backups: `Before Omar answers 30 Dec`, `Omar answers 30 Dec: wellness events hidden, guests, Garden Terrace 140, Zuma hours, walking times` and `Room finder: 5+ guests answer hidden`.
+
+## Steamer and iron wording, 30 Dec 2026
+
+The client confirmed that steamers are in all rooms and irons and ironing boards are on request. Read from the site before and after, published to staging and checked. It applies to all screen sizes; Cozy King was viewed at 390 and 1440.
+
+| Page | Place | Before | After |
+|---|---|---|---|
+| All 10 published room pages | In-room amenities list (Amenities item `iron-and-board`, field Name) | iron & board (steamer upon request) | steamer (iron & board upon request) |
+
+- It is one CMS item shared by all 14 rooms, so the four ADA rooms (Apprentice King, Apprentice Queen, Artisan King, Society King) carry the new wording too. They are still drafts.
+- The line break before the bracket is kept. The item's slug stays `iron-and-board`; it is not shown on the page.
+- No other published page carried the old claim. The FAQ and the schema already agreed and were not changed.
+
+Backups: `Before steamer and iron wording` and `Steamer in every room, iron and board on request`.
 
 ## Check again
 
