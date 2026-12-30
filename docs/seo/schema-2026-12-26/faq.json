@@ -31,7 +31,7 @@
      "name": "Where is The Guild Hotel in San Diego?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The Guild is at 500 West Broadway, San Diego, CA 92101, a short walk from the waterfront. The Embarcadero is about 0.3 miles away, the Convention Center is about a 15-minute walk, and Petco Park is about 20 minutes on foot or 6 minutes by rideshare. San Diego International Airport is under 2 miles away, about an 8-minute drive."
+      "text": "The Guild is at 500 West Broadway, San Diego, CA 92101, a short walk from the waterfront. The Embarcadero is about 0.3 miles away, the Convention Center is about an 11-minute walk, and Petco Park is about 13 minutes on foot or 6 minutes by rideshare. San Diego International Airport is under 2 miles away, about an 8-minute drive."
      }
     },
     {
@@ -223,7 +223,7 @@
      "name": "Is The Guild a good hotel for business travel in San Diego?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. The San Diego Convention Center is about a 15-minute walk, the Council Boardroom seats 12 for meetings, and next door at One America Plaza there's expanded conference space with breakout rooms."
+      "text": "Yes. The San Diego Convention Center is about an 11-minute walk, the Council Boardroom seats 12 for meetings, and next door at One America Plaza there's expanded conference space with breakout rooms."
      }
     },
     {
@@ -247,7 +247,7 @@
      "name": "Is The Guild Hotel within walking distance of Petco Park?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Petco Park is about a 20-minute walk from The Guild, or about 6 minutes by rideshare."
+      "text": "Yes. Petco Park is about a 13-minute walk from The Guild, or about 6 minutes by rideshare."
      }
     },
     {
@@ -255,7 +255,7 @@
      "name": "How far is The Guild from the Rady Shell?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The Rady Shell at Jacobs Park, on the edge of San Diego Bay, is about a 20-minute walk along the waterfront, or under 7 minutes by Uber."
+      "text": "The Rady Shell at Jacobs Park, on the edge of San Diego Bay, is about an 11-minute walk along the waterfront, or under 7 minutes by Uber."
      }
     },
     {
@@ -263,7 +263,7 @@
      "name": "Is The Guild close to the San Diego Convention Center?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. The Convention Center is about a 15-minute walk from The Guild, or about 5 minutes by rideshare, and the trolley runs from Santa Fe Depot nearby."
+      "text": "Yes. The Convention Center is about an 11-minute walk from The Guild, or about 5 minutes by rideshare, and the trolley runs from Santa Fe Depot nearby."
      }
     },
     {
