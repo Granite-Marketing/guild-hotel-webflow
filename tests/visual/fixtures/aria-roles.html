@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fixture: roles and labels the modules set</title>
+    <!-- Loaded by tests/visual/aria-roles.spec.ts. Markup copies Webflow's Collection List roles. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+  </head>
+  <body>
+    <div data-fixture-reveal>
+      <h2 id="heading">Rooms made for slow mornings</h2>
+      <p id="paragraph">A quiet courtyard in the <a href="#">middle of the city</a></p>
+      <p id="labelled" aria-label="Written in the page">Open daily, 7 to 11</p>
+      <p id="swapped" data-night-text="Cocktails after dark">Coffee in the morning</p>
+      <p id="role-heading" role="heading" aria-level="2">A heading by role</p>
+      <h2 id="role-none" role="none">A heading with no role</h2>
+    </div>
+    <p id="script" style="font-family: Morello">the neighborhood</p>
+    <p id="scroll-text" data-scroll-text-reveal>Whole words only</p>
+
+    <section data-media-tabs>
+      <div data-media-tabs-list>
+        <div class="w-dyn-list">
+          <div role="list" class="w-dyn-items">
+            <div role="listitem" class="w-dyn-item"><a href="#" data-media-tabs-tab>One</a></div>
+            <div role="listitem" class="w-dyn-item"><a href="#" data-media-tabs-tab>Two</a></div>
+          </div>
+        </div>
+      </div>
+      <div role="list" id="panels">
+        <div data-media-tabs-panel>First</div>
+        <div data-media-tabs-panel>Second</div>
+      </div>
+    </section>
+
+    <section data-card-carousel id="cards-list">
+      <div class="swiper cards">
+        <div role="list" class="swiper-wrapper w-dyn-items">
+          <div role="listitem" class="swiper-slide w-dyn-item">A</div>
+          <div role="listitem" class="swiper-slide w-dyn-item">B</div>
+        </div>
+      </div>
+    </section>
+    <section data-card-carousel id="cards-plain">
+      <div class="swiper cards">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">A</div>
+          <div class="swiper-slide">B</div>
+        </div>
+      </div>
+    </section>
+
+    <section data-offers-slider id="offers-list">
+      <div class="swiper offers">
+        <div class="w-dyn-list">
+          <div role="list" class="w-dyn-items">
+            <div role="listitem" class="swiper-slide w-dyn-item">A</div>
+            <div role="listitem" class="swiper-slide w-dyn-item">B</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-offers-slider id="offers-plain">
+      <div class="swiper offers">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">A</div>
+          <div class="swiper-slide">B</div>
+        </div>
+      </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+    <script src="./aria-roles.js"></script>
+  </body>
+</html>

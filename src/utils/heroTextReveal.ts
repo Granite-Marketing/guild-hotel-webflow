@@ -29,7 +29,7 @@ export const heroTextReveal = () => {
   )
 
   trackSplit(heroTitle, {
-    types: 'words, lines',
+    type: 'words, lines',
     autoSplit: true,
     onSplit: (self: SplitTypeInstance) => {
       gsap.set(self.lines ?? [], { overflow: 'hidden' })

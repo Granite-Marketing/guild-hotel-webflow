@@ -11,7 +11,7 @@
  */
 
 import { CAROUSEL_STILL_MS, layCarouselVideos, runCarousel } from '$utils/carouselVideo'
-import { KEEP_SPACES } from '$utils/splitRegistry'
+import { splitDefaults } from '$utils/splitRegistry'
 
 export const swiperSliders = () => {
   const sliderWrappers = document.querySelectorAll<HTMLElement>('.swiper_slider')
@@ -25,7 +25,7 @@ export const swiperSliders = () => {
   const splitHeroTitles = (slide: HTMLElement) => {
     const instances: SplitTypeInstance[] = []
     getHeroTitles(slide).forEach((title) => {
-      const split = new SplitText(title, { ...KEEP_SPACES, types: 'words, lines' })
+      const split = new SplitText(title, { ...splitDefaults(title), type: 'words, lines' })
       gsap.set(split.lines, { overflow: 'hidden' })
       gsap.set(split.words, { y: '110%' })
       instances.push(split)
