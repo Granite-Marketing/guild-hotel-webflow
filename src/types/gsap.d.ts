@@ -248,8 +248,8 @@ interface SplitTypeInstance {
 }
 
 interface SplitTextOptions {
-  types?: string;
   type?: string;
+  aria?: 'auto' | 'hidden' | 'none';
   mask?: string;
   autoSplit?: boolean;
   wordsClass?: string;

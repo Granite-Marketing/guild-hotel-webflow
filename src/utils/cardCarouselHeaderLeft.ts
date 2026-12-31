@@ -47,6 +47,8 @@ export const cardCarouselHeaderLeft = () => {
       a11y: {
         prevSlideMessage: 'Previous card',
         nextSlideMessage: 'Next card',
+        // Webflow's Collection List wrapper is role="list", which may only hold list items.
+        slideRole: slidesWrapper?.getAttribute('role') === 'list' ? 'listitem' : 'group',
       },
       navigation: {
         prevEl: previousButton,

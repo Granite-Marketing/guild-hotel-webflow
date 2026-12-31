@@ -188,6 +188,8 @@ export const offersSliderSplit = () => {
       a11y: {
         prevSlideMessage: 'Previous offer',
         nextSlideMessage: 'Next offer',
+        // Webflow's Collection List wrapper is role="list", which may only hold list items.
+        slideRole: slidesParent?.getAttribute('role') === 'list' ? 'listitem' : 'group',
       },
       navigation: {
         prevEl: previousButton,

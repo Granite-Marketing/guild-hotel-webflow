@@ -15,7 +15,9 @@
  *
  *   [data-media-tabs]                 section root (the guard selector)
  *     [data-media-tabs-list]          optional; the rows' wrapper, gets
- *                                     role="tablist"
+ *                                     role="tablist"; every wrapper between
+ *                                     it and the rows (a Collection List)
+ *                                     gets role="presentation"
  *       [data-media-tabs-tab]         one per row, in panel order. Use a
  *                                     <button> or a link block; the module
  *                                     adds role, tabindex and aria-*.
@@ -85,6 +87,12 @@ const setupTabs = (root: HTMLElement) => {
     panels[index].id = panelId
     tab.setAttribute('role', 'tab')
     tab.setAttribute('aria-controls', panelId)
+    // A tablist may only own tabs, so a Collection List's list roles in between have to go.
+    let wrapper = tab.parentElement
+    while (list?.contains(tab) && wrapper && wrapper !== list) {
+      wrapper.setAttribute('role', 'presentation')
+      wrapper = wrapper.parentElement
+    }
     panels[index].setAttribute('role', 'tabpanel')
     panels[index].setAttribute('aria-labelledby', tabId)
   })

@@ -26,8 +26,17 @@ interface Restartable {
   scrollTrigger?: unknown
 }
 
-/** Every SplitText keeps removeOrphans' no-break space inside one word; GSAP's default turns it into a breakable gap. */
-export const KEEP_SPACES = { reduceWhiteSpace: false } as const
+/** Elements whose role allows a name. Everything else (p, div, span) may not carry an aria-label. */
+const NAMEABLE = ':is(h1, h2, h3, h4, h5, h6):not([role]), [role]:not([role=""], [role="none"], [role="presentation"], [role="generic"], [role="paragraph"])'
+
+/**
+ * Options every SplitText starts from.
+ * - `reduceWhiteSpace: false` keeps removeOrphans' no-break space inside one word; GSAP's default turns it into a breakable gap.
+ * - `aria`: GSAP's default labels the element and hides the pieces. Where a label is not allowed the pieces stay
+ *   readable instead, so never split such text into characters: a screen reader would spell it out.
+ */
+export const splitDefaults = (element: Element) =>
+  ({ reduceWhiteSpace: false, aria: element.matches(NAMEABLE) ? 'auto' : 'none' }) as const
 
 const tracked = new WeakMap<Element, TrackedSplit>()
 
@@ -40,7 +49,7 @@ export const trackSplit = (element: HTMLElement, options: SplitTextOptions): Spl
   let lastAnimation: unknown = null
 
   const instance = new SplitText(element, {
-    ...KEEP_SPACES,
+    ...splitDefaults(element),
     ...options,
     onRevert: (self: SplitTypeInstance) => {
       // Runs after SplitText has put its stored markup back and before it reads the element again.

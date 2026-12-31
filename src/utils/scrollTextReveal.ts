@@ -24,7 +24,7 @@
  * example a text-roll button): the split would rewrap those spans.
  */
 
-import { KEEP_SPACES } from '$utils/splitRegistry'
+import { splitDefaults } from '$utils/splitRegistry'
 
 const WORD_CLASS = 'scroll-text-reveal_word'
 
@@ -40,8 +40,8 @@ const revealLines = (
   timing: RevealTiming,
 ) => {
   new SplitText(target, {
-    ...KEEP_SPACES,
-    types: 'words, lines',
+    ...splitDefaults(target),
+    type: 'words, lines',
     wordsClass: WORD_CLASS,
     autoSplit: true,
     onSplit: (self: SplitTypeInstance) => {
